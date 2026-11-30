@@ -344,13 +344,15 @@ function veToanCanh(c, t, i) {
   });
   if (!coChu()) return;
   // Trục độ sâu (cảnh 6 đổi thành dải vùng)
-  const zA = i === 5 ? ep(t, MOC[5][0] + 0.5, MOC[5][0] + 1.5) : 0;
-  if (dayDu() && zA < 1) {
-    c.save(); c.globalAlpha = 1 - zA;
+  // Cảnh 6: dải vùng thay cho trục độ sâu (không hoà hai bộ chữ)
+  const zA = i === 5 ? ep(t, MOC[5][0], MOC[5][0] + 0.6) : 0;
+  if (dayDu() && i !== 5) {
+    c.save();
     const tuX = i === 3 ? 760 : 0;            // cảnh 4: ba hộp lý do chiếm nửa trái
     if (!tuX) chuVien(c, 'Độ sâu:', V.r.x + 10, V.r.y + 34, 30, 600, C.slate);
     let lastPx = -1e9;
     for (const h of [50, 20, 10, 5, 2]) {
+      if (h < 10 && i === 4) continue;      // cảnh 5 đổi bờ lần lượt: chỉ ghi các độ sâu trên dốc cố định 1:20
       const px = V.X(xForDepth(h)); if (px - lastPx < 96 || px < tuX) continue; lastPx = px;
       c.strokeStyle = 'rgba(84,110,143,.6)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(px, V.r.y + 40); c.lineTo(px, V.r.y + 48); c.stroke();
       chuVien(c, vn(h) + ' m', Math.max(px, V.r.x + 190), V.r.y + 34, 30, 700, C.ink, 'center');
@@ -466,8 +468,9 @@ function veKinhLup(c, t, i) {
     c.save(); c.font = F(30, 700); const chip = 'KÍNH LÚP · TỈ LỆ THẬT 1:1'; const cw = c.measureText(chip).width + 24;
     rrect(c, r.x + 10, r.y + 10, cw, 46, 8); c.fillStyle = C.navy; c.fill(); c.fillStyle = '#fff'; c.textBaseline = 'alphabetic'; c.fillText(chip, r.x + 22, r.y + 44);
     // Thước tỉ lệ
-    const sb = V.kx > 25 ? 2 : 10; c.fillStyle = C.ink; c.fillRect(r.x + 14, r.y + r.h - 26, sb * V.kx, 4);
-    chuVien(c, sb + ' m', r.x + 24 + sb * V.kx, r.y + r.h - 14, 26, 700, C.ink);
+    // Thước tỉ lệ: chữ đứng yên ở góc, thanh dài theo độ phóng
+    const sb = V.kx > 25 ? 2 : 10; chuVien(c, sb + ' m', r.x + 16, r.y + r.h - 14, 26, 700, C.ink);
+    c.fillStyle = C.ink; c.fillRect(r.x + 76, r.y + r.h - 26, sb * V.kx, 4);
     // Đáy nằm ngoài khung?
     const cxw = V.Xi(r.x + r.w * 0.5), hc = mixArr('h', cxw);
     if (V.Yz(-hc) > r.y + r.h - 8) { const ax = r.x + r.w * 0.5; arrow(c, ax, r.y + r.h - 70, ax, r.y + r.h - 40, C.navy, 3, 12); chuVien(c, 'đáy ở độ sâu ' + vn(hc, 0) + ' m', ax, r.y + r.h - 82, 30, 700, C.navy, 'center'); }
@@ -579,7 +582,7 @@ function xiBox(c, V, a) {
   const gx = bx + 24, gw = bw - 48, gy = by + 88, X = (v) => gx + gw * kep(v, 0, 5) / 5;
   [[0, XI_TRAN, '#7FCFF4', 'Tràn'], [XI_TRAN, XI_DANG, '#F2B66B', 'Cuộn'], [XI_DANG, 5, '#C9A46A', 'Dâng']].forEach(([a0, a1, col, tx]) => { c.fillStyle = col; c.fillRect(X(a0), gy, X(a1) - X(a0), 18); c.font = F(30, 600); c.fillStyle = C.ink; c.textAlign = 'center'; c.fillText(tx, a0 === 0 ? X(a0) + 40 : (X(a0) + X(a1)) / 2, gy + 62); });
   // Số ngưỡng ghi trên dải, chỗ mũi chỉ ξ₀ không đi qua (mũi chỉ chỉ nằm từ gy tới gy + 34)
-  c.font = F(26, 600); c.fillStyle = C.slate; c.textAlign = 'right'; c.fillText(vn(XI_TRAN, 1), X(XI_TRAN) - 6, gy - 8); c.textAlign = 'left'; c.fillText(vn(XI_DANG, 1), X(XI_DANG) + 6, gy - 8);
+  c.font = F(30, 600); c.fillStyle = C.slate; c.textAlign = 'right'; c.fillText(vn(XI_TRAN, 1), X(XI_TRAN) - 6, gy - 8); c.textAlign = 'left'; c.fillText(vn(XI_DANG, 1), X(XI_DANG) + 6, gy - 8);
   const px = X(xi); c.fillStyle = C.navy; c.beginPath(); c.moveTo(px, gy + 20); c.lineTo(px - 10, gy + 34); c.lineTo(px + 10, gy + 34); c.closePath(); c.fill(); c.fillRect(px - 2, gy, 4, 20);
   c.font = F(22, 400, true); c.fillStyle = C.slate; c.textAlign = 'right'; c.fillText('Battjes (1974)', bx + bw - 14, by + 38); c.textAlign = 'left';
   c.restore();
@@ -642,8 +645,9 @@ function veChuCanh(c, t, i, MV) {
     const a = ep(t, MOC[5][0] + 1, MOC[5][0] + 2), xs = mixS('xs');
     nhan(c, 'Sau điểm vỡ: H = 0,78·h (h = 2 m → *' + vn(1.56, 2) + ' m*; h = 1 m → *' + vn(0.78, 2) + ' m*)', MV.r.x + 20, MV.r.y + 66, a, { align: 'left', wt: 400 });
     const xw = xs + mixS('Rh') * 0.5;
-    nhan(c, 'VÙNG SÓNG VỖ', MV.X(xw), MV.Yz(ground(xw)) - 80, a, { valign: 'bottom', color: C.nau, maxX: MV.r.x + MV.r.w - 10, anchor: [MV.X(xw), MV.Yz(ground(xw)) - 6] });
-    const xv = xs + mixS('Rh') * 0.85; nhan(c, 'vệt ướt', MV.X(xv), MV.Yz(ground(xv)) + 22, a, { maxX: MV.r.x + MV.r.w - 10 });
+    // Nhãn vùng sóng vỗ đặt trong cát, dưới vệt ướt, nối lên giữa vùng nước trườn
+    const gy = MV.Yz(ground(xw));
+    nhan(c, 'VÙNG SÓNG VỖ (vệt ướt)', MV.X(xw), Math.min(gy + 34, MV.r.y + MV.r.h - 60), a, { color: C.nau, maxX: MV.r.x + MV.r.w - 10, minX: MV.r.x + 10, anchor: [MV.X(xw), gy + 3] });
     chuThich(c, { text: KB.c6a.text, x: 40, y: 300, w: 660 }, cua(KB.c6a));
     chuThich(c, { text: KB.c6b.text, x: 40, y: 300, w: 660 }, cua(KB.c6b));
   }
