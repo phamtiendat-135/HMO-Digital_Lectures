@@ -4,7 +4,7 @@ Trạng thái: audited → spec-approved → in-progress → in-review → appro
 
 | Slug | Tầng | Trạng thái | Ghi chú |
 |---|---|---|---|
-| `song-than-hut-chim` | T2 | in-review | nhánh anim/song-than-hut-chim (a5ff9f3), 162.397 byte; nghiệm thu lần 1 đang chạy (30/11/2026) |
+| `song-than-hut-chim` | T2 | approved | đạt nghiệm thu lần 3 ngày 30/11/2026; 163.220 byte; 182 s |
 | `bien-dang-song-vo` | T2 | in-progress | nhánh anim/bien-dang-song-vo |
 | `khuc-xa-song` | T2 | spec-approved | giao Codex (task 2) |
 | `hat-nuoc-quay-vong` | T2 | approved | pilot; đạt nghiệm thu lần 3 ngày 18/11/2026; 117.506 byte |
