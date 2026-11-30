@@ -10,7 +10,7 @@
   "ngayCapNhat": "2026-11-30",
   "canhThumb": 2,
   "giayThumb": 24,
-  "nguon": "Nguồn: lý thuyết sóng tuyến tính (không ma sát); tiêu chuẩn vỡ McCowan (1894), H/h = 0,78; phân loại sóng vỡ theo số Iribarren, Battjes (1974). Sóng mẫu: H₀ = 1,5 m, T = 8 s; chỉ số vỡ 0,78 dùng chung cho mọi độ dốc bờ (giản lược). Tốc độ đỉnh và chân sóng ước lượng bằng √(g·(h ± H/2)), chỉ để minh hoạ.",
+  "nguon": "Nguồn: lý thuyết sóng tuyến tính; tiêu chuẩn vỡ McCowan (1894), H/h = 0,78; phân loại sóng vỡ theo số Iribarren, Battjes (1974). Sóng mẫu: H₀ = 1,5 m, T = 8 s; chỉ số vỡ 0,78 dùng chung cho mọi độ dốc bờ (giản lược). Tốc độ đỉnh và chân sóng ước lượng bằng √(g·(h ± H/2)), chỉ để minh hoạ.",
   "canh": [
     { "id": "nuoc-sau", "ten": "Sóng ở nước sâu", "giaiThich": "Ngoài khơi, mỗi hạt nước chỉ quay một vòng tròn rồi trở về chỗ cũ: sóng mang năng lượng đi, không mang nước đi. Vòng tròn nhỏ dần theo độ sâu. Xuống tới nửa bước sóng (khoảng 50 m với sóng chu kỳ 8 s), nước gần như đứng yên, nên đáy chưa ảnh hưởng tới sóng." },
     { "id": "cham-day", "ten": "Sóng chạm đáy", "giaiThich": "Khi độ sâu nhỏ hơn nửa bước sóng, đáy bắt đầu cản chuyển động của nước. Quỹ đạo hạt nước bị ép dẹt thành hình elip, sát đáy chỉ còn chuyển động tới – lui. Từ đây tốc độ sóng phụ thuộc vào độ sâu: càng nông sóng càng chậm, và sóng bắt đầu biến dạng." },
