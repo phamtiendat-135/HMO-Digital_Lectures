@@ -162,3 +162,13 @@ A. 1,4 m · B. 2 m · C. 4 m · D. 16 m
 1. **Đường bờ và sóng leo (K-1, K-2).** Đề xuất: tính mép nước theo mực nước so với bờ đã sụt (S-05) và giữ độ cao sóng leo hiển thị ≈ 28 m, ghi "ước lượng". Phương án khác là tính sóng leo so với bờ đã sụt, khi đó R = 2,5 × (11,09 + 1,08) ≈ 30 m. Thầy chọn cách nào?
 2. **Thống kê NOAA NCEI (K-6).** Thầy xác nhận bộ số 83 / 6 / 6 / 3 / 2 và năm truy cập; trượt lở ghi 2% hay "2–3%"?
 3. **Số kịch bản rãnh Manila và dung tích hồ Hòa Bình:** thầy xác nhận đúng với bản gốc bài báo 2014 và cho nguồn dung tích hồ (đề xuất ghi 9,45 tỉ m³).
+
+## Quyết định của TS. Đạt (30/11/2026)
+
+- Câu 3, phần rãnh Manila: **giữ hiển thị** toàn bộ số kịch bản rãnh Manila theo Nguyễn Hồng Phương và nnk. (2014) như bản gốc (Tuy Hòa 2 giờ 06, Nha Trang 2 giờ 28, Quy Nhơn 2 giờ 32, Quảng Ngãi ~18 m, Hải Phòng 3,5 m / 8 giờ 35, Mw 9,3), kèm dòng nguồn.
+- Câu 2 (NOAA NCEI: 2% hay "2–3%", năm truy cập): **chưa trả lời**, vẫn `[CẦN NGUỒN]`, không hiển thị.
+- Dung tích hồ Hòa Bình (câu 3): TS. Đạt không có sẵn nguồn; **giao Codex tìm nguồn chính thức** (task Codex 5, chỉ báo cáo, không sửa mã). Trưởng nhóm tự mở nguồn Codex đưa, đối chiếu nguyên văn rồi mới cho hiện lại câu "≈ 2 lần dung tích hồ Hòa Bình" (cần dung tích 9,45–9,86 tỉ m³ để "≈ 2 lần" đúng). Chưa có nguồn thì giữ "= 20 km³ nước", ẩn vế so sánh.
+- Sau nghiệm thu lần 1 (30/11/2026), TS. Đạt duyệt 3 đề xuất:
+  - (a) **Giữ hiển thị** bộ NOAA NCEI 83 / 6 / 6 / 3 (động đất / núi lửa / khí tượng / khác) kèm "Nguồn: NOAA NCEI". Đoạn "Trượt lở" (2% hay "2–3%") vẫn ẩn, kể cả độ rộng thanh. Năm truy cập và phiên bản thống kê giao Codex tìm (task Codex 5).
+  - (b) **Đổi S-06: R ≈ 30 m** = 2,5 × (11,09 + 1,08), tính so với bờ đã sụt, ghi "ước lượng", nhất quán với S-05 và khoảng cách ngập 3,0 km.
+  - (c) **Phát chậm đoạn nước rút** ở cảnh 7 (khoảng 4 lần chậm hơn nhịp cảnh) để thấy bờ lộ ra; vật lý S-05 giữ nguyên, chỉ đổi ánh xạ giây hoạt hình → giây mô phỏng; ghi chú tỉ lệ thời gian cập nhật theo.
