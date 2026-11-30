@@ -83,7 +83,10 @@ export function drawMap(c, t) {
   if (coChu() && aN > 0.01) {
     c.save(); c.globalAlpha = aN; c.font = F(tg ? 64 : 52, 700, true); c.fillStyle = 'rgba(27,78,143,.85)'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     c.lineWidth = 6; c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineJoin = 'round';
-    c.strokeText('BIỂN ĐÔNG', MX(115.3), MY(13.6)); c.fillText('BIỂN ĐÔNG', MX(115.3), MY(13.6)); c.restore();
+    // Vị trí cố định theo mức nhãn. Tối giản (64 px, hộp ~376 px): tâm MX(114,4), chân chữ MY(12,4) để hộp nằm giữa
+    // các trạm (x ≤ 348) và rãnh Manila (x ≥ 767), dưới Hoàng Sa, trên Trường Sa.
+    const bdX = tg ? MX(114.4) : MX(115.3), bdY = tg ? MY(12.4) : MY(13.6);
+    c.strokeText('BIỂN ĐÔNG', bdX, bdY); c.fillText('BIỂN ĐÔNG', bdX, bdY); c.restore();
   }
   const lab = (t1, lo, la, o) => label(c, t1, MX(lo), MY(la), aN, o);
   lab('VIỆT NAM', 105.0, 15.6, { bg: 'rgba(255,255,255,.75)', wt: 700 });
