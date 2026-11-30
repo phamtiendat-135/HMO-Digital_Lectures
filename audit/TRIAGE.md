@@ -76,7 +76,7 @@ Chi tiết và phương án đề xuất nằm ở cuối từng spec. Tóm tắ
 |---|---|---|
 | `song-than-hut-chim` | Mép nước "rút" 271 m trước khi sóng tới vì tính so với bờ chưa sụt | Tính so với bờ đã sụt, giữ R ≈ 28 m, ghi "ước lượng" |
 | `song-than-hut-chim` | Trượt lở ghi 2% (biểu đồ) hay "2–3%" (thẻ); phiên bản thống kê NOAA NCEI | Thầy xác nhận bộ số |
-| `song-than-hut-chim` | Dung tích hồ Hòa Bình; số kịch bản rãnh Manila (Nguyễn Hồng Phương và nnk. 2014) | Thầy xác nhận từ bản gốc |
+| `song-than-hut-chim` | Dung tích hồ Hòa Bình; số kịch bản rãnh Manila (Nguyễn Hồng Phương và nnk. 2014) | Thầy xác nhận từ bản gốc **30/11: TS. Đạt cho giữ số rãnh Manila**; dung tích hồ Hòa Bình vẫn `[CẦN NGUỒN]` |
 | `bien-dang-song-vo` | "Ma sát với đáy hãm chân sóng" (mô hình không có ma sát) | "Đáy cản chuyển động của nước → sóng chậm lại, bắt đầu biến dạng" |
 | `bien-dang-song-vo` | "Nước nông h < L₀/20 = 5 m": tại 5 m thì h/L = 0,094, vẫn là vùng trung gian | Đổi dải thành "GẦN BỜ", ghi riêng ngưỡng nước nông thật (1,52 m) |
 | `hat-nuoc-quay-vong` | h = 7,8 m gọi là "Nước nông" (h/L = 0,094) | "Vùng chuyển tiếp", hiện h/L |

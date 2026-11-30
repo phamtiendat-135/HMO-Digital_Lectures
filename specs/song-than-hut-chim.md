@@ -162,3 +162,8 @@ A. 1,4 m · B. 2 m · C. 4 m · D. 16 m
 1. **Đường bờ và sóng leo (K-1, K-2).** Đề xuất: tính mép nước theo mực nước so với bờ đã sụt (S-05) và giữ độ cao sóng leo hiển thị ≈ 28 m, ghi "ước lượng". Phương án khác là tính sóng leo so với bờ đã sụt, khi đó R = 2,5 × (11,09 + 1,08) ≈ 30 m. Thầy chọn cách nào?
 2. **Thống kê NOAA NCEI (K-6).** Thầy xác nhận bộ số 83 / 6 / 6 / 3 / 2 và năm truy cập; trượt lở ghi 2% hay "2–3%"?
 3. **Số kịch bản rãnh Manila và dung tích hồ Hòa Bình:** thầy xác nhận đúng với bản gốc bài báo 2014 và cho nguồn dung tích hồ (đề xuất ghi 9,45 tỉ m³).
+
+## Quyết định của TS. Đạt (30/11/2026)
+
+- Câu 3, phần rãnh Manila: **giữ hiển thị** toàn bộ số kịch bản rãnh Manila theo Nguyễn Hồng Phương và nnk. (2014) như bản gốc (Tuy Hòa 2 giờ 06, Nha Trang 2 giờ 28, Quy Nhơn 2 giờ 32, Quảng Ngãi ~18 m, Hải Phòng 3,5 m / 8 giờ 35, Mw 9,3), kèm dòng nguồn.
+- Câu 2 (NOAA NCEI: 2% hay "2–3%", năm truy cập) và dung tích hồ Hòa Bình ở câu 3: **chưa trả lời**, vẫn `[CẦN NGUỒN]`, không hiển thị.
