@@ -13,7 +13,7 @@ Prompt gốc: `_nguon/prompts/prompt_tsunami_animation.md`.
 2. Tính tốc độ sóng thần theo độ sâu bằng c = √(g·h) và độ cao sóng theo định luật Green.
 3. Nhận biết dấu hiệu tự nhiên của sóng thần (rung mạnh, nước rút bất thường) và nêu thời gian sóng từ rãnh Manila tới bờ biển Việt Nam.
 
-**Cảnh:** 8 cảnh có giờ, tổng 172 s (dòng 87–97). **Giây chụp thumbnail:** t = 118 s (cảnh 6: bảng tốc độ + đỉnh sóng dồn cao trên sườn lục địa).
+**Cảnh:** 8 cảnh có giờ, tổng 172 s ở bản gốc (dòng 87–97), 182 s sau quyết định (c) ngày 30/11/2026. **Giây chụp thumbnail:** t = 118 s (cảnh 6: bảng tốc độ + đỉnh sóng dồn cao trên sườn lục địa).
 
 ## 2. Chấm điểm hiện trạng
 
@@ -145,7 +145,7 @@ A. 1,4 m · B. 2 m · C. 4 m · D. 16 m
 6. Cảnh 8 có nhãn "BIỂN ĐÔNG", "Quần đảo Hoàng Sa (Việt Nam)", "Quần đảo Trường Sa (Việt Nam)" ở cả mức nhãn đầy đủ và tối giản; 0 lần xuất hiện tên gọi biển sai.
 7. Khung 390 × 844: vào chế độ Tự học, sân khấu không trống, khung Giải thích hiện đúng đoạn của cảnh đang xem, chữ ≥ 16 px.
 8. Trên sân khấu không chữ nào < 30 px trừ dòng nguồn và ghi chú tỉ lệ (≥ 22 px); mỗi chú thích ≤ 20 từ.
-9. Đủ 8 cảnh có giờ, tổng 172 s; tự dừng ở giây 20, 35, 55, 75, 90, 125, 145.
+9. Đủ 8 cảnh có giờ, tổng 182 s (172 s cũ + 10 s phát chậm đoạn nước rút, quyết định (c) ngày 30/11/2026); tự dừng ở giây 20, 35, 55, 75, 90, 125, 155.
 10. Kiểm tay (TS. Đạt): ≥ 30 fps ở cảnh 6 và cảnh 8 trên điện thoại Android tầm trung.
 
 ## 9. Ngoài phạm vi
