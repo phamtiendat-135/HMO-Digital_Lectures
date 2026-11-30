@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
-    "test": "node tools/build.mjs --test && playwright test"
+    "test": "node tools/build.mjs --test && playwright test",
+    "quet-nhan": "node tools/quet-nhan.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
