@@ -4,7 +4,9 @@ import { GR, MAP, MX, MY, STATIONS } from './vatly.js';
 import { LAND, TRENCH, PARACEL, SPRATLY } from './bando-du-lieu.js';
 
 /** Thời gian thực trên bản đồ (s sau động đất): 1 giây hoạt hình = 40 phút. */
-export const mapT = (t) => clamp((t - 147) * 2400, 0, 31200);
+/** Mốc đầu cảnh 8 (giây hoạt hình). */
+export const T8 = 155;
+export const mapT = (t) => clamp((t - T8 - 2) * 2400, 0, 31200);
 // Tâm huy hiệu số của 5 trạm (toạ độ sân khấu): cột x = kinh độ 110,4° cho 4 trạm miền Trung, cách nhau 52 px.
 const HUY_HIEU = [[MX(110.4), 552], [MX(110.4), 604], [MX(110.4), 500], [MX(110.4), 448], [MX(107.6), MY(20.86)]];
 let MP = null, dpr = 1, imgD = null, imgT = null, tintData = null, tintT = -1, iso = null, isoN = -1;
@@ -51,7 +53,7 @@ function veMatBien(c, T) {
 export function drawMap(c, t) {
   const T = mapT(t); const tg = ST.muc === 'toi-gian';
   // Khi màn tổng kết hiện (mức đầy đủ), chữ của bản đồ mờ dần để không lẫn với chữ tổng kết.
-  const aN = tg ? 1 : 1 - ep(t, 160.3, 161.1);
+  const aN = tg ? 1 : 1 - ep(t, T8 + 15.3, T8 + 16.1);
   c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP);
   c.save(); rrect(c, MAP.x0, MAP.y0, MAP.w, MAP.h, 14); c.clip();
   veMatBien(c, T);
@@ -117,13 +119,13 @@ export function drawMap(c, t) {
     c.restore();
   }
   // tổng kết (chữ dài: chỉ ở mức đầy đủ; nội dung cũng có trong khung Giải thích)
-  const sA = ep(t, 160.3, 161.1);
+  const sA = ep(t, T8 + 15.3, T8 + 16.1);
   if (sA > 0 && dayDu()) {
     c.save(); c.globalAlpha = sA * 0.82; c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP); c.restore();
     const items = ['*~83%* sóng thần do động đất đáy biển, chủ yếu ở *đới hút chìm*.', 'Sóng thần do *đáy biển biến dạng vĩnh viễn* nâng cả cột nước, không phải do sóng địa chấn.', '*c = √(g·h)*: ngoài khơi nhanh như máy bay, vào bờ chậm lại, dồn năng lượng thành sóng cao.', '*Rung mạnh* hoặc *nước rút bất thường* → lên chỗ cao ngay, không chờ.'];
     let yy = 128;
     items.forEach((s, i) => {
-      const a = ep(t, 161 + i * 2, 161.8 + i * 2); if (a <= 0) { yy += 190; return; } c.save(); c.globalAlpha = a; c.translate(0, (1 - a) * 24);
+      const a = ep(t, T8 + 16 + i * 2, T8 + 16.8 + i * 2); if (a <= 0) { yy += 190; return; } c.save(); c.globalAlpha = a; c.translate(0, (1 - a) * 24);
       const L = layout(c, s, 1080, 36, 400); const hh = Math.max(150, L.lines.length * 46 + 48);
       rrect(c, 120, yy + 6, 1200, hh, 18); c.fillStyle = 'rgba(10,46,92,.10)'; c.fill(); rrect(c, 120, yy, 1200, hh, 18); c.fillStyle = i === 3 ? '#FFF4F5' : '#fff'; c.fill(); c.strokeStyle = i === 3 ? C.red : '#C9D6E6'; c.lineWidth = i === 3 ? 3 : 1.5; c.stroke();
       c.beginPath(); c.arc(178, yy + hh / 2, 32, 0, 7); c.fillStyle = i === 3 ? C.red : C.navy; c.fill(); c.font = F(34, 700); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(String(i + 1), 178, yy + hh / 2 + 12); c.textAlign = 'left';

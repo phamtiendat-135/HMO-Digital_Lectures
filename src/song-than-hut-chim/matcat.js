@@ -6,7 +6,16 @@ let S = null, E = null, NOISE = null, STRIPES = null;
 export function ganMatCat(sim, eta, noise, stripes) { S = sim; E = eta; NOISE = noise; STRIPES = stripes; }
 
 /** Thời gian mô phỏng (s sau động đất, tính từ lúc đứt gãy xong) theo t hoạt hình. */
-export function simT(t) { if (t < 75) return 0; if (t < 90) return (t - 75) * 10; if (t < 125) return 150 + (t - 90) * 25; return Math.min(SIM.T, 1025 + (t - 125) * 50); }
+// Cảnh 7 (125–155 s): đoạn nước rút phát chậm 4 lần (12,5 s mô phỏng mỗi giây) tới 137 s, chuyển trơn trong 2 s
+// (tốc độ tăng theo smoothstep, tích phân dạng đóng nên ts liên tục và đạo hàm liên tục), rồi 50 s mỗi giây.
+export const T7 = { dau: 125, hetCham: 137, chuyen: 2, cham: 12.5, nhanh: 50 };
+export function simT(t) {
+  if (t < 75) return 0; if (t < 90) return (t - 75) * 10; if (t < 125) return 150 + (t - 90) * 25;
+  const { dau, hetCham, chuyen: D, cham, nhanh } = T7; const ts1 = 1025 + cham * (hetCham - dau);
+  if (t <= hetCham) return 1025 + cham * (t - dau);
+  if (t <= hetCham + D) { const u = (t - hetCham) / D; return ts1 + cham * (t - hetCham) + (nhanh - cham) * D * (u ** 3 - u ** 4 / 2); }
+  return Math.min(SIM.T, ts1 + cham * D + (nhanh - cham) * D / 2 + nhanh * (t - hetCham - D));
+}
 
 const VIEWS = {
   G: { xl: -120, xr: 220, ys: 230, kz: 11.67, kw: 11.67 },
@@ -55,13 +64,13 @@ const CHU_THICH = [
   { a: [91.2, 104], x: 24, y: 98, w: 620, text: 'Sóng thần làm chuyển động *cả cột nước* từ mặt tới đáy.', neo: (g) => [g.X(-245), g.Yw(g.surf(-245)) - 4] },
   { a: [95.6, 104], x: 300, y: 560, w: 860, text: 'Ngoài khơi: nước dâng 2–3 m trải trên hàng chục km, *tàu gần như không nhận ra*.', neo: (g) => [g.X(-150), g.Yw(g.surf(-150)) + 8] },
   { a: [110, 124.6], x: 880, y: 194, w: 536, text: 'Đỉnh sóng *chậm lại và dồn cao* khi vào vùng nước nông.' },
-  { a: [126.8, 130.6], x: 24, y: 98, w: 900, tone: 'warn', text: '*NƯỚC RÚT BẤT THƯỜNG = DẤU HIỆU TỰ NHIÊN CỦA SÓNG THẦN.* Chạy ngay lên chỗ cao!', neo: (g) => [g.X(179.93), g.Ye(g.ground(179.93)) - 6] },
-  { a: [138.5, 145.4], x: 24, y: 98, w: 860, text: 'Sóng thần là *CHUỖI sóng* cách nhau hàng chục phút; sóng đầu chưa chắc lớn nhất.' },
-  { a: [141.4, 145.4], x: 24, y: 232, w: 600, text: 'Tōhoku 2011: sóng leo cao nhất *40,5 m*.' },
+  { a: [127.8, 138.6], x: 24, y: 98, w: 860, tone: 'warn', text: '*NƯỚC RÚT BẤT THƯỜNG = DẤU HIỆU TỰ NHIÊN CỦA SÓNG THẦN.* Chạy ngay lên chỗ cao!', neo: (g) => [g.X(179.93), g.Ye(g.ground(179.93)) - 6] },
+  { a: [148.5, 155.4], x: 24, y: 98, w: 860, text: 'Sóng thần là *CHUỖI sóng* cách nhau hàng chục phút; sóng đầu chưa chắc lớn nhất.' },
+  { a: [151.4, 155.4], x: 24, y: 232, w: 600, text: 'Tōhoku 2011: sóng leo cao nhất *40,5 m*.' },
 ];
 
 /** Chỉ số cảnh (0–7) chứa thời điểm t, dùng để gắn chú thích vào đúng cảnh. */
-const MOC_CANH = [0, 20, 35, 55, 75, 90, 125, 145, 172];
+const MOC_CANH = [0, 20, 35, 55, 75, 90, 125, 155, 182];
 const canhCua = (t) => { let i = 0; while (i < 7 && t >= MOC_CANH[i + 1]) i++; return i; };
 
 export function drawSection(c, t, idx = canhCua(t)) {
@@ -186,8 +195,8 @@ export function drawSection(c, t, idx = canhCua(t)) {
   const cuL = ep(t, 127.6, 128.2);
   if (cuL > 0) {
     label(c, 'Mực nước tĩnh', 24, Ye(0) + 12, cuL, { align: 'left' });
-    label(c, 'Đường bờ ban đầu', X(180), Ye(0) + 70, cuL * (1 - ep(t, 141.5, 142.3)), { anchor: [X(180), Ye(0)] });
-    const mA = ep(t, 141.6, 142.6);
+    label(c, 'Đường bờ ban đầu', X(180), Ye(0) + 70, cuL * (1 - ep(t, 151.5, 152.3)), { anchor: [X(180), Ye(0)] });
+    const mA = ep(t, 151.6, 152.6);
     if (mA > 0) {
       // S-06: R = 2,5 × (η_trạm − η_trạm(0)) lớn nhất, so với bờ đã sụt; mép nước leo xm có cao độ đúng bằng R; ghi rõ "ước lượng".
       const n = Math.floor(clamp(ts, 0, SIM.T)); const Rm = S.rMax[n]; const xm = S.xbRun[n];

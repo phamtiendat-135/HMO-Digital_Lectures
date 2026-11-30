@@ -4,8 +4,8 @@
 import { W, H, TOP, SRC_Y, C, F, ST, coChu, dayDu, clamp, lerp, rrect } from './chung.js';
 import { runSim, taoEta, buildMap } from './vatly.js';
 import { drawScene1 } from './canh1.js';
-import { drawSection, ganMatCat, simT, ghiChuTiLe } from './matcat.js';
-import { drawMap, ganBanDo, mapT } from './bando.js';
+import { drawSection, ganMatCat, simT, ghiChuTiLe, T7 } from './matcat.js';
+import { drawMap, ganBanDo, mapT, T8 } from './bando.js';
 
 const CANH = [
   { id: 'nguyen-nhan', batDau: 0, ketThuc: 20, ten: 'Điều gì tạo ra sóng thần?' },
@@ -14,10 +14,10 @@ const CANH = [
   { id: 'dut-gay', batDau: 55, ketThuc: 75, ten: 'Đứt gãy: mép mảng bật lên' },
   { id: 'tach-song', batDau: 75, ketThuc: 90, ten: 'Một gò nước tách thành hai sóng' },
   { id: 'vao-nong', batDau: 90, ketThuc: 125, ten: 'Càng vào nông càng chậm, càng cao' },
-  { id: 'nuoc-rut', batDau: 125, ketThuc: 145, ten: 'Nước rút, rồi sóng ập vào' },
-  { id: 'bien-dong', batDau: 145, ketThuc: 172, ten: 'Biển Đông có nguy cơ không?' },
+  { id: 'nuoc-rut', batDau: 125, ketThuc: 155, ten: 'Nước rút, rồi sóng ập vào' },
+  { id: 'bien-dong', batDau: 155, ketThuc: 182, ten: 'Biển Đông có nguy cơ không?' },
 ];
-const THOI_LUONG = 172;
+const THOI_LUONG = 182;
 const NGUON_1 = 'Số liệu: NOAA NCEI Global Historical Tsunami Database; Fujiwara và nnk. (2011), Science;';
 const NGUON_2 = 'Nguyễn Hồng Phương và nnk. (2014), Physics of the Earth and Planetary Interiors 236: 95–108.';
 
@@ -46,7 +46,9 @@ function dongHo(t, i) {
   if (i <= 1) return null;
   if (i === 2) return { gt: 'Năm ' + Math.round(clamp((t - 35) * 15, 0, 300)), thang: '1 giây hoạt hình = 15 năm' };
   if (i === 3) return { gt: fmtS(clamp((t - 55) * 7.5, 0, 150)), thang: '1 giây hoạt hình = 7,5 giây thực' };
-  if (i <= 6) return { gt: fmtS(150 + simT(t)), thang: i === 4 ? '1 giây hoạt hình = 10 giây thực' : i === 5 ? '1 giây hoạt hình = 25 giây thực' : '1 giây hoạt hình = 50 giây thực' };
+  if (i <= 5) return { gt: fmtS(150 + simT(t)), thang: i === 4 ? '1 giây hoạt hình = 10 giây thực' : '1 giây hoạt hình = 25 giây thực' };
+  // cảnh 7: thang đổi ở giữa đoạn chuyển tốc độ (137–139 s)
+  if (i === 6) return { gt: fmtS(150 + simT(t)), thang: t < T7.hetCham + T7.chuyen / 2 ? '1 giây hoạt hình = 12,5 giây thực (chậm 4 lần)' : '1 giây hoạt hình = 50 giây thực', thangDai: '1 giây hoạt hình = 12,5 giây thực (chậm 4 lần)' };
   return { gt: fmtS(mapT(t)), thang: '1 giây hoạt hình = 40 phút thực' };
 }
 
@@ -54,7 +56,7 @@ function veKhung(c, t, i) {
   const tg = ST.muc === 'toi-gian';
   c.fillStyle = C.navy; c.fillRect(0, 0, W, 80); c.fillStyle = C.orange; c.fillRect(0, 80, W, 6);
   if (coChu()) {
-    const tieuDe = i === 7 && t >= 160.5 ? 'Tổng kết' : CANH[i].ten;
+    const tieuDe = i === 7 && t >= T8 + 15.5 ? 'Tổng kết' : CANH[i].ten;
     c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillStyle = '#fff';
     if (tg) { c.font = F(60, 700); c.fillText(tieuDe, 28, 64); }
     else {
@@ -63,7 +65,7 @@ function veKhung(c, t, i) {
       rrect(c, W - 28 - cw, 17, cw, 46, 23); c.fillStyle = 'rgba(255,255,255,.12)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.5; c.stroke(); c.fillStyle = '#fff'; c.fillText(chip, W - 28 - cw + 15, 50);
     }
     // đồng hồ thời gian thực: nháy cam 0,5 s đầu cảnh khi thang thời gian vừa đổi (theo t, không theo giờ máy, S-02)
-    const dh = (i < 7 || t < 160.4) ? dongHo(t, i) : null;
+    const dh = (i < 7 || t < T8 + 15.4) ? dongHo(t, i) : null;
     if (dh) {
       const fl = (i >= 3 && !ST.giam) ? clamp(1 - (t - CANH[i].batDau) / 0.5, 0, 1) : 0;
       c.save();
@@ -74,7 +76,7 @@ function veKhung(c, t, i) {
       } else {
         // bề rộng hộp cố định trong mỗi cảnh (theo chuỗi dài nhất của cảnh) để chữ không nhảy khi số đổi độ dài
         const main = 'Thời gian thực: ' + dh.gt;
-        c.font = F(30, 700); const w1 = c.measureText('Thời gian thực: ' + MAU_DH[i]).width; c.font = F(22, 400); const w2 = c.measureText(dh.thang).width; const bw = Math.max(w1, w2) + 36; const bx = W - 24 - bw, by = 96;
+        c.font = F(30, 700); const w1 = c.measureText('Thời gian thực: ' + MAU_DH[i]).width; c.font = F(22, 400); const w2 = c.measureText(dh.thangDai || dh.thang).width; const bw = Math.max(w1, w2) + 36; const bx = W - 24 - bw, by = 96;
         c.shadowColor = 'rgba(10,30,60,.18)'; c.shadowBlur = 14; c.shadowOffsetY = 4; rrect(c, bx, by, bw, 84, 14);
         c.fillStyle = fl > 0 ? `rgb(${Math.round(lerp(255, 240, fl))},${Math.round(lerp(255, 120, fl))},${Math.round(lerp(255, 0, fl))})` : 'rgba(255,255,255,.96)'; c.fill();
         c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0; c.strokeStyle = fl > 0 ? C.orange : '#B9C8DB'; c.lineWidth = 2; c.stroke();
@@ -114,7 +116,7 @@ function ve(t, idCanh) {
     if (i === 1 && t < 21) { anhHoa(drawScene1, 19.999); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - clamp((t - 20) / 1, 0, 1) ** 1; c.drawImage(off, 0, 0); c.restore(); }
   } else {
     drawMap(c, t);
-    if (t < 146.2) { anhHoa((k, tt) => drawSection(k, tt, 6), 144.999); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - clamp((t - 145) / 1.2, 0, 1); c.drawImage(off, 0, 0); c.restore(); }
+    if (t < T8 + 1.2) { anhHoa((k, tt) => drawSection(k, tt, 6), T8 - 0.001); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - clamp((t - T8) / 1.2, 0, 1); c.drawImage(off, 0, 0); c.restore(); }
   }
   c.restore();
   veKhung(c, t, i);
