@@ -74,7 +74,7 @@ Phiên mới đọc file này trước tiên, rồi làm tiếp từ mục 6. **
 
 ## 6. Việc tiếp theo: chặng 4
 
-**Trạng thái các luồng việc (19/11/2026, khoảng 09:00 UTC).** Tối đa 3 agent song song; đang chạy đủ 3:
+**Trạng thái các luồng việc (30/11/2026, giao lại từ đầu; 3 nhánh đã push lên origin).** Tối đa 3 agent song song; đang chạy đủ 3 (agent `anim-*` không nạp được nên chạy `general-purpose` kèm thân định nghĩa agent). Mốc test nhánh chính 30/11: 109 đạt, 14 bỏ qua (1,9 phút).
 
 | Luồng | Agent | Worktree / nhánh cục bộ | Ghi tiến độ (scratchpad) | Tình trạng |
 |---|---|---|---|---|
