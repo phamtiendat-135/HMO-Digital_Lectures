@@ -73,7 +73,8 @@ export function drawScene1(c, t) {
     c.strokeStyle = i === 0 ? C.orange : '#D3DEEA'; c.lineWidth = i === 0 ? 3 : 1.5; c.stroke();
     const pad = lerp(10, 0, z); const ah = lerp(132, SRC_Y - TOP, z);
     drawMini(c, i, R.x + pad, R.y + pad, R.w - 2 * pad, ah, ((t + i * 0.7) % 4) / 4);
-    const ta = 1 - clamp(z * 3, 0, 1);
+    // chữ trên thẻ tắt hẳn trước khi thẻ ① phóng to (18,0–18,6 s) để không chữ nào chồng lên nhau khi thẻ giãn ra
+    const ta = 1 - ep(t, 18.0, 18.6);
     if (ta > 0 && dayDu()) {
       c.globalAlpha = alpha * ta; let yy = R.y + pad + ah + 12; const tw = R.w - 20, x = R.x + 10;
       c.fillStyle = '#B45500'; c.font = F(30, 700); c.textAlign = 'left'; c.fillText('①②③④⑤'[i], x, yy + 26);
@@ -88,10 +89,15 @@ export function drawScene1(c, t) {
   const ba = ep(t, 7.6, 8.6) * (1 - 0.78 * ep(t, 13.2, 13.8)) * (1 - z);
   if (ba > 0) {
     c.save(); c.globalAlpha = ba; const x0 = 20, y0 = 760, bwT = W - 40;
-    if (dayDu()) { c.font = F(30, 700); c.fillStyle = C.ink; c.textAlign = 'left'; c.fillText('Tỉ lệ nguyên nhân sóng thần', x0, y0 + 28); c.font = F(24, 400, true); c.fillStyle = C.slate; c.fillText('Nguồn: NOAA NCEI', x0 + 440, y0 + 27); }
+    // chữ của biểu đồ tắt hẳn trước khi chú thích "Điểm chung" hiện (12,8–13,4 s); thanh màu chỉ mờ đi
+    const aChu = ep(t, 7.6, 8.6) * (1 - ep(t, 12.8, 13.4)) * (1 - z);
+    c.globalAlpha = aChu;
+    if (dayDu() && aChu > 0.01) { c.font = F(30, 700); c.fillStyle = C.ink; c.textAlign = 'left'; c.fillText('Tỉ lệ nguyên nhân sóng thần', x0, y0 + 28); c.font = F(24, 400, true); c.fillStyle = C.slate; c.fillText('Nguồn: NOAA NCEI', x0 + 440, y0 + 27); }
+    c.globalAlpha = ba;
     const gw = ease(prog(t, 8.4, 11)); let xx = x0; const by = y0 + 44; const cx = [];
     BARS.forEach((b) => { const w = bwT * b[1] / 100 * gw; c.fillStyle = b[2]; c.fillRect(xx, by, w, 50); c.fillStyle = '#fff'; c.fillRect(xx + w - 1, by, 2, 50); cx.push(xx + w / 2); xx += w; });
-    if (gw > 0.98 && dayDu()) {
+    c.globalAlpha = aChu;
+    if (gw > 0.98 && dayDu() && aChu > 0.01) {
       c.font = F(32, 700); c.fillStyle = C.ink; c.fillText('Động đất 83%', x0 + 16, by + 37);
       const lx = [420, 630, 1030, 1230];
       BARS.slice(1).forEach((b, i) => {

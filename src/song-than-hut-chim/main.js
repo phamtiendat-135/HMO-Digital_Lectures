@@ -39,6 +39,8 @@ function fmtS(s) {
   if (s < 3600) { const m = Math.floor(s / 60), r = s % 60; return '+' + m + ' phút ' + String(r).padStart(2, '0') + ' s'; }
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return '+' + h + ' giờ ' + String(m).padStart(2, '0') + ' phút';
 }
+/** Chuỗi dài nhất của đồng hồ trong từng cảnh (để cố định bề rộng hộp). */
+const MAU_DH = { 2: 'Năm 300', 3: '+2 phút 30 s', 4: '+5 phút 00 s', 5: '+19 phút 50 s', 6: '+40 phút 00 s', 7: '+8 giờ 40 phút' };
 /** Đồng hồ thời gian thực của cảnh i tại t: giá trị và thang (1 giây hoạt hình = …). */
 function dongHo(t, i) {
   if (i <= 1) return null;
@@ -66,12 +68,13 @@ function veKhung(c, t, i) {
       const fl = (i >= 3 && !ST.giam) ? clamp(1 - (t - CANH[i].batDau) / 0.5, 0, 1) : 0;
       c.save();
       if (tg) {
-        c.font = F(60, 700); const bw = c.measureText(dh.gt).width + 40; const bx = W - 24 - bw, by = 98;
+        c.font = F(60, 700); const bw = c.measureText(MAU_DH[i]).width + 40; const bx = W - 24 - bw, by = 98;
         rrect(c, bx, by, bw, 84, 14); c.fillStyle = 'rgba(255,255,255,.96)'; c.fill(); c.strokeStyle = '#B9C8DB'; c.lineWidth = 2; c.stroke();
         c.fillStyle = C.ink; c.fillText(dh.gt, bx + 20, by + 64);
       } else {
+        // bề rộng hộp cố định trong mỗi cảnh (theo chuỗi dài nhất của cảnh) để chữ không nhảy khi số đổi độ dài
         const main = 'Thời gian thực: ' + dh.gt;
-        c.font = F(30, 700); const w1 = c.measureText(main).width; c.font = F(22, 400); const w2 = c.measureText(dh.thang).width; const bw = Math.max(w1, w2) + 36; const bx = W - 24 - bw, by = 96;
+        c.font = F(30, 700); const w1 = c.measureText('Thời gian thực: ' + MAU_DH[i]).width; c.font = F(22, 400); const w2 = c.measureText(dh.thang).width; const bw = Math.max(w1, w2) + 36; const bx = W - 24 - bw, by = 96;
         c.shadowColor = 'rgba(10,30,60,.18)'; c.shadowBlur = 14; c.shadowOffsetY = 4; rrect(c, bx, by, bw, 84, 14);
         c.fillStyle = fl > 0 ? `rgb(${Math.round(lerp(255, 240, fl))},${Math.round(lerp(255, 120, fl))},${Math.round(lerp(255, 0, fl))})` : 'rgba(255,255,255,.96)'; c.fill();
         c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0; c.strokeStyle = fl > 0 ? C.orange : '#B9C8DB'; c.lineWidth = 2; c.stroke();
@@ -107,11 +110,11 @@ function ve(t, idCanh) {
   c.save(); c.beginPath(); c.rect(0, TOP, W, SRC_Y - TOP); c.clip();
   if (i === 0) drawScene1(c, t);
   else if (i < 7) {
-    drawSection(c, t);
+    drawSection(c, t, i);
     if (i === 1 && t < 21) { anhHoa(drawScene1, 19.999); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - clamp((t - 20) / 1, 0, 1) ** 1; c.drawImage(off, 0, 0); c.restore(); }
   } else {
     drawMap(c, t);
-    if (t < 146.2) { anhHoa(drawSection, 144.999); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - clamp((t - 145) / 1.2, 0, 1); c.drawImage(off, 0, 0); c.restore(); }
+    if (t < 146.2) { anhHoa((k, tt) => drawSection(k, tt, 6), 144.999); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1 - clamp((t - 145) / 1.2, 0, 1); c.drawImage(off, 0, 0); c.restore(); }
   }
   c.restore();
   veKhung(c, t, i);

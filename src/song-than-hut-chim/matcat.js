@@ -1,6 +1,6 @@
 // Cảnh 2–7: một mặt cắt liên tục, camera trôi theo t (đới hút chìm → dồn nén → đứt gãy → tách sóng → vào nông → leo bờ).
-import { W, TOP, SRC_Y, C, F, ST, coChu, dayDu, clamp, lerp, ease, prog, ep, backOut, fadeA, gauss, vn, layout, drawLines, rrect, caption, label, arrow, scaleNote } from './chung.js';
-import { bathy, landElev, eta0, SIM, PX, series, mepNuoc, K_LEO, DOC_BO } from './vatly.js';
+import { W, TOP, SRC_Y, C, F, ST, dayDu, clamp, lerp, ease, prog, ep, backOut, fadeA, gauss, vn, layout, drawLines, rrect, caption, label, arrow } from './chung.js';
+import { bathy, landElev, eta0, SIM, PX, series, mepNuoc } from './vatly.js';
 
 let S = null, E = null, NOISE = null, STRIPES = null;
 export function ganMatCat(sim, eta, noise, stripes) { S = sim; E = eta; NOISE = noise; STRIPES = stripes; }
@@ -53,14 +53,18 @@ const CHU_THICH = [
   { a: [71.6, 75.4], x: 760, y: 700, w: 656, text: '…nên mặt nước nhô lên *giống hệt đáy biển*.', neo: (g) => [g.X(60), g.Yw(eta0(60) * g.U) + 10] },
   { a: [78, 89.6], x: 24, y: 98, w: 900, text: 'Trọng lực kéo gò nước sụp xuống → tách thành *hai sóng* chạy ngược chiều.' },
   { a: [91.2, 104], x: 24, y: 98, w: 620, text: 'Sóng thần làm chuyển động *cả cột nước* từ mặt tới đáy.', neo: (g) => [g.X(-245), g.Yw(g.surf(-245)) - 4] },
-  { a: [95.6, 104], x: 300, y: 560, w: 640, text: 'Ngoài khơi: nước dâng 2–3 m trải trên hàng chục km, *tàu gần như không nhận ra*.', neo: (g) => [g.X(-150), g.Yw(g.surf(-150)) + 8] },
+  { a: [95.6, 104], x: 300, y: 560, w: 860, text: 'Ngoài khơi: nước dâng 2–3 m trải trên hàng chục km, *tàu gần như không nhận ra*.', neo: (g) => [g.X(-150), g.Yw(g.surf(-150)) + 8] },
   { a: [110, 124.6], x: 880, y: 194, w: 536, text: 'Đỉnh sóng *chậm lại và dồn cao* khi vào vùng nước nông.' },
   { a: [126.8, 130.6], x: 24, y: 98, w: 900, tone: 'warn', text: '*NƯỚC RÚT BẤT THƯỜNG = DẤU HIỆU TỰ NHIÊN CỦA SÓNG THẦN.* Chạy ngay lên chỗ cao!', neo: (g) => [g.X(179.93), g.Ye(g.ground(179.93)) - 6] },
   { a: [138.5, 145.4], x: 24, y: 98, w: 860, text: 'Sóng thần là *CHUỖI sóng* cách nhau hàng chục phút; sóng đầu chưa chắc lớn nhất.' },
   { a: [141.4, 145.4], x: 24, y: 232, w: 600, text: 'Tōhoku 2011: sóng leo cao nhất *40,5 m*.' },
 ];
 
-export function drawSection(c, t) {
+/** Chỉ số cảnh (0–7) chứa thời điểm t, dùng để gắn chú thích vào đúng cảnh. */
+const MOC_CANH = [0, 20, 35, 55, 75, 90, 125, 145, 172];
+const canhCua = (t) => { let i = 0; while (i < 7 && t >= MOC_CANH[i + 1]) i++; return i; };
+
+export function drawSection(c, t, idx = canhCua(t)) {
   const cm = camAt(t); const kx = W / (cm.xr - cm.xl);
   const X = (x) => (x - cm.xl) * kx, Xi = (px) => cm.xl + px / kx;
   const Yd = (z) => cm.ys + z * cm.kz, Ye = (m) => cm.ys - m * cm.kz / 1000, Yw = (e) => cm.ys - e * cm.kw;
@@ -166,11 +170,10 @@ export function drawSection(c, t) {
   if (bA > 0) drawBoat(c, X(-150), Yw(surf(-150)), Math.atan2(Yw(surf(-148)) - Yw(surf(-152)), 4 * kx), 1.7, bA);
   // cận cảnh bờ (cảnh 7): cá và thuyền nằm trên dải đáy lộ ra (mép nước lùi tối đa ~140 m, S-05)
   const cuA = ep(t, 126.6, 127.6);
-  const tDo = (x) => Ye(0);
   if (cuA > 0) { c.save(); c.globalAlpha = cuA;
     for (const [fx, ph] of [[179.885, 0], [179.925, 1.7], [179.965, 3.1]]) { if (xb < fx - 0.008) { const fy = Ye(ground(fx)) - 6; c.save(); c.translate(X(fx), fy); c.rotate(ST.giam ? 0 : 0.5 * Math.sin(t * 9 + ph)); drawFish(c); c.restore(); } }
     const bx = 179.83, bg = ground(bx), bs = surf(bx); const floating = xb > bx + 0.02 && bs - bg > 0.8; drawBoat(c, X(bx), floating ? Yw(bs) : Ye(bg) - 2, floating ? 0 : 0.38, 2.1, 1);
-    c.setLineDash([10, 8]); c.strokeStyle = 'rgba(15,30,58,.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, tDo()); c.lineTo(W, tDo()); c.stroke(); c.setLineDash([]);
+    c.setLineDash([10, 8]); c.strokeStyle = 'rgba(15,30,58,.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, Ye(0)); c.lineTo(W, Ye(0)); c.stroke(); c.setLineDash([]);
     c.restore();
   }
   // trạm ven bờ
@@ -179,9 +182,11 @@ export function drawSection(c, t) {
 
   /* ----------------------------- chữ ----------------------------- */
   // Mọi nhãn: vị trí là hàm của hình học (camera, điểm neo cố định), không dò chỗ trống.
-  if (cuA > 0) {
-    label(c, 'Mực nước tĩnh', 24, Ye(0) + 12, cuA, { align: 'left' });
-    label(c, 'Đường bờ ban đầu', X(180), Ye(0) + 70, cuA * (1 - ep(t, 141.5, 142.3)), { anchor: [X(180), Ye(0)] });
+  // nhãn cận cảnh chỉ hiện khi camera đã dừng ở cận cảnh (sau 127,6 s)
+  const cuL = ep(t, 127.6, 128.2);
+  if (cuL > 0) {
+    label(c, 'Mực nước tĩnh', 24, Ye(0) + 12, cuL, { align: 'left' });
+    label(c, 'Đường bờ ban đầu', X(180), Ye(0) + 70, cuL * (1 - ep(t, 141.5, 142.3)), { anchor: [X(180), Ye(0)] });
     const mA = ep(t, 141.6, 142.6);
     if (mA > 0) {
       // S-06: R = 2,5 × η_trạm lớn nhất (giữ như bản gốc theo quyết định G2), ghi rõ "ước lượng".
@@ -209,7 +214,12 @@ export function drawSection(c, t) {
   }
   if (t >= 54.6 && t < 75) label(c, 'Tâm chấn', X(HYPO) + 22, Yd(slabZ(HYPO)) + 16, ep(t, 54.8, 55.6) * (1 - ep(t, 66.8, 67.6)), { align: 'left' });
   if (t >= 55 && t < 64) label(c, 'Vết vỡ lan 2–3 km/s; toàn bộ đứt gãy kéo dài ~2–3 phút', X(-60), Yd(30), fadeA(t, 55.6, 63.4), { align: 'left', w: 420, color: '#8a3b00' });
-  if (t >= 55.5 && t < 60.5) { const a = fadeA(t, 56, 60.4); const hx = X(HYPO), hy = Yd(slabZ(HYPO)); const ag2 = r - 15; if (ag2 > 0) { label(c, 'P', hx + 7 * ag2 * kx * 0.8, hy + 7 * ag2 * cm.kz * 0.6, a, { valign: 'middle', bg: '#CDEFFF' }); label(c, 'S', hx + 4 * ag2 * kx * 0.8, hy + 4 * ag2 * cm.kz * 0.6, a, { valign: 'middle', bg: '#FFD27A' }); } }
+  // P và S: nhãn nằm trên vòng sóng, phía bờ, cao hơn tâm chấn 40 px (tránh nhãn "Tâm chấn"); chỉ hiện khi hai vòng đã cách nhau đủ xa
+  if (t >= 57.4 && t < 60.5) {
+    const a = ep(t, 57.5, 58) * (1 - ep(t, 60, 60.4)); const hx = X(HYPO), hy = Yd(slabZ(HYPO)); const ag2 = r - 15; const dy = 40;
+    const xVong = (v) => { const R = v * ag2; const ry = R * cm.kz; return hx + R * kx * Math.sqrt(Math.max(0, 1 - (dy / Math.max(ry, dy)) ** 2)); };
+    label(c, 'P', xVong(7), hy - dy, a, { valign: 'middle', bg: '#CDEFFF' }); label(c, 'S', xVong(4), hy - dy, a, { valign: 'middle', bg: '#FFD27A' });
+  }
   // nhãn sóng (cảnh 5–6): bám theo đỉnh/hõm sóng tính từ nghiệm số
   let xc = 100, vc = 0;
   if (t >= 83 && t < 125.6) {
@@ -220,8 +230,8 @@ export function drawSection(c, t) {
     if (la > 0) {
       const txt = xl < -55 ? 'Sóng ra khơi: *232 m/s ≈ 836 km/h*' : 'Sóng ra khơi: *đỉnh* đi trước';
       // phía trên mặt nước, cao hơn cột buồm của tàu (đáy nhãn ở ys − 95)
-      label(c, txt, X(xl) + 40, cm.ys - 95, la, { align: 'right', valign: 'bottom', anchor: [X(xl), Yw(vm)] });
-      label(c, 'Sóng vào bờ: *HÕM* đi trước (do vùng sụt nằm phía bờ)', Math.min(X(xt) - 30, W - 524), 200, la * (t < 101 ? 1 : 1 - ep(t, 101, 102)), { align: 'left', w: 500, anchor: [X(xt), Yw(vt)] });
+      label(c, txt, Math.min(X(xl) + 40, 896), cm.ys - 95, la, { align: 'right', valign: 'bottom', anchor: [X(xl), Yw(vm)] });
+      label(c, 'Sóng vào bờ: *HÕM* đi trước (do vùng sụt nằm phía bờ)', W - 524, 200, la * (t < 101 ? 1 : 1 - ep(t, 101, 102)), { align: 'left', w: 500, anchor: [X(xt), Yw(vt)] });
     }
     const lc = fadeA(t, 109, 125.4);
     if (lc > 0) label(c, 'Đỉnh sóng vào bờ', clamp(X(xc) - 60, 880, W - 330), cm.ys + 50, lc, { align: 'left', anchor: [X(xc), Yw(vc)] });
@@ -232,7 +242,8 @@ export function drawSection(c, t) {
   const ruA = ep(t, 36.5, 37.5) * (1 - ep(t, 63.5, 65));
   if (ruA > 0) { const st = t < 55 ? p3 : (1 - backOut(prog(r, 6, 45))); drawRuler(c, 24, 96, 410, 190, st, ruA); }
   // chú thích theo bảng mốc thời gian
-  for (const o of CHU_THICH) { const a = fadeA(t, o.a[0], o.a[1]); if (a <= 0) continue; caption(c, { ...o, anchor: o.neo ? o.neo(g) : null }, a); }
+  // chú thích chỉ hiện trong cảnh chứa mốc bắt đầu của nó (không tràn sang đầu cảnh sau)
+  for (const o of CHU_THICH) { if (canhCua(o.a[0]) !== idx) continue; const a = fadeA(t, o.a[0], o.a[1]); if (a <= 0) continue; caption(c, { ...o, anchor: o.neo ? o.neo(g) : null }, a); }
   // bảng tốc độ (ẩn ở mức tối giản, S-04)
   if (t >= 106 && t < 125.6) drawTable(c, 24, 96, bathy(xc), fadeA(t, 108.6, 125.6));
 }
