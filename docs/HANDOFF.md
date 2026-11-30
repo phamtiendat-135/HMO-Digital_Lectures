@@ -1,6 +1,6 @@
 # HANDOFF: Kho học liệu số HMO (chuyển sang phiên mới)
 
-Cập nhật: 19/11/2026. **G2 ĐÃ DUYỆT (19/11). Đang ở chặng 4.** Người phụ trách: TS. Phạm Tiến Đạt (Phó Chủ nhiệm Khoa KTTV&HDH, HUS-VNU).
+Cập nhật: 30/11/2026. **G2 ĐÃ DUYỆT (19/11). Đang ở chặng 4 (làm lại từ đầu ngày 30/11).** Người phụ trách: TS. Phạm Tiến Đạt (Phó Chủ nhiệm Khoa KTTV&HDH, HUS-VNU).
 
 Phiên mới đọc file này trước tiên, rồi làm tiếp từ mục 6. **Không hỏi lại những gì đã chốt ở mục 3.**
 
@@ -82,7 +82,7 @@ Phiên mới đọc file này trước tiên, rồi làm tiếp từ mục 6. **
 | `song-than-hut-chim` (1/5) | anim-2d | `../wt/song-than-hut-chim`, `anim/song-than-hut-chim` | `lam-song-than-hut-chim/ghichu.md` | đang làm |
 | `bien-dang-song-vo` (2/5) | anim-2d | `../wt/bien-dang-song-vo`, `anim/bien-dang-song-vo` | `lam-bien-dang-song-vo/ghichu.md` | đang làm |
 
-Các nhánh `anim/*` của chặng 4 và `tools/quet-nhan` **chưa được phép push** (chỉ 3 nhánh pilot và nhánh chính được phép); chỉ nằm trong worktree. Nếu container bị thu hồi thì mất phần chưa merge: đã hỏi TS. Đạt cho push các nhánh này.
+**30/11/2026:** container cũ bị thu hồi, 3 worktree chặng 4 (`tools/quet-nhan`, `anim/song-than-hut-chim`, `anim/bien-dang-song-vo`) chưa push nên **mất hết**; chặng 4 làm lại từ đầu. Cùng ngày TS. Đạt **cho phép push mọi nhánh chặng 4** (`anim/<slug>` của 5 slug T2 và `tools/quet-nhan`). Quy tắc mới: push nhánh ngay khi tạo và sau mỗi commit WIP (sau từng nhóm S-xx).
 
 **Thứ tự việc:**
 1. Bộ quét xong: trưởng nhóm chạy `npm test` (≤ 4 phút) và `npm run quet-nhan` trên nhánh `tools/quet-nhan`, kiểm 3 trang mẫu lỗi làm test trượt đúng; merge vào nhánh chính, push; báo 2 worker merge nhánh chính vào nhánh của họ và chạy `npm run quet-nhan -- <slug>`.
@@ -149,7 +149,7 @@ Số nào còn thiếu nguồn thì **không hiển thị** và phải ghi vào 
   - Mỗi commit một việc, message tiếng Việt, kết thúc bằng 2 dòng trailer (`Co-Authored-By: …` và `Claude-Session: …`) theo hướng dẫn của phiên.
   - Không ghi tên model trong commit, PR hay mã.
   - Không đưa email của TS. Đạt ra dịch vụ ngoài.
-- Chỉ push lên `claude/relaxed-meitner-q01202` và 3 nhánh `anim/*` của pilot (đã được cho phép). Push nhánh khác phải được TS. Đạt cho phép rõ ràng.
+- Được push lên `claude/relaxed-meitner-q01202`, 3 nhánh `anim/*` của pilot, và (từ 30/11/2026) mọi nhánh chặng 4: `anim/<slug>` của 5 slug T2 và `tools/quet-nhan`. Nhánh chặng 4 phải push sau mỗi commit WIP. Push nhánh khác phải được TS. Đạt cho phép rõ ràng.
 
 ## 10. Lệnh hay dùng
 
