@@ -84,6 +84,8 @@ Phiên mới đọc file này trước tiên, rồi làm tiếp từ mục 6. **
 
 **30/11/2026:** container cũ bị thu hồi, 3 worktree chặng 4 (`tools/quet-nhan`, `anim/song-than-hut-chim`, `anim/bien-dang-song-vo`) chưa push nên **mất hết**; chặng 4 làm lại từ đầu. Cùng ngày TS. Đạt **cho phép push mọi nhánh chặng 4** (`anim/<slug>` của 5 slug T2 và `tools/quet-nhan`). Quy tắc mới: push nhánh ngay khi tạo và sau mỗi commit WIP (sau từng nhóm S-xx).
 
+**Giao cho Codex (TS. Đạt chốt 30/11/2026):** `su-hinh-thanh-bao` (task Codex 1) và `khuc-xa-song` (task Codex 2, chạy sau khi task 1 push được). Claude KHÔNG dựng hai slug này; trưởng nhóm nghiệm thu chéo bản Codex bằng reviewer độc lập như mọi slug khác. Codex được tạo ảnh nền trang trí tĩnh (WebP ≤ 60 KB/ảnh, tổng ≤ 150 KB, không chữ/số/bản đồ); hình mang nội dung vẫn vẽ vector theo ve(t). Claude giữ `song-than-hut-chim`, `bien-dang-song-vo`, rồi `chu-ky-trieu-18-6-nam`.
+
 **Thứ tự việc:**
 1. Bộ quét xong: trưởng nhóm chạy `npm test` (≤ 4 phút) và `npm run quet-nhan` trên nhánh `tools/quet-nhan`, kiểm 3 trang mẫu lỗi làm test trượt đúng; merge vào nhánh chính, push; báo 2 worker merge nhánh chính vào nhánh của họ và chạy `npm run quet-nhan -- <slug>`.
 2. Mỗi worker xong: nghiệm thu bằng `anim-reviewer` MỚI (prompt theo mẫu các lần nghiệm thu luc-tao-trieu: spec, STANDARDS mục 4 quy tắc 1–6, bộ quét chung, quét chữ đè vật chính bằng tay, tính lại số, ve(t), 3 lệnh). ĐẠT thì merge vào nhánh chính (manifest xung đột: `git checkout --theirs manifest.json && node tools/build.mjs`), STATUS approved, REVIEW_LOG, `npm test`, push.
