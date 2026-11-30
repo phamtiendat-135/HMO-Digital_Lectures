@@ -74,7 +74,7 @@ Phiên mới đọc file này trước tiên, rồi làm tiếp từ mục 6. **
 
 ## 6. Việc tiếp theo: chặng 4
 
-**Trạng thái các luồng việc (19/11/2026, khoảng 09:00 UTC).** Tối đa 3 agent song song; đang chạy đủ 3:
+**Trạng thái các luồng việc (30/11/2026, giao lại từ đầu; 3 nhánh đã push lên origin).** Tối đa 3 agent song song; đang chạy đủ 3 (agent `anim-*` không nạp được nên chạy `general-purpose` kèm thân định nghĩa agent). Mốc test nhánh chính 30/11: 109 đạt, 14 bỏ qua (1,9 phút).
 
 | Luồng | Agent | Worktree / nhánh cục bộ | Ghi tiến độ (scratchpad) | Tình trạng |
 |---|---|---|---|---|
@@ -83,6 +83,12 @@ Phiên mới đọc file này trước tiên, rồi làm tiếp từ mục 6. **
 | `bien-dang-song-vo` (2/5) | anim-2d | `../wt/bien-dang-song-vo`, `anim/bien-dang-song-vo` | `lam-bien-dang-song-vo/ghichu.md` | đang làm |
 
 **30/11/2026:** container cũ bị thu hồi, 3 worktree chặng 4 (`tools/quet-nhan`, `anim/song-than-hut-chim`, `anim/bien-dang-song-vo`) chưa push nên **mất hết**; chặng 4 làm lại từ đầu. Cùng ngày TS. Đạt **cho phép push mọi nhánh chặng 4** (`anim/<slug>` của 5 slug T2 và `tools/quet-nhan`). Quy tắc mới: push nhánh ngay khi tạo và sau mỗi commit WIP (sau từng nhóm S-xx).
+
+**Giao cho Codex (TS. Đạt chốt 30/11/2026):** `su-hinh-thanh-bao` (task Codex 1) và `khuc-xa-song` (task Codex 2, chạy sau khi task 1 push được). Claude KHÔNG dựng hai slug này; trưởng nhóm nghiệm thu chéo bản Codex bằng reviewer độc lập như mọi slug khác. Codex được tạo ảnh nền trang trí tĩnh (WebP ≤ 60 KB/ảnh, tổng ≤ 150 KB, không chữ/số/bản đồ); hình mang nội dung vẫn vẽ vector theo ve(t). Claude giữ `song-than-hut-chim`, `bien-dang-song-vo`, rồi `chu-ky-trieu-18-6-nam`.
+
+**Thumbnail (TS. Đạt chốt 30/11/2026, thay cách chụp màn hình ghi ở spec G1):** Codex tạo ảnh bìa AI cho cả 8 bài (task Codex 3), nhánh `codex/thumbnails`, file `assets/thumb-ai/<slug>.webp` (800×600, ≤ 40 KB) + `assets/thumb-ai/PROMPTS.md`. Trang kho chặng 5 dùng ảnh này; thiếu ảnh thì dùng ảnh chụp theo `canhThumb`/`giayThumb` như cũ. Duyệt ảnh: TS. Đạt TỰ DUYỆT từng ảnh bằng mắt. Trưởng nhóm chỉ kiểm máy móc (đúng 8 file, 800×600, ≤ 40 KB, chỉ đụng assets/thumb-ai/) rồi gửi Thầy trang xem 8 ảnh kèm dòng mô tả vật lý; chỉ merge các ảnh Thầy duyệt.
+
+**Nguyên tắc mới (TS. Đạt chốt 30/11/2026): làm TỪNG bài một, xong bài nào chốt (nghiệm thu đạt + merge + STATUS approved) bài đó rồi mới mở bài sau.** Đã tạm dừng `bien-dang-song-vo` (commit cuối c11aa55, đã push) và bộ quét nhãn (WIP đã push trên `tools/quet-nhan`). `song-than-hut-chim` approved 30/11 (nghiệm thu lần 3). Bài đang tập trung: `bien-dang-song-vo` (làm tiếp từ c11aa55). Thứ tự sau đó: `bien-dang-song-vo` → `khuc-xa-song` → `chu-ky-trieu-18-6-nam` → `su-hinh-thanh-bao`. Task Codex dựng bài (1, 2) và thumbnail (3) chờ tới lượt; Codex chỉ chạy task 5 (nguồn hồ Hòa Bình, phục vụ bài đang làm).
 
 **Thứ tự việc:**
 1. Bộ quét xong: trưởng nhóm chạy `npm test` (≤ 4 phút) và `npm run quet-nhan` trên nhánh `tools/quet-nhan`, kiểm 3 trang mẫu lỗi làm test trượt đúng; merge vào nhánh chính, push; báo 2 worker merge nhánh chính vào nhánh của họ và chạy `npm run quet-nhan -- <slug>`.
