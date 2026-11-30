@@ -113,7 +113,7 @@ export function caiMoc() {
 
   /* ---- requestAnimationFrame: tự chạy hoặc chạy tay ---- */
   const rafThat = window.requestAnimationFrame.bind(window), huyThat = window.cancelAnimationFrame.bind(window);
-  let hang = [], soId = 0, cho = 0, tay = false;
+  let hang = [], soId = 0, cho = 0, tay = false, giuTay = false;
   const bom = (ts) => { cho = 0; const c = hang; hang = []; for (const [, cb] of c) cb(ts); };
   window.requestAnimationFrame = (cb) => { const id = ++soId; hang.push([id, cb]); if (!tay && !cho) cho = rafThat(bom); return id; };
   window.cancelAnimationFrame = (id) => { hang = hang.filter((x) => x[0] !== id); };
@@ -250,6 +250,9 @@ export function caiMoc() {
 
   window[KHOA] = {
     thu,
+    /** Giữ rAF ở chế độ tay cả giữa các lượt quét: trang chỉ vẽ khi bộ quét gọi (bấm điều khiển không kéo theo
+     *  vòng vẽ tự chạy; cảnh 3D vẽ bằng phần mềm rất chậm khi máy không có GPU). */
+    giuTay(b) { giuTay = tay = !!b; if (tay && cho) { huyThat(cho); cho = 0; } if (!tay && hang.length && !cho) cho = rafThat(bom); },
     /** Chạy tay các callback rAF đang chờ (một khung). */
     chay() { const c = hang; hang = []; const ts = performance.now(); for (const [, cb] of c) cb(ts); },
     /** Quét: với mỗi t, HMO.tua(t) rồi vẽ đồng bộ một khung và thu chữ. */
@@ -260,8 +263,8 @@ export function caiMoc() {
       try {
         for (const t of dsT) { window.HMO.tua(t); this.chay(); ra.push(thu()); }
       } finally {
-        tay = false;
-        if (hang.length && !cho) cho = rafThat(bom);
+        tay = giuTay;
+        if (!tay && hang.length && !cho) cho = rafThat(bom);
       }
       return ra;
     },

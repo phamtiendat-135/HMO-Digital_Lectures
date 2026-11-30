@@ -42,6 +42,7 @@ async function moTrang(page, tep, mucNhan) {
     tt = await page.evaluate(() => window.HMO.trangThai());
   }
   if (tt.mucNhan !== mucNhan) throw new Error(`không đưa được trang về mức nhãn ${mucNhan} (đang ${tt.mucNhan}, tỉ lệ ${tt.tiLe})`);
+  await page.evaluate((k) => window[Symbol.for(k)].giuTay(true), KHOA);
   return { loi };
 }
 
@@ -202,7 +203,6 @@ export async function quetTrang(page, tep, mucNhan, { gop = true, chiCanh = null
     // canNap: trang đã đổi theo cách không đảo được (nút bấm một lần đã đổi chữ) → nạp lại trước trạng thái kế
     let canNap = false, day = null; // day: dãy bấm nút đang chạy {nut, nen, kyTruoc, het}
     for (const [iTT, s] of dsTT.entries()) {
-      const T0 = Date.now(); if (process.env.GOI) process.on('exit', () => {});
       const soBam = s.buoc.filter((b) => b.loai === 'nut').length, nen = s.buoc.filter((b) => b.loai !== 'nut');
       let ky;
       if (s.napLai) {
@@ -235,7 +235,6 @@ export async function quetTrang(page, tep, mucNhan, { gop = true, chiCanh = null
         }
         kc.trangThai.push(r);
       }
-      if (process.env.GOI) console.error('TT', s.ten, Date.now() - T0, 'ms', ky === undefined ? 'skip' : '');
       const tiepDay = s.napLai && dsTT[iTT + 1] && dsTT[iTT + 1].napLai && dsTT[iTT + 1].nut === s.nut
         && dsTT[iTT + 1].buoc.filter((b) => b.loai === 'nut').length === soBam + 1;
       if (tiepDay) continue;
