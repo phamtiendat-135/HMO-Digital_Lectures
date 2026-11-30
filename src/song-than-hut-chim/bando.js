@@ -87,7 +87,8 @@ export function drawMap(c, t) {
   lab('VIỆT NAM', 105.0, 15.6, { bg: 'rgba(255,255,255,.75)', wt: 700 });
   lab('TRUNG QUỐC', 112.0, 23.0, { bg: 'rgba(255,255,255,.75)', wt: 700 });
   lab('PHILIPPINES', 122.5, 16.9, { bg: 'rgba(255,255,255,.75)', wt: 700 });
-  lab('Rãnh Manila', 121.4, 20.6, { color: C.red, anchor: [MX(120.1), MY(19.6)], border: C.red });
+  // T-1: nhãn "Rãnh Manila" đặt phía tây rãnh (phía không có răng cưa), mép phải cách rãnh ≥ 20 px, đường dẫn tới rãnh ở 16,4°N
+  label(c, 'Rãnh Manila', MX(118.8), MY(16.0), aN, { align: 'right', color: C.red, border: C.red, lc: C.red, anchor: [MX(119.2) - 6, MY(16.4)] });
   if (tg) {
     // Mức tối giản: bảng bên phải bị ẩn, hai nhãn quần đảo đặt ở cột phải, cỡ 60 px, đường dẫn cố định tới quần đảo.
     label(c, 'Quần đảo *Hoàng Sa* (Việt Nam)', 1030, 200, 1, { chinh: true, align: 'left', wTG: 380, anchor: [MX(112.0), MY(16.45)] });
