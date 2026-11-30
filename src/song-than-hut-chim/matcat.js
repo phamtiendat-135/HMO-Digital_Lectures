@@ -181,7 +181,11 @@ export function drawSection(c, t, idx = canhCua(t)) {
   const cuA = ep(t, 126.6, 127.6);
   if (cuA > 0) { c.save(); c.globalAlpha = cuA;
     for (const [fx, ph] of [[179.885, 0], [179.925, 1.7], [179.965, 3.1]]) { if (xb < fx - 0.008) { const fy = Ye(ground(fx)) - 6; c.save(); c.translate(X(fx), fy); c.rotate(ST.giam ? 0 : 0.5 * Math.sin(t * 9 + ph)); drawFish(c); c.restore(); } }
-    const bx = 179.83, bg = ground(bx), bs = surf(bx); const floating = xb > bx + 0.02 && bs - bg > 0.8; drawBoat(c, X(bx), floating ? Yw(bs) : Ye(bg) - 2, floating ? 0 : 0.38, 2.1, 1);
+    // L3: thuyền đặt ngoài dải đáy lộ ra (179,25 km, x ≈ 107 px). Tư thế là hàm liên tục của độ sâu nước dưới thân:
+    // nổi = smoothstep((d − 0,3)/0,7); góc và độ cao nội suy giữa mắc cạn (0,38 rad, trên đáy) và nổi (0 rad, trên mặt nước).
+    const bx = 179.25, bg = ground(bx), bs = surf(bx); const dSau = xb > bx ? Math.max(0, bs - bg) : 0;
+    const uN = clamp((dSau - 0.3) / 0.7, 0, 1), noi = uN * uN * (3 - 2 * uN);
+    drawBoat(c, X(bx), lerp(Ye(bg) - 2, Yw(Math.max(bs, bg)), noi), lerp(0.38, 0, noi), 2.1, 1);
     c.setLineDash([10, 8]); c.strokeStyle = 'rgba(15,30,58,.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, Ye(0)); c.lineTo(W, Ye(0)); c.stroke(); c.setLineDash([]);
     c.restore();
   }
@@ -194,8 +198,8 @@ export function drawSection(c, t, idx = canhCua(t)) {
   // nhãn cận cảnh chỉ hiện khi camera đã dừng ở cận cảnh (sau 127,6 s)
   const cuL = ep(t, 127.6, 128.2);
   if (cuL > 0) {
-    label(c, 'Mực nước tĩnh', 24, Ye(0) + 12, cuL, { align: 'left' });
-    label(c, 'Đường bờ ban đầu', X(180), Ye(0) + 70, cuL * (1 - ep(t, 151.5, 152.3)), { anchor: [X(180), Ye(0)] });
+    label(c, 'Mực nước tĩnh', 24, Ye(0) + 24, cuL, { align: 'left' });
+    label(c, 'Đường bờ ban đầu', X(180), Ye(0) + 84, cuL * (1 - ep(t, 151.5, 152.3)), { anchor: [X(180), Ye(0)] });
     const mA = ep(t, 151.6, 152.6);
     if (mA > 0) {
       // S-06: R = 2,5 × (η_trạm − η_trạm(0)) lớn nhất, so với bờ đã sụt; mép nước leo xm có cao độ đúng bằng R; ghi rõ "ước lượng".
