@@ -48,7 +48,7 @@ function dongHo(t, i) {
   if (i === 3) return { gt: fmtS(clamp((t - 55) * 7.5, 0, 150)), thang: '1 giây hoạt hình = 7,5 giây thực' };
   if (i <= 5) return { gt: fmtS(150 + simT(t)), thang: i === 4 ? '1 giây hoạt hình = 10 giây thực' : '1 giây hoạt hình = 25 giây thực' };
   // cảnh 7: thang đổi ở giữa đoạn chuyển tốc độ (137–139 s)
-  if (i === 6) return { gt: fmtS(150 + simT(t)), thang: t < T7.hetCham + T7.chuyen / 2 ? '1 giây hoạt hình = 12,5 giây thực (chậm 4 lần)' : '1 giây hoạt hình = 50 giây thực', thangDai: '1 giây hoạt hình = 12,5 giây thực (chậm 4 lần)' };
+  if (i === 6) return { gt: fmtS(150 + simT(t)), thang: t < T7.hetCham + T7.chuyen / 2 ? '1 giây hoạt hình = 12,5 giây thực' : '1 giây hoạt hình = 50 giây thực', thangDai: '1 giây hoạt hình = 12,5 giây thực' };
   return { gt: fmtS(mapT(t)), thang: '1 giây hoạt hình = 40 phút thực' };
 }
 

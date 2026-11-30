@@ -64,7 +64,7 @@ const CHU_THICH = [
   { a: [91.2, 104], x: 24, y: 98, w: 620, text: 'Sóng thần làm chuyển động *cả cột nước* từ mặt tới đáy.', neo: (g) => [g.X(-245), g.Yw(g.surf(-245)) - 4] },
   { a: [95.6, 104], x: 300, y: 560, w: 860, text: 'Ngoài khơi: nước dâng 2–3 m trải trên hàng chục km, *tàu gần như không nhận ra*.', neo: (g) => [g.X(-150), g.Yw(g.surf(-150)) + 8] },
   { a: [110, 124.6], x: 880, y: 194, w: 536, text: 'Đỉnh sóng *chậm lại và dồn cao* khi vào vùng nước nông.' },
-  { a: [127.8, 138.6], x: 24, y: 98, w: 860, tone: 'warn', text: '*NƯỚC RÚT BẤT THƯỜNG = DẤU HIỆU TỰ NHIÊN CỦA SÓNG THẦN.* Chạy ngay lên chỗ cao!', neo: (g) => [g.X(179.93), g.Ye(g.ground(179.93)) - 6] },
+  { a: [127.8, 138.6], x: 24, y: 98, w: 900, tone: 'warn', text: '*NƯỚC RÚT BẤT THƯỜNG = DẤU HIỆU TỰ NHIÊN CỦA SÓNG THẦN.* Chạy ngay lên chỗ cao!', neo: (g) => [g.X(179.93), g.Ye(g.ground(179.93)) - 6] },
   { a: [148.5, 155.4], x: 24, y: 98, w: 860, text: 'Sóng thần là *CHUỖI sóng* cách nhau hàng chục phút; sóng đầu chưa chắc lớn nhất.' },
   { a: [151.4, 155.4], x: 24, y: 232, w: 600, text: 'Tōhoku 2011: sóng leo cao nhất *40,5 m*.' },
 ];
