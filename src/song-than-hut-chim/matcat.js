@@ -189,7 +189,7 @@ export function drawSection(c, t, idx = canhCua(t)) {
     label(c, 'Đường bờ ban đầu', X(180), Ye(0) + 70, cuL * (1 - ep(t, 141.5, 142.3)), { anchor: [X(180), Ye(0)] });
     const mA = ep(t, 141.6, 142.6);
     if (mA > 0) {
-      // S-06: R = 2,5 × η_trạm lớn nhất (giữ như bản gốc theo quyết định G2), ghi rõ "ước lượng".
+      // S-06: R = 2,5 × (η_trạm − η_trạm(0)) lớn nhất, so với bờ đã sụt; mép nước leo xm có cao độ đúng bằng R; ghi rõ "ước lượng".
       const n = Math.floor(clamp(ts, 0, SIM.T)); const Rm = S.rMax[n]; const xm = S.xbRun[n];
       c.save(); c.globalAlpha = mA;
       const ax = X(xm) + 30;
@@ -198,7 +198,7 @@ export function drawSection(c, t, idx = canhCua(t)) {
       const hy = Ye(0) + 46; arrow(c, X(180), hy, X(xm), hy, C.navy, 4, 18); arrow(c, X(xm), hy, X(180), hy, C.navy, 4, 18);
       c.restore();
       label(c, 'Độ cao sóng leo R ≈ ' + vn(Rm) + ' m (ước lượng)', Math.min(X(xm) + 40, W - 16), Ye(Rm) - 14, mA, { align: 'right', valign: 'bottom', color: C.red, w: 640 });
-      label(c, 'Khoảng cách ngập ≈ ' + vn(xm - 180, 1) + ' km (ước lượng)', (X(180) + X(xm)) / 2, hy + 12, mA, { color: C.navy, w: 640 });
+      label(c, 'Khoảng cách ngập ≈ ' + vn(xm - 180, 0) + ' km (ước lượng)', (X(180) + X(xm)) / 2, hy + 12, mA, { color: C.navy, w: 640 });
     }
   }
   // nhãn trạm: dưới mặt nước, trên phần vỏ lục địa, chỉ khi camera ở toàn cảnh (78–107 s), đường dẫn lên trạm

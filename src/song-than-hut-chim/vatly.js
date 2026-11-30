@@ -38,17 +38,24 @@ export function runSim() {
     pIdx.forEach((pi, m) => { xiAcc[m] += 0.5 * (u[pi] + u[pi + 1]) * dt; });
   }
   const xiMax = xi.map((a) => { let m = 1e-6; for (const v of a) m = Math.max(m, Math.abs(v)); return m; });
-  // Sóng leo (ước lượng minh hoạ, giữ như bản gốc theo quyết định G2): R = 2,5 × η_trạm, lấy giá trị lớn nhất tới thời điểm đó.
-  const rMax = new Float32Array(SIM.T + 1); let m = -1e9;
-  for (let n = 0; n <= SIM.T; n++) { m = Math.max(m, K_LEO * st[n]); rMax[n] = m; }
   // S-05: mép nước theo mực nước so với bờ đã sụt cùng đáy biển: dùng η_trạm(t) − η_trạm(0).
   const st0 = st[0];
+  // S-06 (quyết định 30/11/2026): sóng leo so với bờ đã sụt, R = 2,5 × (η_trạm − η_trạm(0)), lấy giá trị lớn nhất tới thời điểm đó.
+  const rMax = new Float32Array(SIM.T + 1); let m = 0;
+  for (let n = 0; n <= SIM.T; n++) { m = Math.max(m, K_LEO * (st[n] - st0)); rMax[n] = m; }
   const xbRun = new Float32Array(SIM.T + 1); let mx = -1e9;
   for (let n = 0; n <= SIM.T; n++) { mx = Math.max(mx, mepNuoc(st[n] - st0)); xbRun[n] = mx; }
   return { snapE, st, st0, xi, xiMax, rMax, xbRun, N };
 }
 /** Vị trí mép nước (km) từ mực nước tương đối tại trạm ven bờ (m). */
-export const mepNuoc = (etaRel) => Math.max(178.6, 180 + K_LEO * etaRel / DOC_BO);
+// Nước rút (η < 0): giữ công thức tuyến tính của bản gốc. Nước leo (η > 0): mép nước là điểm trên bờ có cao độ đúng
+// bằng R = 2,5·η (giải ngược landElev bằng chia đôi), nên vạch R và mép nước vẽ ra trùng nhau.
+export function mepNuoc(etaRel) {
+  if (etaRel <= 0) return Math.max(178.6, 180 + K_LEO * etaRel / DOC_BO);
+  const R = K_LEO * etaRel; let a = 180, b = 180 + R / DOC_BO + 0.5;
+  for (let k = 0; k < 40; k++) { const m = (a + b) / 2; if (landElev(m) < R) a = m; else b = m; }
+  return (a + b) / 2;
+}
 
 export function series(arr, ts) {
   const f = clamp(ts, 0, SIM.T); const i = Math.min(Math.floor(f), SIM.T - 1), a = f - i; return arr[i] * (1 - a) + arr[i + 1] * a;
