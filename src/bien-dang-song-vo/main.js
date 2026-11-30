@@ -46,7 +46,7 @@ const KB = {
   demDinh: { tu: 41, den: 100 }, vachVo: { tu: 91, den: 93 },
   r1: 101, r2: 118, r3: 135,
   hop1: { tu: 101, den: 118 }, muiTen2: { tu: 118, den: 135 }, thuoc3: { tu: 135, den: 160 },
-  c4a: { tu: 118.6, den: 135, text: 'Đỉnh nhanh hơn chân khoảng 50% → *mặt trước dựng đứng*, đỉnh đổ về phía trước.' },
+  c4a: { tu: 118.6, den: 135, text: 'Đỉnh nhanh hơn chân khoảng 50% → *mặt trước dựng đứng*.' },
   c4b: { tu: 160, den: 176, text: 'Nước ở đỉnh chạy nhanh hơn chính con sóng → *đổ nhào*.' },
   boLanLuot: [184, 194, 204],
   c5a: { tu: 186, den: 199, text: 'Bờ càng dốc, sóng vỡ *càng gần bờ* và *càng mạnh*.' },
@@ -622,7 +622,7 @@ function veChuCanh(c, t, i, MV) {
     const x5 = xForDepth(5), p5 = SH[0];
     chuThich(c, { text: KB.c3a.text, x: 740, y: 300, w: 660 }, cua(KB.c3a));
     chuThich(c, { text: 'H giảm nhẹ còn *' + vn(Hmin.H, 2) + NB + 'm* quanh độ sâu ' + vn(Hmin.h, 0) + NB + 'm: năng lượng tạm dàn mỏng vì cg tăng.', x: 40, y: 300, w: 860, anchor: [PV.X(Hmin.x), PV.Yw(0.7)] }, cua(KB.c3b));
-    chuThich(c, { text: KB.c3d.text, x: 40, y: 300, w: 660 }, cua(KB.c3d));
+    chuThich(c, { text: KB.c3d.text, x: 40, y: 300, w: 860 }, cua(KB.c3d));
     chuThich(c, { text: KB.c3e.text, x: 40, y: 300, w: 660 }, cua(KB.c3e));
     chuThich(c, { text: 'Tại 5' + NB + 'm: L ' + vn(p5.L0, 0) + ' → *' + vn(samp(p5.L, x5), 0) + NB + 'm*; c ' + vn(p5.c0, 1) + ' → *' + vn(samp(p5.c, x5), 1) + NB + 'm/s*; H ' + vn(p5.H0, 1) + ' → *' + vn(samp(p5.Hs, x5), 2) + NB + 'm*.', x: 720, y: 300, w: 680, anchor: [PV.X(x5), PV.ys + 10] }, cua(KB.c3c));
   }
@@ -652,7 +652,7 @@ function veChuCanh(c, t, i, MV) {
     chuThich(c, { text: KB.c6b.text, x: 40, y: 300, w: 660 }, cua(KB.c6b));
   }
   if (i === 6) {
-    chuThich(c, { text: KB.c7.text, x: 40, y: 300, w: 720 }, 1);
+    chuThich(c, { text: KB.c7.text, x: 40, y: 340, w: 720 }, 1);   // thấp hơn: sóng H₀ = 3 m trên hình phóng đại 18 lần
     if (mucNhan === 'toi-gian') nhan(c, KIEU[EXPS[DK.bo].kieu][0], MV.r.x + 20, MV.r.y + 20, 1, { sz: 60, wt: 700, align: 'left', color: C.camDam, toiGian: true });
   }
 }
