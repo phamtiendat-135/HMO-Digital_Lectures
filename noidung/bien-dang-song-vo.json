@@ -1,0 +1,29 @@
+{
+  "slug": "bien-dang-song-vo",
+  "ten": "Sóng vào bờ: biến dạng và sóng vỡ",
+  "moTa": "Khi sóng vào nước nông, chu kỳ giữ nguyên còn bước sóng và tốc độ giảm, sóng cao lên rồi vỡ theo một trong ba kiểu tùy độ dốc bờ.",
+  "loai": "2D",
+  "hocPhan": "",
+  "bai": "",
+  "tags": ["sóng", "biến dạng sóng", "sóng vỡ", "số Iribarren", "lý thuyết sóng tuyến tính"],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-11-30",
+  "canhThumb": 2,
+  "giayThumb": 24,
+  "nguon": "Nguồn: lý thuyết sóng tuyến tính (không ma sát); tiêu chuẩn vỡ McCowan (1894), H/h = 0,78; phân loại sóng vỡ theo số Iribarren, Battjes (1974). Sóng mẫu: H₀ = 1,5 m, T = 8 s; chỉ số vỡ 0,78 dùng chung cho mọi độ dốc bờ (giản lược). Tốc độ đỉnh và chân sóng ước lượng bằng √(g·(h ± H/2)), chỉ để minh hoạ.",
+  "canh": [
+    { "id": "nuoc-sau", "ten": "Sóng ở nước sâu", "giaiThich": "Ngoài khơi, mỗi hạt nước chỉ quay một vòng tròn rồi trở về chỗ cũ: sóng mang năng lượng đi, không mang nước đi. Vòng tròn nhỏ dần theo độ sâu. Xuống tới nửa bước sóng (khoảng 50 m với sóng chu kỳ 8 s), nước gần như đứng yên, nên đáy chưa ảnh hưởng tới sóng." },
+    { "id": "cham-day", "ten": "Sóng chạm đáy", "giaiThich": "Khi độ sâu nhỏ hơn nửa bước sóng, đáy bắt đầu cản chuyển động của nước. Quỹ đạo hạt nước bị ép dẹt thành hình elip, sát đáy chỉ còn chuyển động tới – lui. Từ đây tốc độ sóng phụ thuộc vào độ sâu: càng nông sóng càng chậm, và sóng bắt đầu biến dạng." },
+    { "id": "h-l-c", "ten": "H, L, c thay đổi thế nào?", "giaiThich": "Hãy theo con sóng cam. Hai máy đếm ở độ sâu 50 m và 5 m đều đo chu kỳ 8 s: chu kỳ không đổi. Sóng chậm dần nên các đỉnh dồn lại, bước sóng từ 100 m còn 53 m. Độ cao sóng giảm nhẹ còn 1,37 m quanh độ sâu 16 m, sau đó tăng dần vì năng lượng bị dồn lại." },
+    { "id": "vi-sao-vo", "ten": "Vì sao sóng vỡ?", "giaiThich": "Có ba lý do cùng lúc. Sóng dốc lên gấp ba lần so với ngoài khơi. Đỉnh sóng nằm ở chỗ nước sâu hơn chân sóng nên chạy nhanh hơn khoảng 50%, mặt trước dựng đứng. Khi độ cao sóng bằng 0,78 lần độ sâu, ở đây là 1,79 m trên 2,29 m nước, không còn đủ nước đỡ đỉnh sóng và sóng đổ." },
+    { "id": "ba-kieu-vo", "ten": "Ba kiểu sóng vỡ", "giaiThich": "Độ dốc bờ quyết định kiểu vỡ, đo bằng số Iribarren ξ₀. Bờ thoải 1:50 (ξ₀ = 0,16): sóng vỡ tràn, cách bờ 114 m. Bờ vừa 1:10 (ξ₀ = 0,82): sóng cuộn thành ống, cách bờ 23 m. Bờ dốc 1:2 (ξ₀ = 4,1): sóng dâng lên bờ rồi rút. Hình dùng chung chỉ số vỡ 0,78 cho mọi bờ (giản lược)." },
+    { "id": "vung-sat-bo", "ten": "Vùng sóng đổ và vùng sóng vỗ", "giaiThich": "Sau điểm vỡ là vùng sóng đổ: sóng thành dải bọt trắng chạy vào bờ, độ cao giảm dần theo độ sâu (H = 0,78·h). Trong cùng là vùng sóng vỗ, nơi nước trườn lên bãi rồi rút xuống. Chỉ từ đây nước mới thật sự chảy vào bờ, sinh ra dòng chảy ven bờ và mang theo bùn cát." },
+    { "id": "thu-nghiem", "ten": "Thử nghiệm", "giaiThich": "Kéo hai thanh trượt để đổi độ cao sóng H₀ và chu kỳ T, rồi chọn độ dốc bờ. Sóng cao hơn hoặc chu kỳ dài hơn sẽ vỡ ở chỗ sâu hơn, xa bờ hơn. Tóm lại: vào nông thì T giữ nguyên, L và c giảm, H tăng; khi H/h chạm 0,78 thì sóng vỡ, và độ dốc bờ quyết định kiểu vỡ." }
+  ],
+  "cauHoi": [
+    { "id": "bien-dang-song-vo-q1", "hoi": "Khi sóng đi từ nước sâu vào nước nông, đại lượng nào KHÔNG đổi?", "phuongAn": ["Độ cao sóng H", "Bước sóng L", "Tốc độ pha c", "Chu kỳ T"], "dapAn": 3, "giaiThich": "Số đỉnh sóng đi qua mỗi điểm trong một giây không thể thay đổi, nên T giữ nguyên còn L và c cùng giảm." },
+    { "id": "bien-dang-song-vo-q2", "hoi": "Vì sao độ cao sóng tăng lên khi sóng tới gần bờ?", "phuongAn": ["Gió gần bờ thổi mạnh hơn", "Sóng chậm lại nên năng lượng dồn lại", "Chu kỳ sóng ngắn đi", "Nước gần bờ nhẹ hơn"], "dapAn": 1, "giaiThich": "Thông lượng năng lượng E·cg không đổi, nên khi tốc độ nhóm cg giảm thì E (tỉ lệ với H²) phải tăng." },
+    { "id": "bien-dang-song-vo-q3", "hoi": "Một sóng lừng có chu kỳ T = 10 s. Bước sóng của nó ở nước sâu là bao nhiêu?", "phuongAn": ["78 m", "98 m", "156 m", "312 m"], "dapAn": 2, "giaiThich": "L₀ = g·T²/(2π) = 9,81 × 10² / 6,28 ≈ 156 m." },
+    { "id": "bien-dang-song-vo-q4", "hoi": "Gần bờ, một con sóng cao H = 1,2 m. Theo tiêu chuẩn H/h = 0,78, nó vỡ ở độ sâu khoảng bao nhiêu?", "phuongAn": ["0,9 m", "1,5 m", "2,4 m", "4,7 m"], "dapAn": 1, "giaiThich": "h = H/0,78 = 1,2/0,78 ≈ 1,54 m." }
+  ]
+}

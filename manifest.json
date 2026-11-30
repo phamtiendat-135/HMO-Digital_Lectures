@@ -1,6 +1,26 @@
 {
   "animations": [
     {
+      "slug": "bien-dang-song-vo",
+      "ten": "Sóng vào bờ: biến dạng và sóng vỡ",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Khi sóng vào nước nông, chu kỳ giữ nguyên còn bước sóng và tốc độ giảm, sóng cao lên rồi vỡ theo một trong ba kiểu tùy độ dốc bờ.",
+      "tags": [
+        "sóng",
+        "biến dạng sóng",
+        "sóng vỡ",
+        "số Iribarren",
+        "lý thuyết sóng tuyến tính"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-11-30",
+      "phienBan": "1.0.0",
+      "dungLuong": 139440,
+      "giayThumb": 24,
+      "canhThumb": 2
+    },
+    {
       "slug": "hat-nuoc-quay-vong",
       "ten": "Sóng biển: hạt nước quay vòng, năng lượng truyền đi",
       "hocPhan": "Hải dương học đại cương",
