@@ -56,7 +56,8 @@ function veKhung(c, t, i) {
   const tg = ST.muc === 'toi-gian';
   c.fillStyle = C.navy; c.fillRect(0, 0, W, 80); c.fillStyle = C.orange; c.fillRect(0, 80, W, 6);
   if (coChu()) {
-    const tieuDe = i === 7 && t >= T8 + 15.5 ? 'Tổng kết' : CANH[i].ten;
+    // Màn tổng kết chỉ vẽ ở mức đầy đủ; mức tối giản giữ bản đồ nên giữ tên cảnh 8
+    const tieuDe = i === 7 && t >= T8 + 15.5 && dayDu() ? 'Tổng kết' : CANH[i].ten;
     c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillStyle = '#fff';
     if (tg) { c.font = F(60, 700); c.fillText(tieuDe, 28, 64); }
     else {
@@ -65,7 +66,7 @@ function veKhung(c, t, i) {
       rrect(c, W - 28 - cw, 17, cw, 46, 23); c.fillStyle = 'rgba(255,255,255,.12)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.5; c.stroke(); c.fillStyle = '#fff'; c.fillText(chip, W - 28 - cw + 15, 50);
     }
     // đồng hồ thời gian thực: nháy cam 0,5 s đầu cảnh khi thang thời gian vừa đổi (theo t, không theo giờ máy, S-02)
-    const dh = (i < 7 || t < T8 + 15.4) ? dongHo(t, i) : null;
+    const dh = (i < 7 || t < T8 + 15.4 || !dayDu()) ? dongHo(t, i) : null;
     if (dh) {
       const fl = (i >= 3 && !ST.giam) ? clamp(1 - (t - CANH[i].batDau) / 0.5, 0, 1) : 0;
       c.save();
