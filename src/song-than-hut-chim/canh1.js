@@ -57,8 +57,10 @@ const CARDS = [
   { name: 'Thiên thạch va chạm', stat: 'Rất hiếm', sub: 'chưa ghi nhận trong lịch sử loài người', ex: ['Chicxulub, 66 triệu năm trước'] },
   { name: 'Sóng thần khí tượng', stat: 'Hiếm', sub: 'bước nhảy khí áp vài hPa đi cùng tốc độ sóng → cộng hưởng; biên độ thường nhỏ hơn', ex: [] },
 ];
-const BARS = [['Động đất', 83, C.orange], ['Núi lửa', 6, C.ocean], ['Động đất gây trượt lở', 6, '#E9A15A'], ['Không rõ', 3, '#9AA9BC'], ['Trượt lở', 2, C.sky]];
-const NHAN_BAR = (b) => (b[0] === 'Trượt lở' ? b[0] : b[0] + ' ' + b[1] + '%');
+// T-2: chỉ vẽ 4 nhóm có số (83 + 6 + 6 + 3 = 98%), mỗi đoạn rộng đúng tỉ lệ trên thang 100%.
+// Phần còn lại (trượt lở, 2% hay "2–3%" chưa xác nhận) không vẽ; ghi chú nói rõ chưa có số liệu kiểm chứng.
+const BARS = [['Động đất', 83, C.orange], ['Núi lửa', 6, C.ocean], ['Động đất gây trượt lở', 6, '#E9A15A'], ['Không rõ', 3, '#9AA9BC']];
+const NHAN_BAR = (b) => b[0] + ' ' + b[1] + '%';
 function cardRect(i) { const m = 20, g = 12, cw = (W - 2 * m - 4 * g) / 5; return { x: m + i * (cw + g), y: 98, w: cw, h: 648 }; }
 
 export function drawScene1(c, t) {
@@ -99,12 +101,13 @@ export function drawScene1(c, t) {
     c.globalAlpha = aChu;
     if (gw > 0.98 && dayDu() && aChu > 0.01) {
       c.font = F(32, 700); c.fillStyle = C.ink; c.fillText('Động đất 83%', x0 + 16, by + 37);
-      const lx = [420, 630, 1030, 1230];
+      const lx = [420, 630];
       BARS.slice(1).forEach((b, i) => {
-        const tx = NHAN_BAR(b); c.font = F(30, 600); const tw = c.measureText(tx).width; const lxx = i === 3 ? W - 20 - tw : lx[i];
+        const tx = NHAN_BAR(b); c.font = F(30, 600); const tw = c.measureText(tx).width; const lxx = i === 2 ? W - 20 - tw : lx[i];
         c.strokeStyle = C.slate; c.lineWidth = 2; c.beginPath(); c.moveTo(cx[i + 1], by + 50); c.lineTo(cx[i + 1], by + 60); c.lineTo(lxx + tw / 2, by + 66); c.stroke();
         c.fillStyle = C.ink; c.fillText(tx, lxx, by + 96);
       });
+      c.font = F(30, 400, true); c.fillStyle = C.slate; c.fillText('Phần còn lại (trượt lở và nguyên nhân khác): chưa có số liệu kiểm chứng', x0, by + 136);
     }
     c.restore();
   }
