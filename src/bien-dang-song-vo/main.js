@@ -250,12 +250,21 @@ function drawSection(c, V, o) {
   const Rh = mixS('Rh'); c.strokeStyle = 'rgba(140,105,55,.55)'; c.lineWidth = o.wetW || 4; c.beginPath(); let st = false;
   for (const x of pts) { if (x < xs || x > xs + Rh) { st = false; continue; } const y = V.Yz(ground(x)) + 1; st ? c.lineTo(V.X(x), y) : c.moveTo(V.X(x), y); st = true; }
   c.stroke();
-  const xb = mixS('xb'), ty = mixKieu();
-  if (ty !== 'surge') for (const cr of crestsIn(V.xl, V.xr)) { if (cr.x < xb || cr.x > xs) continue; const a = 0.5 * mixArr('Hf', cr.x); if (a < 0.02) continue; o.foam(c, V, cr.x, a, ty); }
+  // Bọt trên đỉnh đã vỡ. Khi đang chuyển bờ (cảnh 5, lần lượt) hoà hai kiểu vỡ theo u, không đổi kiểu trong một khung
+  const xb = mixS('xb');
+  const kieuA = MX.set[MX.a].kieu, kieuB = MX.set[MX.b].kieu;
+  const lop = kieuA === kieuB || MX.u >= 1 ? [[kieuB, 1]] : [[kieuA, 1 - MX.u], [kieuB, MX.u]];
+  for (const [ty, al] of lop) {
+    if (ty === 'surge' || al <= 0.001) continue;
+    c.save(); c.globalAlpha *= al;
+    for (const cr of crestsIn(V.xl, V.xr)) { if (cr.x < xb || cr.x > xs) continue; const a = 0.5 * mixArr('Hf', cr.x); if (a < 0.02) continue; o.foam(c, V, cr.x, a, ty); }
+    c.restore();
+  }
   if (o.after) o.after(c);
   c.restore();
 }
 function foamPanel(c, V, x, a) {
+  c.globalAlpha *= kep((x - mixS('xb')) / 3, 0, 1);
   const yc = V.Yw(a * 1.2), yt = V.Yw(-a); c.fillStyle = 'rgba(255,255,255,.92)';
   c.beginPath(); c.ellipse(V.X(x) + 2, (yc + yt) / 2, 4, Math.max(3, (yt - yc) / 2), 0, 0, 7); c.fill();
   for (let k = 0; k < 5; k++) { c.beginPath(); c.arc(V.X(x) - 4 - k * 3, yc + 2 + k * 1.5, 2.2, 0, 7); c.fill(); }
@@ -289,7 +298,7 @@ function magView(t, i) {
   const r = { x: 20, y: Y_DUOI, w: rong, h: CAO_DUOI };
   const kx = Math.exp(lerp(Math.log(700 / 60), Math.log(1400 / 30), phong)); const ys = r.y + lerp(122, 250, phong);
   let cx = camFor(i);
-  if (i > 0 && i < 6) { const t0 = MOC[i][0]; const u = ep(t, t0, t0 + 1.2); if (u < 1) cx = lerp(camFor(i - 1), cx, u); }
+  if (i > 0 && i < 6) { const t0 = MOC[i][0]; const u = ep(t, t0, t0 + 3); if (u < 1) cx = lerp(camFor(i - 1), cx, u); }   // lia 3 s: vật trong kính lúp không trượt quá 40 px/khung
   const xl = cx - 0.55 * r.w / kx; return mkView(r, xl, kx, ys, kx, kx);
 }
 
@@ -332,7 +341,7 @@ function veToanCanh(c, t, i) {
         const xo = xOrange();
         if (xo > XW0 && xo < xs && TAUv < 170) {
           const oa = TAUv > 168 ? 1 - prog(TAUv, 168, 170) : 1; cc.save(); cc.globalAlpha = oa;
-          if (!giam && TAUv < TAU_B - 0.01) for (let k = 8; k >= 1; k--) { // vệt cam trang trí (S-13: tắt khi giảm chuyển động)
+          if (!giam) for (let k = 8; k >= 1; k--) { // vệt cam trang trí (S-13: tắt khi giảm chuyển động)
             const xp = crestX(0, TAUv - k * 0.35); const yp = V.Yw(etaAt(xp)); cc.fillStyle = `rgba(240,120,0,${0.35 * (1 - k / 9)})`; cc.beginPath(); cc.arc(V.X(xp), yp, 3, 0, 7); cc.fill();
           }
           cc.strokeStyle = 'rgba(240,120,0,.55)'; cc.lineWidth = 1.5; cc.beginPath(); cc.moveTo(V.X(xo), V.Yw(etaAt(xo))); cc.lineTo(V.X(xo), V.Yz(ground(xo))); cc.stroke();
@@ -388,15 +397,21 @@ function veToanCanh(c, t, i) {
 // Máy đếm đỉnh sóng (cảnh 3). 'vach': nét dọc trong hình; 'hop': hộp chữ
 function mayDem(c, V, x, h, a, phan) {
   const w = omega() * TAUv - mixArr('th', x), w40 = omega() * TAU.c3.tau0 - mixArr('th', x);
-  const n = Math.max(0, Math.floor(w / TAU2) - Math.floor(w40 / TAU2)); let f = (w / TAU2) % 1; if (f < 0) f += 1; const fl = n > 0 && f < 0.08;
+  const n = Math.max(0, Math.floor(w / TAU2) - Math.floor(w40 / TAU2)); let f = (w / TAU2) % 1; if (f < 0) f += 1;
+  // Đèn báo đỉnh đi qua: sáng lên và tắt dần liên tục theo pha (không bật/tắt trong một khung)
+  const fl = n > 0 ? Math.max(0, 1 - Math.min(f, 1 - f) / 0.05) : 0;
   const px = V.X(x), bw = 324, bh = 88, bx = kep(px - bw / 2, V.r.x + 6, V.r.x + V.r.w - bw - 6), by = Y_HANG1 - 2;
   c.save(); c.globalAlpha = a;
-  if (phan === 'vach') { c.strokeStyle = fl ? C.orange : 'rgba(15,30,58,.6)'; c.lineWidth = fl ? 4 : 2; c.beginPath(); c.moveTo(px, by + bh); c.lineTo(px, V.ys + 8); c.stroke(); }
-  else if (dayDu()) {
-    rrect(c, bx, by, bw, bh, 10); c.fillStyle = fl ? C.navy : 'rgba(255,255,255,.96)'; c.fill(); c.strokeStyle = fl ? C.orange : '#B9C8DB'; c.lineWidth = fl ? 3 : 1.5; c.stroke();
+  if (phan === 'vach') {
+    c.strokeStyle = 'rgba(15,30,58,.6)'; c.lineWidth = 2; c.beginPath(); c.moveTo(px, by + bh); c.lineTo(px, V.ys + 8); c.stroke();
+    if (fl > 0) { c.globalAlpha = a * fl; c.strokeStyle = C.orange; c.lineWidth = 4; c.stroke(); }
+  } else if (dayDu()) {
+    rrect(c, bx, by, bw, bh, 10); c.fillStyle = 'rgba(255,255,255,.96)'; c.fill(); c.strokeStyle = '#B9C8DB'; c.lineWidth = 1.5; c.stroke();
+    // Viền cam sáng lên khi có đỉnh đi qua; nền giữ trắng nên chữ luôn đủ tương phản
+    if (fl > 0) { c.globalAlpha = a * fl; c.strokeStyle = C.orange; c.lineWidth = 5; c.stroke(); c.globalAlpha = a; }
     c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-    c.font = F(30, 600); c.fillStyle = fl ? '#fff' : C.slate; c.fillText('Máy đếm · h = ' + h + ' m', bx + 12, by + 36);
-    c.font = F(30, 700); c.fillStyle = fl ? '#fff' : C.ink; c.fillText('đỉnh ' + n + (n >= 2 ? ' · T = ' + vn(MX.set[MX.b].T, 1) + ' s' : ''), bx + 12, by + 76);
+    c.font = F(30, 600); c.fillStyle = C.slate; c.fillText('Máy đếm · h = ' + h + ' m', bx + 12, by + 36);
+    c.font = F(30, 700); c.fillStyle = C.ink; c.fillText('đỉnh ' + n + (n >= 2 ? ' · T = ' + vn(MX.set[MX.b].T, 1) + ' s' : ''), bx + 12, by + 76);
   }
   c.restore();
 }
@@ -420,6 +435,7 @@ function zoneBar(c, V, a) {
 function foamMag(c, V, x, a, ty) {
   const xb = mixS('xb'), xs = mixS('xs'), d = x - xb;
   if (ty === 'plunge') { const Lp = Math.min(14, 0.7 * (xs - xb)); const p = d / Lp; if (p < 1) { drawCurl(c, V, x, a, p); return; } }
+  c.globalAlpha *= kep(d / 1.5, 0, 1);       // bọt hiện dần khi đỉnh vừa qua điểm vỡ
   const big = V.kx > 25, s = big ? 1 : 0.5; const amt = ty === 'spill' ? kep(d / 6, 0.25, 1) : 1;
   c.fillStyle = 'rgba(255,255,255,.95)';
   if (giam) { // S-13: không bọt bắn, chỉ một mũ bọt bám theo đỉnh
@@ -433,8 +449,9 @@ function drawCurl(c, V, x, a, p) {
   const drop = p < 0.45 ? 0.08 * Hp * p / 0.45 : lerp(0.08, 1.05, ease((p - 0.45) / 0.35)) * Hp; const tx = cx + l, ty = cy + drop;
   c.save(); c.beginPath(); c.moveTo(cx - 0.2 * Hp, cy + 0.06 * Hp); c.quadraticCurveTo(cx + 0.55 * l, cy - 0.28 * Hp, tx, ty); c.quadraticCurveTo(cx + 0.42 * l, cy + 0.12 * Hp + drop * 0.35, cx + 0.02 * Hp, cy + 0.5 * Hp); c.closePath();
   const g = c.createLinearGradient(0, cy - 0.3 * Hp, 0, cy + Hp); g.addColorStop(0, '#8FD6F6'); g.addColorStop(1, '#3F86C8'); c.fillStyle = g; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2.2; c.stroke();
-  if (p > 0.15 && p < 0.95) { c.globalAlpha = Math.min(1, (p - 0.15) / 0.15) * (1 - prog(p, 0.85, 0.95)); c.fillStyle = '#EAF6FD'; c.beginPath(); c.ellipse(cx + 0.48 * l, cy + 0.22 * Hp + drop * 0.42, 0.27 * l, 0.2 * Hp * Math.min(1, drop / (0.5 * Hp) + 0.2), 0, 0, 7); c.fill(); c.globalAlpha = 1; }
-  if (p > 0.72 && !giam) { const q = prog(p, 0.72, 1); c.fillStyle = 'rgba(255,255,255,.95)'; for (let k = 0; k < 14; k++) { const ang = -Math.PI * (0.15 + 0.7 * k / 13); const rr = (0.15 + 0.9 * q) * Hp * (0.5 + 0.5 * Math.sin(k * 1.9) ** 2); c.beginPath(); c.arc(tx + Math.cos(ang) * rr * 0.8, ty + Math.sin(ang) * rr * 0.6, Math.max(2, Hp * 0.05 * (1 - q * 0.5)), 0, 7); c.fill(); } }
+  const ga = c.globalAlpha;
+  if (p > 0.15 && p < 0.95) { c.globalAlpha = ga * Math.min(1, (p - 0.15) / 0.15) * (1 - prog(p, 0.85, 0.95)); c.fillStyle = '#EAF6FD'; c.beginPath(); c.ellipse(cx + 0.48 * l, cy + 0.22 * Hp + drop * 0.42, 0.27 * l, 0.2 * Hp * Math.min(1, drop / (0.5 * Hp) + 0.2), 0, 0, 7); c.fill(); c.globalAlpha = ga; }
+  if (p > 0.72 && !giam) { const q = prog(p, 0.72, 1); c.fillStyle = 'rgba(255,255,255,.95)'; for (let k = 0; k < 14; k++) { const ang = -Math.PI * (0.15 + 0.7 * k / 13); const rr = (0.15 + 0.9 * q) * Hp * (0.5 + 0.5 * Math.sin(k * 1.9) ** 2); c.beginPath(); c.arc(tx + Math.cos(ang) * rr * 0.8, ty + Math.sin(ang) * rr * 0.6, Math.max(2, Hp * 0.05 * (1 - q * 0.5)) * Math.min(1, q / 0.1), 0, 7); c.fill(); } }
   c.restore();
 }
 function veKinhLup(c, t, i) {
@@ -451,12 +468,13 @@ function veKinhLup(c, t, i) {
         const h = mixArr('h', x); if (h <= 0.15) continue;
         for (const d of rows) {
           if (d > h - 0.12) break; const o = orbit(x, -d); const px = V.X(x), py = V.Yz(-d); if (py > r.y + r.h + 10) break;
+          cc.globalAlpha = (i === 4 || i === 5 ? 0.55 : 1) * kep((h - 0.12 - d) / 0.3, 0, 1);   // hạt sát đáy mờ dần khi đáy đổi
           if (o.ax * V.kx > 1.5) { cc.strokeStyle = 'rgba(255,255,255,.38)'; cc.lineWidth = 1; cc.beginPath(); cc.ellipse(px, py, o.ax * V.kx, Math.max(0.5, o.az * V.kx), 0, 0, 7); cc.stroke(); }
           cc.fillStyle = 'rgba(255,255,255,.95)'; cc.beginPath(); cc.arc(px + o.X * V.kx, py - o.Z * V.kx, big ? 4.5 : 3, 0, 7); cc.fill();
         }
       }
       cc.restore();
-      if (i === 2 || i === 3) { const xo = xOrange(); if (xo > V.xl && xo < V.xr && TAUv < 168.5) { cc.fillStyle = C.orange; cc.strokeStyle = '#fff'; cc.lineWidth = 2; cc.beginPath(); cc.arc(V.X(xo), V.Yw(etaAt(xo)) - 2, V.kx > 25 ? 9 : 7, 0, 7); cc.fill(); cc.stroke(); } }
+      if (i === 2 || i === 3) { const xo = xOrange(); if (xo > V.xl && xo < V.xr && TAUv < 168.5) { cc.globalAlpha = 1 - prog(TAUv, 167.5, 168.5); cc.fillStyle = C.orange; cc.strokeStyle = '#fff'; cc.lineWidth = 2; cc.beginPath(); cc.arc(V.X(xo), V.Yw(etaAt(xo)) - 2, V.kx > 25 ? 9 : 7, 0, 7); cc.fill(); cc.stroke(); cc.globalAlpha = 1; } }
       if (s4) canh4KinhLup(cc, V, t, 'hinh');
     },
   });
@@ -485,7 +503,7 @@ function canh4KinhLup(c, V, t, phan) {
   if (phan === 'hinh') {
     if (TAUv > TAU_B + 0.001) {
       const p = (TAUv - TAU_B) / 3.8; drawCurl(c, V, xo, a, kep(p, 0, 1));
-      if (p > 0.25 && !giam) { c.fillStyle = '#fff'; for (let k = 0; k < 12; k++) { const tk = TAU_B + 0.9 + k * 0.16; const dt = TAUv - tk; if (dt < 0 || dt > 1.3) continue; const dx = 0.9 + 2.6 * dt + 0.2 * Math.sin(k * 3.1), dz = 0.9 * a * 2 + 2.4 * dt - 4.9 * dt * dt; c.beginPath(); c.arc(V.X(xo + dx), V.Yw(dz), 4, 0, 7); c.fill(); } }
+      if (!giam) { c.fillStyle = '#fff'; for (let k = 0; k < 12; k++) { const tk = TAU_B + 0.9 + k * 0.16; const dt = TAUv - tk; if (dt <= 0 || dt >= 1.3) continue; const dx = 0.9 + 2.6 * dt + 0.2 * Math.sin(k * 3.1), dz = 0.9 * a * 2 + 2.4 * dt - 4.9 * dt * dt; c.beginPath(); c.arc(V.X(xo + dx), V.Yw(dz), 4 * Math.min(1, dt / 0.1, (1.3 - dt) / 0.1), 0, 7); c.fill(); } }
     }
     // ② mũi tên tốc độ đỉnh / chân
     const a2 = cua(KB.muiTen2);
@@ -653,7 +671,8 @@ function veChuCanh(c, t, i, MV) {
   }
   if (i === 6) {
     chuThich(c, { text: KB.c7.text, x: 40, y: 340, w: 720 }, 1);   // thấp hơn: sóng H₀ = 3 m trên hình phóng đại 18 lần
-    if (mucNhan === 'toi-gian') nhan(c, KIEU[EXPS[DK.bo].kieu][0], MV.r.x + 20, MV.r.y + 20, 1, { sz: 60, wt: 700, align: 'left', color: C.camDam, toiGian: true });
+    // y = r.y + 4: sóng cao nhất của thanh trượt (H₀ = 3 m, T = 14 s) có đỉnh ở y ≈ r.y + 92, cách đáy nhãn ≥ 10 px
+    if (mucNhan === 'toi-gian') nhan(c, KIEU[EXPS[DK.bo].kieu][0], MV.r.x + 20, MV.r.y + 4, 1, { sz: 60, wt: 700, align: 'left', color: C.camDam, toiGian: true });
   }
 }
 let Hmin = { H: 0, h: 0, x: 0 };
@@ -692,7 +711,8 @@ function veKhung(t, id) {
   c.fillStyle = NEN; c.fillRect(0, 0, W, HS);
   veToanCanh(c, t, i);
   const b = bigness(t, i);
-  if (dayDu() && b < 1) { if (i <= 3) veBang(c, t, i); else if (i === 6) veKetQua(c); }
+  // Bảng mờ dần trong lúc kính lúp phóng to (không biến mất trong một khung)
+  if (dayDu() && b < 1) { c.save(); c.globalAlpha = Math.max(0, 1 - 2 * b); if (i <= 3) veBang(c, t, i); else if (i === 6) veKetQua(c); c.restore(); }
   const MV = veKinhLup(c, t, i);
   if (coChu()) veChuCanh(c, t, i, MV);
   veKhungTren(c, t, i);
