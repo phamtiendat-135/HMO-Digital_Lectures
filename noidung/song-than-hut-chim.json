@@ -1,0 +1,43 @@
+{
+  "slug": "song-than-hut-chim",
+  "ten": "Sóng thần do động đất tại đới hút chìm",
+  "moTa": "Vì sao động đất ở đới hút chìm sinh ra sóng thần, sóng chạy nhanh chậm và cao lên thế nào khi vào bờ, và nguy cơ từ rãnh Manila với bờ biển Việt Nam.",
+  "loai": "2D",
+  "hocPhan": "",
+  "bai": "",
+  "tags": ["sóng thần", "đới hút chìm", "sóng nước nông", "định luật Green", "rãnh Manila", "Biển Đông"],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-11-30",
+  "canhThumb": 5,
+  "giayThumb": 28,
+  "nguon": "Nguồn: NOAA NCEI Global Historical Tsunami Database (tỉ lệ nguyên nhân); Fujiwara và nnk. (2011), Science (Tōhoku 2011); Nguyễn Hồng Phương và nnk. (2014), Physics of the Earth and Planetary Interiors 236: 95–108 (kịch bản rãnh Manila, mô phỏng COMCOT). Mặt cắt dùng nghiệm nước nông tuyến tính 1D; độ cao sóng leo và khoảng cách ngập là ước lượng minh họa. Bản đồ là sơ đồ giản lược, không theo tỉ lệ.",
+  "canh": [
+    { "id": "nguyen-nhan", "ten": "Điều gì tạo ra sóng thần?", "giaiThich": "Sóng thần sinh ra khi một khối nước lớn bị dịch chuyển đột ngột, rồi trọng lực kéo mặt nước về cân bằng. Khoảng 83% trường hợp là do động đất đáy biển; số còn lại do núi lửa, trượt lở đất, hiếm hơn là thiên thạch hoặc biến động khí áp. Bảng dưới có ví dụ. Bài này đi sâu vào nguyên nhân phổ biến nhất.",
+      "bang": { "cot": ["Nguyên nhân", "Tỉ lệ (NOAA NCEI)", "Ví dụ"], "dong": [
+        ["Động đất đáy biển", "83%, thêm 6% do động đất gây trượt lở", "Sumatra – Andaman 26/12/2004, Mw 9,1; Tōhoku 11/3/2011, Mw 9,0"],
+        ["Trượt lở đất (dưới nước, hoặc vách núi đổ xuống biển)", "—", "Vịnh Lituya (Alaska) 9/7/1958: sóng leo 524 m"],
+        ["Núi lửa phun trào (sụp miệng núi lửa, nham vụn đổ xuống biển)", "≈ 6%", "Krakatau 1883; Hunga Tonga–Hunga Ha’apai 15/1/2022"],
+        ["Thiên thạch va chạm", "Rất hiếm", "Chicxulub, 66 triệu năm trước; chưa ghi nhận trong lịch sử loài người"],
+        ["Sóng thần khí tượng", "Hiếm", "Bước nhảy khí áp vài hPa đi cùng tốc độ sóng gây cộng hưởng; biên độ thường nhỏ hơn"]
+      ] } },
+    { "id": "doi-hut-chim", "ten": "Đới hút chìm: nơi hai mảng gặp nhau", "giaiThich": "Ở đới hút chìm, mảng đại dương nặng hơn chui xuống dưới mảng lục địa với tốc độ khoảng 8 cm mỗi năm, nhanh gấp đôi móng tay mọc. Ở độ sâu 10–40 km, mặt tiếp xúc hai mảng dính chặt vào nhau, gọi là vùng khóa. Hai mảng vẫn muốn trượt nhưng bị giữ lại ở đây." },
+    { "id": "don-nen", "ten": "Hàng trăm năm dồn nén", "giaiThich": "Vì bị khóa, mép mảng lục địa bị mảng đại dương kéo cong xuống, giống chiếc thước nhựa bị ép cong dần. Ứng suất tích lại năm này qua năm khác. Sau 300 năm, độ trượt bị \"nợ\" lên tới 8 cm × 300 = 24 m. Hình vẽ phóng đại biến dạng 1.000 lần để bạn nhìn thấy." },
+    { "id": "dut-gay", "ten": "Đứt gãy: mép mảng bật lên", "giaiThich": "Khi ứng suất vượt sức chịu, vùng khóa vỡ trong vài phút và mép mảng bật trở lại. Sóng địa chấn làm mặt đất rung nhưng không tạo ra sóng thần. Sóng thần sinh ra vì đáy biển nâng lên vĩnh viễn, đẩy cả cột nước lên theo. Nước không kịp chảy đi nên mặt biển nhô lên đúng hình đáy biển." },
+    { "id": "tach-song", "ten": "Một gò nước tách thành hai sóng", "giaiThich": "Trọng lực kéo gò nước sụp xuống và gò tách thành hai sóng chạy ngược chiều. Sóng ra khơi có đỉnh đi trước. Sóng vào bờ có hõm đi trước, vì phần đáy biển sụt xuống nằm ở phía bờ. Hãy nhớ chi tiết này: nó quyết định điều người trên bờ nhìn thấy đầu tiên." },
+    { "id": "vao-nong", "ten": "Càng vào nông càng chậm, càng cao", "giaiThich": "Tốc độ sóng thần chỉ phụ thuộc độ sâu: c = √(g·h). Ở 5.500 m sóng đi 836 km/h như máy bay; ở 10 m chỉ còn 36 km/h. Khi chậm lại, năng lượng dồn vào đoạn ngắn hơn nên sóng cao lên theo định luật Green. Ngoài khơi sóng chỉ cao 2–3 m trải trên hàng chục km, tàu gần như không nhận ra.",
+      "bang": { "cot": ["Độ sâu h (m)", "c = √(g·h) (km/h)", "So sánh"], "dong": [
+        ["5.500", "836", "máy bay phản lực"], ["4.000", "713", ""], ["1.000", "357", "tàu cao tốc"], ["200", "159", ""], ["50", "80", "ô tô trên quốc lộ"], ["10", "36", "≈ Usain Bolt chạy 100 m (37,6 km/h)"]
+      ] } },
+    { "id": "nuoc-rut", "ten": "Nước rút, rồi sóng ập vào", "giaiThich": "Hõm sóng tới trước nên biển rút ra xa bất thường, lộ cả đáy. Đó là dấu hiệu tự nhiên của sóng thần: phải chạy ngay lên chỗ cao. Khoảng nửa giờ sau động đất, đỉnh sóng ập vào và leo lên sườn đồi. Mô hình tuyến tính chỉ minh họa nên độ cao sóng leo là ước lượng; sóng đầu chưa chắc lớn nhất." },
+    { "id": "bien-dong", "ten": "Biển Đông có nguy cơ không?", "giaiThich": "Rãnh Manila phía tây đảo Luzon là đới hút chìm gần Việt Nam nhất. Theo kịch bản xấu nhất (Mw 9,3), sóng tới Tuy Hòa sau khoảng 2 giờ 06 phút, Nha Trang 2 giờ 28 phút, Quy Nhơn 2 giờ 32 phút; độ cao lớn nhất khoảng 18 m ở Quảng Ngãi. Hai giờ là đủ để sơ tán nếu có cảnh báo kịp thời.",
+      "bang": { "cot": ["Nơi", "Kịch bản rãnh Manila, Mw 9,3"], "dong": [
+        ["Tuy Hòa", "sóng tới sau 2 giờ 06 phút"], ["Nha Trang", "sóng tới sau 2 giờ 28 phút"], ["Quy Nhơn", "sóng tới sau 2 giờ 32 phút"], ["Quảng Ngãi", "độ cao sóng lớn nhất ~18 m"], ["Hải Phòng", "3,5 m, sau 8 giờ 35 phút"]
+      ] } }
+  ],
+  "cauHoi": [
+    { "id": "song-than-hut-chim-q1", "hoi": "Trong động đất ở đới hút chìm, điều gì trực tiếp tạo ra sóng thần?", "phuongAn": ["Sóng địa chấn P và S đẩy nước lên", "Đáy biển biến dạng vĩnh viễn, nâng hạ cả cột nước", "Gió mạnh sinh ra sau động đất", "Lực hút của Mặt Trăng tăng đột ngột"], "dapAn": 1, "giaiThich": "Đáy biển nâng lên nhanh hơn nước kịp chảy đi nên mặt nước nhô theo; sóng địa chấn chỉ gây rung lắc." },
+    { "id": "song-than-hut-chim-q2", "hoi": "Vì sao ở bờ gần đới hút chìm, biển thường rút ra xa trước khi sóng thần ập vào?", "phuongAn": ["Vì thủy triều xuống đúng lúc đó", "Vì động đất làm nước bốc hơi", "Vì vùng đáy biển sụt nằm phía bờ nên hõm sóng tới trước", "Vì gió thổi nước ra khơi"], "dapAn": 2, "giaiThich": "Sóng vào bờ mang hình biến dạng ban đầu: phần sụt ở phía bờ nên hõm đi trước đỉnh." },
+    { "id": "song-than-hut-chim-q3", "hoi": "Ở thềm lục địa sâu 200 m, sóng thần đi nhanh khoảng bao nhiêu? (g = 9,81 m/s²)", "phuongAn": ["44 km/h", "159 km/h", "357 km/h", "713 km/h"], "dapAn": 1, "giaiThich": "c = √(9,81 × 200) ≈ 44,3 m/s = 159 km/h; 44 là giá trị theo m/s chứ không phải km/h." },
+    { "id": "song-than-hut-chim-q4", "hoi": "Sóng thần cao 1 m ở độ sâu 1.600 m. Theo định luật Green A₂ = A₁·(h₁/h₂)^¼, khi vào độ sâu 100 m sóng cao khoảng bao nhiêu?", "phuongAn": ["1,4 m", "2 m", "4 m", "16 m"], "dapAn": 1, "giaiThich": "h₁/h₂ = 16, căn bậc bốn của 16 là 2, nên A₂ = 1 × 2 = 2 m." }
+  ]
+}

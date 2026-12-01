@@ -1,0 +1,84 @@
+{
+  "animations": [
+    {
+      "slug": "hat-nuoc-quay-vong",
+      "ten": "Sóng biển: hạt nước quay vòng, năng lượng truyền đi",
+      "hocPhan": "Hải dương học đại cương",
+      "bai": "Bài 5",
+      "moTa": "Vì sao sóng truyền năng lượng đi xa trong khi hạt nước và cái phao chỉ quay vòng gần như tại chỗ.",
+      "tags": [
+        "sóng",
+        "lý thuyết Airy",
+        "quỹ đạo hạt nước"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-11-15",
+      "phienBan": "1.0.0",
+      "dungLuong": 117506,
+      "giayThumb": 12,
+      "canhThumb": 2
+    },
+    {
+      "slug": "kenh-sofar",
+      "ten": "Kênh SOFAR hình thành như thế nào?",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Profile tốc độ âm ở Biển Đông và cách tia âm bị giữ quanh trục SOFAR theo định luật Snell.",
+      "tags": [
+        "âm học biển",
+        "kênh SOFAR",
+        "tốc độ âm",
+        "định luật Snell",
+        "Biển Đông"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-11-18",
+      "phienBan": "1.0.0",
+      "dungLuong": 137906,
+      "giayThumb": 15,
+      "canhThumb": 4
+    },
+    {
+      "slug": "luc-tao-trieu",
+      "ten": "Lực tạo triều: vì sao có hai múi triều",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Bảy cảnh tương tác, trong đó có một mô hình 3D, giải thích lực ly tâm, lực hấp dẫn của Mặt Trăng và lực tạo triều sinh ra hai múi triều.",
+      "tags": [
+        "thủy triều",
+        "lực tạo triều",
+        "Mặt Trăng",
+        "triều cường",
+        "triều kém",
+        "3D"
+      ],
+      "loai": "3D",
+      "ngayCapNhat": "2026-11-15",
+      "phienBan": "1.0.0",
+      "dungLuong": 638724,
+      "giayThumb": 2,
+      "canhThumb": 2
+    },
+    {
+      "slug": "song-than-hut-chim",
+      "ten": "Sóng thần do động đất tại đới hút chìm",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Vì sao động đất ở đới hút chìm sinh ra sóng thần, sóng chạy nhanh chậm và cao lên thế nào khi vào bờ, và nguy cơ từ rãnh Manila với bờ biển Việt Nam.",
+      "tags": [
+        "sóng thần",
+        "đới hút chìm",
+        "sóng nước nông",
+        "định luật Green",
+        "rãnh Manila",
+        "Biển Đông"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-11-30",
+      "phienBan": "1.0.0",
+      "dungLuong": 163220,
+      "giayThumb": 28,
+      "canhThumb": 5
+    }
+  ]
+}

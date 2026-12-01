@@ -1,6 +1,6 @@
 # HANDOFF: Kho học liệu số HMO (chuyển sang phiên mới)
 
-Cập nhật: 18/11/2026. Người phụ trách: TS. Phạm Tiến Đạt (Phó Chủ nhiệm Khoa KTTV&HDH, HUS-VNU).
+Cập nhật: 30/11/2026. **G2 ĐÃ DUYỆT (19/11). Đang ở chặng 4 (làm lại từ đầu ngày 30/11).** Người phụ trách: TS. Phạm Tiến Đạt (Phó Chủ nhiệm Khoa KTTV&HDH, HUS-VNU).
 
 Phiên mới đọc file này trước tiên, rồi làm tiếp từ mục 6. **Không hỏi lại những gì đã chốt ở mục 3.**
 
@@ -14,7 +14,7 @@ Phiên mới đọc file này trước tiên, rồi làm tiếp từ mục 6. **
   - Sinh viên năm 1–3 tự học trên điện thoại Android tầm trung (màn dọc 360–430 px, mạng 4G).
   - Giảng viên trình chiếu trên máy chiếu 4:3 (1024×768).
 - Quy trình gồm 4 cổng bắt buộc dừng lại chờ duyệt: G0 (thiết kế) → G1 (spec + phân tầng) → **G2 (3 pilot)** → G3 (trang kho + sổ điểm). Ngoài 4 cổng này thì làm tiếp, không hỏi lặt vặt.
-- **Đang ở chặng 3: hoàn tất 3 pilot rồi dừng ở G2.**
+- **G2 đã duyệt ngày 19/11/2026** (cả 9 điểm theo phương án đang dùng; đã ghi vào spec 3 pilot và TRIAGE mục 7, commit 52e8868…effd378). **Đang ở chặng 4:** 5 animation T2 còn lại. Sau chặng 4 là chặng 5 rồi dừng ở G3.
 
 ## 2. Tài liệu phải đọc trước khi làm
 
@@ -43,44 +43,78 @@ Phiên mới đọc file này trước tiên, rồi làm tiếp từ mục 6. **
    - `chu-ky-trieu-mat-trang` đổi slug thành `chu-ky-trieu-18-6-nam`, tên hiển thị "Chu kỳ triều 18,6 năm và 4,4 năm", tag "nâng cao".
 7. Không phát hành `_nguon/Chu ky trieu Mat Trang.html`, vì đó là bản cũ đã có bản `-latest`.
 
-## 4. Trạng thái 3 pilot
+## 4. Trạng thái 3 pilot (cập nhật 19/11/2026: cả 3 approved, đã merge)
 
-> Ba nhánh `anim/*` đã push lên origin. Cách tạo lại worktree: xem mục 11.
+> Ba nhánh `anim/*` đã push lên origin. Cách tạo lại worktree: xem mục 11. Mọi commit của phiên này đã push.
 
 | Slug | Tầng | Nhánh / commit cuối | Dung lượng | Test | Tình trạng |
 |---|---|---|---|---|---|
-| `hat-nuoc-quay-vong` | T2 | `anim/hat-nuoc-quay-vong` @ 524e0da | 112 KB | 15/15 | Worker báo `DONE`. **Chưa nghiệm thu**: reviewer trước bị dừng giữa chừng vì hết hạn mức. `canhThumb` 2, `giayThumb` 12. |
-| `kenh-sofar` | T2 | `anim/kenh-sofar` @ e533b0b | 134 KB (137.105 B) | 15/15 | Worker báo `DONE_WITH_CONCERNS`. Có 7 điểm chờ quyết định, xem mục 5. Dùng Preact (`main.jsx`, `du-lieu.js`). `canhThumb` 4, `giayThumb` 70. |
-| `luc-tao-trieu` | T3 | `anim/luc-tao-trieu` @ e6570dd | ≈ 620 KB (ngưỡng 1,5 MB) | chưa chạy đủ | Còn dở. Đã có đủ 7 cảnh, cảnh 3 là three.js kèm bản dự phòng 2D. Worker bị dừng vì hết hạn mức; e6570dd là commit WIP lưu lúc chuyển phiên. Chưa có báo cáo, chưa biết các mục S-xx còn thiếu. |
+| `kenh-sofar` | T2 | đã merge vào nhánh chính (94484e6) | 137.906 B | 15/15 | **approved**. Lần 1 KHÔNG ĐẠT (4 mục), lần 2 ĐẠT. |
+| `hat-nuoc-quay-vong` | T2 | đã merge vào nhánh chính | 117.506 B | 15/15 | **approved**. Lần 1 và 2 KHÔNG ĐẠT, lần 3 ĐẠT. |
+| `luc-tao-trieu` | T3 | đã merge vào nhánh chính (19/11, từ 0954a70) | 638.724 B | 22 đạt + 2 bỏ qua | **approved**. Lần 1–4 KHÔNG ĐẠT, lần 5 ĐẠT (1.440 trạng thái 3D, 0 vi phạm). Chi tiết 5 vòng: REVIEW_LOG. |
 
-Trên nhánh chính (HEAD b99d29b) đã có: bộ khung `lib/`, `tools/build.mjs`, test Playwright, `docs/STANDARDS.md`, 4 agent, mẫu `src/_mau`.
+## 5. Bảy điểm (a)–(g) từ báo cáo `kenh-sofar`: ĐÃ XỬ LÝ XONG
 
-## 5. Bảy điểm chờ quyết định (từ báo cáo `kenh-sofar`)
-
-Phiên mới **làm theo khuyến nghị dưới đây**, trừ khi TS. Đạt nói khác. Các điểm (a)–(e) sửa ở nhánh chính trước, rồi merge vào các nhánh `anim/*`.
-
-| # | Vấn đề | Khuyến nghị |
+| # | Đã làm | Commit |
 |---|---|---|
-| (a) | Khung tự phát ở chế độ Tự học (`if (!giam && S.cheDo === 'tu-hoc') datPhat(true)` trong `lib/khung.js`), trái với spec S-05 "mở ở trạng thái dừng". | **Mọi chế độ đều mở ở trạng thái dừng.** Sinh viên bấm phát khi đã sẵn sàng; như vậy cũng đỡ tốn pin và 4G. Sửa khung, cập nhật test và STANDARDS. |
-| (b) | Font nhúng không có ρ, →, ≈. | **Chấp nhận rơi về font hệ thống** như STANDARDS mục 4 đã cho phép. Sửa câu "không rơi font" trong spec S-02 của `kenh-sofar`. |
-| (c) | Khung giải thích chỉ hiện chữ thuần (textContent), không dựng được bảng. Hệ quả: bảng 13 mức làm Giải thích cảnh 1 vượt 40–60 từ. | Thêm trường tuỳ chọn `bang: {cot:[…], dong:[[…]]}` cho mỗi cảnh trong noidung. Khung dựng `<table>` an toàn bằng `textContent`, **không dùng innerHTML**. Ghi vào STANDARDS mục 3. |
-| (d) | Preact không tự đổi tên thuộc tính SVG camelCase. | Ghi vào STANDARDS: trong JSX dùng Preact, viết thuộc tính SVG dạng kebab-case (`stroke-width`, `text-anchor`…). |
-| (e) | Móc gỡ lỗi `window.__sofar` còn trong bản phát hành. | Xoá trước khi merge. Thêm một test quét bản phát hành để chặn `window.__`. |
-| (f) | Góc tia ở 1.300 m hiện 3,7° (công thức cho 3,654°), spec ghi 3,6°. | Chấp nhận 3,7°, vì làm tròn đúng là 3,7. Sửa spec cho khớp. |
-| (g) | Tua 60 → 30 → 60 s cho DOM giống hệt nhưng ảnh lệch 6 điểm ảnh, do khử răng cưa. | Chấp nhận, không phải lỗi `ve(t)` thuần. Ghi chú vào REVIEW_LOG. |
+| (a) | Mọi chế độ mở ở trạng thái dừng; test + STANDARDS mục 2 | 4548519 |
+| (b) | Spec S-02: ρ, →, ≈ rơi font hệ thống được chấp nhận ("°", "³" vẫn trong font nhúng) | d984fd9 |
+| (c) | Trường `bang` cho cảnh, dựng `<table>` bằng textContent, build kiểm cấu trúc; kenh-sofar chuyển bảng 13 mức sang `bang` | a88e69c, dc96df9 |
+| (d) | STANDARDS: thuộc tính SVG trong JSX viết kebab-case | 240aab9 |
+| (e) | Test chặn `window.__` (trừ `__THREE__`); xoá `window.__sofar` | e1dbbaf, bc42819 |
+| (f) | Spec: 3,7° ở 1.300 m | 3bf59c1 |
+| (g) | Ghi chú vào REVIEW_LOG | 07e8a36 |
 
-## 6. Việc tiếp theo, theo thứ tự (chặng 3 → G2)
+**Thay đổi khung và chuẩn khác trong phiên này:**
+- Thông báo "đang hiển thị bản 2D" tự ẩn sau 6 s; có test tự động chạy bản dự phòng 2D cho mọi animation 3D (5c60c96).
+- STANDARDS mục 3: "40–60 từ" = **tối đa 67 tiếng** theo `split(/\s+/)` (db254d1).
+- STANDARDS mục 4: cảnh có `dieuKhien` thì từ y = 900 trở xuống chỉ đặt nội dung hiện suốt cảnh.
+- STANDARDS mục 4: **quy tắc đặt nhãn trên hình động** (1519f8d): nhãn gắn ổn định theo hình học, không dò chỗ theo khung; cấm chồng chữ và vật chính; được chồng nét phụ nếu có viền sáng ≥ 4 px.
+- Spec kenh-sofar câu 2: 87 bar, không phải 86 (759aa9d).
 
-1. Tạo lại worktree cho 3 nhánh `anim/*` (mục 11) và chạy `npm install`.
-2. Sửa khung theo (a)–(e), mỗi việc một commit. Chạy `node tools/build.mjs --test && npx playwright test`.
-3. Merge nhánh chính vào `anim/hat-nuoc-quay-vong` và `anim/kenh-sofar`, rồi build lại từng slug.
-4. Nghiệm thu `hat-nuoc-quay-vong` bằng `subagent_type: anim-reviewer` (agent mới, không dùng lại worker cũ).
-5. Nghiệm thu `kenh-sofar` bằng `anim-reviewer`.
-6. Làm xong `luc-tao-trieu` bằng `anim-3d`. Trước hết cho agent đọc `git log` và diff so với spec để lập bảng S-xx còn thiếu. Kiểm: ≤ 1,5 MB; bản dự phòng 2D chạy khi không có WebGL2; số tam giác; mức nhãn `toi-gian` trên điện thoại. Sau đó nghiệm thu bằng `anim-reviewer`.
-7. Pilot nào được duyệt thì merge vào `claude/relaxed-meitner-q01202`, cập nhật `audit/STATUS.md` (approved) và `audit/REVIEW_LOG.md`, rồi chạy toàn bộ `npm test`.
-8. Viết tóm tắt G2 cho TS. Đạt gồm: dung lượng từng file, số tam giác của cảnh 3D, các mục cần kiểm tay (fps trên máy thật, font ρ/→/≈ trên Windows và Android), cách mở trên điện thoại. Push, rồi **DỪNG ở G2**.
+## 6. Việc tiếp theo: chặng 4
 
-**Quy tắc chạy agent:** tối đa 3 agent song song. Dặn mỗi agent commit WIP sau từng nhóm S-xx, vì hạn mức 5 giờ và hạn mức tuần đã nhiều lần cắt ngang worker. Nếu một agent bị dừng, gửi tiếp bằng SendMessage sau khi hạn mức hồi lại, không tạo agent mới.
+**Trạng thái các luồng việc (30/11/2026, giao lại từ đầu; 3 nhánh đã push lên origin).** Tối đa 3 agent song song; đang chạy đủ 3 (agent `anim-*` không nạp được nên chạy `general-purpose` kèm thân định nghĩa agent). Mốc test nhánh chính 30/11: 109 đạt, 14 bỏ qua (1,9 phút).
+
+| Luồng | Agent | Worktree / nhánh cục bộ | Ghi tiến độ (scratchpad) | Tình trạng |
+|---|---|---|---|---|
+| Bộ quét nhãn chung | general-purpose | `../wt/quet-nhan`, `tools/quet-nhan` | `quet-nhan/ghichu.md` | đang làm |
+| `song-than-hut-chim` (1/5) | anim-2d | `../wt/song-than-hut-chim`, `anim/song-than-hut-chim` | `lam-song-than-hut-chim/ghichu.md` | đang làm |
+| `bien-dang-song-vo` (2/5) | anim-2d | `../wt/bien-dang-song-vo`, `anim/bien-dang-song-vo` | `lam-bien-dang-song-vo/ghichu.md` | đang làm |
+
+**30/11/2026:** container cũ bị thu hồi, 3 worktree chặng 4 (`tools/quet-nhan`, `anim/song-than-hut-chim`, `anim/bien-dang-song-vo`) chưa push nên **mất hết**; chặng 4 làm lại từ đầu. Cùng ngày TS. Đạt **cho phép push mọi nhánh chặng 4** (`anim/<slug>` của 5 slug T2 và `tools/quet-nhan`). Quy tắc mới: push nhánh ngay khi tạo và sau mỗi commit WIP (sau từng nhóm S-xx).
+
+**Giao cho Codex (TS. Đạt chốt 30/11/2026):** `su-hinh-thanh-bao` (task Codex 1) và `khuc-xa-song` (task Codex 2, chạy sau khi task 1 push được). Claude KHÔNG dựng hai slug này; trưởng nhóm nghiệm thu chéo bản Codex bằng reviewer độc lập như mọi slug khác. Codex được tạo ảnh nền trang trí tĩnh (WebP ≤ 60 KB/ảnh, tổng ≤ 150 KB, không chữ/số/bản đồ); hình mang nội dung vẫn vẽ vector theo ve(t). Claude giữ `song-than-hut-chim`, `bien-dang-song-vo`, rồi `chu-ky-trieu-18-6-nam`.
+
+**Thumbnail (TS. Đạt chốt 30/11/2026, thay cách chụp màn hình ghi ở spec G1):** Codex tạo ảnh bìa AI cho cả 8 bài (task Codex 3), nhánh `codex/thumbnails`, file `assets/thumb-ai/<slug>.webp` (800×600, ≤ 40 KB) + `assets/thumb-ai/PROMPTS.md`. Trang kho chặng 5 dùng ảnh này; thiếu ảnh thì dùng ảnh chụp theo `canhThumb`/`giayThumb` như cũ. Duyệt ảnh: TS. Đạt TỰ DUYỆT từng ảnh bằng mắt. Trưởng nhóm chỉ kiểm máy móc (đúng 8 file, 800×600, ≤ 40 KB, chỉ đụng assets/thumb-ai/) rồi gửi Thầy trang xem 8 ảnh kèm dòng mô tả vật lý; chỉ merge các ảnh Thầy duyệt.
+
+**Nguyên tắc mới (TS. Đạt chốt 30/11/2026): làm TỪNG bài một, xong bài nào chốt (nghiệm thu đạt + merge + STATUS approved) bài đó rồi mới mở bài sau.** Đã tạm dừng `bien-dang-song-vo` (commit cuối c11aa55, đã push) và bộ quét nhãn (WIP đã push trên `tools/quet-nhan`). `song-than-hut-chim` approved 30/11 (nghiệm thu lần 3). Bài đang tập trung: `bien-dang-song-vo` (làm tiếp từ c11aa55). Thứ tự sau đó: `bien-dang-song-vo` → `khuc-xa-song` → `chu-ky-trieu-18-6-nam` → `su-hinh-thanh-bao`. Task Codex dựng bài (1, 2) và thumbnail (3) chờ tới lượt; Codex chỉ chạy task 5 (nguồn hồ Hòa Bình, phục vụ bài đang làm).
+
+**Thứ tự việc:**
+1. Bộ quét xong: trưởng nhóm chạy `npm test` (≤ 4 phút) và `npm run quet-nhan` trên nhánh `tools/quet-nhan`, kiểm 3 trang mẫu lỗi làm test trượt đúng; merge vào nhánh chính, push; báo 2 worker merge nhánh chính vào nhánh của họ và chạy `npm run quet-nhan -- <slug>`.
+2. Mỗi worker xong: nghiệm thu bằng `anim-reviewer` MỚI (prompt theo mẫu các lần nghiệm thu luc-tao-trieu: spec, STANDARDS mục 4 quy tắc 1–6, bộ quét chung, quét chữ đè vật chính bằng tay, tính lại số, ve(t), 3 lệnh). ĐẠT thì merge vào nhánh chính (manifest xung đột: `git checkout --theirs manifest.json && node tools/build.mjs`), STATUS approved, REVIEW_LOG, `npm test`, push.
+3. Khi có chỗ trống: `khuc-xa-song` (3/5), rồi `chu-ky-trieu-18-6-nam` (4/5), cuối cùng `su-hinh-thanh-bao` (5/5, dựng lại). Prompt worker: theo mẫu đã giao cho `song-than-hut-chim` (quy tắc nhãn từ đầu, tự quét, commit WIP, ghichu.md).
+4. Xong 5/5: sang chặng 5 (mục 7), rồi **DỪNG ở G3**.
+
+**Bài học từ chặng 3** (đã đưa vào prompt worker):
+- Quy tắc nhãn STANDARDS mục 4 (1–6) áp dụng từ bản đầu; worker nộp kết quả quét nhãn cùng bản đầu tiên.
+- Reviewer phải quét phóng/điều khiển ở **mọi** trạng thái đặt sẵn, không chỉ trạng thái ban đầu.
+- `luc-tao-trieu` mất 5 vòng nghiệm thu: 2 vòng vì quy tắc nhãn chốt muộn, 1 vòng vì nhãn bám vật trong 3D, 1 vòng vì lỗi nhỏ còn sót.
+
+## 6b. G2: ĐÃ DUYỆT (19/11/2026)
+
+TS. Đạt duyệt cả 9 điểm theo phương án đang dùng (xem `docs/G2_TOM_TAT.md` mục 5). Đã ghi vào: `specs/luc-tao-trieu.md`, `specs/hat-nuoc-quay-vong.md`, `specs/kenh-sofar.md` (mục "Quyết định ở G2") và `audit/TRIAGE.md` mục 7 (mọi phương án đề xuất được duyệt; số còn chờ "Thầy xác nhận/cho số" vẫn là `[CẦN NGUỒN]`, không hiển thị).
+
+Việc TS. Đạt tự làm: bật GitHub Pages từ nhánh `claude/relaxed-meitner-q01202` (hướng dẫn ở tóm tắt G2 mục 3) để cho sinh viên xem 3 pilot. Từ container không kiểm được Pages (github.io bị chặn).
+
+Kết hợp Codex/ChatGPT (gói Business), dự kiến sau: Codex review chéo PR hoặc làm một slug riêng, kèm `AGENTS.md` trỏ tới STANDARDS; ChatGPT cho phác cảnh, ảnh truyền thông, không cho số liệu hay bản đồ.
+
+**Phân vai (TS. Đạt chốt ngày 18/11/2026):**
+- Phiên chính chạy [mô hình bậc 1] ở mức effort **high**, giữ vai trưởng nhóm: chỉ huy, điều phối, giao việc, đọc báo cáo, merge, push, ghi STATUS/REVIEW_LOG. Việc dựng animation và nghiệm thu giao cho agent.
+- Bốn agent giữ nguyên vai trò. `anim-3d` và `anim-reviewer` đổi sang cùng model với `anim-2d` (alias trong frontmatter), bỏ hẳn model cũ vì model đó đòi usage credits và làm cả 3 agent dừng ngay lúc khởi động. `anim-label` giữ nguyên.
+- Nếu `subagent_type: anim-*` báo không tìm thấy (phiên khởi động trước khi có `.claude/agents/`), dùng `general-purpose`, chép nguyên văn phần thân file định nghĩa agent vào đầu prompt và đặt `model` đúng như frontmatter.
+
+**Quy tắc chạy agent:** tối đa 3 agent song song. Phiên 18–19/11 đã chạm hạn mức 5 giờ 7 lần (lần đầu 05:53 UTC); worker bị dừng thì trưởng nhóm lưu phần dở thành commit WIP rồi gửi tiếp bằng SendMessage. Container cũng đã khởi động lại một lần và làm mất 2 reviewer đang chạy: dặn reviewer ghi kết quả dở vào `ghichu.md` trong thư mục scratchpad của nó sau mỗi bước. Worktree `../wt/*` và scratchpad vẫn còn sau khi container khởi động lại. Dặn mỗi agent commit WIP sau từng nhóm S-xx, vì hạn mức 5 giờ và hạn mức tuần đã nhiều lần cắt ngang worker. Nếu một agent bị dừng, gửi tiếp bằng SendMessage sau khi hạn mức hồi lại, không tạo agent mới.
 
 ## 7. Các chặng sau G2
 
@@ -121,7 +155,7 @@ Số nào còn thiếu nguồn thì **không hiển thị** và phải ghi vào 
   - Mỗi commit một việc, message tiếng Việt, kết thúc bằng 2 dòng trailer (`Co-Authored-By: …` và `Claude-Session: …`) theo hướng dẫn của phiên.
   - Không ghi tên model trong commit, PR hay mã.
   - Không đưa email của TS. Đạt ra dịch vụ ngoài.
-- Chỉ push lên `claude/relaxed-meitner-q01202` và 3 nhánh `anim/*` của pilot (đã được cho phép). Push nhánh khác phải được TS. Đạt cho phép rõ ràng.
+- Được push lên `claude/relaxed-meitner-q01202`, 3 nhánh `anim/*` của pilot, và (từ 30/11/2026) mọi nhánh chặng 4: `anim/<slug>` của 5 slug T2 và `tools/quet-nhan`. Nhánh chặng 4 phải push sau mỗi commit WIP. Push nhánh khác phải được TS. Đạt cho phép rõ ràng.
 
 ## 10. Lệnh hay dùng
 
