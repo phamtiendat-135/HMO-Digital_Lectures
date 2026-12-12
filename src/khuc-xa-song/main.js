@@ -161,9 +161,8 @@ var SA = PHY.makeStraight(45, 8);                 // straight coast, θ0 = 45°,
 var W8 = SA.w;
 var IMG = {};
 var HL = {};                                      // headland objects per T
-function prepHeadland(T) {
-  if (HL[T]) return HL[T];
-  var H = PHY.makeHeadland(T), dS = TAU / 48;
+function* prepHeadland(T) {
+  var H = yield* PHY.makeHeadland(T), dS = TAU / 48;
   // display rays: y0 = -500..2500 every 10 m (mirror of 0..500 for y0<0)
   var disp = [];
   for (var y0 = -500; y0 <= 2500; y0 += 10) {
@@ -174,6 +173,7 @@ function prepHeadland(T) {
       RX[j] = p.x; RY[j] = sg * p.y;
     }
     disp.push({ y0: y0, base: base, sg: sg, RX: RX, RY: RY, Sb: base.Sb, nS: nS });
+    if (disp.length % 50 === 0) yield;
   }
   // energy along coast: E at 3 m crossing vs alongshore y
   var E3 = [];
@@ -729,7 +729,7 @@ var S5 = { uh: 0, hold: 12 };
 function tau5(u) { return u < S5.uh ? u : (u < S5.uh + S5.hold ? S5.uh : u - S5.hold); }
 scene({ title: 'Khi đường đẳng sâu cong: mũi đất và vịnh', P: 240, spd: 4,
   draw: function (u, fd) {
-    var v = V5, o = prepHeadland(8), tau = tau5(u);
+    var v = V5, o = HL[8], tau = tau5(u);
     clipView(v); bgB(v, 'B8');
     var ops = ISO_B.map(function (h, i) { return fade(u, 1 + i * 4, 99999, fd); });
     isoB(v, ISO_B, ops);
@@ -797,7 +797,7 @@ function y0ForEnd(o, yT) { // ray start y0 whose 3 m crossing is at y = yT
 }
 scene({ title: 'Năng lượng dồn về mũi đất', P: 90, spd: 2,
   draw: function (u, fd) {
-    var v = V5, o = prepHeadland(8), H = o.H, tau = u;
+    var v = V5, o = HL[8], H = o.H, tau = u;
     clipView(v); bgB(v, 'B8'); isoB(v, ISO_B);
     drawCrestsB(o, v, tau, null, raysOn(u, false) ? 0.35 : 0.7);
     var to = fade(u, 1, 99999, fd);
@@ -937,7 +937,29 @@ scene({ title: 'Hệ quả: bờ biển tự “là phẳng”', P: 30, spd: 1,
   } });
 
 /* ===== SCENE 8 — Thử nghiệm ===== */
-var S8 = { mode: 'A', th0: 45, T: 8, SA: SA, TB: 8, busy: false };
+var S8 = { mode: 'A', th0: 45, T: 8, SA: SA, TB: 8, pendingPeriod: null };
+let rayTimer;
+
+function selectHeadlandPeriod(period) {
+  clearTimeout(rayTimer);
+  if (HL[period]) {
+    S8.TB = period;
+    S8.pendingPeriod = null;
+    return;
+  }
+  S8.pendingPeriod = period;
+  const work = prepHeadland(period);
+  function nextBatch() {
+    if (work.next().done) {
+      S8.TB = period;
+      S8.pendingPeriod = null;
+      HMO.yeuCauVe();
+    } else {
+      rayTimer = setTimeout(nextBatch, 0);
+    }
+  }
+  rayTimer = setTimeout(nextBatch, 0);
+}
 scene({ title: 'Thử nghiệm', P: 60, spd: 1, open: true,
   draw: function (u, fd) {
     if (S8.mode === 'A') {
@@ -964,13 +986,14 @@ scene({ title: 'Thử nghiệm', P: 60, spd: 1, open: true,
       txt('s8sb', PX + 20, Y0 + 256, 'θ₀ đo tại độ sâu 50 m; H₀ = 1,5 m', { size: 22, italic: true, fill: C.slate, layer: 'top' });
       caption('s8ca', { x: PX, y: 752, w: 508, text: 'θ₀ lớn hay T dài: đỉnh sóng xoay thế nào khi vào bờ?', op: 1 });
     } else {
-      var o = prepHeadland(S8.TB), vv = V5;
+      var o = HL[S8.TB], vv = V5;
       clipView(vv); bgB(vv, 'B8'); isoB(vv, ISO_B);
       drawCrestsB(o, vv, u, null, raysOn(u, true) ? 0.35 : 0.9);
       if (raysOn(u, true)) drawRaysB(o, vv, 1);
       foamB(o, vv, u, 0.9);
       ctx.restore(); frameView(vv); isoLabelsB(vv, ISO_B, null, 's8b'); headIncident('s8bia', vv);
       var qh = o.H.quantAt(150, 3), qb = o.H.quantAt(0, 3), PX = 730;
+      if (S8.pendingPeriod !== null) txt('s8-wait', PX, 306, 'Đang tính lại tia sóng…', { weight: 600 });
       rct('s8bp', PX, 352, 690, 150, { fill: '#fff', stroke: C.line, layer: 'top' });
       txt('s8bt', PX + 20, 392, 'T = ' + S8.TB + ' s · tại độ sâu 3 m', { size: 30, weight: 700, fill: C.navy, layer: 'top' });
       var rH = o.H.rays[150], brk = qh.H / 3 > 0.78;
@@ -1047,7 +1070,9 @@ HMO.dangKy({
     IMG.A1 = makeImgA(V1);
     IMG.A4 = makeImgA(V4);
     IMG.A3 = makeImgA(V3);
-    const o = prepHeadland(8);
+    const defaultRays = prepHeadland(8);
+    while (!defaultRays.next().done) { /* Tính sẵn một lần cho các cảnh có giờ. */ }
+    const o = HL[8];
     IMG.B8 = makeImgB(V5, o.H.hAt);
     S5.uh = o.H.quantAt(150, 10).S / o.H.w;
     S6.yh = y0ForEnd(o, 1200);
@@ -1081,14 +1106,14 @@ HMO.dangKy({
     } else if (id === 'mode') {
       S8.mode = value;
     } else if (id === 'headland-period') {
-      prepHeadland(value);
-      S8.TB = value;
+      selectHeadlandPeriod(value);
     } else {
       ST[id] = value;
     }
     HMO.yeuCauVe();
   },
   huy() {
+    clearTimeout(rayTimer);
     cv.remove();
     overlay.remove();
     OVE.clear();

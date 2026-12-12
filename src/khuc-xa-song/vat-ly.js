@@ -91,7 +91,7 @@ export const PHY = (function () {
     var i = Math.floor(fx), j = Math.floor(fy), rx = fx - i, ry = fy - j, n = B.NX;
     return (arr[j * n + i] * (1 - rx) + arr[j * n + i + 1] * rx) * (1 - ry) + (arr[(j + 1) * n + i] * (1 - rx) + arr[(j + 1) * n + i + 1] * rx) * ry;
   }
-  function makeHeadland(T) {
+  function* makeHeadland(T) {
     var H = buildDepth(), N = B.NX * B.NY, w = 2 * Math.PI / T;
     // c(h) lookup
     var LUT = new Float64Array(5001), KUT = new Float64Array(5001), CG = new Float64Array(5001);
@@ -137,7 +137,10 @@ export const PHY = (function () {
     }
     // dense rays every 10 m over 0..3000
     var DY = 10, rays = [];
-    for (var y0 = 0; y0 <= 3000 + 1e-6; y0 += DY) rays.push(trace(y0));
+    for (var y0 = 0; y0 <= 3000 + 1e-6; y0 += DY) {
+      rays.push(trace(y0));
+      if (rays.length % 50 === 0) yield;
+    }
     // point on ray at phase S (linear interp)
     function atS(r, S) {
       var a = r.S; if (S < 0 || S > a[r.n - 1]) return null;
@@ -177,6 +180,7 @@ export const PHY = (function () {
         if (Hh / hh >= 0.78) { r.ib = i; r.hb = hh; r.Hb = Hh; break; }
       }
       r.Sb = r.S[r.ib];
+      if ((ir + 1) % 50 === 0) yield;
     }
     return { T: T, w: w, rays: rays, DY: DY, atS: atS, atH: atH, tubeB: tubeB, quantAt: quantAt, hAt: hAt, c: function (h) { return lu(LUT, h); }, k: function (h) { return lu(KUT, h); }, p50: p50 };
   }
