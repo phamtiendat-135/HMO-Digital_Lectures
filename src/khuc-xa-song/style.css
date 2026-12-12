@@ -6,9 +6,7 @@
   pointer-events: none;
 }
 
-.kxs-layer[data-nhan="tat"] text,
-.kxs-layer[data-nhan="toi-gian"] text,
-.kxs-layer[data-nhan="toi-gian"] g[data-kxs-panel],
-.kxs-layer[data-nhan="tat"] g[data-kxs-panel] {
+.kxs-layer[data-nhan="toi-gian"] [data-kxs-panel],
+.kxs-layer[data-nhan="tat"] [data-kxs-panel] {
   display: none;
 }

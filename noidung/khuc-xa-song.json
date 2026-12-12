@@ -61,12 +61,12 @@
     {
       "id": "xoi-boi",
       "ten": "Bờ biển tự là phẳng",
-      "giaiThich": "Sóng lớn xói mũi đất thành vách đá, ghềnh đá nguy hiểm. Cát bồi trong vịnh êm tạo bãi tắm, chỗ neo tàu và bến cảng. Bờ dần thẳng hơn, như hình minh họa định tính. Mũi đá xen bãi cát thường gặp dọc Biển Đông ở Trung Bộ. Kỹ sư xét khúc xạ khi bố trí công trình ven bờ."
+      "giaiThich": "Sóng lớn xói mũi đất thành vách đá, ghềnh đá nguy hiểm. Cát bồi trong vịnh êm tạo bãi tắm và nơi neo tàu. Hình minh họa bờ dần thẳng. Mũi đá xen bãi cát thường gặp dọc Biển Đông ở Trung Bộ. Kỹ sư xét khúc xạ khi đặt kè, đê chắn sóng và khu nuôi trồng."
     },
     {
       "id": "thu-nghiem",
       "ten": "Thử nghiệm",
-      "giaiThich": "Đổi góc tới θ₀ và chu kỳ T ở bờ thẳng để xem phần sóng chạy chậm trong nước nông làm đỉnh xoay ra sao. Ở mũi đất, so sóng lừng 12 giây với sóng gió 6 giây. Sóng dài chịu ảnh hưởng của đáy từ xa hơn, làm tia hội tụ mạnh hơn và tăng chênh lệch giữa mũi đất và vịnh."
+      "giaiThich": "Đổi góc tới θ₀ và chu kỳ T ở bờ thẳng để xem đỉnh sóng xoay. Ở mũi đất, so sóng lừng 12 s với sóng gió 6 s. Sóng dài chịu ảnh hưởng của đáy từ xa hơn và tia hội tụ mạnh hơn. Mốc so sánh ở độ sâu 50 m, nơi sóng 12 s vẫn chịu ảnh hưởng của đáy."
     }
   ],
   "cauHoi": [
