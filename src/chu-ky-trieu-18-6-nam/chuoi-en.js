@@ -164,7 +164,7 @@ export const CHUOI_EN = {
   'Dự báo ngập do triều cần tính cả hai chu kỳ.': 'Tidal flood forecasts need to account for both cycles.',
 
   // Điều khiển riêng của bài
-  'Mặt Trăng: 1 vòng /': 'Moon: 1 orbit per',
+  'Mặt Trăng quay 1 vòng': 'One Moon orbit',
   'Phóng đại độ nghiêng, độ dẹt': 'Exaggerate tilt and flattening',
   'Góc nhìn': 'View angle',
   'Vùng nhật triều': 'Diurnal region',

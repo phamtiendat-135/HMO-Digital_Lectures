@@ -647,7 +647,7 @@ export function SanKhau({ T, idCanh }) {
 /* ---------- điều khiển và đăng ký với bộ khung ---------- */
 // S-10, S-11: điều khiển qua bộ khung, không lưu vào bộ nhớ trình duyệt, không biến toàn cục.
 const DK_QUY_DAO = [
-  { id: 'mat-trang', loai: 'truot', nhan: dich('Mặt Trăng: 1 vòng /'), min: 1, max: 15, buoc: 0.5, giaTri: 6.5, donVi: 's', thapPhan: 1 },
+  { id: 'mat-trang', loai: 'truot', nhan: dich('Mặt Trăng quay 1 vòng'), min: 1, max: 15, buoc: 0.5, giaTri: 6.5, donVi: 's', thapPhan: 1 },
   { id: 'phong-dai', loai: 'bat-tat', nhan: dich('Phóng đại độ nghiêng, độ dẹt'), giaTri: true },
   { id: 'goc-nhin', loai: 'truot', nhan: dich('Góc nhìn'), min: -180, max: 180, buoc: 5, giaTri: 0, donVi: '°' },
 ];
