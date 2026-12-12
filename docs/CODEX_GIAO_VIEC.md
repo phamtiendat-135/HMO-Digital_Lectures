@@ -20,19 +20,25 @@ Nguyên tắc "từng bài một" (30/11) sinh ra vì nghiệm thu của trưở
 
 | Thứ tự | Task | Chạy khi nào | Lý do |
 |---|---|---|---|
-| 1 | Task 5: tìm nguồn hồ Hòa Bình và thống kê NOAA | **ngay** | chỉ đọc và báo cáo, không đụng mã; mở khoá 2 chỗ đang bị ẩn ở `song-than-hut-chim` |
-| 2 | Task 1: `su-hinh-thanh-bao` | **ngay** | bài dựng lại gần như từ đầu (mức L), dài nhất, nên bắt đầu sớm nhất |
-| 3 | Task 3: ảnh bìa 8 bài | **ngay** | chỉ ghi vào `assets/thumb-ai/`, không đụng slug nào; Thầy duyệt bằng mắt |
-| 4 | Task 2: `khuc-xa-song` | sau khi task 1 **push lần đầu** | giữ ý cũ: tránh hai nhánh cùng xung đột `manifest.json`, và rút kinh nghiệm từ lần nộp đầu |
+| 1 | Task 5: tìm nguồn hồ Hòa Bình và thống kê NOAA | **ngay** | chỉ đọc và báo cáo; xem kết quả sơ bộ ở mục 2b |
+| 2 | Task 3: ảnh bìa 8 bài | **ngay** | chỉ ghi vào `assets/thumb-ai/`, không đụng slug nào |
+| 3 | Task 2: `khuc-xa-song` | **ngay** | TS. Đạt cho chạy các task khác khi dừng task 1, nên bỏ điều kiện chờ task 1 push |
+| — | Task 1: `su-hinh-thanh-bao` | **TẠM DỪNG (TS. Đạt, 12/12/2026)** | không gửi prompt 4.2 cho tới khi Thầy cho chạy lại |
 
-Hệ quả cần biết: hàng đợi nghiệm thu sẽ có tới 3 bài cùng lúc (`bien-dang-song-vo`, `su-hinh-thanh-bao`, `khuc-xa-song`). Thứ tự nghiệm thu đề xuất: `bien-dang-song-vo` trước (đã gần xong), rồi bài Codex nộp trước.
+Hàng đợi nghiệm thu: `bien-dang-song-vo` trước (đã gần xong), rồi `khuc-xa-song`.
+Khi task 1 chạy lại, nhớ `manifest.json` có thể xung đột giữa hai nhánh `anim/*`: xử lý bằng `git checkout --theirs manifest.json && node tools/build.mjs`.
 Mỗi bài Codex nộp phải qua reviewer độc lập như mọi slug (đã chốt 30/11); Codex không tự nghiệm thu.
+
+## 2b. Kết quả tra sơ bộ cho task 5 (Claude tra ngày 12/12/2026, chưa phải nguồn gốc, Codex vẫn phải đối chiếu)
+
+- **Hồ Hòa Bình: các nguồn không thống nhất, chưa được dùng.** Nghiên cứu VAWR (Le Van Nghi, 2019 và 2025) ghi dung tích toàn bộ 9.450 triệu m³, phòng lũ 5.600 triệu m³; Quyết định 740/QĐ-TTg (2019) ghi 9.862 triệu m³ toàn bộ, 6.062 triệu m³ hữu ích. Cả hai nằm trong khoảng 9,45–9,86 tỉ m³ mà spec cần cho vế "≈ 2 lần", nhưng bản tra chưa mở được văn bản gốc và bảng VAWR không ghi tên hồ ở dòng tiêu đề. Codex phải mở Quyết định 740/QĐ-TTg và trích nguyên văn; nên chọn văn bản pháp quy làm nguồn.
+- **NOAA NCEI: chưa xác nhận được 83/6/6/3 trên trang NCEI.** Chỉ thấy bài Pure Appl. Geophys. 2022 (doi 10.1007/s00024-022-03057-1) phân tích cơ sở dữ liệu NCEI 1900–2020: ~80 % do động đất, và phân nhóm theo mã nguyên nhân. Chưa có số "2 %" hay "2–3 %" cho trượt lở. Số 83/6/6/3 vẫn cần nguồn; nếu không tìm ra thì giữ ẩn.
 
 ## 3. Điều Thầy cần làm để Codex chạy được
 
 1. Prompt dưới đây dặn Codex tự lấy mã từ `claude/relaxed-meitner-q01202`; đảm bảo môi trường Codex có quyền push `anim/*` và `codex/*`.
 2. Task 5 cần Codex có truy cập web. Nếu môi trường Codex chặn mạng, task này nên để Thầy hoặc Claude làm.
-3. Hai chỗ `[CẦN NGUỒN]` của `su-hinh-thanh-bao` (Q-3: nguồn "lớp nước ấm ~50 m" và "đứt gió < 10 m/s", đề xuất Gray 1968) không chặn việc dựng; Codex để ẩn hoặc ghi Gray (1968) theo spec, rồi báo.
+3. (Khi chạy lại task 1) hai chỗ `[CẦN NGUỒN]` của `su-hinh-thanh-bao` (Q-3: nguồn "lớp nước ấm ~50 m" và "đứt gió < 10 m/s", đề xuất Gray 1968) không chặn việc dựng; Codex để ẩn hoặc ghi Gray (1968) theo spec, rồi báo.
 
 ## 4. Prompt dán cho Codex
 
@@ -60,7 +66,7 @@ Việc: tìm nguồn chính thức cho hai số còn [CẦN NGUỒN] của song-
 Với mỗi số: URL, trích nguyên văn câu chứa số (đặt trong ngoặc kép, kèm trang/mục), ngày bạn truy cập, và mức chắc chắn (nguồn gốc / thứ cấp). Không tìm được nguồn gốc thì nói rõ là không tìm được; tuyệt đối không suy ra hay làm tròn thay nguồn.
 ```
 
-### 4.2 Task 1: `su-hinh-thanh-bao`
+### 4.2 Task 1: `su-hinh-thanh-bao` (TẠM DỪNG, chưa gửi)
 
 ```
 [Khối mở đầu chung]
@@ -87,7 +93,7 @@ Ghi assets/thumb-ai/PROMPTS.md: với mỗi ảnh, prompt đã dùng, công cụ
 Không sửa gì ngoài assets/thumb-ai/. Báo cáo kèm kích thước thực của từng file. Thầy tự duyệt từng ảnh; không tự merge.
 ```
 
-### 4.4 Task 2: `khuc-xa-song` (chỉ gửi sau khi task 1 đã push lần đầu)
+### 4.4 Task 2: `khuc-xa-song` (gửi ngay)
 
 ```
 [Khối mở đầu chung]
