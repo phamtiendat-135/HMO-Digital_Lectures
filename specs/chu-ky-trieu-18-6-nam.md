@@ -78,7 +78,7 @@
 | S-16 | Truy cập | toàn bộ | `prefers-reduced-motion`: tắt chuyển động trang trí ở bìa (dòng 643–645) và độ trôi 27 px (dòng 455, 474); giữ chuyển động mang nội dung. SVG chính có `role="img"` và `aria-label` theo cảnh | Bật reduced-motion: bìa đứng yên, quỹ đạo vẫn quay |
 | S-17 | Nhãn-số-chữ | dòng 634–636 | Bỏ số trang "xx / 11" và "HMO \| HUS VNU" (khung đã có tên cảnh và nút về kho); giữ dòng nguồn Haigh và nnk. (2011) ≥ 22 px | Dòng nguồn có ở mọi cảnh nội dung |
 | S-18 | Nhãn-số-chữ | dòng 683 | "1987" → "1987–88" hoặc giữ kèm chú thích "làm tròn năm" | Khớp bảng tính lại ở mục 3 |
-| S-19 | Sư phạm | cảnh Vùng | Nếu TS. Đạt cung cấp số liệu: thêm một dòng ví dụ Việt Nam (Hòn Dấu, nhật triều đều) bên cạnh Bắc Hải | Có dòng nguồn cho số Hòn Dấu. **Đã làm 12/12/2026:** dòng "Việt Nam" trên cảnh Vùng: Hòn Dấu (Hải Phòng), nhật triều đều, F khoảng 15, độ lớn triều 2,5–3,8 m; dòng nguồn cảnh ghi "Hòn Dấu: số liệu trạm do TS. Phạm Tiến Đạt cung cấp" |
+| S-19 | Sư phạm | cảnh Vùng | Nếu TS. Đạt cung cấp số liệu: thêm một dòng ví dụ Việt Nam (Hòn Dấu, nhật triều đều) bên cạnh Bắc Hải | Có dòng nguồn cho số Hòn Dấu. **Đã làm 12/12/2026:** dòng "Việt Nam" trên cảnh Vùng: Hòn Dấu (Hải Phòng), nhật triều đều, F khoảng 15, độ lớn triều 2,5–3,8 m; TS. Đạt quyết định coi số Hòn Dấu là kiến thức chung, không cần dòng nguồn (bỏ tiêu chí này) |
 
 **Ngân sách dung lượng ước lượng (S-15)**
 
@@ -214,7 +214,7 @@ Chỉ khác ở mã riêng (52.083 so với 47.422 byte) và danh sách cảnh; 
 1. **K-2:** thầy đồng ý sửa câu "Mặt Trời thẳng hàng … 4,4 năm một lần" thành "đường cận–viễn điểm trùng hướng xuân phân – thu phân" chứ? (Đề xuất: sửa.)
 2. **23°27′ hay 23°26′:** giá trị hiện nay là 23°26′; bài báo và Pugh dùng 23°27′. Đề xuất giữ 23°27′ cho khớp bài báo và các tổng 28°36′, 18°18′.
 3. **Bắc Hải 3,29 m so với "> 4 m":** thầy có bản PDF Haigh và nnk. (2011) để xác nhận F = 11,59, 3,29 m và ngưỡng 4 m, 6 m không? Đề xuất: nếu đúng, sửa câu thành "Bắc Hải … dao động 18,61 năm lớn nhất trong 4 trạm ví dụ, dù độ lớn triều chỉ 3,29 m". *Đã trả lời 12/12/2026:* thầy gửi bản PDF; cả 6 số đúng (xem S-05). Đã sửa câu theo đề xuất.
-4. **Ví dụ Việt Nam:** thầy có muốn thêm Hòn Dấu (nhật triều đều) vào cảnh 9 không, và dùng số F, độ lớn triều nào? *Đã trả lời 12/12/2026:* F khoảng 15, độ lớn triều 2,5–3,8 m (số liệu trạm do thầy cung cấp).
+4. **Ví dụ Việt Nam:** thầy có muốn thêm Hòn Dấu (nhật triều đều) vào cảnh 9 không, và dùng số F, độ lớn triều nào? *Đã trả lời 12/12/2026:* F khoảng 15, độ lớn triều 2,5–3,8 m (coi là kiến thức chung, không ghi nguồn).
 5. **Đối tượng:** nội dung này hợp năm 3 hoặc cao học. Thầy có muốn ghi "nâng cao" trên thẻ ở trang kho không? (Đề xuất: có, thêm tag `nang-cao`.)
 
 `[CẦN NGUỒN]` (6 số Bắc Hải, ngưỡng 4 m và 6 m, 10 cm, gấp 3 lần đã có nguồn ở S-05): biên độ 0,4 của dao động 4,4 năm trong sơ đồ tổng hợp; 363.300 / 405.500 / 384.400 km (đã ghi NASA Moon Fact Sheet, cần ngày truy cập).

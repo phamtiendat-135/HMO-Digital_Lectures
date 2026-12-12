@@ -30,9 +30,8 @@ const SO_LIEU_CHO_DOI_CHIEU = {
 };
 
 const NGUON = 'Nguồn: Haigh, Eliot & Pattiaratchi (2011), J. Geophys. Res. 116, C06025; quỹ đạo theo Pugh (1987).';
-// S-19: số Hòn Dấu do TS. Phạm Tiến Đạt cung cấp ngày 12/12/2026 (F ≈ 15, độ lớn triều 2,5–3,8 m).
+// S-19: số Hòn Dấu (F khoảng 15, độ lớn triều 2,5–3,8 m) coi là kiến thức chung, không ghi nguồn (TS. Đạt quyết 12/12/2026).
 const HON_DAU = ['Hòn Dấu (Hải Phòng): nhật triều đều, F khoảng 15,', 'độ lớn triều 2,5–3,8 m.'];
-const NGUON_VUNG = 'Nguồn: Haigh, Eliot & Pattiaratchi (2011), J. Geophys. Res. 116, C06025; Hòn Dấu: số liệu trạm do TS. Phạm Tiến Đạt cung cấp.';
 const NGUON_KC = 'Nguồn: NASA Moon Fact Sheet (truy cập 12/12/2026); Haigh, Eliot & Pattiaratchi (2011).';
 
 // Tên ngắn cho mức tối giản (vẽ 60 px) và nhãn cho trình đọc màn hình.
@@ -581,7 +580,7 @@ function CanhVung({ T }) {
         <Lines x={300} y={620 + i * 100} s={36} lh={46} dong={dong} />
       </g>;
     })}
-    <DongNguon chu={NGUON_VUNG} />
+    <DongNguon />
   </g>;
 }
 
