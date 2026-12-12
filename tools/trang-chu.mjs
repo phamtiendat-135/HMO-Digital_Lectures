@@ -3,6 +3,7 @@
 //   - specs/<slug>.md       các bài đã có spec nhưng chưa có bản phát hành → thẻ "Sắp có" (tên lấy từ dòng tiêu đề spec)
 //   Bộ lọc học phần tự hiện khi manifest có từ 2 học phần khác nhau trở lên (trường hocPhan trong noidung/<slug>.json).
 //   - logo                  assets/logo-hmo.webp (nếu có), đặt ở đầu trang
+//   - audit/STATUS.md       bài đã build nhưng chưa approved/published → nhãn "Bản thử"
 //   - ảnh bìa               animations/<slug>/thumb.webp, nếu không có thì assets/thumb-ai/<slug>.webp, nếu không có nữa thì hình vẽ giữ chỗ
 // Dùng: node tools/trang-chu.mjs                      ghi index.html
 //       node tools/trang-chu.mjs --ra <tệp> --xem-truoc  ghi ra tệp khác, thêm dòng báo "bản xem trước" (dùng khi gửi bản xem thử)
@@ -33,13 +34,19 @@ const suyChuDe = (chu) => (QUY_TAC.find(([, re]) => re.test(chu.toLowerCase())) 
 
 const anhBia = (slug) => [`animations/${slug}/thumb.webp`, `assets/thumb-ai/${slug}.webp`].find(coTep) || '';
 
+// Trạng thái từ audit/STATUS.md: bài đã build nhưng chưa approved/published hiện nhãn "Bản thử".
+const trangThai = {};
+if (coTep('audit/STATUS.md')) for (const d of fs.readFileSync(path.join(GOC, 'audit/STATUS.md'), 'utf8').split('\n')) {
+  const m = d.match(/^\|\s*`([^`]+)`\s*\|[^|]*\|\s*([a-z-]+)\s*\|/);
+  if (m) trangThai[m[1]] = m[2];
+}
 const manifest = coTep('manifest.json') ? docJson('manifest.json').animations : [];
 const bai = [];
 for (const m of manifest) {
   if (!coTep(`animations/${m.slug}/index.html`)) continue;
   bai.push({
     slug: m.slug, ten: m.ten, moTa: m.moTa, hocPhan: m.hocPhan, bai: m.bai, loai: m.loai, dungLuong: m.dungLuong,
-    tags: m.tags, chuDe: suyChuDe([...m.tags, m.ten].join(' ')), anh: anhBia(m.slug), coSan: true,
+    tags: m.tags, chuDe: suyChuDe([...m.tags, m.ten].join(' ')), anh: anhBia(m.slug), coSan: true, banThu: !['approved', 'published'].includes(trangThai[m.slug]),
     link: `animations/${m.slug}/index.html`,
   });
 }
@@ -109,6 +116,7 @@ h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700;lett
 .chep{position:relative;z-index:1;font:inherit;font-size:14px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--vien);background:var(--bg);color:var(--ink);cursor:pointer}
 .sap .anh{filter:saturate(.35) brightness(.8)}
 .sap h2{color:var(--phu)}
+.thu{position:absolute;left:10px;top:10px;background:#60C0F0;color:#0F1E3A;font-size:13px;font-weight:700;padding:3px 10px;border-radius:14px}
 .huy{position:absolute;left:10px;top:10px;background:var(--cam);color:#0F1E3A;font-size:13px;font-weight:700;padding:3px 10px;border-radius:14px}
 .rong{padding:24px;border-radius:10px;background:var(--o);color:var(--phu)}
 .meo{background:var(--o)}
@@ -168,9 +176,9 @@ const hinh=(b)=>b.anh?'<img src="'+esc(b.anh)+'" alt="" loading="lazy" decoding=
 const the=(b)=>{
 const hp=[b.hocPhan,b.bai].filter(Boolean).join(', ');
 if(!b.coSan)return '<article class="the sap"><div class="anh">'+hinh(b)+'<span class="huy">Sắp có</span></div><span class="cd">'+esc(b.chuDe)+'</span><h2>'+esc(b.ten)+'</h2><p class="mt">Bài đang được hoàn thiện.</p></article>';
-return '<article class="the"><div class="anh">'+hinh(b)+'</div><span class="cd">'+esc(b.chuDe)+(hp?'<span style="font-weight:400;color:var(--phu)">, '+esc(hp)+'</span>':'')+'</span>'
+return '<article class="the"><div class="anh">'+hinh(b)+(b.banThu?'<span class="thu">Bản thử</span>':'')+'</div><span class="cd">'+esc(b.chuDe)+(hp?'<span style="font-weight:400;color:var(--phu)">, '+esc(hp)+'</span>':'')+'</span>'
 +'<h2><a href="'+esc(b.link)+'">'+esc(b.ten)+'</a></h2><p class="mt">'+esc(b.moTa)+'</p>'
-+'<div class="tt"><span>'+esc(b.loai)+', '+kb(b.dungLuong)+'</span><button class="chep" type="button" data-link="'+esc(b.link)+'">Sao chép link</button></div></article>';};
++(b.banThu?'<p class="mt">Bản thử: nội dung đang được nghiệm thu, có thể còn chỉnh sửa.</p>':'')+'<div class="tt"><span>'+esc(b.loai)+', '+kb(b.dungLuong)+'</span><button class="chep" type="button" data-link="'+esc(b.link)+'">Sao chép link</button></div></article>';};
 let chon='Tất cả',hp='';
 const dsHp=[...new Set(BAI.map((b)=>b.hocPhan).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
 const coMat=CHU_DE.filter((c)=>BAI.some((b)=>b.chuDe===c));
