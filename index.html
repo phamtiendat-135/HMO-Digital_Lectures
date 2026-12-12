@@ -148,10 +148,10 @@ const hinh=(b)=>b.anh?'<img src="'+esc(b.anh)+'" alt="" loading="lazy" decoding=
 const the=(b)=>{
 const hp=[b.hocPhan,b.bai].filter(Boolean).join(', ');
 const la=b.ngonNgu!==nn?' lang="'+b.ngonNgu+'"':'';
-if(!b.coSan)return '<article class="the sap"'+la+'><div class="anh">'+hinh(b)+'<span class="huy">'+esc(t.sapCo)+'</span></div><span class="cd">'+esc(tenCd(b.chuDe))+'</span><h2>'+esc(b.ten)+'</h2><p class="mt">'+esc(t.sapMt)+'</p></article>';
+if(!b.coSan)return '<article class="the sap"><div class="anh">'+hinh(b)+'<span class="huy">'+esc(t.sapCo)+'</span></div><span class="cd">'+esc(tenCd(b.chuDe))+'</span><h2'+la+'>'+esc(b.ten)+'</h2><p class="mt">'+esc(t.sapMt)+'</p></article>';
 const k=banKia(b),kia=SLUG.has(k)?BAI.find((x)=>x.slug===k):null;
-return '<article class="the"'+la+'><div class="anh">'+hinh(b)+(b.banThu?'<span class="thu">'+esc(t.banThu)+'</span>':'')+'</div><span class="cd">'+esc(tenCd(b.chuDe))+(hp?'<span style="font-weight:400;color:var(--phu)">, '+esc(hp)+'</span>':'')+'</span>'
-+'<h2><a href="'+esc(b.link)+'">'+esc(b.ten)+'</a></h2><p class="mt">'+esc(b.moTa)+'</p>'
+return '<article class="the"><div class="anh">'+hinh(b)+(b.banThu?'<span class="thu">'+esc(t.banThu)+'</span>':'')+'</div><span class="cd">'+esc(tenCd(b.chuDe))+(hp?'<span style="font-weight:400;color:var(--phu)">, <span'+la+'>'+esc(hp)+'</span></span>':'')+'</span>'
++'<h2'+la+'><a href="'+esc(b.link)+'">'+esc(b.ten)+'</a></h2><p class="mt"'+la+'>'+esc(b.moTa)+'</p>'
 +(b.banThu?'<p class="mt">'+esc(t.banThuMt)+'</p>':'')
 +(kia&&kia.coSan?'<p class="mt"><a class="ban" lang="'+kia.ngonNgu+'" href="'+esc(kia.link)+'">'+esc(t.ban)+'</a></p>':'')
 +'<div class="tt"><span>'+esc(b.loai)+', '+kb(b.dungLuong)+'</span><button class="chep" type="button" data-link="'+esc(b.link)+'">'+esc(t.chep)+'</button></div></article>';};
