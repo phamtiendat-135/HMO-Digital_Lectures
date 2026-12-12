@@ -1,0 +1,11 @@
+Đọc AGENTS.md ở gốc repo và làm đúng mục 1 (chuẩn bị) trước mọi việc. Sau đó đọc docs/STANDARDS.md.
+Không đọc docs/HANDOFF.md. Chỉ sửa đúng phạm vi được giao dưới đây.
+Thuật ngữ: "độ muối", "Biển Đông" / "East Vietnam Sea". Bản đồ có Biển Đông phải có quần đảo Hoàng Sa và quần đảo Trường Sa (Việt Nam).
+Số thập phân dùng dấu phẩy, nhóm nghìn dùng dấu chấm. Mọi số có nguồn; số chưa có nguồn thì không hiển thị và ghi vào báo cáo.
+Commit: một việc một commit, message tiếng Việt, có mã S-xx, không ghi tên model. Push sau mỗi nhóm S-xx (WIP) để không mất việc.
+Báo cáo cuối theo STANDARDS mục 8, kèm nguyên văn output hai lệnh kiểm tra của AGENTS.md mục 4.
+
+Slug được giao: khuc-xa-song (T2). Đọc specs/khuc-xa-song.md toàn bộ và _nguon/ tương ứng. Nhánh: anim/khuc-xa-song, tạo từ claude/relaxed-meitner-q01202 (nếu nhánh làm việc đã có thêm commit sau khi task 1 bắt đầu thì lấy bản mới nhất).
+Điểm chú ý theo spec/TRIAGE: cột "1,59 / 0,52" là Kr² = b₀/b, đổi nhãn nhưng giữ số; bỏ logo SVG 317 KB nhúng trùng (hai bản, kể cả màn hình chờ); làm lại tương tác chạm theo khung chung; cảnh 3 (88 s) và cảnh 4 (85 s) giữ nguyên độ dài. "Munk & Arthur (1952)" đang [CẦN NGUỒN] tên công trình đầy đủ: tìm bản gốc, chỉ ghi khi đã thấy nguyên văn; không tìm được thì ẩn và ghi vào báo cáo.
+Prompt gốc của bài này có chỗ sai trong khi animation đúng: theo spec, không sửa ngược.
+Nộp như task 1: build và test cùng đạt, ve(t) thuần, nhãn không chồng, không merge.
