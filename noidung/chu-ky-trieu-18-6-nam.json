@@ -1,0 +1,37 @@
+{
+  "slug": "chu-ky-trieu-18-6-nam",
+  "ten": "Hai chu kỳ nhiều năm của Mặt Trăng chi phối triều cao (18,61 năm và 8,85 năm)",
+  "moTa": "Chu kỳ nút 18,61 năm và chu kỳ cận điểm 8,85 năm làm mực nước triều cao thay đổi qua từng năm, theo Haigh, Eliot & Pattiaratchi (2011).",
+  "loai": "2D",
+  "hocPhan": "",
+  "bai": "",
+  "tags": ["thủy triều", "chu kỳ nút", "chu kỳ cận điểm", "Mặt Trăng", "nâng cao"],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-12",
+  "canhThumb": 3,
+  "giayThumb": 11,
+  "nguon": "Nguồn: Haigh, I. D., M. Eliot & C. Pattiaratchi (2011), Global influences of the 18.61 year nodal cycle and 8.85 year cycle of lunar perigee on high tidal levels, J. Geophys. Res. 116, C06025, doi:10.1029/2010JC006645. Kinh độ nút, kinh độ cận điểm và hệ số nút theo Pugh (1987), như bài báo dẫn lại. Khoảng cách cận điểm, viễn điểm, trung bình: NASA Moon Fact Sheet (truy cập 12/12/2026). Phân loại dạng triều theo hệ số F: Pugh (2004).",
+  "canh": [
+    { "id": "hinh-hoc", "ten": "Quỹ đạo Mặt Trăng và các mặt phẳng tham chiếu", "giaiThich": "Có ba mặt phẳng cần phân biệt. Hoàng đạo là mặt phẳng Trái Đất quay quanh Mặt Trời. Xích đạo nghiêng 23°27′ so với hoàng đạo vì trục Trái Đất nghiêng. Quỹ đạo Mặt Trăng lại nghiêng thêm 5°9′ so với hoàng đạo. Vì thế Mặt Trăng lúc ở phía bắc, lúc ở phía nam xích đạo; góc lệch đó gọi là độ xích vĩ δ." },
+    { "id": "diem-nut", "ten": "Điểm nút lên là gì?", "giaiThich": "Quỹ đạo Mặt Trăng cắt hoàng đạo tại hai điểm. Điểm nút lên là nơi Mặt Trăng đi từ nam lên bắc, điểm nút xuống thì ngược lại; đường nối hai điểm gọi là đường nút. Kinh độ của điểm nút lên ký hiệu là N. Khi N = 0°, hai độ nghiêng cộng lại thành 28°36′; khi N = 180°, chúng trừ nhau còn 18°18′." },
+    { "id": "chu-ky-nut", "ten": "Chu kỳ nút 18,61 năm", "giaiThich": "Lực hút của Mặt Trời làm mặt phẳng quỹ đạo Mặt Trăng xoay chậm về phía tây, giống trục con quay đảo vòng, hết một vòng sau 18,61 năm. Do đó độ xích vĩ cực đại của Mặt Trăng lên xuống đều đặn: lớn nhất vào các năm 2006 và 2025, nhỏ nhất vào năm 2015. Đồ thị bên cạnh vẽ đúng dao động này." },
+    { "id": "xich-vi", "ten": "Vì sao độ xích vĩ quan trọng?", "giaiThich": "Trong mô hình triều cân bằng, nước phình về phía Mặt Trăng và phía đối diện. Khi Mặt Trăng ở trên xích đạo, một điểm ở 20°B gặp hai lần nước lớn bằng nhau mỗi ngày. Khi độ xích vĩ lớn, chỗ phình nghiêng đi, một lần nước lớn cao hơn hẳn lần kia: tính nhật triều tăng." },
+    { "id": "he-so-nut", "ten": "Chu kỳ nút tác động lên các sóng triều thành phần", "giaiThich": "Thủy triều thực là tổng của nhiều sóng triều thành phần. K₁ và O₁ là sóng nhật triều, M₂ là sóng bán nhật triều chính. Hệ số nút f cho biết biên độ mỗi sóng thay đổi bao nhiêu theo N. Khi N = 0°, O₁ lớn hơn trung bình khoảng 19%, còn M₂ nhỏ đi khoảng 4%; khi N = 180° thì ngược lại.",
+      "bang": { "cot": ["Sóng", "Loại", "Hệ số nút f", "N = 0°", "N = 180°"], "dong": [
+        ["K₁", "nhật triều", "1,006 + 0,115 cos N", "1,121", "0,891"],
+        ["O₁", "nhật triều", "1,009 + 0,187 cos N", "1,196", "0,822"],
+        ["M₂", "bán nhật triều", "1,000 − 0,037 cos N", "0,963", "1,037"]
+      ] } },
+    { "id": "khoang-cach", "ten": "Mặt Trăng càng gần, triều càng mạnh", "giaiThich": "Quỹ đạo Mặt Trăng là hình elip. Ở cận điểm Mặt Trăng cách Trái Đất khoảng 363.300 km, ở viễn điểm khoảng 405.500 km, trung bình 384.400 km. Lực tạo triều tỉ lệ nghịch với lập phương khoảng cách, nên chỉ cần gần hơn 5,5% là lực đã mạnh hơn khoảng 18%; ở viễn điểm lực yếu đi khoảng 15%." },
+    { "id": "can-diem", "ten": "Chu kỳ cận điểm 8,85 năm", "giaiThich": "Đường nối cận điểm và viễn điểm cũng xoay, nhưng về phía đông, hết một vòng sau 8,85 năm. Cứ khoảng 4,4 năm, đường này lại chỉ đúng hướng xuân phân – thu phân. Khi đó Mặt Trăng ở gần nhất đúng lúc nó và Mặt Trời cùng nằm gần xích đạo, nên bán nhật triều lớn nhất. Các mốc gần đây: 2015, 2020, 2024." },
+    { "id": "tong-hop", "ten": "Tác động tổng hợp lên mực nước triều cao", "giaiThich": "Đường xanh nhạt là dao động 18,61 năm, đường cam là dao động khoảng 4,4 năm, đường xanh đậm là tổng của chúng. Năm nào hai dao động cùng lên đỉnh thì triều cao hơn thường lệ và nguy cơ ngập ven biển tăng. Đây là sơ đồ minh họa: biên độ và pha thực tế khác nhau giữa vùng nhật triều và vùng bán nhật triều." },
+    { "id": "vung", "ten": "Mỗi chu kỳ quan trọng ở đâu?", "giaiThich": "Dạng triều được phân loại bằng hệ số F = (K₁ + O₁)/(M₂ + S₂): F nhỏ hơn 0,25 là bán nhật triều, lớn hơn 3 là nhật triều. Chu kỳ 18,61 năm mạnh nhất ở vùng nhật triều triều lớn, như ven Vịnh Bắc Bộ; chu kỳ khoảng 4,4 năm mạnh nhất ở vùng bán nhật triều có độ lớn triều lớn." },
+    { "id": "tom-tat", "ten": "Tóm tắt", "giaiThich": "Hai chu kỳ dài của Mặt Trăng điều biến triều cao. Chu kỳ nút 18,61 năm làm độ xích vĩ cực đại dao động từ 18°18′ đến 28°36′, quan trọng nhất ở vùng nhật triều. Chu kỳ cận điểm 8,85 năm tạo dao động khoảng 4,4 năm, quan trọng ở vùng bán nhật triều triều lớn. Dự báo ngập do triều cần tính cả hai." }
+  ],
+  "cauHoi": [
+    { "id": "chu-ky-trieu-18-6-nam-q1", "hoi": "Mặt phẳng quỹ đạo Mặt Trăng xoay hết một vòng so với hoàng đạo sau bao lâu?", "phuongAn": ["4,4 năm", "8,85 năm", "18,61 năm", "29,5 ngày"], "dapAn": 2, "giaiThich": "Đường nút lùi về phía tây khoảng 19,3° mỗi năm, nên 360°/19,34° ≈ 18,61 năm." },
+    { "id": "chu-ky-trieu-18-6-nam-q2", "hoi": "Vào những năm N = 0° (ví dụ 2025), điều gì xảy ra với thủy triều?", "phuongAn": ["Sóng bán nhật triều M₂ đạt biên độ lớn nhất", "Độ xích vĩ cực đại lớn nhất, các sóng nhật triều K₁ và O₁ mạnh lên", "Mặt Trăng ở gần Trái Đất nhất", "Triều không thay đổi so với các năm khác"], "dapAn": 1, "giaiThich": "Khi N = 0°, hai độ nghiêng cộng nhau thành 28°36′, hệ số nút của O₁ là 1,196 còn của M₂ chỉ 0,963." },
+    { "id": "chu-ky-trieu-18-6-nam-q3", "hoi": "Xích đạo nghiêng 23°27′ so với hoàng đạo, quỹ đạo Mặt Trăng nghiêng 5°9′ so với hoàng đạo. Khi N = 180°, độ xích vĩ cực đại của Mặt Trăng là bao nhiêu?", "phuongAn": ["5°9′", "18°18′", "23°27′", "28°36′"], "dapAn": 1, "giaiThich": "Khi N = 180° hai độ nghiêng trừ nhau: 23°27′ − 5°9′ = 18°18′." },
+    { "id": "chu-ky-trieu-18-6-nam-q4", "hoi": "Lực tạo triều tỉ lệ với 1/r³. Mặt Trăng ở cận điểm cách Trái Đất 363.300 km, khoảng cách trung bình là 384.400 km. Lực tạo triều ở cận điểm lớn hơn mức trung bình khoảng bao nhiêu?", "phuongAn": ["5,5%", "11%", "18%", "27%"], "dapAn": 2, "giaiThich": "(384.400/363.300)³ = 1,058³ ≈ 1,18, tức lớn hơn khoảng 18%." }
+  ]
+}
