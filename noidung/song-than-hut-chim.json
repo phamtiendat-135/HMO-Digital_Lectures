@@ -29,7 +29,7 @@
         ["5.500", "836", "máy bay phản lực"], ["4.000", "713", ""], ["1.000", "357", "tàu cao tốc"], ["200", "159", ""], ["50", "80", "ô tô trên quốc lộ"], ["10", "36", "≈ Usain Bolt chạy 100 m (37,6 km/h)"]
       ] } },
     { "id": "nuoc-rut", "ten": "Nước rút, rồi sóng ập vào", "giaiThich": "Hõm sóng tới trước nên biển rút ra xa bất thường, lộ cả đáy. Đó là dấu hiệu tự nhiên của sóng thần: phải chạy ngay lên chỗ cao. Khoảng nửa giờ sau động đất, đỉnh sóng ập vào và leo lên sườn đồi. Mô hình tuyến tính chỉ minh họa nên độ cao sóng leo là ước lượng; sóng đầu chưa chắc lớn nhất." },
-    { "id": "bien-dong", "ten": "Biển Đông có nguy cơ không?", "giaiThich": "Rãnh Manila phía tây đảo Luzon là đới hút chìm gần Việt Nam nhất. Theo kịch bản xấu nhất (Mw 9,3), sóng tới Tuy Hòa sau khoảng 2 giờ 06 phút, Nha Trang 2 giờ 28 phút, Quy Nhơn 2 giờ 32 phút; độ cao lớn nhất khoảng 18 m ở Quảng Ngãi. Hai giờ là đủ để sơ tán nếu có cảnh báo kịp thời.",
+    { "id": "bien-dong", "ten": "Biển Đông có nguy cơ không?", "giaiThich": "Rãnh Manila phía tây đảo Luzon là đới hút chìm gần Việt Nam nhất. Theo kịch bản xấu nhất (Mw 9,3), sóng tới Tuy Hòa sau khoảng 2 giờ 06 phút, Nha Trang 2 giờ 28 phút, Quy Nhơn 2 giờ 32 phút; độ cao lớn nhất khoảng 18 m ở Quảng Ngãi.",
       "bang": { "cot": ["Nơi", "Kịch bản rãnh Manila, Mw 9,3"], "dong": [
         ["Tuy Hòa", "sóng tới sau 2 giờ 06 phút"], ["Nha Trang", "sóng tới sau 2 giờ 28 phút"], ["Quy Nhơn", "sóng tới sau 2 giờ 32 phút"], ["Quảng Ngãi", "độ cao sóng lớn nhất ~18 m"], ["Hải Phòng", "3,5 m, sau 8 giờ 35 phút"]
       ] } }
