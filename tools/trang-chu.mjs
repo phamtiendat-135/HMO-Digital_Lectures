@@ -1,0 +1,196 @@
+// Sinh trang chủ kho (index.html ở gốc repo) từ dữ liệu sẵn có, không gõ tay danh sách bài:
+//   - manifest.json         các bài đã build (tên, mô tả, học phần, bài, 2D/3D, dung lượng)
+//   - specs/<slug>.md       các bài đã có spec nhưng chưa có bản phát hành → thẻ "Sắp có" (tên lấy từ dòng tiêu đề spec)
+//   Bộ lọc học phần tự hiện khi manifest có từ 2 học phần khác nhau trở lên (trường hocPhan trong noidung/<slug>.json).
+//   - ảnh bìa               animations/<slug>/thumb.webp, nếu không có thì assets/thumb-ai/<slug>.webp, nếu không có nữa thì hình vẽ giữ chỗ
+// Dùng: node tools/trang-chu.mjs                      ghi index.html
+//       node tools/trang-chu.mjs --ra <tệp> --xem-truoc  ghi ra tệp khác, thêm dòng báo "bản xem trước" (dùng khi gửi bản xem thử)
+// Trang chủ tự chứa (dữ liệu nhúng sẵn), mở được bằng file:// và trên GitHub Pages. Font lấy từ lib/fonts/.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const thamSo = process.argv.slice(2);
+const iRa = thamSo.indexOf('--ra');
+const tepRa = iRa >= 0 ? path.resolve(thamSo[iRa + 1]) : path.join(GOC, 'index.html');
+const xemTruoc = thamSo.includes('--xem-truoc');
+
+const docJson = (p) => JSON.parse(fs.readFileSync(path.join(GOC, p), 'utf8'));
+const coTep = (p) => fs.existsSync(path.join(GOC, p));
+
+// Chủ đề suy từ tags và tên bài; thứ tự quy tắc là thứ tự ưu tiên (sóng thần trước sóng).
+const QUY_TAC = [
+  ['Sóng thần', /sóng thần|tsunami/],
+  ['Âm học biển', /âm học|sofar|tốc độ âm/],
+  ['Bão', /bão|xoáy thuận/],
+  ['Thủy triều', /triều/],
+  ['Sóng biển', /sóng/],
+];
+const THU_TU_CHU_DE = ['Sóng biển', 'Thủy triều', 'Sóng thần', 'Âm học biển', 'Bão', 'Khác'];
+const suyChuDe = (chu) => (QUY_TAC.find(([, re]) => re.test(chu.toLowerCase())) || ['Khác'])[0];
+
+const anhBia = (slug) => [`animations/${slug}/thumb.webp`, `assets/thumb-ai/${slug}.webp`].find(coTep) || '';
+
+const manifest = coTep('manifest.json') ? docJson('manifest.json').animations : [];
+const bai = [];
+for (const m of manifest) {
+  if (!coTep(`animations/${m.slug}/index.html`)) continue;
+  bai.push({
+    slug: m.slug, ten: m.ten, moTa: m.moTa, hocPhan: m.hocPhan, bai: m.bai, loai: m.loai, dungLuong: m.dungLuong,
+    tags: m.tags, chuDe: suyChuDe([...m.tags, m.ten].join(' ')), anh: anhBia(m.slug), coSan: true,
+    link: `animations/${m.slug}/index.html`,
+  });
+}
+const daCo = new Set(bai.map((b) => b.slug));
+for (const f of fs.readdirSync(path.join(GOC, 'specs')).filter((f) => f.endsWith('.md')).sort()) {
+  const slug = f.slice(0, -3);
+  if (daCo.has(slug)) continue;
+  const dau = fs.readFileSync(path.join(GOC, 'specs', f), 'utf8').split('\n').find((d) => d.startsWith('# ')) || '';
+  const ten = dau.replace(/^#\s+/, '').replace(new RegExp(`^${slug}\\s*[—–-]\\s*`), '').trim() || slug;
+  bai.push({ slug, ten, moTa: '', hocPhan: '', bai: '', loai: '', dungLuong: 0, tags: [], chuDe: suyChuDe(ten), anh: anhBia(slug), coSan: false, link: '' });
+}
+bai.sort((a, b) => (b.coSan - a.coSan) || (THU_TU_CHU_DE.indexOf(a.chuDe) - THU_TU_CHU_DE.indexOf(b.chuDe)) || a.ten.localeCompare(b.ten, 'vi'));
+
+const anToan = (s) => s.replace(/<\/(script|style)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
+const soCoSan = bai.filter((b) => b.coSan).length;
+
+const trang = `<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A2E5C">
+<title>Kho học liệu số HMO</title>
+<meta name="claude:search" content="Trang chủ kho bài giảng số dạng animation tương tác của một khoa hải dương học. Sinh viên tìm bài theo tên, lọc theo chủ đề như sóng biển, thủy triều, sóng thần, âm học biển, bão, rồi bấm thẻ để mở animation. Dải tiêu đề xanh navy có sọc cam và đường sóng, lưới thẻ có ảnh bìa, dung lượng và nhãn Sắp có. Giống một thư viện bài giảng hoặc gallery học liệu.">
+<meta name="description" content="Animation tương tác cho các học phần hải dương học của Khoa Khí tượng Thủy văn và Hải dương học, Trường ĐH Khoa học Tự nhiên, ĐHQG Hà Nội.">
+<link rel="stylesheet" href="lib/fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--navy:#0A2E5C;--ocean:#1B4E8F;--sky:#60C0F0;--cam:#F07800;
+--bg:light-dark(#fff,#0F1E3A);--ink:light-dark(#0F1E3A,#EAF2FB);--phu:light-dark(#546E8F,#A9BCD3);--vien:light-dark(#D3DDE9,#2A3F63);
+--nhan:light-dark(#1B4E8F,#8FD3F5);--o:light-dark(#F1F5FA,#162A4C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cam);outline-offset:2px}
+.khung{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+header{background:var(--navy);color:#fff;border-top:6px solid var(--cam);position:relative;overflow:hidden}
+header .khung{position:relative;padding-top:clamp(28px,6vw,56px);padding-bottom:clamp(72px,11vw,120px)}
+.khoa{margin:0 0 10px;font-size:14px;line-height:1.4;color:#BFDFF5;max-width:46ch}
+h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
+.dan{margin:12px 0 0;max-width:52ch;font-size:17px;color:#E3EEF9}
+.dem{margin:6px 0 0;font-size:15px;color:#BFDFF5}
+.tim{margin-top:22px;max-width:560px;position:relative}
+.tim input{width:100%;height:52px;border-radius:10px;border:2px solid transparent;padding:0 16px 0 46px;font:inherit;font-size:16px;color:#0F1E3A;background:#fff}
+.tim input:focus{border-color:var(--cam);outline:none}
+.tim svg{position:absolute;left:15px;top:15px;width:22px;height:22px;stroke:#546E8F}
+.song{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(56px,9vw,96px);display:block}
+.loc{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 4px}
+.loc button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--vien);background:var(--bg);color:var(--ink);cursor:pointer}
+.loc button[aria-pressed=true]{background:var(--ocean);border-color:var(--ocean);color:#fff}
+.loc button span{opacity:.75;margin-left:4px}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:28px 22px;padding:18px 0 40px}
+.the{position:relative;display:flex;flex-direction:column}
+.anh{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--navy);position:relative}
+.anh img,.anh svg{width:100%;height:100%;object-fit:cover;display:block}
+.the h2{margin:12px 0 4px;font-size:19px;line-height:1.3;font-weight:600}
+.the h2 a{text-decoration:none}
+.the h2 a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.the:hover h2 a{text-decoration:underline;text-decoration-color:var(--cam);text-underline-offset:4px}
+.the:hover .anh img{transform:scale(1.03)}
+.anh img{transition:transform .3s}
+.cd{font-size:14px;color:var(--nhan);font-weight:600}
+.mt{margin:0;font-size:15px;color:var(--phu)}
+.tt{margin:auto 0 0;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--phu)}
+.chep{position:relative;z-index:1;font:inherit;font-size:14px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--vien);background:var(--bg);color:var(--ink);cursor:pointer}
+.sap .anh{filter:saturate(.35) brightness(.8)}
+.sap h2{color:var(--phu)}
+.huy{position:absolute;left:10px;top:10px;background:var(--cam);color:#0F1E3A;font-size:13px;font-weight:700;padding:3px 10px;border-radius:14px}
+.rong{padding:24px;border-radius:10px;background:var(--o);color:var(--phu)}
+.meo{background:var(--o)}
+.meo .khung{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 32px;padding-top:24px;padding-bottom:24px;font-size:15px;color:var(--phu)}
+.meo b{color:var(--ink);font-weight:600;display:block}
+footer .khung{padding-top:20px;padding-bottom:32px;font-size:14px;color:var(--phu)}
+.bao{background:#FFF1E0;color:#5A2E00;font-size:14px;padding:8px 16px;text-align:center}
+@media(prefers-reduced-motion:reduce){.anh img{transition:none}.the:hover .anh img{transform:none}}
+</style>
+</head>
+<body>
+${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh họa chưa duyệt.</div>\n' : ''}<header>
+<div class="khung">
+<p class="khoa">Khoa Khí tượng Thủy văn và Hải dương học<br>Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội</p>
+<h1>Kho học liệu số</h1>
+<p class="dan">Animation tương tác cho các học phần hải dương học. Chọn một bài để xem ngay trên điện thoại hoặc máy tính.</p>
+<p class="dem" id="dem"></p>
+<div class="tim"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+<input id="q" type="search" placeholder="Tìm bài, ví dụ: song than, thuy trieu" aria-label="Tìm bài giảng" autocomplete="off"></div>
+</div>
+<svg class="song" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 46 C120 26 240 26 360 46 S600 66 720 46 960 26 1080 46 1320 66 1440 46 V96 H0Z" fill="#1B4E8F"/>
+<path d="M0 62 C120 46 240 46 360 62 S600 78 720 62 960 46 1080 62 1320 78 1440 62" fill="none" stroke="#60C0F0" stroke-width="3"/>
+<path d="M0 74 C120 60 240 60 360 74 S600 88 720 74 960 60 1080 74 1320 88 1440 74 V96 H0Z" fill="var(--bg)"/>
+</svg>
+</header>
+<main class="khung">
+<div class="loc" id="loc" role="group" aria-label="Lọc theo chủ đề"></div>
+<div class="loc" id="lochp" role="group" aria-label="Lọc theo học phần" hidden></div>
+<div class="luoi" id="luoi" aria-live="polite"></div>
+</main>
+<section class="meo" aria-label="Mẹo xem">
+<div class="khung">
+<p><b>Xoay ngang điện thoại</b>Hình và nhãn to hơn khi xem ngang. Màn dọc có thêm khung giải thích từng cảnh.</p>
+<p><b>Dung lượng trên mỗi thẻ</b>Là lượng dữ liệu cần tải một lần. Mở xong, bài chạy không cần mạng.</p>
+<p><b>Trên máy chiếu</b>Phím Space để phát hoặc dừng, mũi tên trái phải để đổi cảnh, F để toàn màn hình.</p>
+</div>
+</section>
+<footer><div class="khung">Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội</div></footer>
+<script>
+{
+const BAI=${anToan(JSON.stringify(bai))};
+const CHU_DE=${JSON.stringify(THU_TU_CHU_DE)};
+const $=(s)=>document.querySelector(s);
+const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bo=(s)=>String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const kb=(b)=>b>=1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.round(b/1024)+' KB';
+const VE={
+'Sóng biển':'<path d="M0 170 C50 140 100 140 150 170 S250 200 300 170 400 140 400 140" fill="none" stroke="#60C0F0" stroke-width="6"/><path d="M0 200 C50 180 100 180 150 200 S250 220 300 200 400 180 400 180" fill="none" stroke="#1B4E8F" stroke-width="6"/>',
+'Thủy triều':'<circle cx="170" cy="150" r="60" fill="#1B4E8F"/><ellipse cx="170" cy="150" rx="105" ry="68" fill="none" stroke="#60C0F0" stroke-width="5"/><circle cx="335" cy="150" r="16" fill="#D3DDE9"/>',
+'Sóng thần':'<path d="M0 200 H140 C180 200 190 120 230 120 S280 200 320 200 H400" fill="none" stroke="#60C0F0" stroke-width="6"/><path d="M0 250 L250 250 L400 205" fill="none" stroke="#1B4E8F" stroke-width="6"/>',
+'Âm học biển':'<path d="M0 150 C60 110 120 110 200 150 S340 190 400 150" fill="none" stroke="#60C0F0" stroke-width="5"/><path d="M0 150 H400" stroke="#1B4E8F" stroke-width="4" stroke-dasharray="10 10"/>',
+'Bão':'<path d="M200 150 m-80 0 a80 80 0 1 1 80 80 M200 150 m-40 0 a40 40 0 1 1 40 40" fill="none" stroke="#60C0F0" stroke-width="7" stroke-linecap="round"/>',
+'Khác':'<path d="M0 170 C100 140 300 200 400 170" fill="none" stroke="#60C0F0" stroke-width="6"/>'};
+const hinh=(b)=>b.anh?'<img src="'+esc(b.anh)+'" alt="" loading="lazy" decoding="async" width="800" height="600">'
+:'<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#0A2E5C"/>'+(VE[b.chuDe]||VE['Khác'])+'<circle cx="40" cy="40" r="7" fill="#F07800"/></svg>';
+const the=(b)=>{
+const hp=[b.hocPhan,b.bai].filter(Boolean).join(', ');
+if(!b.coSan)return '<article class="the sap"><div class="anh">'+hinh(b)+'<span class="huy">Sắp có</span></div><span class="cd">'+esc(b.chuDe)+'</span><h2>'+esc(b.ten)+'</h2><p class="mt">Bài đang được hoàn thiện.</p></article>';
+return '<article class="the"><div class="anh">'+hinh(b)+'</div><span class="cd">'+esc(b.chuDe)+(hp?'<span style="font-weight:400;color:var(--phu)">, '+esc(hp)+'</span>':'')+'</span>'
++'<h2><a href="'+esc(b.link)+'">'+esc(b.ten)+'</a></h2><p class="mt">'+esc(b.moTa)+'</p>'
++'<div class="tt"><span>'+esc(b.loai)+', '+kb(b.dungLuong)+'</span><button class="chep" type="button" data-link="'+esc(b.link)+'">Sao chép link</button></div></article>';};
+let chon='Tất cả',hp='';
+const dsHp=[...new Set(BAI.map((b)=>b.hocPhan).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
+const coMat=CHU_DE.filter((c)=>BAI.some((b)=>b.chuDe===c));
+const san=BAI.filter((b)=>b.coSan).length;
+$('#dem').textContent=san+' bài sẵn sàng'+(BAI.length>san?', '+(BAI.length-san)+' bài sắp có':'')+'.';
+const veLoc=()=>{$('#loc').innerHTML=['Tất cả',...coMat].map((c)=>'<button type="button" aria-pressed="'+(c===chon)+'" data-c="'+esc(c)+'">'+esc(c)+'<span>'+(c==='Tất cả'?BAI.length:BAI.filter((b)=>b.chuDe===c).length)+'</span></button>').join('');};
+const veHp=()=>{if(dsHp.length<2)return;const n=$('#lochp');n.hidden=false;n.innerHTML=['',...dsHp].map((c)=>'<button type="button" aria-pressed="'+(c===hp)+'" data-h="'+esc(c)+'">'+esc(c||'Mọi học phần')+'</button>').join('');};
+const ve=()=>{
+const q=bo($('#q').value.trim());
+const ds=BAI.filter((b)=>(chon==='Tất cả'||b.chuDe===chon)&&(!hp||b.hocPhan===hp)&&(!q||bo([b.ten,b.moTa,b.chuDe,b.hocPhan,b.bai,...b.tags].join(' ')).includes(q)));
+$('#luoi').innerHTML=ds.length?ds.map(the).join(''):'<p class="rong">Không có bài nào khớp. Thử từ khác hoặc chọn Tất cả.</p>';};
+$('#loc').addEventListener('click',(e)=>{const n=e.target.closest('button');if(!n)return;chon=n.dataset.c;veLoc();ve();});
+$('#lochp').addEventListener('click',(e)=>{const n=e.target.closest('button');if(!n)return;hp=n.dataset.h;veHp();ve();});
+$('#q').addEventListener('input',ve);
+$('#luoi').addEventListener('click',async(e)=>{const n=e.target.closest('.chep');if(!n)return;
+const url=new URL(n.dataset.link,location.href).href;
+try{await navigator.clipboard.writeText(url);n.textContent='Đã sao chép';}catch{n.textContent='Không sao chép được';}
+setTimeout(()=>{n.textContent='Sao chép link';},2000);});
+veLoc();veHp();ve();
+}
+</script>
+</body>
+</html>
+`;
+fs.writeFileSync(tepRa, trang);
+console.log(`✓ ${path.relative(process.cwd(), tepRa) || tepRa}: ${soCoSan} bài sẵn sàng, ${bai.length - soCoSan} bài sắp có, ${(Buffer.byteLength(trang) / 1024).toFixed(1)} KB`);
