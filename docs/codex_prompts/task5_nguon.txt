@@ -1,9 +1,4 @@
-Đọc AGENTS.md ở gốc repo và làm đúng mục 1 (chuẩn bị) trước mọi việc. Sau đó đọc docs/STANDARDS.md.
-Không đọc docs/HANDOFF.md. Chỉ sửa đúng phạm vi được giao dưới đây.
-Thuật ngữ: "độ muối", "Biển Đông" / "East Vietnam Sea". Bản đồ có Biển Đông phải có quần đảo Hoàng Sa và quần đảo Trường Sa (Việt Nam).
-Số thập phân dùng dấu phẩy, nhóm nghìn dùng dấu chấm. Mọi số có nguồn; số chưa có nguồn thì không hiển thị và ghi vào báo cáo.
-Commit: một việc một commit, message tiếng Việt, có mã S-xx, không ghi tên model. Push sau mỗi nhóm S-xx (WIP) để không mất việc.
-Báo cáo cuối theo STANDARDS mục 8, kèm nguyên văn output hai lệnh kiểm tra của AGENTS.md mục 4.
+Đọc AGENTS.md mục 3 (ràng buộc) và specs/song-than-hut-chim.md, mục "Quyết định của TS. Đạt (30/11/2026)". Không cần chuẩn bị môi trường, không cần chạy test.
 
 Việc: tìm nguồn chính thức cho hai số còn [CẦN NGUỒN] của song-than-hut-chim. Không sửa file nào, không push.
 (1) Dung tích hồ Hòa Bình. Cần nguồn chính thức (Bộ Nông nghiệp và Môi trường, EVN, Tổng cục Thủy lợi, hoặc văn bản pháp quy). Phân biệt rõ: dung tích toàn bộ, dung tích hữu ích, dung tích phòng lũ; ghi đơn vị tỉ m³. Phép so sánh "20 km³ ≈ 2 lần dung tích hồ" chỉ đúng nếu dung tích dùng được nằm trong 9,45–9,86 tỉ m³.
