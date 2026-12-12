@@ -36,7 +36,29 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 153776,
+      "dungLuong": 171423,
+      "giayThumb": 11,
+      "canhThumb": 3
+    },
+    {
+      "slug": "chu-ky-trieu-18-6-nam-en",
+      "ten": "Two multi-year lunar cycles that shape high tides (18.61 years and 8.85 years)",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "The 18.61-year nodal cycle and the 8.85-year cycle of lunar perigee make high tide levels change from year to year, following Haigh, Eliot & Pattiaratchi (2011). English version.",
+      "tags": [
+        "tides",
+        "nodal cycle",
+        "lunar perigee",
+        "Moon",
+        "advanced",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-12",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 170522,
       "giayThumb": 11,
       "canhThumb": 3
     },
