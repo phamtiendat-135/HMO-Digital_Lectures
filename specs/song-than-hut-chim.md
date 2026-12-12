@@ -105,7 +105,7 @@ Tốc độ sóng thần chỉ phụ thuộc độ sâu: c = √(g·h). Ở 5.50
 Hõm sóng tới trước nên biển rút ra xa bất thường, lộ cả đáy. Đó là dấu hiệu tự nhiên của sóng thần: phải chạy ngay lên chỗ cao. Khoảng nửa giờ sau động đất, đỉnh sóng ập vào như bức tường nước và leo lên sườn đồi. Độ cao sóng leo trong hình là ước lượng minh họa; sóng đầu chưa chắc lớn nhất.
 
 **Cảnh 8 — Biển Đông có nguy cơ không?**
-Rãnh Manila ở phía tây đảo Luzon là đới hút chìm gần Việt Nam nhất. Theo mô phỏng kịch bản xấu nhất (Mw 9,3), sóng tới Tuy Hòa sau khoảng 2 giờ 06 phút, Nha Trang 2 giờ 28 phút, Quy Nhơn 2 giờ 32 phút; độ cao lớn nhất khoảng 18 m ở Quảng Ngãi. Hai giờ là đủ để sơ tán nếu có cảnh báo kịp thời.
+Rãnh Manila ở phía tây đảo Luzon là đới hút chìm gần Việt Nam nhất. Theo mô phỏng kịch bản xấu nhất (Mw 9,3), sóng tới Tuy Hòa sau khoảng 2 giờ 06 phút, Nha Trang 2 giờ 28 phút, Quy Nhơn 2 giờ 32 phút; độ cao lớn nhất khoảng 18 m ở Quảng Ngãi.
 
 ### Câu hỏi tự kiểm tra
 
@@ -183,4 +183,4 @@ A. 1,4 m · B. 2 m · C. 4 m · D. 16 m
 - **Hồ Hòa Bình (S-11): đã có nguồn, hiện lại vế so sánh.**
   - Quy trình vận hành liên hồ chứa trên lưu vực sông Hồng, kèm Quyết định 1936/QĐ-TTg (số và thời gian ký 06/10/2026 ở dấu ký số trang 1), Điều 5 khoản 2: "Dung tích ứng với cao trình mực nước dâng bình thường: 9.862,00 triệu m3" (MNDBT 117,00 m); "Dung tích hữu ích: 6.062,00 triệu m3". URL: `https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/1936_qd-ttg_06102026_4-signed_1.pdf`. Truy cập 12/12/2026.
   - 20 km³ / 9,862 tỉ m³ = 2,03 → ghi "xấp xỉ 2 lần dung tích hồ Hòa Bình (ở mực nước dâng bình thường)". Không so với dung tích hữu ích (20 / 6,062 = 3,3). Hộp phép tính tách thành 3 chú thích nối tiếp để mỗi hộp ≤ 20 từ.
-- **Cảnh 8: bỏ câu "Hai giờ là đủ để sơ tán nếu có cảnh báo kịp thời."** (đề xuất từ báo cáo task 5). Mốc 2 giờ 06 phút ở Tuy Hòa là thời gian sóng tới trong mô phỏng, không phải thời gian sơ tán được bảo đảm. Chờ TS. Đạt xác nhận.
+- **Cảnh 8: bỏ câu "Hai giờ là đủ để sơ tán nếu có cảnh báo kịp thời."** (đề xuất từ báo cáo task 5). Mốc 2 giờ 06 phút ở Tuy Hòa là thời gian sóng tới trong mô phỏng, không phải thời gian sơ tán được bảo đảm. TS. Đạt xác nhận bỏ hẳn ngày 12/12/2026.
