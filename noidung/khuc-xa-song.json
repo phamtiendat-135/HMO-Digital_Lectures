@@ -1,0 +1,102 @@
+{
+  "slug": "khuc-xa-song",
+  "ten": "Khúc xạ sóng: vì sao mũi đất hứng sóng, vịnh lại êm?",
+  "moTa": "Theo dõi đỉnh và tia sóng để giải thích sự hội tụ ở mũi đất và sự phân kỳ trong vịnh.",
+  "loai": "2D",
+  "hocPhan": "",
+  "bai": "",
+  "tags": ["sóng biển", "khúc xạ sóng", "định luật Snell"],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-12",
+  "canhThumb": 5,
+  "giayThumb": 40,
+  "nguon": "Nguồn: mô hình sóng tuyến tính và phép dò tia trên địa hình giả định của bài Khúc xạ sóng.",
+  "canh": [
+    {
+      "id": "cau-hoi",
+      "ten": "Câu hỏi",
+      "giaiThich": "Ngoài khơi, đoàn sóng truyền xiên 45° so với pháp tuyến bờ. Càng vào gần, đỉnh sóng càng xoay. Tại nơi sóng vỡ, đỉnh và bờ chỉ còn lệch khoảng 14°. Hãy nhớ lại lần ra biển: vì sao đỉnh sóng thường gần song song với mép nước, dù gió thổi theo hướng khác?"
+    },
+    {
+      "id": "nuoc-nong",
+      "ten": "Nước càng nông, sóng càng chậm",
+      "giaiThich": "Chu kỳ sóng vẫn là 8 giây. Khi đáy nông dần, sóng chạy chậm lại và bước sóng ngắn đi. Ở độ sâu 50 m, tốc độ pha là 12,45 m/s, còn ở 2 m là 4,34 m/s. Trong nước nông có thể ước lượng c ≈ √(g·h). Sự thay đổi tốc độ gây ra khúc xạ."
+    },
+    {
+      "id": "hai-toc-do",
+      "ten": "Một đỉnh sóng, hai tốc độ",
+      "giaiThich": "Đầu A ở độ sâu 20 m, đầu B ở 5 m. Trong 8 giây, A đi khoảng 88,8 m còn B đi 53,1 m. Đầu ở nước sâu vượt lên, xoay đỉnh về phía nông. Tương tự, hàng người đi chéo vào bãi cát sẽ xoay, hoặc xe rẽ về phía bánh lăn chậm trên cát."
+    },
+    {
+      "id": "snell",
+      "ten": "Tia sóng và định luật Snell",
+      "giaiThich": "Tia sóng vuông góc với đỉnh sóng và chỉ hướng truyền năng lượng. Góc θ với pháp tuyến đường đẳng sâu tuân theo sin θ / c = hằng số. Khi c giảm, θ giảm từ 45° ở 50 m xuống 14,3° ở 2 m. Hai tia cách nhau 100 m ban đầu giãn ra 137 m, làm sóng thấp đi.",
+      "bang": {
+        "cot": ["h (m)", "L (m)", "c (m/s)", "θ (°)", "Ks", "Kr", "H (m)"],
+        "dong": [
+          ["50", "99,6", "12,45", "45,0", "1,00", "1,00", "1,50"],
+          ["30", "96,1", "12,01", "43,0", "0,96", "0,98", "1,41"],
+          ["20", "88,8", "11,10", "39,1", "0,93", "0,96", "1,33"],
+          ["10", "70,9", "8,86", "30,2", "0,94", "0,90", "1,28"],
+          ["5", "53,1", "6,64", "22,1", "1,03", "0,87", "1,35"],
+          ["3", "42,0", "5,25", "17,4", "1,14", "0,86", "1,47"],
+          ["2", "34,7", "4,34", "14,3", "1,24", "0,85", "1,59"]
+        ]
+      }
+    },
+    {
+      "id": "mui-dat-va-vinh",
+      "ten": "Mũi đất và vịnh",
+      "giaiThich": "Đáy nông nhô ra trước mũi đất. Đường đẳng sâu 20 m ở đây nằm xa hơn trong vịnh 1.146 m. Phần đỉnh sóng trước mũi đất chậm lại sớm, trong khi hai bên vẫn chạy nhanh. Đỉnh sóng cong lại ôm lấy mũi đất. Các tia sóng hội tụ ở mũi đất và phân kỳ trong vịnh."
+    },
+    {
+      "id": "don-nang-luong",
+      "ten": "Năng lượng dồn về mũi đất",
+      "giaiThich": "Khúc xạ phân bố lại năng lượng. Ở mũi đất, 840 m đỉnh sóng thu vào 600 m; trong vịnh, 350 m trải ra 600 m. Như qua thấu kính, tia hội tụ ở mũi đất và phân kỳ trong vịnh. Mức dồn do khúc xạ là Kr² = b₀/b. H² tăng thêm do nước nông (Ks² = 1,29).",
+      "bang": {
+        "cot": ["Vị trí tại độ sâu 3 m", "Kr² = b₀/b", "H (m)"],
+        "dong": [["Mũi đất", "1,59", "2,15"], ["Đáy vịnh", "0,52", "1,23"]]
+      }
+    },
+    {
+      "id": "xoi-boi",
+      "ten": "Bờ biển tự là phẳng",
+      "giaiThich": "Sóng lớn xói mũi đất thành vách đá, ghềnh đá nguy hiểm. Cát bồi trong vịnh êm tạo bãi tắm, chỗ neo tàu và bến cảng. Bờ dần thẳng hơn, như hình minh họa định tính. Mũi đá xen bãi cát thường gặp dọc Biển Đông ở Trung Bộ. Kỹ sư xét khúc xạ khi bố trí công trình ven bờ."
+    },
+    {
+      "id": "thu-nghiem",
+      "ten": "Thử nghiệm",
+      "giaiThich": "Đổi góc tới θ₀ và chu kỳ T ở bờ thẳng để xem phần sóng chạy chậm trong nước nông làm đỉnh xoay ra sao. Ở mũi đất, so sóng lừng 12 giây với sóng gió 6 giây. Sóng dài chịu ảnh hưởng của đáy từ xa hơn, làm tia hội tụ mạnh hơn và tăng chênh lệch giữa mũi đất và vịnh."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "khuc-xa-song-q1",
+      "hoi": "Vì sao đỉnh sóng xoay dần về song song với bờ khi vào nước nông?",
+      "phuongAn": ["Gió gần bờ luôn thổi vuông góc với bờ", "Phần đỉnh sóng ở nước nông chạy chậm hơn phần ở nước sâu", "Chu kỳ sóng giảm dần khi vào bờ", "Sóng phản xạ từ bờ đẩy đỉnh sóng xoay lại"],
+      "dapAn": 1,
+      "giaiThich": "Tốc độ sóng giảm khi nước nông dần nên đầu sâu vượt lên, đỉnh sóng xoay về phía nước nông và chu kỳ giữ nguyên."
+    },
+    {
+      "id": "khuc-xa-song-q2",
+      "hoi": "Ở mũi đất, các tia sóng và độ cao sóng thay đổi thế nào so với trong vịnh?",
+      "phuongAn": ["Tia phân kỳ, sóng thấp hơn", "Tia song song, sóng bằng nhau", "Tia hội tụ, sóng cao hơn", "Tia hội tụ, sóng thấp hơn"],
+      "dapAn": 2,
+      "giaiThich": "Tia sóng bẻ về phía nước nông nên dồn vào mũi đất, ép năng lượng vào đoạn đỉnh sóng ngắn hơn và làm sóng cao lên."
+    },
+    {
+      "id": "khuc-xa-song-q3",
+      "hoi": "Sóng chu kỳ 8 s tới xiên 45° ở nơi c = 12,45 m/s. Tại độ sâu 10 m, c = 8,86 m/s. Góc tia sóng ở đó xấp xỉ bao nhiêu?",
+      "phuongAn": ["14°", "30°", "39°", "45°"],
+      "dapAn": 1,
+      "giaiThich": "Theo định luật Snell, sin θ = sin 45° × 8,86/12,45 ≈ 0,503, nên θ ≈ 30,2°."
+    },
+    {
+      "id": "khuc-xa-song-q4",
+      "hoi": "Hai tia sóng cách nhau 50 m ở ngoài khơi, tới gần mũi đất chỉ còn cách nhau 31,5 m. Hệ số khúc xạ Kr tại đó là bao nhiêu?",
+      "phuongAn": ["0,63", "0,79", "1,26", "1,59"],
+      "dapAn": 2,
+      "giaiThich": "Kr = √(b₀/b) = √(50/31,5) ≈ 1,26. Mức dồn năng lượng do khúc xạ là Kr² ≈ 1,59."
+    }
+  ]
+}

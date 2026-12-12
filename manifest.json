@@ -39,6 +39,24 @@
       "canhThumb": 4
     },
     {
+      "slug": "khuc-xa-song",
+      "ten": "Khúc xạ sóng: vì sao mũi đất hứng sóng, vịnh lại êm?",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Theo dõi đỉnh và tia sóng để giải thích sự hội tụ ở mũi đất và sự phân kỳ trong vịnh.",
+      "tags": [
+        "sóng biển",
+        "khúc xạ sóng",
+        "định luật Snell"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-12",
+      "phienBan": "1.0.0",
+      "dungLuong": 158813,
+      "giayThumb": 40,
+      "canhThumb": 5
+    },
+    {
       "slug": "luc-tao-trieu",
       "ten": "Lực tạo triều: vì sao có hai múi triều",
       "hocPhan": "",
