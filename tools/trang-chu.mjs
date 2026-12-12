@@ -2,6 +2,7 @@
 //   - manifest.json         các bài đã build (tên, mô tả, học phần, bài, 2D/3D, dung lượng)
 //   - specs/<slug>.md       các bài đã có spec nhưng chưa có bản phát hành → thẻ "Sắp có" (tên lấy từ dòng tiêu đề spec)
 //   Bộ lọc học phần tự hiện khi manifest có từ 2 học phần khác nhau trở lên (trường hocPhan trong noidung/<slug>.json).
+//   - logo                  assets/logo-hmo.webp (nếu có), đặt ở đầu trang
 //   - ảnh bìa               animations/<slug>/thumb.webp, nếu không có thì assets/thumb-ai/<slug>.webp, nếu không có nữa thì hình vẽ giữ chỗ
 // Dùng: node tools/trang-chu.mjs                      ghi index.html
 //       node tools/trang-chu.mjs --ra <tệp> --xem-truoc  ghi ra tệp khác, thêm dòng báo "bản xem trước" (dùng khi gửi bản xem thử)
@@ -77,7 +78,9 @@ a{color:inherit}
 .khung{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 header{background:var(--navy);color:#fff;border-top:6px solid var(--cam);position:relative;overflow:hidden}
 header .khung{position:relative;padding-top:clamp(28px,6vw,56px);padding-bottom:clamp(72px,11vw,120px)}
-.khoa{margin:0 0 10px;font-size:14px;line-height:1.4;color:#BFDFF5;max-width:46ch}
+.dau{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.logo{height:clamp(64px,9vw,88px);width:auto;display:block;flex:none}
+.khoa{margin:0;font-size:14px;line-height:1.4;color:#BFDFF5;max-width:46ch}
 h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
 .dan{margin:12px 0 0;max-width:52ch;font-size:17px;color:#E3EEF9}
 .dem{margin:6px 0 0;font-size:15px;color:#BFDFF5}
@@ -119,7 +122,7 @@ footer .khung{padding-top:20px;padding-bottom:32px;font-size:14px;color:var(--ph
 <body>
 ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh họa chưa duyệt.</div>\n' : ''}<header>
 <div class="khung">
-<p class="khoa">Khoa Khí tượng Thủy văn và Hải dương học<br>Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội</p>
+<div class="dau">${coTep('assets/logo-hmo.webp') ? '<img class="logo" src="assets/logo-hmo.webp" width="480" height="299" alt="Logo Khoa Khí tượng Thủy văn và Hải dương học (HMO)">' : ''}<p class="khoa">Khoa Khí tượng Thủy văn và Hải dương học<br>Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội</p></div>
 <h1>Kho học liệu số</h1>
 <p class="dan">Animation tương tác cho các học phần hải dương học. Chọn một bài để xem ngay trên điện thoại hoặc máy tính.</p>
 <p class="dem" id="dem"></p>
