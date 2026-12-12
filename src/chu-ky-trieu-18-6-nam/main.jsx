@@ -357,7 +357,7 @@ function CanhXichVi({ T }) {
       <Tx x={cx + 12} y={cy - R - 28} s={30} w={700} c={C.navy}>Bắc</Tx>
       <Tx x={mx} y={my - 46} s={30} w={600} a="middle" halo>Mặt Trăng</Tx>
       <Tx x={cx - R - 24} y={sy - 12} s={30} w={600} c={CAM_CHU} a="end" halo>20°B</Tx>
-      <Tx x={cx + R + 24} y={cy + 44 + 0 * d} s={30} w={600} c={CAM_CHU} halo>δ = {fmtDM(Math.max(0, dDeg))}</Tx>
+      <Tx x={cx + R + 24} y={cy + 66} s={30} w={600} c={CAM_CHU} halo>δ = {fmtDM(Math.max(0, dDeg))}</Tx>
       <Lines x={48} y={870} s={36} c={C.ocean} w={600} dong={['Nước phình về phía Mặt Trăng', 'và phía đối diện']} />
     </g>}
     {st.muc === 'toi-gian' && <Tx x={860} y={360} s={60} w={700} c={CAM_CHU}>δ = {fmtDM(Math.max(0, dDeg))}</Tx>}
@@ -529,7 +529,7 @@ function CanhTongHop({ T }) {
     <Duong d={linePath(nod, box, xr, yr, up(k1))} fill="none" stroke={C.sky} stroke-width="5" opacity={mo.toFixed(3)} stroke-linecap="round" />
     <Duong d={linePath(per, box, xr, yr, up(k2))} fill="none" stroke={C.orange} stroke-width="4" opacity={mo.toFixed(3)} stroke-linecap="round" />
     <Duong d={linePath(sum, box, xr, yr, up(k3), 400)} fill="none" stroke={C.navy} stroke-width="6" stroke-linecap="round" />
-    {du && dinh.map(([y, s]) => <Tx key={s} x={X(y)} y={Y(1) - 22} s={30} w={600} c={C.ocean} a="middle" halo op={up(k1) > y ? mo : 0}>{s}</Tx>)}
+    {du && dinh.map(([y, s]) => <Tx key={s} x={X(y)} y={Y(1.4) - 16} s={30} w={600} c={C.ocean} a="middle" halo op={up(k1) > y ? mo : 0}>{s}</Tx>)}
     {du && <Tx x={48} y={1012} s={22} c={C.slate}>Sơ đồ minh họa: biên độ minh họa, không theo số đo.</Tx>}
     <DongNguon />
   </g>;

@@ -88,7 +88,7 @@ export const CHUOI_EN = {
   'bán nhật triều': 'semidiurnal',
 
   // Cảnh 6: khoảng cách
-  'Gần hơn 5,5% nhưng lực tạo triều mạnh hơn khoảng 18%:': '5.5% closer, yet the tide-generating force is about 18% stronger:',
+  'Gần hơn 5,5% nhưng lực tạo triều mạnh hơn khoảng 18%:': 'Only 5.5% closer, but the tide-generating force is about 18% stronger:',
   'lực tạo triều tỉ lệ với 1/r³.': 'the tide-generating force scales as 1/r³.',
   'Cận điểm': 'Perigee',
   'Viễn điểm': 'Apogee',
