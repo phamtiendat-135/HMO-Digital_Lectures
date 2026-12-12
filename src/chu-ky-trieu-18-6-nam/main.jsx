@@ -17,14 +17,16 @@ const CAM_CHU = '#B35400';
 // Mốc giây của 10 cảnh (spec mục 7). Cảnh bìa 5 s gộp vào đầu cảnh 1.
 const G = 5, No = 15, Nd = 29, Bu = 43, Co = 56, Di = 65, Pe = 74, Ti = 89, Re = 100, Cl = 111, HET = 119;
 
-// S-05: các số liệu dưới đây còn [CẦN NGUỒN] (chờ TS. Đạt đối chiếu với bản PDF Haigh và nnk., 2011, và Eliot, 2010).
-// Khi đã xác nhận, đổi daXacNhan thành true để hiện lại. Khi còn false, sân khấu dùng câu định tính, không có số.
+// S-05: đã đối chiếu với bản PDF Haigh, Eliot & Pattiaratchi (2011), JGR 116, C06025 (12/12/2026):
+// F = 11,59 và độ lớn triều 3,29 m của Bắc Hải: Hình 3a, tr. 6; "> 4 m": tóm tắt tr. 1 và đoạn [31], Hình 6a, tr. 11;
+// "> 6 m": tóm tắt tr. 1 và đoạn [32], Hình 6b, tr. 11; "khoảng 10 cm", "gấp 3": đoạn [4], tr. 1 (dẫn Eliot, 2010).
+// Đặt daXacNhan = false thì sân khấu quay về câu định tính, không có số.
 const SO_LIEU_CHO_DOI_CHIEU = {
-  daXacNhan: false,
+  daXacNhan: true,
   nguongNhatTrieu: '> 4 m',
   nguongBanNhatTrieu: '> 6 m',
-  bacHai: 'Bắc Hải, ven Vịnh Bắc Bộ: F = 11,59, độ lớn triều 3,29 m; dao động 18,61 năm lớn nhất trong 4 trạm ví dụ.',
-  eliot: 'Tây Nam Tây Úc: dao động nút chỉ khoảng 10 cm nhưng làm khả năng ngập cực đoan thay đổi gấp 3 lần (Eliot, 2010).',
+  bacHai: ['Bắc Hải, F = 11,59: dao động nút lớn nhất', 'trong 4 trạm, dù độ lớn triều chỉ 3,29 m.'],
+  eliot: ['Tây Nam Tây Úc: dao động nút khoảng 10 cm,', 'nhưng nguy cơ ngập cực đoan đổi gấp 3 (Eliot, 2010).'],
 };
 
 const NGUON = 'Nguồn: Haigh, Eliot & Pattiaratchi (2011), J. Geophys. Res. 116, C06025; quỹ đạo theo Pugh (1987).';
@@ -40,7 +42,7 @@ const CANH = {
   'khoang-cach': { ngan: 'Cận điểm và viễn điểm', aria: 'Khoảng cách cận điểm 363.300 km, viễn điểm 405.500 km và lực tạo triều tương ứng 1,185 và 0,852.' },
   'can-diem': { ngan: 'Chu kỳ cận điểm 8,85 năm', aria: 'Đường cận–viễn điểm tiến về đông; đồ thị mức trùng với hướng xuân phân – thu phân từ 2015 đến 2024.' },
   'tong-hop': { ngan: 'Tác động tổng hợp', aria: 'Đồ thị minh họa dao động 18,61 năm, dao động khoảng 4,4 năm và tổng của chúng, 1990–2036.' },
-  'vung': { ngan: 'Mỗi chu kỳ mạnh ở đâu', aria: 'Chu kỳ nút mạnh ở vùng nhật triều, chu kỳ cận điểm mạnh ở vùng bán nhật triều.' },
+  'vung': { ngan: 'Mỗi chu kỳ mạnh ở đâu', aria: 'Chu kỳ nút mạnh nhất ở vùng nhật triều có độ lớn triều trên 4 m, chu kỳ cận điểm mạnh nhất ở vùng bán nhật triều có độ lớn triều trên 6 m.' },
   'tom-tat': { ngan: 'Tóm tắt', aria: 'Tóm tắt hai chu kỳ và các năm N = 0°, N = 180°.' },
 };
 
@@ -536,12 +538,12 @@ function CanhVung({ T }) {
   const t0 = Re, du = st.muc === 'day-du', tg = st.muc === 'toi-gian', S = SO_LIEU_CHO_DOI_CHIEU;
   const the = (i) => enter(T, t0 + 0.3 + i * 1.4, 0.7);
   const k1 = draw(T, t0 + 1, t0 + 4), k2 = draw(T, t0 + 2.4, t0 + 5.4);
-  const tieuDe1 = S.daXacNhan ? ['Ảnh hưởng lớn nhất ở vùng nhật triều', 'có độ lớn triều ' + S.nguongNhatTrieu] : ['Ảnh hưởng lớn nhất ở vùng', 'nhật triều có độ lớn triều lớn'];
+  const tieuDe1 = S.daXacNhan ? ['Lớn nhất ở vùng nhật triều', 'có độ lớn triều ' + S.nguongNhatTrieu] : ['Ảnh hưởng lớn nhất ở vùng', 'nhật triều có độ lớn triều lớn'];
   const tieuDe2 = S.daXacNhan ? ['Lớn nhất ở vùng bán nhật triều', 'có độ lớn triều ' + S.nguongBanNhatTrieu] : ['Lớn nhất ở vùng bán nhật triều', 'có độ lớn triều lớn'];
   const rows = [
     [t0 + 4.2, 'Dạng triều', ['F = (K₁ + O₁)/(M₂ + S₂). F < 0,25: bán nhật triều;', 'F > 3: nhật triều (Pugh, 2004).']],
-    [t0 + 5.6, 'Gần Việt Nam', S.daXacNhan ? [S.bacHai] : ['Bắc Hải (Vịnh Bắc Bộ): nhật triều điển hình,', 'một trạm ví dụ của bài báo cho chu kỳ 18,61 năm.']],
-    [t0 + 7.0, 'Ý nghĩa', S.daXacNhan ? [S.eliot] : ['Dao động nút chỉ vài xentimét vẫn làm khả năng', 'ngập cực đoan đổi đáng kể (Eliot, 2010).']],
+    [t0 + 5.6, 'Vịnh Bắc Bộ', S.daXacNhan ? S.bacHai : ['Bắc Hải (Vịnh Bắc Bộ): nhật triều điển hình,', 'một trạm ví dụ của bài báo cho chu kỳ 18,61 năm.']],
+    [t0 + 7.0, 'Ý nghĩa', S.daXacNhan ? S.eliot : ['Dao động nút chỉ vài xentimét vẫn làm khả năng', 'ngập cực đoan đổi đáng kể (Eliot, 2010).']],
   ];
   const Card = ({ i, x, children }) => {
     const o = the(i);
