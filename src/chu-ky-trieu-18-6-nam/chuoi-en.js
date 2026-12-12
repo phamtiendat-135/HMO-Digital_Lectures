@@ -76,8 +76,8 @@ export const CHUOI_EN = {
   'và phía đối diện': 'and on the opposite side',
   'Mực nước tại điểm 20°B': 'Water level at 20°N',
   'trong một ngày Mặt Trăng': 'over one lunar day',
-  'Nước lớn 1': 'High water 1',
-  'Nước lớn 2': 'High water 2',
+  'Nước lớn 1': '1st high',
+  'Nước lớn 2': '2nd high',
   'Mô hình triều cân bằng, lý tưởng hóa, không theo tỉ lệ; Trái Đất quay nhanh hơn thực.': 'Idealized equilibrium tide, not to scale; Earth spins faster than in reality.',
 
   // Cảnh 5: hệ số nút

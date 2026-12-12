@@ -10,7 +10,7 @@ export const TU_CAM = ['độ mặn', 'South China Sea', 'Biển Nam Trung Hoa']
 export function danhSach() {
   const ds = [{ slug: '_mau', tep: path.join(GOC, 'dist-test/_mau/index.html'), loai: '2D' }];
   const m = path.join(GOC, 'manifest.json');
-  if (fs.existsSync(m)) for (const a of JSON.parse(fs.readFileSync(m, 'utf8')).animations) ds.push({ slug: a.slug, tep: path.join(GOC, 'animations', a.slug, 'index.html'), loai: a.loai });
+  if (fs.existsSync(m)) for (const a of JSON.parse(fs.readFileSync(m, 'utf8')).animations) ds.push({ slug: a.slug, tep: path.join(GOC, 'animations', a.slug, 'index.html'), loai: a.loai, ngonNgu: a.ngonNgu || 'vi' });
   return ds;
 }
 export const url = (tep, truyVan = '') => pathToFileURL(tep).href + truyVan;

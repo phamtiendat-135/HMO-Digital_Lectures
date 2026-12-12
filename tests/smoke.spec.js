@@ -119,7 +119,7 @@ for (const a of danhSach()) {
       // Móc gỡ lỗi (window.__xxx) không được nằm trong bản phát hành. Ngoại lệ: biến của thư viện ngoài.
       const moc = [...ma.matchAll(/\b(?:window|globalThis|self)\.(__[A-Za-z0-9_$]+)/g)].map((m) => m[1]).filter((ten) => !MOC_THU_VIEN.includes(ten));
       expect([...new Set(moc)], 'móc gỡ lỗi window.__ còn trong bản phát hành').toEqual([]);
-      expect(await page.locator('html').getAttribute('lang')).toBe('vi');
+      expect(await page.locator('html').getAttribute('lang')).toBe(a.ngonNgu || 'vi');
     });
   });
 }
