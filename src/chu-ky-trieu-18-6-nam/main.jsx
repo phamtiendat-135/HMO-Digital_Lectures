@@ -30,6 +30,9 @@ const SO_LIEU_CHO_DOI_CHIEU = {
 };
 
 const NGUON = 'Nguồn: Haigh, Eliot & Pattiaratchi (2011), J. Geophys. Res. 116, C06025; quỹ đạo theo Pugh (1987).';
+// S-19: số Hòn Dấu do TS. Phạm Tiến Đạt cung cấp ngày 12/12/2026 (F ≈ 15, độ lớn triều 2,5–3,8 m).
+const HON_DAU = ['Hòn Dấu (Hải Phòng): nhật triều đều, F khoảng 15,', 'độ lớn triều 2,5–3,8 m.'];
+const NGUON_VUNG = 'Nguồn: Haigh, Eliot & Pattiaratchi (2011), J. Geophys. Res. 116, C06025; Hòn Dấu: số liệu trạm do TS. Phạm Tiến Đạt cung cấp.';
 const NGUON_KC = 'Nguồn: NASA Moon Fact Sheet (truy cập 12/12/2026); Haigh, Eliot & Pattiaratchi (2011).';
 
 // Tên ngắn cho mức tối giản (vẽ 60 px) và nhãn cho trình đọc màn hình.
@@ -543,7 +546,8 @@ function CanhVung({ T }) {
   const rows = [
     [t0 + 4.2, 'Dạng triều', ['F = (K₁ + O₁)/(M₂ + S₂). F < 0,25: bán nhật triều;', 'F > 3: nhật triều (Pugh, 2004).']],
     [t0 + 5.6, 'Vịnh Bắc Bộ', S.daXacNhan ? S.bacHai : ['Bắc Hải (Vịnh Bắc Bộ): nhật triều điển hình,', 'một trạm ví dụ của bài báo cho chu kỳ 18,61 năm.']],
-    [t0 + 7.0, 'Ý nghĩa', S.daXacNhan ? S.eliot : ['Dao động nút chỉ vài xentimét vẫn làm khả năng', 'ngập cực đoan đổi đáng kể (Eliot, 2010).']],
+    [t0 + 6.3, 'Việt Nam', HON_DAU],
+    [t0 + 7.4, 'Ý nghĩa', S.daXacNhan ? S.eliot : ['Dao động nút chỉ vài xentimét vẫn làm khả năng', 'ngập cực đoan đổi đáng kể (Eliot, 2010).']],
   ];
   const Card = ({ i, x, children }) => {
     const o = the(i);
@@ -573,11 +577,11 @@ function CanhVung({ T }) {
     {du && rows.map(([at, khoa, dong]) => {
       const o = enter(T, at, 0.8), i = rows.findIndex((r) => r[1] === khoa);
       return <g key={khoa} opacity={o.toFixed(3)}>
-        <Tx x={48} y={632 + i * 112} s={30} w={700} c={C.ocean}>{khoa}</Tx>
-        <Lines x={300} y={632 + i * 112} s={36} lh={46} dong={dong} />
+        <Tx x={48} y={620 + i * 100} s={30} w={700} c={C.ocean}>{khoa}</Tx>
+        <Lines x={300} y={620 + i * 100} s={36} lh={46} dong={dong} />
       </g>;
     })}
-    <DongNguon />
+    <DongNguon chu={NGUON_VUNG} />
   </g>;
 }
 
