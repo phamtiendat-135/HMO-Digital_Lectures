@@ -36,11 +36,14 @@ export const HE_SO = {
 // Khoảng cách Trái Đất – Mặt Trăng (km), NASA Moon Fact Sheet.
 export const KM = { tb: 384400, can: 363300, vien: 405500 };
 
-/** Số kiểu Việt: dấu phẩy thập phân, dấu chấm hàng nghìn. */
+// Bản tiếng Anh (slug chu-ky-trieu-18-6-nam-en) dùng chung mã này; noidung đặt "ngonNgu": "en".
+export const LA_EN = typeof window !== 'undefined' && (window.HMO_NOIDUNG || {}).ngonNgu === 'en';
+
+/** Số kiểu Việt: dấu phẩy thập phân, dấu chấm hàng nghìn (bản tiếng Anh: ngược lại). */
 export function vn(x, d = 1) {
   const [nguyen, le] = Math.abs(x).toFixed(d).split('.');
-  const s = nguyen.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return (x < 0 && Number(x.toFixed(d)) !== 0 ? '−' : '') + s + (le ? ',' + le : '');
+  const s = nguyen.replace(/\B(?=(\d{3})+(?!\d))/g, LA_EN ? ',' : '.');
+  return (x < 0 && Number(x.toFixed(d)) !== 0 ? '−' : '') + s + (le ? (LA_EN ? '.' : ',') + le : '');
 }
 export function fmtDM(d) {
   const deg = Math.floor(d); const m = Math.round((d - deg) * 60);

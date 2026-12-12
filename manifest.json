@@ -16,7 +16,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-30",
       "phienBan": "1.0.0",
-      "dungLuong": 139858,
+      "dungLuong": 142313,
       "giayThumb": 24,
       "canhThumb": 2
     },
@@ -36,7 +36,29 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 153947,
+      "dungLuong": 171815,
+      "giayThumb": 11,
+      "canhThumb": 3
+    },
+    {
+      "slug": "chu-ky-trieu-18-6-nam-en",
+      "ten": "Two multi-year lunar cycles that shape high tides (18.61 years and 8.85 years)",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "The 18.61-year nodal cycle and the 8.85-year cycle of lunar perigee make high tide levels change from year to year, following Haigh, Eliot & Pattiaratchi (2011). English version.",
+      "tags": [
+        "tides",
+        "nodal cycle",
+        "lunar perigee",
+        "Moon",
+        "advanced",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-12",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 170914,
       "giayThumb": 11,
       "canhThumb": 3
     },
@@ -54,7 +76,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-15",
       "phienBan": "1.0.0",
-      "dungLuong": 117675,
+      "dungLuong": 119956,
       "giayThumb": 12,
       "canhThumb": 2
     },
@@ -74,7 +96,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-18",
       "phienBan": "1.0.0",
-      "dungLuong": 138075,
+      "dungLuong": 140359,
       "giayThumb": 15,
       "canhThumb": 4
     },
@@ -92,7 +114,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 153825,
+      "dungLuong": 156288,
       "giayThumb": 40,
       "canhThumb": 5
     },
@@ -113,7 +135,7 @@
       "loai": "3D",
       "ngayCapNhat": "2026-11-15",
       "phienBan": "1.0.0",
-      "dungLuong": 638893,
+      "dungLuong": 641209,
       "giayThumb": 2,
       "canhThumb": 2
     },
@@ -134,7 +156,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-30",
       "phienBan": "1.0.0",
-      "dungLuong": 163389,
+      "dungLuong": 165685,
       "giayThumb": 28,
       "canhThumb": 5
     }

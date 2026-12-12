@@ -5,8 +5,13 @@
 import { render } from 'preact';
 import {
   D2R, TAU, EPS, INC, ECC, clamp, lerp, enter, draw, glide, vis, nodeLon, perigeeLon, norm360, maxDec, HE_SO, KM,
-  vn, fmtDM, proj, ringPaths, linePath,
+  vn, fmtDM, proj, ringPaths, linePath, LA_EN,
 } from './thien-van.js';
+import { CHUOI_EN } from './chuoi-en.js';
+
+// Bản tiếng Anh: mọi chuỗi tiếng Việt đi qua dich(); thiếu bản dịch thì giữ nguyên (tools kiểm tra không còn chữ Việt).
+const dich = (s) => (LA_EN && typeof s === 'string' ? CHUOI_EN[s] ?? s : s);
+const dichCon = (c) => (Array.isArray(c) ? c.map(dichCon) : dich(c));
 
 const W = 1440, H = 1080;
 const FONT = '"Be Vietnam Pro","Segoe UI",Arial,sans-serif';
@@ -62,7 +67,7 @@ const Duong = ({ d, ...rest }) => (d ? <path d={d} {...rest} /> : null);
 function Tx({ x, y, s = 30, w = 400, c = C.ink, a = 'start', halo, op = 1, children, ...rest }) {
   if (op <= 0.001) return null;
   const hl = halo ? { stroke: halo === true ? C.white : halo, 'stroke-width': 6, 'stroke-linejoin': 'round', 'paint-order': 'stroke' } : {};
-  return <text x={x} y={y} font-family={FONT} font-size={s} font-weight={w} fill={c} text-anchor={a} opacity={op < 1 ? op.toFixed(3) : undefined} {...hl} {...rest}>{children}</text>;
+  return <text x={x} y={y} font-family={FONT} font-size={s} font-weight={w} fill={c} text-anchor={a} opacity={op < 1 ? op.toFixed(3) : undefined} {...hl} {...rest}>{dichCon(children)}</text>;
 }
 /** Nhiều dòng chữ, mỗi dòng cách nhau lh. */
 function Lines({ x, y, s = 36, lh, dong, ...rest }) {
@@ -72,7 +77,7 @@ function Lines({ x, y, s = 36, lh, dong, ...rest }) {
 const Sub = ({ k, s }) => <tspan>{k}<tspan font-size="0.75em" dy="0.3em">{s}</tspan><tspan dy="-0.3em">{'​'}</tspan></tspan>;
 
 /** Năm dương lịch: dấu phẩy thập phân, không dấu chấm ngăn nghìn. */
-const nam = (y, d = 1) => y.toFixed(d).replace('.', ',');
+const nam = (y, d = 1) => (LA_EN ? y.toFixed(d) : y.toFixed(d).replace('.', ','));
 
 /* ---------- mẫu chú giải ---------- */
 function Mau({ x, y, kieu, mau }) {
@@ -352,7 +357,7 @@ function CanhXichVi({ T }) {
       <Tx x={cx + 12} y={cy - R - 28} s={30} w={700} c={C.navy}>Bắc</Tx>
       <Tx x={mx} y={my - 46} s={30} w={600} a="middle" halo>Mặt Trăng</Tx>
       <Tx x={cx - R - 24} y={sy - 12} s={30} w={600} c={CAM_CHU} a="end" halo>20°B</Tx>
-      <Tx x={cx + R + 24} y={cy + 44 + 0 * d} s={30} w={600} c={CAM_CHU} halo>δ = {fmtDM(Math.max(0, dDeg))}</Tx>
+      <Tx x={cx + R + 24} y={cy + 66} s={30} w={600} c={CAM_CHU} halo>δ = {fmtDM(Math.max(0, dDeg))}</Tx>
       <Lines x={48} y={870} s={36} c={C.ocean} w={600} dong={['Nước phình về phía Mặt Trăng', 'và phía đối diện']} />
     </g>}
     {st.muc === 'toi-gian' && <Tx x={860} y={360} s={60} w={700} c={CAM_CHU}>δ = {fmtDM(Math.max(0, dDeg))}</Tx>}
@@ -397,7 +402,7 @@ function CanhHeSoNut({ T }) {
       return <g key={ky}>
         {st.muc !== 'tat' && <Tx x={790} y={y + (tg ? 52 : 36)} s={tg ? 60 : 40} w={700}><Sub k={ky} s={so} /></Tx>}
         <rect x={x0} y={y} width={(f * unit).toFixed(1)} height={tg ? 64 : 44} rx="6" fill={mau} />
-        {du && <Tx x={x0} y={y + 84} s={30} c={C.ink} style="font-variant-numeric:tabular-nums">f = {vn(f, 3)}<tspan fill={C.slate}>{'\u00a0\u00a0·\u00a0\u00a0' + loai}</tspan></Tx>}
+        {du && <Tx x={x0} y={y + 84} s={30} c={C.ink} style="font-variant-numeric:tabular-nums">f = {vn(f, 3)}<tspan fill={C.slate}>{'\u00a0\u00a0·\u00a0\u00a0' + dich(loai)}</tspan></Tx>}
       </g>;
     })}
     {du && <Tx x={x0 + unit} y={900} s={30} w={600} c={C.slate} a="middle">f = 1</Tx>}
@@ -426,7 +431,7 @@ function CanhKhoangCach({ T }) {
         <circle cx="120" cy={y} r="44" fill={C.ocean} />
         <line x1="170" y1={y} x2={(xm - 20).toFixed(1)} y2={y} stroke={C.slate} stroke-width="2" stroke-dasharray="6 8" />
         <circle cx={xm.toFixed(1)} cy={y} r="14" fill={C.white} stroke={C.slate} stroke-width="3" />
-        {du && <Tx x={(120 + x) / 2} y={y - 20} s={30} w={600} a="middle">{r.nhan} <tspan fill={C.slate} font-weight="400">{r.so}</tspan></Tx>}
+        {du && <Tx x={(120 + x) / 2} y={y - 20} s={30} w={600} a="middle">{r.nhan} <tspan fill={C.slate} font-weight="400">{dich(r.so)}</tspan></Tx>}
       </g>;
     })}
     {du && <Tx x={48} y={612} s={30} w={600} c={C.slate} op={enter(T, t0 + 3.2, 0.6)}>Lực tạo triều của Mặt Trăng so với khi ở khoảng cách trung bình 384.400 km</Tx>}
@@ -524,7 +529,7 @@ function CanhTongHop({ T }) {
     <Duong d={linePath(nod, box, xr, yr, up(k1))} fill="none" stroke={C.sky} stroke-width="5" opacity={mo.toFixed(3)} stroke-linecap="round" />
     <Duong d={linePath(per, box, xr, yr, up(k2))} fill="none" stroke={C.orange} stroke-width="4" opacity={mo.toFixed(3)} stroke-linecap="round" />
     <Duong d={linePath(sum, box, xr, yr, up(k3), 400)} fill="none" stroke={C.navy} stroke-width="6" stroke-linecap="round" />
-    {du && dinh.map(([y, s]) => <Tx key={s} x={X(y)} y={Y(1) - 22} s={30} w={600} c={C.ocean} a="middle" halo op={up(k1) > y ? mo : 0}>{s}</Tx>)}
+    {du && dinh.map(([y, s]) => <Tx key={s} x={X(y)} y={Y(1.4) - 16} s={30} w={600} c={C.ocean} a="middle" halo op={up(k1) > y ? mo : 0}>{s}</Tx>)}
     {du && <Tx x={48} y={1012} s={22} c={C.slate}>Sơ đồ minh họa: biên độ minh họa, không theo số đo.</Tx>}
     <DongNguon />
   </g>;
@@ -629,7 +634,7 @@ const CO_NGUON_RIENG = { 'khoang-cach': 1, 'tong-hop': 1, 'vung': 1, 'tom-tat': 
 export function SanKhau({ T, idCanh }) {
   const Canh = VE[idCanh] || CanhHinhHoc;
   const laBia = idCanh === 'hinh-hoc' && T < G;
-  const ten = laBia ? 'Bìa: Hai chu kỳ của Mặt Trăng chi phối triều cao' : (st.tenCanh[idCanh] || '') + '. ' + ((CANH[idCanh] || CANH['hinh-hoc']).aria);
+  const ten = laBia ? dich('Bìa: Hai chu kỳ của Mặt Trăng chi phối triều cao') : (st.tenCanh[idCanh] || '').replace(/([^?.!])$/, '$1.') + ' ' + dich((CANH[idCanh] || CANH['hinh-hoc']).aria);
   return <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ten} style="position:absolute;left:0;top:0;display:block">
     <rect x="0" y="0" width={W} height={H} fill={C.white} />
     <Canh T={T} />
@@ -642,11 +647,11 @@ export function SanKhau({ T, idCanh }) {
 /* ---------- điều khiển và đăng ký với bộ khung ---------- */
 // S-10, S-11: điều khiển qua bộ khung, không lưu vào bộ nhớ trình duyệt, không biến toàn cục.
 const DK_QUY_DAO = [
-  { id: 'mat-trang', loai: 'truot', nhan: 'Mặt Trăng quay 1 vòng', min: 1, max: 15, buoc: 0.5, giaTri: 6.5, donVi: 's', thapPhan: 1 },
-  { id: 'phong-dai', loai: 'bat-tat', nhan: 'Phóng đại độ nghiêng, độ dẹt', giaTri: true },
-  { id: 'goc-nhin', loai: 'truot', nhan: 'Góc nhìn', min: -180, max: 180, buoc: 5, giaTri: 0, donVi: '°' },
+  { id: 'mat-trang', loai: 'truot', nhan: dich('Mặt Trăng quay 1 vòng'), min: 1, max: 15, buoc: 0.5, giaTri: 6.5, donVi: 's', thapPhan: 1 },
+  { id: 'phong-dai', loai: 'bat-tat', nhan: dich('Phóng đại độ nghiêng, độ dẹt'), giaTri: true },
+  { id: 'goc-nhin', loai: 'truot', nhan: dich('Góc nhìn'), min: -180, max: 180, buoc: 5, giaTri: 0, donVi: '°' },
 ];
-const DK_VUNG = [{ id: 'vung', loai: 'chon', nhan: 'Dạng triều', giaTri: 'nhat', luaChon: [{ giaTri: 'nhat', nhan: 'Vùng nhật triều' }, { giaTri: 'ban-nhat', nhan: 'Vùng bán nhật triều' }] }];
+const DK_VUNG = [{ id: 'vung', loai: 'chon', nhan: dich('Dạng triều'), giaTri: 'nhat', luaChon: [{ giaTri: 'nhat', nhan: dich('Vùng nhật triều') }, { giaTri: 'ban-nhat', nhan: dich('Vùng bán nhật triều') }] }];
 
 export const DINH_NGHIA = {
   canh: [

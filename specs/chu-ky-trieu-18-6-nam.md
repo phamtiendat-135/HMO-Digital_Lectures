@@ -79,6 +79,7 @@
 | S-17 | Nhãn-số-chữ | dòng 634–636 | Bỏ số trang "xx / 11" và "HMO \| HUS VNU" (khung đã có tên cảnh và nút về kho); giữ dòng nguồn Haigh và nnk. (2011) ≥ 22 px | Dòng nguồn có ở mọi cảnh nội dung |
 | S-18 | Nhãn-số-chữ | dòng 683 | "1987" → "1987–88" hoặc giữ kèm chú thích "làm tròn năm" | Khớp bảng tính lại ở mục 3 |
 | S-19 | Sư phạm | cảnh Vùng | Nếu TS. Đạt cung cấp số liệu: thêm một dòng ví dụ Việt Nam (Hòn Dấu, nhật triều đều) bên cạnh Bắc Hải | Có dòng nguồn cho số Hòn Dấu. **Đã làm 12/12/2026:** dòng "Việt Nam" trên cảnh Vùng: Hòn Dấu (Hải Phòng), nhật triều đều, F khoảng 15, độ lớn triều 2,5–3,8 m; TS. Đạt quyết định coi số Hòn Dấu là kiến thức chung, không cần dòng nguồn (bỏ tiêu chí này) |
+| S-20 | Ngôn ngữ | toàn bài | Bản tiếng Anh cho sinh viên quốc tế: slug `chu-ky-trieu-18-6-nam-en` dùng chung mã nguồn, chuỗi dịch trong `src/chu-ky-trieu-18-6-nam/chuoi-en.js`, khung hiện nút tiếng Anh khi noidung có `"ngonNgu": "en"` | Không còn chữ tiếng Việt trên sân khấu, nút, câu hỏi; số dạng 18.61 và 384,400; chỉ dùng "East Vietnam Sea"; bản tiếng Việt không đổi chữ. **Đã làm 12/12/2026** (chưa chạy Playwright) |
 
 **Ngân sách dung lượng ước lượng (S-15)**
 
