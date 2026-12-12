@@ -18,7 +18,7 @@ const CANH = [
   { id: 'bien-dong', batDau: 155, ketThuc: 182, ten: 'Biển Đông có nguy cơ không?' },
 ];
 const THOI_LUONG = 182;
-const NGUON_1 = 'Số liệu: NOAA NCEI Global Historical Tsunami Database; Fujiwara và nnk. (2011), Science;';
+const NGUON_1 = 'Số liệu: NOAA NCEI – ITIC (3/2026); Fujiwara và nnk. (2011), Science; QĐ 1936/QĐ-TTg (2026);';
 const NGUON_2 = 'Nguyễn Hồng Phương và nnk. (2014), Physics of the Earth and Planetary Interiors 236: 95–108.';
 
 let cv, ctx, off, octx, dpr = 1;

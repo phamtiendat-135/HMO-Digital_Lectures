@@ -55,9 +55,11 @@ const CHU_THICH = [
   { a: [56.6, 61.4], x: 760, y: 700, w: 656, text: 'Sóng địa chấn (P ≈ 6–8 km/s, S ≈ 3,5–4,5 km/s) gây *rung lắc mạnh*…', neo: (g) => [g.X(181.6), g.Ye(g.ground(181.6)) - 6] },
   { a: [61.2, 65], x: 760, y: 700, w: 656, text: '…nhưng sóng địa chấn *KHÔNG* phải thứ tạo ra sóng thần.', neo: (g) => [g.X(181.6), g.Ye(g.ground(181.6)) - 6] },
   { a: [64.8, 75.4], x: 24, y: 700, w: 640, text: 'Sóng thần sinh ra do *ĐÁY BIỂN BIẾN DẠNG VĨNH VIỄN*.', neo: (g) => [g.X(46), g.Yw(eta0(46) * g.U) - 4] },
-  // S-11: hộp phép tính tách làm hai chú thích nối tiếp (36 px). So sánh với hồ Hòa Bình bị ẩn: dung tích hồ còn [CẦN NGUỒN].
-  { a: [66, 70.6], x: 24, y: 98, w: 560, text: 'Một dải đáy biển *200 km × 50 km* nâng trung bình *2 m*…' },
-  { a: [70.4, 75.4], x: 24, y: 98, w: 560, text: '…đẩy lên *20 km³ nước* chỉ trong vài phút.' },
+  // S-11: hộp phép tính tách làm ba chú thích nối tiếp (36 px, mỗi hộp ≤ 20 từ). So sánh hồ Hòa Bình: 20 km³ / 9,862 tỉ m³ = 2,03
+  // (dung tích ứng với mực nước dâng bình thường, Quy trình kèm QĐ 1936/QĐ-TTg ngày 06/10/2026, Điều 5 khoản 2).
+  { a: [66, 69.6], x: 24, y: 98, w: 560, text: 'Một dải đáy biển *200 km × 50 km* nâng trung bình *2 m*…' },
+  { a: [69.4, 72.6], x: 24, y: 98, w: 560, text: '…đẩy lên *20 km³ nước* chỉ trong vài phút…' },
+  { a: [72.4, 75.4], x: 24, y: 98, w: 560, text: '…xấp xỉ *2 lần* dung tích hồ Hòa Bình (ở mực nước dâng bình thường).' },
   { a: [68, 71.8], x: 760, y: 700, w: 656, text: 'Đứt gãy chỉ vài phút: quá nhanh, nước *không kịp chảy đi*…' },
   { a: [71.6, 75.4], x: 760, y: 700, w: 656, text: '…nên mặt nước nhô lên *giống hệt đáy biển*.', neo: (g) => [g.X(60), g.Yw(eta0(60) * g.U) + 10] },
   { a: [78, 89.6], x: 24, y: 98, w: 900, text: 'Trọng lực kéo gò nước sụp xuống → tách thành *hai sóng* chạy ngược chiều.' },
