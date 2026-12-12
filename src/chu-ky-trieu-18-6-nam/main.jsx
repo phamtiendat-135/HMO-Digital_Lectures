@@ -37,7 +37,7 @@ const CANH = {
   'chu-ky-nut': { ngan: 'Chu kỳ nút 18,61 năm', aria: 'Đường nút lùi về tây trong 18,61 năm; đồ thị độ xích vĩ cực đại từ 2006 đến 2025.' },
   'xich-vi': { ngan: 'Độ xích vĩ và nước lớn', aria: 'Bướu triều cân bằng nghiêng theo độ xích vĩ; mực nước tại điểm 20°B trong một ngày Mặt Trăng.' },
   'he-so-nut': { ngan: 'Hệ số nút f', aria: 'Thanh hệ số nút f của K1, O1 và M2 thay đổi theo kinh độ nút N.' },
-  'khoang-cach': { ngan: 'Cận điểm và viễn điểm', aria: 'Khoảng cách cận điểm 363.300 km, viễn điểm 405.500 km và lực tạo triều tương ứng 1,18 và 0,85.' },
+  'khoang-cach': { ngan: 'Cận điểm và viễn điểm', aria: 'Khoảng cách cận điểm 363.300 km, viễn điểm 405.500 km và lực tạo triều tương ứng 1,185 và 0,852.' },
   'can-diem': { ngan: 'Chu kỳ cận điểm 8,85 năm', aria: 'Đường cận–viễn điểm tiến về đông; đồ thị mức trùng với hướng xuân phân – thu phân từ 2015 đến 2024.' },
   'tong-hop': { ngan: 'Tác động tổng hợp', aria: 'Đồ thị minh họa dao động 18,61 năm, dao động khoảng 4,4 năm và tổng của chúng, 1990–2036.' },
   'vung': { ngan: 'Mỗi chu kỳ mạnh ở đâu', aria: 'Chu kỳ nút mạnh ở vùng nhật triều, chu kỳ cận điểm mạnh ở vùng bán nhật triều.' },
@@ -65,7 +65,7 @@ function Lines({ x, y, s = 36, lh, dong, ...rest }) {
   const k = lh || Math.round(s * 1.3);
   return <g>{dong.map((d, i) => <Tx key={i} x={x} y={y + i * k} s={s} {...rest}>{d}</Tx>)}</g>;
 }
-const Sub = ({ k, s }) => <tspan>{k}<tspan font-size="0.62em" dy="0.32em">{s}</tspan><tspan dy="-0.32em">{'​'}</tspan></tspan>;
+const Sub = ({ k, s }) => <tspan>{k}<tspan font-size="0.75em" dy="0.3em">{s}</tspan><tspan dy="-0.3em">{'​'}</tspan></tspan>;
 
 /** Năm dương lịch: dấu phẩy thập phân, không dấu chấm ngăn nghìn. */
 const nam = (y, d = 1) => y.toFixed(d).replace('.', ',');
@@ -161,8 +161,8 @@ function QuyDao({ T, cam, Ndeg, pdeg, incl, ecc, hien, vetNut, vetCan, trung }) 
 /* ---------- khung chung ---------- */
 function GhiChuQuyDao() {
   if (st.muc !== 'day-du') return null;
-  const tiLe = st.phongDai ? 'Không theo tỉ lệ: độ nghiêng phóng đại 2 lần, độ dẹt 4 lần.' : 'Không theo tỉ lệ kích thước và khoảng cách.';
-  return <Tx x={48} y={1012} s={22} c={C.slate}>{tiLe} Tốc độ quay của Mặt Trăng không theo tỉ lệ thời gian.</Tx>;
+  const tiLe = st.phongDai ? 'Không theo tỉ lệ: độ nghiêng phóng đại 2 lần, độ dẹt 4 lần, tốc độ quay của Mặt Trăng.' : 'Không theo tỉ lệ kích thước, khoảng cách và tốc độ quay của Mặt Trăng.';
+  return <Tx x={48} y={1012} s={22} c={C.slate}>{tiLe}</Tx>;
 }
 function DongNguon({ chu = NGUON, mau = C.slate }) {
   if (st.muc !== 'day-du') return null;
@@ -205,7 +205,7 @@ function Bia({ T }) {
       <circle r="52" fill={C.ocean} stroke={C.sky} stroke-width="3" />
     </g>
     {chu && <g>
-      <Tx x={96} y={250} s={30} w={600} c={C.orange}>Biến điệu thủy triều ở quy mô nhiều năm</Tx>
+      {st.muc === 'day-du' && <Tx x={96} y={250} s={30} w={600} c={C.orange}>Biến điệu thủy triều ở quy mô nhiều năm</Tx>}
       <Lines x={96} y={350} s={76} lh={92} w={700} c={C.white} dong={['Hai chu kỳ của Mặt Trăng', 'chi phối triều cao']} />
       {st.muc === 'day-du' && <g>
         <Tx x={96} y={530} s={36} c={C.skyL}>Chu kỳ nút 18,61 năm và chu kỳ cận điểm 8,85 năm</Tx>
@@ -274,10 +274,10 @@ function CanhDiemNut({ T }) {
 /* ---------- cảnh 3: chu kỳ nút ---------- */
 function CanhChuKyNut({ T }) {
   const k = clamp((T - Nd - 1) / (Bu - Nd - 2), 0, 1);
-  const year = lerp(2006.46, 2025.07, k), Ndeg = nodeLon(year);
+  const year = lerp(2006.46, 2025.08, k), Ndeg = nodeLon(year);
   const cam = camera(T, 0);
   const hien = { ...HIEN_DU, desc: 1, line: 1 };
-  const box = { x0: 900, x1: 1380, y0: 570, y1: 820 }, xr = [2006.46, 2025.07], yr = [13.5, 31];
+  const box = { x0: 900, x1: 1380, y0: 570, y1: 820 }, xr = [2006.46, 2025.08], yr = [13.5, 31];
   const f = (y) => maxDec(nodeLon(y));
   const X = (y) => box.x0 + ((y - xr[0]) / (xr[1] - xr[0])) * (box.x1 - box.x0), Y = (v) => box.y1 - ((v - yr[0]) / (yr[1] - yr[0])) * (box.y1 - box.y0);
   const cur = f(year);
@@ -305,7 +305,7 @@ function CanhChuKyNut({ T }) {
     {coChu && du && <g>
       <Tx x={X(2006.46) + 8} y={Y(28.6) - 16} s={30} w={600} c={C.navy}>N = 0°: 2006</Tx>
       <Tx x={X(2015.77)} y={Y(18.3) + 40} s={30} w={600} c={C.navy} a="middle" op={enter(year, 2015.3, 0.8)}>N = 180°: 2015</Tx>
-      <Tx x={X(2025.07)} y={Y(28.6) - 16} s={30} w={600} c={C.navy} a="end" op={enter(year, 2023.6, 0.8)}>2025</Tx>
+      <Tx x={X(2025.08)} y={Y(28.6) - 16} s={30} w={600} c={C.navy} a="end" op={enter(year, 2023.6, 0.8)}>2025</Tx>
     </g>}
     <GhiChuQuyDao />
   </g>;
@@ -349,7 +349,7 @@ function CanhXichVi({ T }) {
       <Tx x={mx} y={my - 46} s={30} w={600} a="middle" halo>Mặt Trăng</Tx>
       <Tx x={cx - R - 24} y={sy - 12} s={30} w={600} c={CAM_CHU} a="end" halo>20°B</Tx>
       <Tx x={cx + R + 24} y={cy + 44 + 0 * d} s={30} w={600} c={CAM_CHU} halo>δ = {fmtDM(Math.max(0, dDeg))}</Tx>
-      <Lines x={48} y={880} s={30} c={C.ocean} w={600} dong={['Nước phình về phía Mặt Trăng', 'và phía đối diện']} />
+      <Lines x={48} y={870} s={36} c={C.ocean} w={600} dong={['Nước phình về phía Mặt Trăng', 'và phía đối diện']} />
     </g>}
     {st.muc === 'toi-gian' && <Tx x={860} y={360} s={60} w={700} c={CAM_CHU}>δ = {fmtDM(Math.max(0, dDeg))}</Tx>}
     {du && <Lines x={box.x0 - 40} y={box.y0 - 80} s={30} w={600} c={C.slate} dong={['Mực nước tại điểm 20°B', 'trong một ngày Mặt Trăng']} />}
@@ -362,14 +362,14 @@ function CanhXichVi({ T }) {
       <Tx x={X(0)} y={Y(f(0)) - 22} s={30} w={600} c={C.navy} halo>Nước lớn 1</Tx>
       <Tx x={X(12.42)} y={Y(f(12.42)) - 22} s={30} w={600} c={C.navy} a="middle" halo>Nước lớn 2</Tx>
     </g>}
-    {du && <Tx x={48} y={1012} s={22} c={C.slate}>Mô hình triều cân bằng, lý tưởng hóa và phóng đại; Trái Đất quay nhanh hơn thực. Triều thực còn phụ thuộc từng vùng biển.</Tx>}
+    {du && <Tx x={48} y={1012} s={22} c={C.slate}>Mô hình triều cân bằng, lý tưởng hóa, không theo tỉ lệ; Trái Đất quay nhanh hơn thực.</Tx>}
   </g>;
 }
 
 /* ---------- cảnh 5: hệ số nút ---------- */
 function CanhHeSoNut({ T }) {
   const k = clamp((T - Co - 0.8) / (Di - Co - 1.6), 0, 1);
-  const year = lerp(2006.46, 2025.07, k), Ndeg = nodeLon(year), cN = Math.cos(Ndeg * D2R);
+  const year = lerp(2006.46, 2025.08, k), Ndeg = nodeLon(year), cN = Math.cos(Ndeg * D2R);
   const cam = camera(T, 0);
   const hien = { ...HIEN_DU, vern: 0 };
   const rows = [
@@ -396,7 +396,7 @@ function CanhHeSoNut({ T }) {
         {du && <Tx x={x0} y={y + 84} s={30} c={C.ink} style="font-variant-numeric:tabular-nums">f = {vn(f, 3)}<tspan fill={C.slate}>{'\u00a0\u00a0·\u00a0\u00a0' + loai}</tspan></Tx>}
       </g>;
     })}
-    {du && <Tx x={790} y={950} s={22} c={C.slate}>Vạch đứng: f = 1. Công thức của f ở khung Giải thích.</Tx>}
+    {du && <Tx x={x0 + unit} y={900} s={30} w={600} c={C.slate} a="middle">f = 1</Tx>}
     <GhiChuQuyDao />
   </g>;
 }
@@ -432,10 +432,10 @@ function CanhKhoangCach({ T }) {
       return <g key={b.nhan} opacity={k.toFixed(3)}>
         {du && <Tx x={48} y={y + 34} s={30} w={600}>{b.nhan}</Tx>}
         <rect x="300" y={y} width={(b.v * 720 * k).toFixed(1)} height="48" rx="6" fill={b.mau} />
-        {st.muc !== 'tat' && <Tx x={300 + b.v * 720 * k + 20} y={y + (tg ? 46 : 36)} s={tg ? 60 : 36} w={700} style="font-variant-numeric:tabular-nums">{vn(b.v, 2)}</Tx>}
+        {(du || (tg && b.v !== 1)) && <Tx x={300 + b.v * 720 * k + 20} y={y + (tg ? 46 : 36)} s={tg ? 60 : 36} w={700} style="font-variant-numeric:tabular-nums">{vn(b.v, 3)}</Tx>}
       </g>;
     })}
-    {du && <Tx x={48} y={1012} s={22} c={C.slate}>Không theo tỉ lệ kích thước. Khoảng cách vẽ theo tỉ lệ 1 px = 400 km tính từ tâm Trái Đất.</Tx>}
+    {du && <Tx x={48} y={1012} s={22} c={C.slate}>Không theo tỉ lệ kích thước; khoảng cách: 1 px = 400 km tính từ tâm Trái Đất.</Tx>}
     <DongNguon chu={NGUON_KC} />
   </g>;
 }
@@ -450,7 +450,7 @@ function CanhCanDiem({ T }) {
   const lo = 1 - tr;
   const hien = { ecl: 1, eq: lo, moon: 1, node: 0, line: 0, desc: 0, vern: 0, bac: lo, aps: enter(T, Pe + 1.6, 0.8) };
   const trung = Math.max(0, (Math.cos(2 * pdeg * D2R) - 0.93) / 0.07);
-  const box = { x0: 1000, x1: 1380, y0: 560, y1: 800 }, xr = [2015.65, 2024.5], yr = [-1.15, 1.15];
+  const box = { x0: 1000, x1: 1380, y0: 600, y1: 840 }, xr = [2015.65, 2024.5], yr = [-1.15, 1.15];
   const f = (y) => Math.cos(2 * perigeeLon(y) * D2R);
   const X = (y) => box.x0 + ((y - xr[0]) / (xr[1] - xr[0])) * (box.x1 - box.x0), Y = (v) => box.y1 - ((v - yr[0]) / (yr[1] - yr[0])) * (box.y1 - box.y0);
   // Nhãn "trùng hướng" hiện trong cửa sổ ±0,8 năm quanh mỗi đỉnh (≈ 2,2 s), không bật tắt theo ngưỡng.
@@ -458,7 +458,7 @@ function CanhCanDiem({ T }) {
   const du = st.muc === 'day-du';
   return <g>
     <QuyDao T={T} cam={cam} Ndeg={0} pdeg={pdeg} incl={INC * iScale() * (1 - tr)} ecc={ECC * eScale() * tr} hien={hien} vetNut={0} vetCan={k} trung={trung} />
-    {du && <Lines x={48} y={160} s={30} w={700} c={CAM_CHU} op={oTrung} dong={['Đường cận–viễn điểm trùng hướng', 'xuân phân – thu phân']} />}
+    {du && <Lines x={48} y={164} s={36} w={700} c={CAM_CHU} op={oTrung} dong={['Đường cận–viễn điểm trùng hướng', 'xuân phân – thu phân']} />}
     {du && <g>
       <Lines x={790} y={170} s={36} dong={['Đường cận–viễn điểm xoay về đông,', 'hết một vòng sau 8,85 năm.']} />
       <SoDoc x={790} y={290} nhan="Năm" gt={nam(pYear)} />
@@ -521,7 +521,7 @@ function CanhTongHop({ T }) {
     <Duong d={linePath(per, box, xr, yr, up(k2))} fill="none" stroke={C.orange} stroke-width="4" opacity={mo.toFixed(3)} stroke-linecap="round" />
     <Duong d={linePath(sum, box, xr, yr, up(k3), 400)} fill="none" stroke={C.navy} stroke-width="6" stroke-linecap="round" />
     {du && dinh.map(([y, s]) => <Tx key={s} x={X(y)} y={Y(1) - 22} s={30} w={600} c={C.ocean} a="middle" halo op={up(k1) > y ? mo : 0}>{s}</Tx>)}
-    {du && <Tx x={48} y={1012} s={22} c={C.slate}>Sơ đồ minh họa: biên độ minh họa, không theo số đo. Pha của dao động nút đổi theo dạng triều (chọn vùng ở điều khiển).</Tx>}
+    {du && <Tx x={48} y={1012} s={22} c={C.slate}>Sơ đồ minh họa: biên độ minh họa, không theo số đo.</Tx>}
     <DongNguon />
   </g>;
 }
@@ -540,8 +540,8 @@ function CanhVung({ T }) {
   const tieuDe2 = S.daXacNhan ? ['Lớn nhất ở vùng bán nhật triều', 'có độ lớn triều ' + S.nguongBanNhatTrieu] : ['Lớn nhất ở vùng bán nhật triều', 'có độ lớn triều lớn'];
   const rows = [
     [t0 + 4.2, 'Dạng triều', ['F = (K₁ + O₁)/(M₂ + S₂). F < 0,25: bán nhật triều;', 'F > 3: nhật triều (Pugh, 2004).']],
-    [t0 + 5.6, 'Gần Việt Nam', S.daXacNhan ? [S.bacHai] : ['Bắc Hải, ven Vịnh Bắc Bộ, nhật triều điển hình, là một trạm', 'ví dụ trong bài báo cho dao động 18,61 năm.']],
-    [t0 + 7.0, 'Ý nghĩa', S.daXacNhan ? [S.eliot] : ['Dao động nút chỉ vài xentimét vẫn làm khả năng xảy ra', 'ngập cực đoan thay đổi đáng kể (Eliot, 2010).']],
+    [t0 + 5.6, 'Gần Việt Nam', S.daXacNhan ? [S.bacHai] : ['Bắc Hải (Vịnh Bắc Bộ): nhật triều điển hình,', 'một trạm ví dụ của bài báo cho chu kỳ 18,61 năm.']],
+    [t0 + 7.0, 'Ý nghĩa', S.daXacNhan ? [S.eliot] : ['Dao động nút chỉ vài xentimét vẫn làm khả năng', 'ngập cực đoan đổi đáng kể (Eliot, 2010).']],
   ];
   const Card = ({ i, x, children }) => {
     const o = the(i);
@@ -566,13 +566,13 @@ function CanhVung({ T }) {
       {st.muc !== 'tat' && <Tx x={772} y={tg ? 220 : 186} s={tg ? 60 : 30} w={700} c={CAM_CHU}>{tg ? '8,85 năm' : '8,85 năm: chu kỳ cận điểm'}</Tx>}
       {du && <Lines x={772} y={240} s={36} w={700} dong={tieuDe2} />}
       <Spark x={772} y={tg ? 340 : 370} f={(u) => Math.cos(TAU * u * 6.3)} k={k2} mau={C.orange} />
-      {du && <Lines x={772} y={460} s={30} dong={['Mạnh nhất khi đường cận–viễn điểm', 'trùng hướng xuân phân – thu phân.']} />}
+      {du && <Lines x={772} y={462} s={36} dong={['Mạnh nhất khi cận điểm trùng', 'hướng xuân phân – thu phân.']} />}
     </Card>
     {du && rows.map(([at, khoa, dong]) => {
       const o = enter(T, at, 0.8), i = rows.findIndex((r) => r[1] === khoa);
       return <g key={khoa} opacity={o.toFixed(3)}>
         <Tx x={48} y={632 + i * 112} s={30} w={700} c={C.ocean}>{khoa}</Tx>
-        <Lines x={300} y={632 + i * 112} s={30} lh={40} dong={dong} />
+        <Lines x={300} y={632 + i * 112} s={36} lh={46} dong={dong} />
       </g>;
     })}
     <DongNguon />
@@ -588,7 +588,7 @@ function CanhTomTat({ T }) {
     {du && <g>
       <g opacity={o(0.2).toFixed(3)}>
         <Tx x={48} y={210} s={36} w={700} c={C.orange}>18,61 năm</Tx>
-        <Lines x={300} y={210} s={36} c={C.white} dong={['Mặt phẳng quỹ đạo Mặt Trăng xoay: δ cực đại dao động', 'từ 18°18′ đến 28°36′, mạnh nhất ở vùng nhật triều.']} />
+        <Lines x={300} y={210} s={36} c={C.white} dong={['Mặt phẳng quỹ đạo Mặt Trăng xoay: δ cực đại', 'đổi từ 18°18′ đến 28°36′, rõ nhất ở vùng nhật triều.']} />
       </g>
       <g opacity={o(1.0).toFixed(3)}>
         <Tx x={48} y={360} s={36} w={700} c={C.orange}>8,85 năm</Tx>
@@ -600,12 +600,12 @@ function CanhTomTat({ T }) {
         <Tx x={620} y={540} s={36} w={700} c={C.white}>1969 · 1987 · 2006 · 2025</Tx>
         <Tx x={48} y={610} s={30} w={600} c={C.sky}>N = 180°: δ cực đại nhỏ nhất</Tx>
         <Tx x={620} y={610} s={36} w={700} c={C.white}>1978 · 1997 · 2015 · 2034</Tx>
-        <Tx x={48} y={670} s={22} c={C.skyL}>Năm dương lịch chứa thời điểm N = 0° hoặc N = 180° theo công thức Pugh (1987); ví dụ N = 0° rơi vào cuối năm 1987.</Tx>
+        <Tx x={48} y={672} s={30} c={C.skyL}>Năm dương lịch chứa thời điểm đó; ví dụ N = 0° rơi vào cuối năm 1987.</Tx>
       </g>
       <g opacity={o(3.0).toFixed(3)}>
         <Tx x={48} y={780} s={36} w={600} c={C.white}>Dự báo ngập do triều cần tính cả hai chu kỳ.</Tx>
       </g>
-      <Lines x={48} y={980} s={22} lh={30} c={C.skyL} dong={['Haigh, I. D., M. Eliot, and C. Pattiaratchi (2011), Global influences of the 18.61 year nodal cycle and 8.85 year', 'cycle of lunar perigee on high tidal levels, J. Geophys. Res., 116, C06025, doi:10.1029/2010JC006645.', 'Công thức quỹ đạo theo Pugh (1987).']} />
+      <DongNguon mau={C.skyL} />
     </g>}
     {tg && <g>
       <Tx x={96} y={400} s={60} w={700} c={C.orange}>18,61 năm</Tx>
@@ -624,7 +624,7 @@ const CO_NGUON_RIENG = { 'khoang-cach': 1, 'tong-hop': 1, 'vung': 1, 'tom-tat': 
 export function SanKhau({ T, idCanh }) {
   const Canh = VE[idCanh] || CanhHinhHoc;
   const laBia = idCanh === 'hinh-hoc' && T < G;
-  const ten = laBia ? 'Bìa: Hai chu kỳ của Mặt Trăng chi phối triều cao' : (st.tenCanh[idCanh] || '') + '. ' + CANH[idCanh].aria;
+  const ten = laBia ? 'Bìa: Hai chu kỳ của Mặt Trăng chi phối triều cao' : (st.tenCanh[idCanh] || '') + '. ' + ((CANH[idCanh] || CANH['hinh-hoc']).aria);
   return <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ten} style="position:absolute;left:0;top:0;display:block">
     <rect x="0" y="0" width={W} height={H} fill={C.white} />
     <Canh T={T} />
@@ -635,7 +635,7 @@ export function SanKhau({ T, idCanh }) {
 }
 
 /* ---------- điều khiển và đăng ký với bộ khung ---------- */
-// S-10, S-11: điều khiển qua bộ khung, không lưu localStorage, không biến toàn cục.
+// S-10, S-11: điều khiển qua bộ khung, không lưu vào bộ nhớ trình duyệt, không biến toàn cục.
 const DK_QUY_DAO = [
   { id: 'mat-trang', loai: 'truot', nhan: 'Mặt Trăng: 1 vòng /', min: 1, max: 15, buoc: 0.5, giaTri: 6.5, donVi: 's', thapPhan: 1 },
   { id: 'phong-dai', loai: 'bat-tat', nhan: 'Phóng đại độ nghiêng, độ dẹt', giaTri: true },
@@ -681,9 +681,10 @@ if (typeof window !== 'undefined' && window.HMO) {
     ve(t, idCanh) { render(<SanKhau T={t} idCanh={idCanh} />, goc); },
     datNhan(muc) { st.muc = muc; HMO.yeuCauVe(); },
     khiDoi(id, v) {
-      if (id === 'mat-trang') st.chuKyTrang = Number(v);
+      const so = Number(v);
+      if (id === 'mat-trang') { if (Number.isFinite(so)) st.chuKyTrang = clamp(so, 1, 15); }
       else if (id === 'phong-dai') st.phongDai = !!v;
-      else if (id === 'goc-nhin') st.gocNhin = Number(v);
+      else if (id === 'goc-nhin') { if (Number.isFinite(so)) st.gocNhin = clamp(so, -180, 180); }
       else if (id === 'vung') st.vung = v;
       HMO.yeuCauVe();
     },
