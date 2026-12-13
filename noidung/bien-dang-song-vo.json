@@ -10,6 +10,22 @@
   "ngayCapNhat": "2026-11-30",
   "canhThumb": 2,
   "giayThumb": 24,
+  "tomTat": {
+    "kienThuc": [
+      "Khi sóng vào nước nông, chu kỳ T giữ nguyên, còn bước sóng và tốc độ giảm, độ cao sóng tăng.",
+      "Sóng vỡ khi độ cao sóng đạt khoảng 0,78 lần độ sâu nước (tiêu chuẩn McCowan).",
+      "Độ dốc bãi, thể hiện qua số Iribarren, quyết định kiểu sóng vỡ: tràn, cuộn hay dâng."
+    ],
+    "kyNang": [
+      "Tính độ sâu nơi sóng bắt đầu vỡ từ độ cao sóng.",
+      "Tính bước sóng nước sâu từ chu kỳ T.",
+      "Nhận ra kiểu sóng vỡ khi quan sát một bãi biển thật."
+    ],
+    "ungDung": [
+      "Xác định vùng sóng đổ, vùng sóng vỗ và dòng chảy ven bờ.",
+      "Làm cơ sở tính vận chuyển bùn cát và thiết kế công trình bảo vệ bờ."
+    ]
+  },
   "nguon": "Nguồn: lý thuyết sóng tuyến tính; tiêu chuẩn vỡ McCowan (1894), H/h = 0,78; phân loại sóng vỡ theo số Iribarren, Battjes (1974). Sóng mẫu: H₀ = 1,5 m, T = 8 s; chỉ số vỡ 0,78 dùng chung cho mọi độ dốc bờ (giản lược). Tốc độ đỉnh và chân sóng ước lượng bằng √(g·(h ± H/2)), chỉ để minh hoạ.",
   "canh": [
     { "id": "nuoc-sau", "ten": "Sóng ở nước sâu", "giaiThich": "Ngoài khơi, mỗi hạt nước chỉ quay một vòng tròn rồi trở về chỗ cũ: sóng mang năng lượng đi, không mang nước đi. Vòng tròn nhỏ dần theo độ sâu. Xuống tới nửa bước sóng (khoảng 50 m với sóng chu kỳ 8 s), nước gần như đứng yên, nên đáy chưa ảnh hưởng tới sóng." },

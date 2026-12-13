@@ -88,6 +88,14 @@ Nếu T3: thêm kịch bản camera (góc đặt sẵn, mức phóng), số tam 
 `moTa` (một câu): …  
 `nguon`: "Nguồn: …"
 
+### Tóm tắt (`tomTat`)
+
+- **Kiến thức cốt lõi** (1–4 ý): …
+- **Kỹ năng cốt lõi** (1–4 ý, sinh viên làm được gì): …
+- **Ứng dụng** (1–4 ý, dùng ở đâu, gắn với biển Việt Nam nếu được): …
+
+(Không đưa số mới; số nào xuất hiện ở đây phải có trong cảnh và dòng nguồn.)
+
 ### Giải thích từng cảnh
 
 **Cảnh 1 — <tên>.** <tối đa 67 tiếng; giọng nói với sinh viên; có số cụ thể>

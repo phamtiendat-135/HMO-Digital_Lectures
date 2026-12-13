@@ -43,7 +43,7 @@ jobs:
       - name: Gom các tệp được xuất bản
         run: |
           mkdir -p _site/lib
-          cp index.html manifest.json _site/
+          cp index.html manifest.json video-lien-quan.json _site/
           cp -r animations _site/
           cp -r lib/fonts _site/lib/
           if [ -d assets ]; then cp -r assets _site/; fi

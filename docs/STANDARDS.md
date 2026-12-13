@@ -65,6 +65,7 @@ Mẫu chạy được: `src/_mau/main.js` và `noidung/_mau.json`.
   "hocPhan": "", "bai": "", "tags": [], "phienBan": "1.0.0", "ngayCapNhat": "2026-11-15",
   "canhThumb": 0, "giayThumb": 0,
   "nguon": "Nguồn: …",
+  "tomTat": { "kienThuc": ["…"], "kyNang": ["…"], "ungDung": ["…"] },
   "canh": [{ "id": "trùng id trong main.js", "ten": "Tên cảnh", "giaiThich": "40–60 từ" }],
   "cauHoi": [{ "id": "<slug>-q1", "hoi": "…", "phuongAn": ["…", "…", "…", "…"], "dapAn": 2, "giaiThich": "một câu" }]
 }
@@ -73,6 +74,8 @@ Mẫu chạy được: `src/_mau/main.js` và `noidung/_mau.json`.
 - **Cách đếm "40–60 từ"**: từ ghép ("Mặt Trăng", "độ muối", "tốc độ âm") tính là một từ, nên đếm theo khoảng trắng (số tiếng) thì đoạn Giải thích dài **tối đa 67 tiếng**, thường 50–67. Reviewer đếm bằng `giaiThich.split(/\s+/).length`; quá 67 là trượt.
 - Lấy đoạn Giải thích và câu hỏi từ mục 7 của spec. Được sửa câu chữ cho khớp animation sau khi sửa; không đổi ý, không đổi ID câu hỏi.
 - `canhThumb` là chỉ số cảnh (từ 0) và `giayThumb` là giây TRONG cảnh đó (cùng nghĩa với `HMO.tua(t)`), dùng để chụp thumbnail.
+- **Tóm tắt** (`tomTat`, nên có): ba mục `kienThuc`, `kyNang`, `ungDung`, mỗi mục 1–4 câu ngắn nói với sinh viên. Bộ khung hiện khối "Bài này giúp bạn" ở đầu khung giải thích (tự thu gọn khi sang cảnh 2), trang chủ hiện ở mục "Học được gì?" trên thẻ. Không đưa số mới vào đây: số nào có trong tóm tắt phải có sẵn trong bài và dòng nguồn. `build.mjs` báo lỗi nếu sai cấu trúc.
+- **Video mở rộng** không nằm trong file này mà trong `video-lien-quan.json` ở gốc kho (xem `docs/HUONG_DAN_VIDEO.md`); bài đọc file đó lúc chạy nên sửa link không cần build lại.
 - `dapAn` là chỉ số 0–3. Đúng 4 câu, mỗi câu 4 phương án.
 - Mọi chữ dài trên sân khấu của bản gốc (đoạn văn, thẻ tổng kết, bảng nhiều dòng) chuyển vào `giaiThich`. Sinh viên xem màn dọc chỉ đọc được khung giải thích.
 - **Bảng số** (không bắt buộc): cảnh nào cần bảng nhiều dòng thì thêm `"bang": { "cot": ["Độ sâu (m)", "c (m/s)"], "dong": [["0", "1.540,2"], ["1.000", "1.483,5"]] }` vào mục cảnh đó, thay vì nhồi số vào `giaiThich`. Mỗi dòng đủ số cột; ô là chuỗi hoặc số, viết sẵn theo định dạng Việt Nam (dấu phẩy thập phân). Bộ khung dựng `<table>` dưới đoạn Giải thích bằng `textContent` (chữ trong ô không bao giờ được hiểu là HTML), cuộn ngang được trên màn hẹp; `build.mjs` báo lỗi nếu bảng sai cấu trúc. Khi có bảng, `giaiThich` vẫn giữ 40–60 từ và chỉ nói ý chính của bảng.

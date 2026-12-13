@@ -1,0 +1,23 @@
+# Tóm tắt bài và video mở rộng — thiết kế (PR 1)
+
+## Mục đích
+
+Thầy Đạt muốn (13/12/2026): (1) phần giới thiệu chung về kho học liệu cho sinh viên, cả tiếng Việt và tiếng Anh; (2) trong từng bài, tóm tắt kiến thức cốt lõi, kỹ năng cốt lõi và ứng dụng, "để ngoài bìa nếu có chỗ"; (3) chỗ để thầy đặt "related videos" YouTube cho sinh viên xem mở rộng.
+
+## Cách làm đã chọn
+
+- **Giới thiệu kho**: mục "Về kho học liệu" ở cuối trang chủ (sau lưới bài), có link nhảy tới ngay dưới tiêu đề. Lưới bài vẫn ở trên cùng để sinh viên quay lại tìm bài nhanh. Ba khối: bạn học được gì, mỗi bài có gì, cách dùng; thêm danh sách chủ đề, bấm vào thì lọc lưới theo chủ đề.
+- **Tóm tắt**: trường `tomTat` trong `noidung/<slug>.json`. Bài không có màn bìa, nên "ngoài bìa" hiểu là thẻ bài trên trang chủ: mục gập "Học được gì?". Trong bài: khối "Bài này giúp bạn" mở sẵn ở đầu khung giải thích, tự gập khi sang cảnh 2 (trừ khi người xem đã tự bấm mở/gập).
+- **Video**: một file `video-lien-quan.json` ở gốc kho, theo slug tiếng Việt, bản `-en` dùng chung. Bài `fetch` file lúc chạy nên thầy sửa trên GitHub không cần build lại. Thẻ video là link ra YouTube (ảnh thu nhỏ từ i.ytimg.com), không nhúng trình phát. Không có video thì khối ẩn. Mở bằng `file://` thì bỏ qua.
+
+## Ràng buộc
+
+- Không thêm số khoa học mới trong tóm tắt; số nào có thì đã có trong bài và dòng nguồn.
+- Chữ đưa vào DOM bằng `textContent`; link video chỉ nhận YouTube (kiểm bằng `lib/khung-video.js`, dùng chung cho bài và cho `build.mjs`).
+- Không chọn video thay thầy: file video để trống.
+
+## Cách đã cân nhắc và bỏ
+
+- Nhúng trình phát YouTube trong bài: nặng, cần mạng, đặt cookie bên thứ ba.
+- Danh sách video trong từng `noidung/<slug>.json`: mỗi lần thêm video phải build lại cả bài.
+- Màn bìa riêng trước cảnh 1: thêm một bước bấm cho người đã học bài, và đổi hành vi trình chiếu.

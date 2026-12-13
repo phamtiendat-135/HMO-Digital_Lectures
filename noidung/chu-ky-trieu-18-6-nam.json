@@ -10,6 +10,23 @@
   "ngayCapNhat": "2026-12-12",
   "canhThumb": 3,
   "giayThumb": 11,
+  "tomTat": {
+    "kienThuc": [
+      "Chu kỳ nút 18,61 năm làm biên độ triều thay đổi theo năm, rõ nhất ở vùng nhật triều.",
+      "Chu kỳ cận điểm 8,85 năm tạo dao động khoảng 4,4 năm, rõ nhất ở vùng bán nhật triều.",
+      "Lực tạo triều tỉ lệ với 1/r³, nên Mặt Trăng ở gần thì triều mạnh hơn."
+    ],
+    "kyNang": [
+      "Tính độ xích vĩ cực đại của Mặt Trăng trong chu kỳ nút.",
+      "Phân loại dạng triều bằng hệ số F.",
+      "Ước lượng lực tạo triều ở cận điểm tăng bao nhiêu so với trung bình."
+    ],
+    "ungDung": [
+      "Biết những năm triều cao hơn thường lệ và nguy cơ ngập ven biển.",
+      "Phân tích chuỗi mực nước dài hạn và tách dao động 18,61 năm khỏi xu thế dâng.",
+      "Hiểu vì sao chuỗi số liệu mực nước cần đủ dài."
+    ]
+  },
   "nguon": "Nguồn: Haigh, I. D., M. Eliot & C. Pattiaratchi (2011), Global influences of the 18.61 year nodal cycle and 8.85 year cycle of lunar perigee on high tidal levels, J. Geophys. Res. 116, C06025, doi:10.1029/2010JC006645. Kinh độ nút, kinh độ cận điểm và hệ số nút theo Pugh (1987), như bài báo dẫn lại. Khoảng cách cận điểm, viễn điểm, trung bình: NASA Moon Fact Sheet (truy cập 12/12/2026). Phân loại dạng triều theo hệ số F: Pugh (2004). Dao động nút khoảng 10 cm ở Tây Nam Tây Úc làm khả năng ngập cực đoan đổi gấp 3 lần: Eliot (2010), như bài báo dẫn lại.",
   "canh": [
     { "id": "hinh-hoc", "ten": "Quỹ đạo Mặt Trăng và các mặt phẳng tham chiếu", "giaiThich": "Có ba mặt phẳng cần phân biệt. Hoàng đạo là mặt phẳng Trái Đất quay quanh Mặt Trời. Xích đạo nghiêng 23°27′ so với hoàng đạo vì trục Trái Đất nghiêng. Quỹ đạo Mặt Trăng lại nghiêng thêm 5°9′ so với hoàng đạo. Vì thế Mặt Trăng lúc ở phía bắc, lúc ở phía nam xích đạo; góc lệch đó gọi là độ xích vĩ δ." },

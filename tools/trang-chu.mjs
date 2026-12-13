@@ -49,7 +49,7 @@ for (const m of manifest) {
   if (!coTep(`animations/${m.slug}/index.html`)) continue;
   bai.push({
     slug: m.slug, ngonNgu: m.ngonNgu === 'en' ? 'en' : 'vi', ten: m.ten, moTa: m.moTa, hocPhan: m.hocPhan, bai: m.bai, loai: m.loai, dungLuong: m.dungLuong,
-    tags: m.tags, chuDe: suyChuDe([...m.tags, m.ten].join(' ')), anh: anhBia(m.slug), coSan: true, banThu: !['approved', 'published'].includes(trangThai[m.slug]),
+    tags: m.tags, tomTat: m.tomTat || null, chuDe: suyChuDe([...m.tags, m.ten].join(' ')), anh: anhBia(m.slug), coSan: true, banThu: !['approved', 'published'].includes(trangThai[m.slug]),
     link: `animations/${m.slug}/index.html`,
   });
 }
@@ -132,6 +132,22 @@ h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700;lett
 .meo .khung{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 32px;padding-top:24px;padding-bottom:24px;font-size:15px;color:var(--phu)}
 .meo b{color:var(--ink);font-weight:600;display:block}
 footer .khung{padding-top:20px;padding-bottom:32px;font-size:14px;color:var(--phu)}
+.hoc{position:relative;z-index:1;margin:8px 0 0;font-size:15px;color:var(--phu)}
+.hoc summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--nhan)}
+.hoc b{display:block;margin:6px 0 2px;color:var(--ink);font-weight:600}
+.hoc ul{margin:0;padding-left:20px}
+.gioi-link{display:inline-block;margin-top:14px;color:#BFDFF5;font-size:15px;text-underline-offset:4px}
+.gioi{border-top:1px solid var(--vien);padding:28px 0 36px}
+.gioi h2{margin:0 0 8px;font-size:clamp(24px,3.5vw,30px);line-height:1.2}
+.gioi>p{margin:0 0 20px;max-width:70ch;font-size:17px}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 28px}
+.ba h3,.gioi .cdh{margin:0 0 6px;font-size:18px;color:var(--nhan)}
+.ba ul{margin:0;padding-left:20px;color:var(--phu)}
+.ba li{margin:0 0 4px}
+.cds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px 22px}
+.cds button{font:inherit;text-align:left;width:100%;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--vien);background:var(--o);color:var(--phu);cursor:pointer}
+.cds button b{display:block;color:var(--ink);font-weight:600}
+.cds button:hover b{text-decoration:underline;text-decoration-color:var(--cam);text-underline-offset:4px}
 .bao{background:#FFF1E0;color:#5A2E00;font-size:14px;padding:8px 16px;text-align:center}
 @media(prefers-reduced-motion:reduce){.anh img{transition:none}.the:hover .anh img{transform:none}}
 </style>
@@ -144,6 +160,7 @@ ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh h�
 <h1 data-t="h1">Kho học liệu số</h1>
 <p class="dan" data-t="dan">Animation tương tác cho các học phần hải dương học. Chọn một bài để xem ngay trên điện thoại hoặc máy tính.</p>
 <p class="dem" id="dem"></p>
+<a class="gioi-link" href="#gioi" data-t="gioiLink">Kho học liệu này là gì? Bạn học được gì?</a>
 <div class="tim"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
 <input id="q" type="search" data-p="q" placeholder="Tìm bài, ví dụ: song than, thuy trieu" aria-label="Tìm bài giảng" autocomplete="off"></div>
 </div>
@@ -158,6 +175,17 @@ ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh h�
 <div class="loc" id="lochp" role="group" aria-label="Lọc theo học phần" hidden></div>
 <div class="luoi" id="luoi" aria-live="polite"></div>
 <div class="them" id="them" hidden></div>
+<section class="gioi" id="gioi" aria-labelledby="gioih">
+<h2 id="gioih" data-t="gioiH">Về kho học liệu</h2>
+<p data-t="gioiDan"></p>
+<div class="ba">
+<div><h3 data-t="hocH"></h3><ul id="hocL"></ul></div>
+<div><h3 data-t="coH"></h3><ul id="coL"></ul></div>
+<div><h3 data-t="dungH"></h3><ul id="dungL"></ul></div>
+</div>
+<h3 class="cdh" data-t="cdH" style="margin-top:24px"></h3>
+<ul class="cds" id="cds"></ul>
+</section>
 </main>
 <section class="meo" aria-label="Mẹo xem">
 <div class="khung">
@@ -185,6 +213,14 @@ m1:'<b>Xoay ngang điện thoại</b>Hình và nhãn to hơn khi xem ngang. Màn
 m2:'<b>Dung lượng trên mỗi thẻ</b>Là lượng dữ liệu cần tải một lần. Mở xong, bài chạy không cần mạng.',
 m3:'<b>Trên máy chiếu</b>Phím Space để phát hoặc dừng, mũi tên trái phải để đổi cảnh, F để toàn màn hình.',
 cuoi:'Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội',dau:',',
+hocDuoc:'Học được gì?',kt:'Kiến thức cốt lõi',kn:'Kỹ năng cốt lõi',ud:'Ứng dụng',
+gioiLink:'Kho học liệu này là gì? Bạn học được gì?',gioiH:'Về kho học liệu',
+gioiDan:'Kho học liệu số HMO là bộ animation tương tác do giảng viên Khoa Khí tượng Thủy văn và Hải dương học soạn cho sinh viên. Mỗi bài dựng lại một hiện tượng biển từ số liệu và công thức có nguồn, để bạn nhìn thấy điều mà sách chỉ tả bằng chữ và hình tĩnh.',
+hocH:'Bạn học được gì',hocL:['Hiểu cơ chế vật lý của hiện tượng, không chỉ nhớ kết quả.','Tự tính các đại lượng chính bằng công thức trong bài.','Nối kiến thức trên lớp với hiện tượng thật ở biển Việt Nam.'],
+coH:'Mỗi bài có gì',coL:['Các cảnh ngắn chạy theo trình tự, mỗi cảnh có lời giải thích.','Tóm tắt kiến thức, kỹ năng và ứng dụng ngay đầu bài.','Câu hỏi tự kiểm tra có đáp án, nguồn số liệu, và video mở rộng khi có.'],
+dungH:'Cách dùng',dungL:['Tự học: xem từng cảnh, dừng lại đọc giải thích, rồi trả lời câu hỏi.','Trên lớp: giảng viên chiếu bài ở chế độ Trình chiếu.','Bài chạy ngay trong trình duyệt, không cần cài đặt.'],
+cdH:'Các chủ đề trong kho',soBai:(n)=>n+' bài',sapCd:'Sắp có',
+cdMoTa:{'Sóng biển':'Quỹ đạo hạt nước, sóng vào bờ, biến dạng, vỡ và khúc xạ.','Thủy triều':'Lực tạo triều, triều cường, triều kém và các chu kỳ triều nhiều năm.','Sóng thần':'Sóng thần sinh ra thế nào, lan nhanh ra sao và vì sao cao lên khi vào bờ.','Âm học biển':'Tốc độ âm trong nước biển và kênh SOFAR giữ âm đi xa.','Bão':'Bão hình thành và phát triển thế nào.','Khác':''},
 cd:{}},
 en:{lang:'en',title:'HMO Digital Learning Library',h1:'Digital learning library',dan:'Interactive animations for oceanography courses. Pick a lesson to open it on your phone or computer.',
 khoa:'Faculty of Meteorology, Hydrology and Oceanography<br>VNU University of Science, Vietnam National University, Hanoi',
@@ -197,6 +233,14 @@ m1:'<b>Turn your phone sideways</b>Figures and labels are larger in landscape. P
 m2:'<b>Size on each card</b>The amount of data to download once. After it opens, the lesson runs without a connection.',
 m3:'<b>On a projector</b>Space plays or pauses, the left and right arrows change scene, F goes full screen.',
 cuoi:'Faculty of Meteorology, Hydrology and Oceanography, 334 Nguyen Trai, Thanh Xuan, Hanoi, Vietnam',dau:'.',
+hocDuoc:'What you will learn',kt:'Core knowledge',kn:'Core skills',ud:'Applications',
+gioiLink:'What is this library? What will you learn?',gioiH:'About the library',
+gioiDan:'The HMO Digital Learning Library is a set of interactive animations written by lecturers of the Faculty of Meteorology, Hydrology and Oceanography for their students. Each lesson rebuilds an ocean process from sourced data and formulas, so you can see what textbooks only describe in words and still pictures.',
+hocH:'What you will learn',hocL:['Understand the physics behind each process, not just the result.','Work out the key quantities yourself with the formulas in the lesson.','Connect what you learn in class with real processes in the seas around Vietnam.'],
+coH:'What each lesson contains',coL:['Short scenes in a set order, each with an explanation.','A summary of core knowledge, skills and applications at the start.','Self-check questions with answers, data sources, and related videos where available.'],
+dungH:'How to use it',dungL:['Self-study: go scene by scene, pause to read, then answer the questions.','In class: the lecturer shows the lesson in Presentation mode.','Lessons run in the browser with nothing to install.'],
+cdH:'Topics in the library',soBai:(n)=>n+(n===1?' lesson':' lessons'),sapCd:'Coming soon',
+cdMoTa:{'Sóng biển':'Water particle orbits, waves approaching the shore, shoaling, breaking and refraction.','Thủy triều':'The tide-generating force, spring and neap tides, and multi-year tidal cycles.','Sóng thần':'How tsunamis form, how fast they travel and why they grow near the coast.','Âm học biển':'The speed of sound in seawater and the SOFAR channel that carries sound far.','Bão':'How tropical cyclones form and grow.','Khác':''},
 cd:{'Sóng biển':'Ocean waves','Thủy triều':'Tides','Sóng thần':'Tsunamis','Âm học biển':'Ocean acoustics','Bão':'Tropical cyclones','Khác':'Other'}}};
 const docNn=()=>{try{const u=new URLSearchParams(location.search).get('lang');if(u==='en'||u==='vi')return u;const l=localStorage.getItem('hmo-ngon-ngu');if(l==='en'||l==='vi')return l;}catch{}
 // Chưa có link hay lựa chọn đã lưu: máy không cài tiếng Việt ở vị trí nào thì mở English, còn lại mở Tiếng Việt.
@@ -224,6 +268,7 @@ const k=banKia(b),kia=SLUG.has(k)?BAI.find((x)=>x.slug===k):null;
 return '<article class="the"><div class="anh">'+hinh(b)+(b.banThu?'<span class="thu">'+esc(t.banThu)+'</span>':'')+'</div><span class="cd">'+esc(tenCd(b.chuDe))+(hp?'<span style="font-weight:400;color:var(--phu)">, <span'+la+'>'+esc(hp)+'</span></span>':'')+'</span>'
 +'<h2'+la+'><a href="'+esc(b.link)+'">'+esc(b.ten)+'</a></h2><p class="mt"'+la+'>'+esc(b.moTa)+'</p>'
 +(b.banThu?'<p class="mt">'+esc(t.banThuMt)+'</p>':'')
++(b.tomTat?'<details class="hoc"><summary>'+esc(t.hocDuoc)+'</summary>'+[['kienThuc',t.kt],['kyNang',t.kn],['ungDung',t.ud]].map(([k,ten])=>'<b>'+esc(ten)+'</b><ul'+la+'>'+(b.tomTat[k]||[]).map((x)=>'<li>'+esc(x)+'</li>').join('')+'</ul>').join('')+'</details>':'')
 +(kia&&kia.coSan?'<p class="mt"><a class="ban" lang="'+kia.ngonNgu+'" href="'+esc(kia.link)+'">'+esc(t.ban)+'</a></p>':'')
 +'<div class="tt"><span>'+esc(b.loai)+', '+kb(b.dungLuong)+'</span><button class="chep" type="button" data-link="'+esc(b.link)+'">'+esc(t.chep)+'</button></div></article>';};
 let chon='Tất cả',hp='',hienViet=false;
@@ -241,6 +286,10 @@ const ve=()=>{
 const q=bo($('#q').value.trim());
 const ds=dsNn().filter((b)=>(chon==='Tất cả'||b.chuDe===chon)&&(!hp||b.hocPhan===hp)&&(!q||bo([b.ten,b.moTa,b.chuDe,tenCd(b.chuDe),b.hocPhan,b.bai,...b.tags].join(' ')).includes(q)));
 $('#luoi').innerHTML=ds.length?ds.map(the).join(''):'<p class="rong">'+esc(t.rong)+'</p>';};
+const veGioi=()=>{for(const k of ['hocL','coL','dungL'])$('#'+k).innerHTML=t[k].map((x)=>'<li>'+esc(x)+'</li>').join('');
+const ds=BAI.filter((b)=>b.ngonNgu==='vi');
+$('#cds').innerHTML=CHU_DE.filter((c)=>c!=='Khác'&&ds.some((b)=>b.chuDe===c)).map((c)=>{const n=ds.filter((b)=>b.chuDe===c&&b.coSan).length;
+return '<li><button type="button" data-c="'+esc(c)+'"><b>'+esc(tenCd(c))+' · '+esc(n?t.soBai(n):t.sapCd)+'</b>'+esc(t.cdMoTa[c]||'')+'</button></li>';}).join('');};
 const datNn=(m,luu)=>{nn=m;t=T[m];hienViet=false;
 document.documentElement.lang=t.lang;document.title=t.title;
 document.querySelectorAll('[data-t]').forEach((e)=>{e.textContent=t[e.dataset.t];});
@@ -248,12 +297,15 @@ document.querySelectorAll('[data-th]').forEach((e)=>{e.innerHTML=t[e.dataset.th]
 $('#q').placeholder=t.q;$('#q').setAttribute('aria-label',t.qa);
 document.querySelectorAll('#nn button').forEach((b)=>b.setAttribute('aria-pressed',String(b.dataset.nn===m)));
 if(luu){try{localStorage.setItem('hmo-ngon-ngu',m);const u=new URL(location.href);if(m==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u);}catch{}}
-veDem();veLoc();veHp();ve();};
+veGioi();veDem();veLoc();veHp();ve();};
 $('#nn').addEventListener('click',(e)=>{const n=e.target.closest('button');if(!n||n.dataset.nn===nn)return;datNn(n.dataset.nn,true);});
 $('#them').addEventListener('click',(e)=>{if(!e.target.closest('#hienviet'))return;hienViet=true;veDem();veLoc();veHp();ve();});
 $('#loc').addEventListener('click',(e)=>{const n=e.target.closest('button');if(!n)return;chon=n.dataset.c;veLoc();ve();});
 $('#lochp').addEventListener('click',(e)=>{const n=e.target.closest('button');if(!n)return;hp=n.dataset.h;veHp();ve();});
 $('#q').addEventListener('input',ve);
+$('#cds').addEventListener('click',(e)=>{const n=e.target.closest('button');if(!n)return;
+if(nn==='en'&&!dsNn().some((b)=>b.chuDe===n.dataset.c))hienViet=true;
+chon=n.dataset.c;veDem();veLoc();veHp();ve();$('#loc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
 $('#luoi').addEventListener('click',async(e)=>{const n=e.target.closest('.chep');if(!n)return;
 const url=new URL(n.dataset.link,location.href).href;
 try{await navigator.clipboard.writeText(url);n.textContent=t.daChep;}catch{n.textContent=t.khongChep;}

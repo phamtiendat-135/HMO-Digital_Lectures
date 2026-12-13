@@ -52,6 +52,21 @@ button,input,select{font:inherit}
 #hmo-mssv button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;cursor:pointer}
 #hmo-mssv button.phu{background:#fff;color:var(--navy)}
 #hmo-tt-diem{font-size:14px;color:var(--slate);min-height:20px}
+#hmo-tom-tat{margin:0 0 16px;padding:10px 14px 12px;border-radius:12px;background:var(--nen);border-left:4px solid var(--sky)}
+#hmo-tom-tat summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px;min-height:32px;display:list-item}
+#hmo-tom-tat h3{margin:10px 0 4px;font-size:15px;color:var(--ocean)}
+#hmo-tom-tat ul{margin:0;padding-left:20px}
+#hmo-tom-tat li{margin:2px 0;font-size:15px}
+#hmo-video{margin:20px 0 0}
+#hmo-video h3{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.hmo-video-mo-ta{margin:0 0 8px;font-size:13px;color:var(--slate)}
+#hmo-video ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#hmo-video a{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px;border:1.5px solid var(--vien);border-radius:10px;color:var(--ink);text-decoration:none;background:#fff}
+#hmo-video a:hover{border-color:var(--ocean)}
+#hmo-video a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+#hmo-video img{width:120px;height:68px;object-fit:cover;border-radius:6px;flex:none;background:var(--navy)}
+#hmo-video b{display:block;font-weight:600;font-size:15px;line-height:1.35}
+#hmo-video small{display:block;font-size:13px;color:var(--slate)}
 #hmo-ket-qua{font-weight:700;color:var(--navy);margin:14px 0 6px}
 
 /* Màn dọc hẹp: nhắc xoay ngang */

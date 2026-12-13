@@ -133,6 +133,8 @@ Trang chủ (`index.html`) **không gõ tay**; nó được sinh bằng `node to
 
 - `hocPhan` (tên học phần đầy đủ, ví dụ "Hải dương học đại cương") và `bai` (ví dụ "Bài 5"). Bộ lọc học phần tự hiện khi kho có từ 2 học phần trở lên.
 - `tags`: trang chủ suy **chủ đề** từ tags và tên bài theo thứ tự: Sóng thần, Âm học biển, Bão, Thủy triều, Sóng biển; không khớp thì vào "Khác". Bài khí tượng hay thủy văn sẽ rơi vào "Khác" cho tới khi người phụ trách thêm chủ đề mới vào `QUY_TAC` trong `tools/trang-chu.mjs`.
+- `tomTat`: kiến thức cốt lõi, kỹ năng cốt lõi và ứng dụng (mỗi mục 1–4 câu). Trang chủ hiện ở mục "Học được gì?" trên thẻ bài, bài hiện ở đầu khung giải thích.
+- Video YouTube mở rộng: thêm vào `video-lien-quan.json` theo `docs/HUONG_DAN_VIDEO.md`, không cần build lại.
 - `canhThumb` (chỉ số cảnh, đếm từ 0) và `giayThumb` (giây trong cảnh đó) để chụp ảnh bìa; hoặc đặt ảnh `assets/thumb-ai/<slug>.webp`.
 
 Rồi chạy `node tools/build.mjs <slug>` (cập nhật `manifest.json`) và `node tools/trang-chu.mjs`.
