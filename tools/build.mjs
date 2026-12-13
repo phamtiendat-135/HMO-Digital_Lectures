@@ -44,19 +44,21 @@ async function buildMot(slug, thuMucRa, cauHinh = cauHinhGoc) {
   });
   const js = kq.outputFiles.find((f) => f.path.endsWith('.js')).text;
   const css = (kq.outputFiles.find((f) => f.path.endsWith('.css')) || { text: '' }).text;
+  const en = nd.ngonNgu === 'en';
+  if (nd.ngonNgu != null && !['vi', 'en'].includes(nd.ngonNgu)) throw new Error(`${slug}: ngonNgu phải là "vi" hoặc "en"`);
   const trang = `<!doctype html>
-<html lang="vi">
+<html lang="${en ? 'en' : 'vi'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A2E5C">
-<title>${html(nd.ten)} — Kho học liệu số HMO</title>
+<title>${html(nd.ten)} — ${en ? 'HMO Digital Learning Library' : 'Kho học liệu số HMO'}</title>
 <meta name="description" content="${html(nd.moTa || nd.ten)}">
 <style>${anToan(css)}</style>
 </head>
 <body>
-<noscript>Animation này cần JavaScript.</noscript>
-<script>window.HMO_CONFIG=${anToan(JSON.stringify(cauHinh))};window.HMO_NOIDUNG=${anToan(JSON.stringify({ slug: nd.slug, ten: nd.ten, canh: nd.canh, cauHoi: nd.cauHoi, nguon: nd.nguon }))};</script>
+<noscript>${en ? 'This animation needs JavaScript.' : 'Animation này cần JavaScript.'}</noscript>
+<script>window.HMO_CONFIG=${anToan(JSON.stringify(cauHinh))};window.HMO_NOIDUNG=${anToan(JSON.stringify({ slug: nd.slug, ten: nd.ten, canh: nd.canh, cauHoi: nd.cauHoi, nguon: nd.nguon, ...(en ? { ngonNgu: 'en' } : {}) }))};</script>
 <script>${anToan(js)}</script>
 </body>
 </html>
@@ -80,7 +82,7 @@ for (const slug of ds) {
   const { nd, byte, loai, dat } = await buildMot(slug, path.join(GOC, 'animations'));
   if (!dat) loi = true;
   muc.push({ slug, ten: nd.ten, hocPhan: nd.hocPhan || '', bai: nd.bai || '', moTa: nd.moTa || '', tags: nd.tags || [], loai,
-    ngayCapNhat: nd.ngayCapNhat || '', phienBan: nd.phienBan || '1.0.0', dungLuong: byte, giayThumb: nd.giayThumb ?? 0, canhThumb: nd.canhThumb ?? 0 });
+    ngayCapNhat: nd.ngayCapNhat || '', ...(nd.ngonNgu === 'en' ? { ngonNgu: 'en' } : {}), phienBan: nd.phienBan || '1.0.0', dungLuong: byte, giayThumb: nd.giayThumb ?? 0, canhThumb: nd.canhThumb ?? 0 });
 }
 if (!chon.length) fs.writeFileSync(path.join(GOC, 'manifest.json'), JSON.stringify({ animations: muc }, null, 2) + '\n');
 else if (fs.existsSync(path.join(GOC, 'manifest.json'))) { // build lẻ: cập nhật riêng các mục đó

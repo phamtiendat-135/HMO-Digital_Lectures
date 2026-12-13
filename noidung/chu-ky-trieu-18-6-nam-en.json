@@ -1,0 +1,38 @@
+{
+  "slug": "chu-ky-trieu-18-6-nam-en",
+  "ngonNgu": "en",
+  "ten": "Two multi-year lunar cycles that shape high tides (18.61 years and 8.85 years)",
+  "moTa": "The 18.61-year nodal cycle and the 8.85-year cycle of lunar perigee make high tide levels change from year to year, following Haigh, Eliot & Pattiaratchi (2011). English version.",
+  "loai": "2D",
+  "hocPhan": "",
+  "bai": "",
+  "tags": ["tides", "nodal cycle", "lunar perigee", "Moon", "advanced", "English"],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-12",
+  "canhThumb": 3,
+  "giayThumb": 11,
+  "nguon": "Source: Haigh, I. D., M. Eliot & C. Pattiaratchi (2011), Global influences of the 18.61 year nodal cycle and 8.85 year cycle of lunar perigee on high tidal levels, J. Geophys. Res. 116, C06025, doi:10.1029/2010JC006645. Node longitude, perigee longitude and nodal factors follow Pugh (1987), as cited in the paper. Perigee, apogee and mean distances: NASA Moon Fact Sheet (accessed 12 December 2026). Tide classification by the form factor F: Pugh (2004). A nodal signal of about 10 cm in southwestern Western Australia changes the likelihood of extreme flooding threefold: Eliot (2010), as cited in the paper.",
+  "canh": [
+    { "id": "hinh-hoc", "ten": "The Moon's orbit and the reference planes", "giaiThich": "Three planes need to be told apart. The ecliptic is the plane in which Earth orbits the Sun. The equator is tilted 23°27′ to the ecliptic because Earth's axis is tilted. The Moon's orbit is tilted a further 5°9′ to the ecliptic. So the Moon is sometimes north and sometimes south of the equator; that angle is called the declination δ." },
+    { "id": "diem-nut", "ten": "What is the ascending node?", "giaiThich": "The Moon's orbit crosses the ecliptic at two points. The ascending node is where the Moon passes from south to north; the descending node is the reverse, and the line joining them is the line of nodes. The longitude of the ascending node is written N. When N = 0°, the two tilts add up to 28°36′; when N = 180°, they subtract to 18°18′." },
+    { "id": "chu-ky-nut", "ten": "The 18.61-year nodal cycle", "giaiThich": "The Sun's pull makes the plane of the Moon's orbit turn slowly westward, like the axis of a wobbling top, completing one turn every 18.61 years. As a result, the Moon's maximum declination rises and falls regularly: largest in 2006 and 2025, smallest in 2015. The graph alongside shows exactly this oscillation." },
+    { "id": "xich-vi", "ten": "Why does declination matter?", "giaiThich": "In the equilibrium tide model, water bulges toward the Moon and on the opposite side. When the Moon is over the equator, a point at 20°N sees two equal high waters each day. When the declination is large, the bulges tilt and one high water is much higher than the other: the tide becomes more diurnal." },
+    { "id": "he-so-nut", "ten": "How the nodal cycle affects the tidal constituents", "giaiThich": "The real tide is the sum of many tidal constituents. K₁ and O₁ are diurnal constituents; M₂ is the principal semidiurnal constituent. The nodal factor f tells how much each constituent's amplitude changes with N. At N = 0°, O₁ is about 19% larger than average while M₂ is about 4% smaller; at N = 180° the reverse happens.",
+      "bang": { "cot": ["Constituent", "Type", "Nodal factor f", "N = 0°", "N = 180°"], "dong": [
+        ["K₁", "diurnal", "1.006 + 0.115 cos N", "1.121", "0.891"],
+        ["O₁", "diurnal", "1.009 + 0.187 cos N", "1.196", "0.822"],
+        ["M₂", "semidiurnal", "1.000 − 0.037 cos N", "0.963", "1.037"]
+      ] } },
+    { "id": "khoang-cach", "ten": "The closer the Moon, the stronger the tide", "giaiThich": "The Moon's orbit is an ellipse. At perigee the Moon is about 363,300 km from Earth, at apogee about 405,500 km, and on average 384,400 km. The tide-generating force is inversely proportional to the cube of the distance, so being just 5.5% closer makes the force about 18% stronger; at apogee it is about 15% weaker." },
+    { "id": "can-diem", "ten": "The 8.85-year perigee cycle", "giaiThich": "The line joining perigee and apogee also turns, but eastward, completing one turn every 8.85 years. About every 4.4 years this line points toward the equinoxes. The Moon is then closest just when it and the Sun are both near the equator, so semidiurnal tides are largest. Recent occurrences: 2015, 2020, 2024." },
+    { "id": "tong-hop", "ten": "Combined effect on high tide levels", "giaiThich": "The light blue line is the 18.61-year signal, the orange line is the signal of about 4.4 years, and the dark blue line is their sum. In years when both signals peak together, high tides are higher than usual and the risk of coastal flooding rises. This is a schematic: real amplitudes and phases differ between diurnal and semidiurnal regions." },
+    { "id": "vung", "ten": "Where does each cycle matter?", "giaiThich": "Tide type is classified by the form factor F = (K₁ + O₁)/(M₂ + S₂): F below 0.25 is semidiurnal, above 3 is diurnal. The 18.61-year cycle is strongest in diurnal regions with a tidal range above 4 m; among the paper's 4 example stations, Beihai on the Gulf of Tonkin (F = 11.59, tidal range 3.29 m) has the largest nodal signal. In Vietnam, Hon Dau (Hai Phong) has a regular diurnal tide, F about 15, and a tidal range of 2.5–3.8 m. The cycle of about 4.4 years is strongest in semidiurnal regions with a tidal range above 6 m." },
+    { "id": "tom-tat", "ten": "Summary", "giaiThich": "Two long lunar cycles modulate high tides. The 18.61-year nodal cycle makes the maximum declination vary between 18°18′ and 28°36′ and matters most in diurnal regions. The 8.85-year perigee cycle produces a signal of about 4.4 years that matters in semidiurnal regions with large tides. Tidal flood forecasts need to account for both." }
+  ],
+  "cauHoi": [
+    { "id": "chu-ky-trieu-18-6-nam-en-q1", "hoi": "How long does the plane of the Moon's orbit take to complete one turn relative to the ecliptic?", "phuongAn": ["4.4 years", "8.85 years", "18.61 years", "29.5 days"], "dapAn": 2, "giaiThich": "The line of nodes regresses westward by about 19.3° per year, so 360°/19.34° ≈ 18.61 years." },
+    { "id": "chu-ky-trieu-18-6-nam-en-q2", "hoi": "In years when N = 0° (for example 2025), what happens to the tide?", "phuongAn": ["The semidiurnal constituent M₂ reaches its largest amplitude", "The maximum declination is largest and the diurnal constituents K₁ and O₁ strengthen", "The Moon is closest to Earth", "The tide is the same as in other years"], "dapAn": 1, "giaiThich": "At N = 0° the two tilts add to 28°36′; the nodal factor of O₁ is 1.196 while that of M₂ is only 0.963." },
+    { "id": "chu-ky-trieu-18-6-nam-en-q3", "hoi": "The equator is tilted 23°27′ to the ecliptic and the Moon's orbit is tilted 5°9′ to the ecliptic. When N = 180°, what is the Moon's maximum declination?", "phuongAn": ["5°9′", "18°18′", "23°27′", "28°36′"], "dapAn": 1, "giaiThich": "At N = 180° the two tilts subtract: 23°27′ − 5°9′ = 18°18′." },
+    { "id": "chu-ky-trieu-18-6-nam-en-q4", "hoi": "The tide-generating force scales as 1/r³. At perigee the Moon is 363,300 km from Earth; the mean distance is 384,400 km. By roughly how much does the tide-generating force at perigee exceed the mean?", "phuongAn": ["5.5%", "11%", "18%", "27%"], "dapAn": 2, "giaiThich": "(384,400/363,300)³ = 1.058³ ≈ 1.18, about 18% larger." }
+  ]
+}

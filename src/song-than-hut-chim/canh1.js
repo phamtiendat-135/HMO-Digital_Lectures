@@ -49,17 +49,17 @@ function drawMini(c,k,x,y,w,h,ph){
  }
  c.restore();
 }
-// Tỉ lệ theo NOAA NCEI. Tỉ lệ trượt lở chưa được xác nhận (thẻ ghi "2–3%", biểu đồ ghi 2%): không hiển thị số (S-10, [CẦN NGUỒN]).
+// Tỉ lệ theo áp phích NOAA NCEI – ITIC "Tsunami Sources 1610 B.C. to A.D. 2026" (3/2026), tr. 2, biểu đồ
+// "Distribution of confirmed tsunamis by generation mechanism": 79 / 7 / 6 / 5 / 3 (S-10, K-6).
 const CARDS = [
-  { name: 'Động đất đáy biển', stat: '83%', sub: 'thêm 6% do động đất gây trượt lở', ex: ['Sumatra – Andaman 26/12/2004, Mw 9,1', 'Tōhoku 11/3/2011, Mw 9,0'] },
-  { name: 'Trượt lở đất', stat: '', sub: 'dưới nước, hoặc vách núi đổ xuống biển', ex: ['Vịnh Lituya (Alaska) 9/7/1958: sóng leo 524 m'] },
+  { name: 'Động đất đáy biển', stat: '79%', sub: 'thêm 7% do động đất gây trượt lở', ex: ['Sumatra – Andaman 26/12/2004, Mw 9,1', 'Tōhoku 11/3/2011, Mw 9,0'] },
+  { name: 'Trượt lở đất', stat: '≈ 5%', sub: 'dưới nước, hoặc vách núi đổ xuống biển', ex: ['Vịnh Lituya (Alaska) 9/7/1958: sóng leo 524 m'] },
   { name: 'Núi lửa phun trào', stat: '≈ 6%', sub: 'sụp miệng núi lửa, nham vụn đổ xuống biển', ex: ['Krakatau 1883', 'Hunga Tonga–Hunga Ha’apai 15/1/2022'] },
   { name: 'Thiên thạch va chạm', stat: 'Rất hiếm', sub: 'chưa ghi nhận trong lịch sử loài người', ex: ['Chicxulub, 66 triệu năm trước'] },
   { name: 'Sóng thần khí tượng', stat: 'Hiếm', sub: 'bước nhảy khí áp vài hPa đi cùng tốc độ sóng → cộng hưởng; biên độ thường nhỏ hơn', ex: [] },
 ];
-// T-2: chỉ vẽ 4 nhóm có số (83 + 6 + 6 + 3 = 98%), mỗi đoạn rộng đúng tỉ lệ trên thang 100%.
-// Phần còn lại (trượt lở, 2% hay "2–3%" chưa xác nhận) không vẽ; ghi chú nói rõ chưa có số liệu kiểm chứng.
-const BARS = [['Động đất', 83, C.orange], ['Núi lửa', 6, C.ocean], ['Động đất gây trượt lở', 6, '#E9A15A'], ['Không rõ', 3, '#9AA9BC']];
+// T-2: đủ 5 nhóm (79 + 7 + 6 + 5 + 3 = 100%), mỗi đoạn rộng đúng tỉ lệ; thứ tự và nhãn theo biểu đồ nguồn.
+const BARS = [['Động đất', 79, C.orange], ['Động đất gây trượt lở', 7, '#E9A15A'], ['Núi lửa', 6, C.ocean], ['Trượt lở', 5, '#8C5A2B'], ['Khác', 3, '#9AA9BC']];
 const NHAN_BAR = (b) => b[0] + ' ' + b[1] + '%';
 function cardRect(i) { const m = 20, g = 12, cw = (W - 2 * m - 4 * g) / 5; return { x: m + i * (cw + g), y: 98, w: cw, h: 648 }; }
 
@@ -94,20 +94,23 @@ export function drawScene1(c, t) {
     // chữ của biểu đồ tắt hẳn trước khi chú thích "Điểm chung" hiện (12,8–13,4 s); thanh màu chỉ mờ đi
     const aChu = ep(t, 7.6, 8.6) * (1 - ep(t, 12.8, 13.4)) * (1 - z);
     c.globalAlpha = aChu;
-    if (dayDu() && aChu > 0.01) { c.font = F(30, 700); c.fillStyle = C.ink; c.textAlign = 'left'; c.fillText('Tỉ lệ nguyên nhân sóng thần', x0, y0 + 28); c.font = F(24, 400, true); c.fillStyle = C.slate; c.fillText('Nguồn: NOAA NCEI', x0 + 440, y0 + 27); }
+    if (dayDu() && aChu > 0.01) { c.font = F(30, 700); c.fillStyle = C.ink; c.textAlign = 'left'; c.fillText('Tỉ lệ nguyên nhân sóng thần', x0, y0 + 28); c.font = F(24, 400, true); c.fillStyle = C.slate; c.fillText('Nguồn: NOAA NCEI – ITIC (3/2026)', x0 + 440, y0 + 27); }
     c.globalAlpha = ba;
     const gw = ease(prog(t, 8.4, 11)); let xx = x0; const by = y0 + 44; const cx = [];
     BARS.forEach((b) => { const w = bwT * b[1] / 100 * gw; c.fillStyle = b[2]; c.fillRect(xx, by, w, 50); c.fillStyle = '#fff'; c.fillRect(xx + w - 1, by, 2, 50); cx.push(xx + w / 2); xx += w; });
     c.globalAlpha = aChu;
     if (gw > 0.98 && dayDu() && aChu > 0.01) {
-      c.font = F(32, 700); c.fillStyle = C.ink; c.fillText('Động đất 83%', x0 + 16, by + 37);
-      const lx = [420, 630];
-      BARS.slice(1).forEach((b, i) => {
-        const tx = NHAN_BAR(b); c.font = F(30, 600); const tw = c.measureText(tx).width; const lxx = i === 2 ? W - 20 - tw : lx[i];
+      c.font = F(32, 700); c.fillStyle = C.ink; c.fillText(NHAN_BAR(BARS[0]), x0 + 16, by + 37);
+      // 4 nhãn nhỏ xếp thành một hàng sát lề phải, cùng thứ tự với các đoạn nên đường dẫn không cắt nhau
+      const nho = BARS.slice(1); c.font = F(30, 600);
+      const rong = nho.map((b) => c.measureText(NHAN_BAR(b)).width), cach = 28;
+      let lxx = W - 20 - rong.reduce((s, v) => s + v, 0) - cach * (nho.length - 1);
+      nho.forEach((b, i) => {
+        const tx = NHAN_BAR(b), tw = rong[i];
         c.strokeStyle = C.slate; c.lineWidth = 2; c.beginPath(); c.moveTo(cx[i + 1], by + 50); c.lineTo(cx[i + 1], by + 60); c.lineTo(lxx + tw / 2, by + 66); c.stroke();
         c.fillStyle = C.ink; c.fillText(tx, lxx, by + 96);
+        lxx += tw + cach;
       });
-      c.font = F(30, 400, true); c.fillStyle = C.slate; c.fillText('Phần còn lại (trượt lở và nguyên nhân khác): chưa có số liệu kiểm chứng', x0, by + 136);
     }
     c.restore();
   }

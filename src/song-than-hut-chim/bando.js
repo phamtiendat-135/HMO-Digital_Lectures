@@ -125,7 +125,7 @@ export function drawMap(c, t) {
   const sA = ep(t, T8 + 15.3, T8 + 16.1);
   if (sA > 0 && dayDu()) {
     c.save(); c.globalAlpha = sA * 0.82; c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP); c.restore();
-    const items = ['*~83%* sóng thần do động đất đáy biển, chủ yếu ở *đới hút chìm*.', 'Sóng thần do *đáy biển biến dạng vĩnh viễn* nâng cả cột nước, không phải do sóng địa chấn.', '*c = √(g·h)*: ngoài khơi nhanh như máy bay, vào bờ chậm lại, dồn năng lượng thành sóng cao.', '*Rung mạnh* hoặc *nước rút bất thường* → lên chỗ cao ngay, không chờ.'];
+    const items = ['*~79%* sóng thần do động đất đáy biển, chủ yếu ở *đới hút chìm*.', 'Sóng thần do *đáy biển biến dạng vĩnh viễn* nâng cả cột nước, không phải do sóng địa chấn.', '*c = √(g·h)*: ngoài khơi nhanh như máy bay, vào bờ chậm lại, dồn năng lượng thành sóng cao.', '*Rung mạnh* hoặc *nước rút bất thường* → lên chỗ cao ngay, không chờ.'];
     let yy = 128;
     items.forEach((s, i) => {
       const a = ep(t, T8 + 16 + i * 2, T8 + 16.8 + i * 2); if (a <= 0) { yy += 190; return; } c.save(); c.globalAlpha = a; c.translate(0, (1 - a) * 24);
