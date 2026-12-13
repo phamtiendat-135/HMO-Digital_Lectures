@@ -6,7 +6,8 @@
 //   - audit/STATUS.md       bài đã build nhưng chưa approved/published → nhãn "Bản thử"
 //   - ảnh bìa               animations/<slug>/thumb.webp, nếu không có thì assets/thumb-ai/<slug>.webp, nếu không có nữa thì hình vẽ giữ chỗ
 //   - ngôn ngữ              trường ngonNgu trong manifest ('en' cho bản tiếng Anh, mặc định 'vi'). Nút Tiếng Việt / English ở đầu trang
-//                           chỉ hiện các bài cùng ngôn ngữ; ?lang=en mở thẳng bản tiếng Anh; lựa chọn được nhớ trong localStorage.
+//                           chỉ hiện các bài cùng ngôn ngữ; ?lang=en mở thẳng bản tiếng Anh; lựa chọn được nhớ trong localStorage;
+//                           lần đầu vào, máy không cài tiếng Việt (navigator.languages) thì mở English.
 // Dùng: node tools/trang-chu.mjs                      ghi index.html
 //       node tools/trang-chu.mjs --ra <tệp> --xem-truoc  ghi ra tệp khác, thêm dòng báo "bản xem trước" (dùng khi gửi bản xem thử)
 // Trang chủ tự chứa (dữ liệu nhúng sẵn), mở được bằng file:// và trên GitHub Pages. Font lấy từ lib/fonts/.
@@ -197,7 +198,10 @@ m2:'<b>Size on each card</b>The amount of data to download once. After it opens,
 m3:'<b>On a projector</b>Space plays or pauses, the left and right arrows change scene, F goes full screen.',
 cuoi:'Faculty of Meteorology, Hydrology and Oceanography, 334 Nguyen Trai, Thanh Xuan, Hanoi, Vietnam',dau:'.',
 cd:{'Sóng biển':'Ocean waves','Thủy triều':'Tides','Sóng thần':'Tsunamis','Âm học biển':'Ocean acoustics','Bão':'Tropical cyclones','Khác':'Other'}}};
-const docNn=()=>{try{const u=new URLSearchParams(location.search).get('lang');if(u==='en'||u==='vi')return u;const l=localStorage.getItem('hmo-ngon-ngu');if(l==='en'||l==='vi')return l;}catch{}return 'vi';};
+const docNn=()=>{try{const u=new URLSearchParams(location.search).get('lang');if(u==='en'||u==='vi')return u;const l=localStorage.getItem('hmo-ngon-ngu');if(l==='en'||l==='vi')return l;}catch{}
+// Chưa có link hay lựa chọn đã lưu: máy không cài tiếng Việt ở vị trí nào thì mở English, còn lại mở Tiếng Việt.
+const ds=((navigator.languages&&navigator.languages.length)?[...navigator.languages]:[navigator.language]).filter(Boolean);
+return ds.length&&!ds.some((x)=>/^vi(-|$)/i.test(x))?'en':'vi';};
 let nn=docNn(),t=T[nn];
 const tenCd=(c)=>t.cd[c]||c;
 const kb=(b)=>b>=1048576?(b/1048576).toFixed(1).replace('.',t.dau)+' MB':Math.round(b/1024)+' KB';
