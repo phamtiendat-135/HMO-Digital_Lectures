@@ -84,7 +84,7 @@ Không áp dụng (T2).
 ### Giải thích từng cảnh
 
 **Cảnh 1 — Điều gì tạo ra sóng thần?**
-Sóng thần sinh ra khi một khối nước lớn bị dịch chuyển đột ngột, rồi trọng lực kéo mặt nước về cân bằng. Khoảng 83% trường hợp là do động đất đáy biển; số còn lại do núi lửa, trượt lở đất, hiếm hơn là thiên thạch hoặc biến động khí áp. Bài này đi sâu vào nguyên nhân phổ biến nhất.
+Sóng thần sinh ra khi một khối nước lớn bị dịch chuyển đột ngột, rồi trọng lực kéo mặt nước về cân bằng. Khoảng 79% trường hợp là do động đất đáy biển, thêm 7% do trượt lở mà động đất gây ra; số còn lại do núi lửa, trượt lở đất, hiếm hơn là thiên thạch hoặc biến động khí áp. Bài này đi sâu vào nguyên nhân phổ biến nhất.
 
 **Cảnh 2 — Đới hút chìm: nơi hai mảng gặp nhau**
 Ở đới hút chìm, mảng đại dương nặng hơn chui xuống dưới mảng lục địa với tốc độ khoảng 8 cm mỗi năm, nhanh gấp đôi móng tay mọc. Ở độ sâu 10–40 km, mặt tiếp xúc hai mảng dính chặt vào nhau, gọi là vùng khóa. Hai mảng vẫn muốn trượt nhưng bị giữ lại ở đây.
@@ -105,7 +105,7 @@ Tốc độ sóng thần chỉ phụ thuộc độ sâu: c = √(g·h). Ở 5.50
 Hõm sóng tới trước nên biển rút ra xa bất thường, lộ cả đáy. Đó là dấu hiệu tự nhiên của sóng thần: phải chạy ngay lên chỗ cao. Khoảng nửa giờ sau động đất, đỉnh sóng ập vào như bức tường nước và leo lên sườn đồi. Độ cao sóng leo trong hình là ước lượng minh họa; sóng đầu chưa chắc lớn nhất.
 
 **Cảnh 8 — Biển Đông có nguy cơ không?**
-Rãnh Manila ở phía tây đảo Luzon là đới hút chìm gần Việt Nam nhất. Theo mô phỏng kịch bản xấu nhất (Mw 9,3), sóng tới Tuy Hòa sau khoảng 2 giờ 06 phút, Nha Trang 2 giờ 28 phút, Quy Nhơn 2 giờ 32 phút; độ cao lớn nhất khoảng 18 m ở Quảng Ngãi. Hai giờ là đủ để sơ tán nếu có cảnh báo kịp thời.
+Rãnh Manila ở phía tây đảo Luzon là đới hút chìm gần Việt Nam nhất. Theo mô phỏng kịch bản xấu nhất (Mw 9,3), sóng tới Tuy Hòa sau khoảng 2 giờ 06 phút, Nha Trang 2 giờ 28 phút, Quy Nhơn 2 giờ 32 phút; độ cao lớn nhất khoảng 18 m ở Quảng Ngãi.
 
 ### Câu hỏi tự kiểm tra
 
@@ -160,7 +160,7 @@ A. 1,4 m · B. 2 m · C. 4 m · D. 16 m
 ## Câu hỏi cho TS. Đạt
 
 1. **Đường bờ và sóng leo (K-1, K-2).** Đề xuất: tính mép nước theo mực nước so với bờ đã sụt (S-05) và giữ độ cao sóng leo hiển thị ≈ 28 m, ghi "ước lượng". Phương án khác là tính sóng leo so với bờ đã sụt, khi đó R = 2,5 × (11,09 + 1,08) ≈ 30 m. Thầy chọn cách nào?
-2. **Thống kê NOAA NCEI (K-6).** Thầy xác nhận bộ số 83 / 6 / 6 / 3 / 2 và năm truy cập; trượt lở ghi 2% hay "2–3%"?
+2. **Thống kê NOAA NCEI (K-6).** Thầy xác nhận bộ số 83 / 6 / 6 / 3 / 2 và năm truy cập; trượt lở ghi 2% hay "2–3%"? *(Đã trả lời 12/12/2026: dùng bộ NOAA NCEI – ITIC 3/2026, xem mục Cập nhật nguồn.)*
 3. **Số kịch bản rãnh Manila và dung tích hồ Hòa Bình:** thầy xác nhận đúng với bản gốc bài báo 2014 và cho nguồn dung tích hồ (đề xuất ghi 9,45 tỉ m³).
 
 ## Quyết định của TS. Đạt (30/11/2026)
@@ -169,6 +169,18 @@ A. 1,4 m · B. 2 m · C. 4 m · D. 16 m
 - Câu 2 (NOAA NCEI: 2% hay "2–3%", năm truy cập): **chưa trả lời**, vẫn `[CẦN NGUỒN]`, không hiển thị.
 - Dung tích hồ Hòa Bình (câu 3): TS. Đạt không có sẵn nguồn; **giao Codex tìm nguồn chính thức** (task Codex 5, chỉ báo cáo, không sửa mã). Trưởng nhóm tự mở nguồn Codex đưa, đối chiếu nguyên văn rồi mới cho hiện lại câu "≈ 2 lần dung tích hồ Hòa Bình" (cần dung tích 9,45–9,86 tỉ m³ để "≈ 2 lần" đúng). Chưa có nguồn thì giữ "= 20 km³ nước", ẩn vế so sánh.
 - Sau nghiệm thu lần 1 (30/11/2026), TS. Đạt duyệt 3 đề xuất:
-  - (a) **Giữ hiển thị** bộ NOAA NCEI 83 / 6 / 6 / 3 với nhãn đúng như bản gốc (`_nguon` dòng 369: Động đất / Núi lửa / Động đất gây trượt lở / Không rõ; trưởng nhóm ghi nhầm nhãn ở bản trước của dòng này, đã sửa 30/11) kèm "Nguồn: NOAA NCEI". Đoạn "Trượt lở" (2% hay "2–3%") vẫn ẩn, kể cả độ rộng thanh. Năm truy cập và phiên bản thống kê giao Codex tìm (task Codex 5).
+  - (a) *(Đã thay ngày 12/12/2026 bằng bộ NOAA NCEI – ITIC 3/2026, xem mục Cập nhật nguồn.)* **Giữ hiển thị** bộ NOAA NCEI 83 / 6 / 6 / 3 với nhãn đúng như bản gốc (`_nguon` dòng 369: Động đất / Núi lửa / Động đất gây trượt lở / Không rõ; trưởng nhóm ghi nhầm nhãn ở bản trước của dòng này, đã sửa 30/11) kèm "Nguồn: NOAA NCEI". Đoạn "Trượt lở" (2% hay "2–3%") vẫn ẩn, kể cả độ rộng thanh. Năm truy cập và phiên bản thống kê giao Codex tìm (task Codex 5).
   - (b) **Đổi S-06: R ≈ 30 m** = 2,5 × (11,09 + 1,08), tính so với bờ đã sụt, ghi "ước lượng", nhất quán với S-05 và khoảng cách ngập 3,0 km.
   - (c) **Phát chậm đoạn nước rút** ở cảnh 7 (khoảng 4 lần chậm hơn nhịp cảnh) để thấy bờ lộ ra; vật lý S-05 giữ nguyên, chỉ đổi ánh xạ giây hoạt hình → giây mô phỏng; ghi chú tỉ lệ thời gian cập nhật theo.
+
+## Cập nhật nguồn (12/12/2026, trưởng nhóm tự mở và đối chiếu nguồn Codex đưa ở task 5)
+
+- **NOAA NCEI (K-6, S-10): đã có nguồn, thay quyết định (a) ngày 30/11. TS. Đạt xác nhận dùng bộ 2026 ngày 12/12/2026.**
+  - Bộ cũ 83 / 6 / 6 / 3 / 2 là của áp phích NOAA NGDC – ITIC tháng 8/2011 (dữ liệu 1410 TCN – 2011), nguyên văn: "Most of these tsunamis were generated by earthquakes (83%) or earthquakes that caused landslides (6%). The remaining events were caused by volcanic eruptions (6%), landslides (3%), and unknown sources (2%)." Nghĩa là 3% là **trượt lở**, 2% là **không rõ**; nhãn "Không rõ 3%" của bản gốc và của quyết định (a) bị gán nhầm.
+  - Dùng bản mới nhất: áp phích NOAA NCEI – ITIC "Tsunami Sources 1610 B.C. to A.D. 2026", tháng 3/2026, tr. 2, biểu đồ "Distribution of confirmed tsunamis by generation mechanism" (dữ liệu tới năm 2025): **Động đất 79% · Động đất gây trượt lở 7% · Núi lửa 6% · Trượt lở 5% · Khác 3%** (tổng 100%). Đã xem trực tiếp biểu đồ để khớp màu với nhãn.
+  - Hiển thị: thanh đủ 5 đoạn, thẻ ① "79%, thêm 7% do động đất gây trượt lở", thẻ ② "≈ 5%", thẻ ③ "≈ 6%", màn tổng kết "~79%", dòng nguồn "NOAA NCEI – ITIC (3/2026)". Bỏ ghi chú "chưa có số liệu kiểm chứng".
+  - URL: `https://www.ncei.noaa.gov/sites/default/files/2026-05/2026_Global_Tsunami_Sources_Poster.pdf` (tr. 2); bản 2011: `https://coast.noaa.gov/data/digitalcoast/pdf/tsunami-map.pdf`. Truy cập 12/12/2026.
+- **Hồ Hòa Bình (S-11): đã có nguồn, hiện lại vế so sánh.**
+  - Quy trình vận hành liên hồ chứa trên lưu vực sông Hồng, kèm Quyết định 1936/QĐ-TTg (số và thời gian ký 06/10/2026 ở dấu ký số trang 1), Điều 5 khoản 2: "Dung tích ứng với cao trình mực nước dâng bình thường: 9.862,00 triệu m3" (MNDBT 117,00 m); "Dung tích hữu ích: 6.062,00 triệu m3". URL: `https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/1936_qd-ttg_06102026_4-signed_1.pdf`. Truy cập 12/12/2026.
+  - 20 km³ / 9,862 tỉ m³ = 2,03 → ghi "xấp xỉ 2 lần dung tích hồ Hòa Bình (ở mực nước dâng bình thường)". Không so với dung tích hữu ích (20 / 6,062 = 3,3). Hộp phép tính tách thành 3 chú thích nối tiếp để mỗi hộp ≤ 20 từ.
+- **Cảnh 8: bỏ câu "Hai giờ là đủ để sơ tán nếu có cảnh báo kịp thời."** (đề xuất từ báo cáo task 5). Mốc 2 giờ 06 phút ở Tuy Hòa là thời gian sóng tới trong mô phỏng, không phải thời gian sơ tán được bảo đảm. TS. Đạt xác nhận bỏ hẳn ngày 12/12/2026.
