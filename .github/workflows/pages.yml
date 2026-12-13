@@ -1,0 +1,63 @@
+# Xuất bản Kho học liệu số lên GitHub Pages: build mọi animation, sinh trang chủ, kiểm tra, rồi deploy.
+# Chỉ chạy khi Settings → Pages → Source đặt là "GitHub Actions" (TS. Đạt tự bật).
+# Khi Pages còn đặt "Deploy from a branch", workflow này không cần và không tự chạy trên nhánh làm việc.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build animation và trang chủ
+        run: |
+          node tools/build.mjs
+          node tools/trang-chu.mjs
+      - name: Kiểm tra (Playwright)
+        run: |
+          npx playwright install --with-deps chromium
+          npm test
+      - name: Quét tên gọi bị cấm trong bản phát hành
+        run: |
+          if grep -rIl -i -e "south china sea" -e "biển nam trung hoa" -e "độ mặn" index.html animations; then
+            echo "Có tên gọi bị cấm trong bản phát hành"; exit 1
+          fi
+      - name: Gom các tệp được xuất bản
+        run: |
+          mkdir -p _site/lib
+          cp index.html manifest.json _site/
+          cp -r animations _site/
+          cp -r lib/fonts _site/lib/
+          if [ -d assets ]; then cp -r assets _site/; fi
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
