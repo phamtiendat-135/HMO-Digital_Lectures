@@ -5,6 +5,9 @@
 //   - logo                  assets/logo-hmo.webp (nếu có), đặt ở đầu trang
 //   - audit/STATUS.md       bài đã build nhưng chưa approved/published → nhãn "Bản thử"
 //   - ảnh bìa               animations/<slug>/thumb.webp, nếu không có thì assets/thumb-ai/<slug>.webp, nếu không có nữa thì hình vẽ giữ chỗ
+//   - ngôn ngữ              trường ngonNgu trong manifest ('en' cho bản tiếng Anh, mặc định 'vi'). Nút Tiếng Việt / English ở đầu trang
+//                           chỉ hiện các bài cùng ngôn ngữ; ?lang=en mở thẳng bản tiếng Anh; lựa chọn được nhớ trong localStorage;
+//                           lần đầu vào, máy không cài tiếng Việt (navigator.languages) thì mở English.
 // Dùng: node tools/trang-chu.mjs                      ghi index.html
 //       node tools/trang-chu.mjs --ra <tệp> --xem-truoc  ghi ra tệp khác, thêm dòng báo "bản xem trước" (dùng khi gửi bản xem thử)
 // Trang chủ tự chứa (dữ liệu nhúng sẵn), mở được bằng file:// và trên GitHub Pages. Font lấy từ lib/fonts/.
@@ -45,7 +48,7 @@ const bai = [];
 for (const m of manifest) {
   if (!coTep(`animations/${m.slug}/index.html`)) continue;
   bai.push({
-    slug: m.slug, ten: m.ten, moTa: m.moTa, hocPhan: m.hocPhan, bai: m.bai, loai: m.loai, dungLuong: m.dungLuong,
+    slug: m.slug, ngonNgu: m.ngonNgu === 'en' ? 'en' : 'vi', ten: m.ten, moTa: m.moTa, hocPhan: m.hocPhan, bai: m.bai, loai: m.loai, dungLuong: m.dungLuong,
     tags: m.tags, chuDe: suyChuDe([...m.tags, m.ten].join(' ')), anh: anhBia(m.slug), coSan: true, banThu: !['approved', 'published'].includes(trangThai[m.slug]),
     link: `animations/${m.slug}/index.html`,
   });
@@ -56,7 +59,7 @@ for (const f of fs.readdirSync(path.join(GOC, 'specs')).filter((f) => f.endsWith
   if (daCo.has(slug)) continue;
   const dau = fs.readFileSync(path.join(GOC, 'specs', f), 'utf8').split('\n').find((d) => d.startsWith('# ')) || '';
   const ten = dau.replace(/^#\s+/, '').replace(new RegExp(`^${slug}\\s*[—–-]\\s*`), '').trim() || slug;
-  bai.push({ slug, ten, moTa: '', hocPhan: '', bai: '', loai: '', dungLuong: 0, tags: [], chuDe: suyChuDe(ten), anh: anhBia(slug), coSan: false, link: '' });
+  bai.push({ slug, ngonNgu: 'vi', ten, moTa: '', hocPhan: '', bai: '', loai: '', dungLuong: 0, tags: [], chuDe: suyChuDe(ten), anh: anhBia(slug), coSan: false, link: '' });
 }
 bai.sort((a, b) => (b.coSan - a.coSan) || (THU_TU_CHU_DE.indexOf(a.chuDe) - THU_TU_CHU_DE.indexOf(b.chuDe)) || a.ten.localeCompare(b.ten, 'vi'));
 
@@ -85,7 +88,13 @@ a{color:inherit}
 .khung{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 header{background:var(--navy);color:#fff;border-top:6px solid var(--cam);position:relative;overflow:hidden}
 header .khung{position:relative;padding-top:clamp(28px,6vw,56px);padding-bottom:clamp(72px,11vw,120px)}
-.dau{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.dau{display:flex;align-items:center;gap:14px;margin:0 0 18px;flex-wrap:wrap}
+.nn{margin-left:auto;display:flex;border:1px solid #5C86BD;border-radius:22px;overflow:hidden;flex:none}
+.nn button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;background:transparent;color:#E3EEF9;cursor:pointer}
+.nn button[aria-pressed=true]{background:#fff;color:#0A2E5C;font-weight:600}
+.ban{position:relative;z-index:1;font-size:14px;font-weight:600;color:var(--nhan)}
+.them{margin:0 0 40px;padding:16px 20px;border-radius:10px;background:var(--o);color:var(--phu);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.them button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--vien);background:var(--bg);color:var(--ink);cursor:pointer}
 .logo{height:clamp(64px,9vw,88px);width:auto;display:block;flex:none}
 .khoa{margin:0;font-size:14px;line-height:1.4;color:#BFDFF5;max-width:46ch}
 h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
@@ -130,12 +139,13 @@ footer .khung{padding-top:20px;padding-bottom:32px;font-size:14px;color:var(--ph
 <body>
 ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh họa chưa duyệt.</div>\n' : ''}<header>
 <div class="khung">
-<div class="dau">${coTep('assets/logo-hmo.webp') ? '<img class="logo" src="assets/logo-hmo.webp" width="480" height="299" alt="Logo Khoa Khí tượng Thủy văn và Hải dương học (HMO)">' : ''}<p class="khoa">Khoa Khí tượng Thủy văn và Hải dương học<br>Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội</p></div>
-<h1>Kho học liệu số</h1>
-<p class="dan">Animation tương tác cho các học phần hải dương học. Chọn một bài để xem ngay trên điện thoại hoặc máy tính.</p>
+<div class="dau">${coTep('assets/logo-hmo.webp') ? '<img class="logo" src="assets/logo-hmo.webp" width="480" height="299" alt="Logo Khoa Khí tượng Thủy văn và Hải dương học (HMO)">' : ''}<p class="khoa" data-th="khoa">Khoa Khí tượng Thủy văn và Hải dương học<br>Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội</p>
+<div class="nn" id="nn" role="group" aria-label="Ngôn ngữ / Language"><button type="button" lang="vi" data-nn="vi" aria-pressed="true">Tiếng Việt</button><button type="button" lang="en" data-nn="en" aria-pressed="false">English</button></div></div>
+<h1 data-t="h1">Kho học liệu số</h1>
+<p class="dan" data-t="dan">Animation tương tác cho các học phần hải dương học. Chọn một bài để xem ngay trên điện thoại hoặc máy tính.</p>
 <p class="dem" id="dem"></p>
 <div class="tim"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-<input id="q" type="search" placeholder="Tìm bài, ví dụ: song than, thuy trieu" aria-label="Tìm bài giảng" autocomplete="off"></div>
+<input id="q" type="search" data-p="q" placeholder="Tìm bài, ví dụ: song than, thuy trieu" aria-label="Tìm bài giảng" autocomplete="off"></div>
 </div>
 <svg class="song" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
 <path d="M0 46 C120 26 240 26 360 46 S600 66 720 46 960 26 1080 46 1320 66 1440 46 V96 H0Z" fill="#1B4E8F"/>
@@ -147,15 +157,16 @@ ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh h�
 <div class="loc" id="loc" role="group" aria-label="Lọc theo chủ đề"></div>
 <div class="loc" id="lochp" role="group" aria-label="Lọc theo học phần" hidden></div>
 <div class="luoi" id="luoi" aria-live="polite"></div>
+<div class="them" id="them" hidden></div>
 </main>
 <section class="meo" aria-label="Mẹo xem">
 <div class="khung">
-<p><b>Xoay ngang điện thoại</b>Hình và nhãn to hơn khi xem ngang. Màn dọc có thêm khung giải thích từng cảnh.</p>
-<p><b>Dung lượng trên mỗi thẻ</b>Là lượng dữ liệu cần tải một lần. Mở xong, bài chạy không cần mạng.</p>
-<p><b>Trên máy chiếu</b>Phím Space để phát hoặc dừng, mũi tên trái phải để đổi cảnh, F để toàn màn hình.</p>
+<p data-th="m1"><b>Xoay ngang điện thoại</b>Hình và nhãn to hơn khi xem ngang. Màn dọc có thêm khung giải thích từng cảnh.</p>
+<p data-th="m2"><b>Dung lượng trên mỗi thẻ</b>Là lượng dữ liệu cần tải một lần. Mở xong, bài chạy không cần mạng.</p>
+<p data-th="m3"><b>Trên máy chiếu</b>Phím Space để phát hoặc dừng, mũi tên trái phải để đổi cảnh, F để toàn màn hình.</p>
 </div>
 </section>
-<footer><div class="khung">Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội</div></footer>
+<footer><div class="khung" data-t="cuoi">Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội</div></footer>
 <script>
 {
 const BAI=${anToan(JSON.stringify(bai))};
@@ -163,7 +174,39 @@ const CHU_DE=${JSON.stringify(THU_TU_CHU_DE)};
 const $=(s)=>document.querySelector(s);
 const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bo=(s)=>String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
-const kb=(b)=>b>=1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.round(b/1024)+' KB';
+const T={
+vi:{lang:'vi',title:'Kho học liệu số HMO',h1:'Kho học liệu số',dan:'Animation tương tác cho các học phần hải dương học. Chọn một bài để xem ngay trên điện thoại hoặc máy tính.',
+khoa:'Khoa Khí tượng Thủy văn và Hải dương học<br>Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội',
+q:'Tìm bài, ví dụ: song than, thuy trieu',qa:'Tìm bài giảng',tatCa:'Tất cả',moiHp:'Mọi học phần',locCd:'Lọc theo chủ đề',locHp:'Lọc theo học phần',
+san:(n)=>n+' bài sẵn sàng',sap:(n)=>', '+n+' bài sắp có',rong:'Không có bài nào khớp. Thử từ khác hoặc chọn Tất cả.',
+sapCo:'Sắp có',sapMt:'Bài đang được hoàn thiện.',banThu:'Bản thử',banThuMt:'Bản thử: nội dung đang được nghiệm thu, có thể còn chỉnh sửa.',
+chep:'Sao chép link',daChep:'Đã sao chép',khongChep:'Không sao chép được',ban:'Xem bản tiếng Anh',them:null,
+m1:'<b>Xoay ngang điện thoại</b>Hình và nhãn to hơn khi xem ngang. Màn dọc có thêm khung giải thích từng cảnh.',
+m2:'<b>Dung lượng trên mỗi thẻ</b>Là lượng dữ liệu cần tải một lần. Mở xong, bài chạy không cần mạng.',
+m3:'<b>Trên máy chiếu</b>Phím Space để phát hoặc dừng, mũi tên trái phải để đổi cảnh, F để toàn màn hình.',
+cuoi:'Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội',dau:',',
+cd:{}},
+en:{lang:'en',title:'HMO Digital Learning Library',h1:'Digital learning library',dan:'Interactive animations for oceanography courses. Pick a lesson to open it on your phone or computer.',
+khoa:'Faculty of Meteorology, Hydrology and Oceanography<br>VNU University of Science, Vietnam National University, Hanoi',
+q:'Search lessons, e.g. tides',qa:'Search lessons',tatCa:'All',moiHp:'All courses',locCd:'Filter by topic',locHp:'Filter by course',
+san:(n)=>n+(n===1?' lesson':' lessons')+' in English',sap:()=>'',rong:'No lessons match. Try another word or choose All.',
+sapCo:'Coming soon',sapMt:'This lesson is being finished.',banThu:'Preview',banThuMt:'Preview: the content is still being reviewed and may change.',
+chep:'Copy link',daChep:'Copied',khongChep:'Could not copy',ban:'Vietnamese version',
+them:(n)=>n+(n===1?' more lesson is':' more lessons are')+' available in Vietnamese only.',themNut:'Show Vietnamese lessons',
+m1:'<b>Turn your phone sideways</b>Figures and labels are larger in landscape. Portrait view adds a text panel for each scene.',
+m2:'<b>Size on each card</b>The amount of data to download once. After it opens, the lesson runs without a connection.',
+m3:'<b>On a projector</b>Space plays or pauses, the left and right arrows change scene, F goes full screen.',
+cuoi:'Faculty of Meteorology, Hydrology and Oceanography, 334 Nguyen Trai, Thanh Xuan, Hanoi, Vietnam',dau:'.',
+cd:{'Sóng biển':'Ocean waves','Thủy triều':'Tides','Sóng thần':'Tsunamis','Âm học biển':'Ocean acoustics','Bão':'Tropical cyclones','Khác':'Other'}}};
+const docNn=()=>{try{const u=new URLSearchParams(location.search).get('lang');if(u==='en'||u==='vi')return u;const l=localStorage.getItem('hmo-ngon-ngu');if(l==='en'||l==='vi')return l;}catch{}
+// Chưa có link hay lựa chọn đã lưu: máy không cài tiếng Việt ở vị trí nào thì mở English, còn lại mở Tiếng Việt.
+const ds=((navigator.languages&&navigator.languages.length)?[...navigator.languages]:[navigator.language]).filter(Boolean);
+return ds.length&&!ds.some((x)=>/^vi(-|$)/i.test(x))?'en':'vi';};
+let nn=docNn(),t=T[nn];
+const tenCd=(c)=>t.cd[c]||c;
+const kb=(b)=>b>=1048576?(b/1048576).toFixed(1).replace('.',t.dau)+' MB':Math.round(b/1024)+' KB';
+const SLUG=new Set(BAI.map((b)=>b.slug));
+const banKia=(b)=>b.ngonNgu==='en'?b.slug.replace(/-en$/,''):b.slug+'-en';
 const VE={
 'Sóng biển':'<path d="M0 170 C50 140 100 140 150 170 S250 200 300 170 400 140 400 140" fill="none" stroke="#60C0F0" stroke-width="6"/><path d="M0 200 C50 180 100 180 150 200 S250 220 300 200 400 180 400 180" fill="none" stroke="#1B4E8F" stroke-width="6"/>',
 'Thủy triều':'<circle cx="170" cy="150" r="60" fill="#1B4E8F"/><ellipse cx="170" cy="150" rx="105" ry="68" fill="none" stroke="#60C0F0" stroke-width="5"/><circle cx="335" cy="150" r="16" fill="#D3DDE9"/>',
@@ -175,29 +218,47 @@ const hinh=(b)=>b.anh?'<img src="'+esc(b.anh)+'" alt="" loading="lazy" decoding=
 :'<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#0A2E5C"/>'+(VE[b.chuDe]||VE['Khác'])+'<circle cx="40" cy="40" r="7" fill="#F07800"/></svg>';
 const the=(b)=>{
 const hp=[b.hocPhan,b.bai].filter(Boolean).join(', ');
-if(!b.coSan)return '<article class="the sap"><div class="anh">'+hinh(b)+'<span class="huy">Sắp có</span></div><span class="cd">'+esc(b.chuDe)+'</span><h2>'+esc(b.ten)+'</h2><p class="mt">Bài đang được hoàn thiện.</p></article>';
-return '<article class="the"><div class="anh">'+hinh(b)+(b.banThu?'<span class="thu">Bản thử</span>':'')+'</div><span class="cd">'+esc(b.chuDe)+(hp?'<span style="font-weight:400;color:var(--phu)">, '+esc(hp)+'</span>':'')+'</span>'
-+'<h2><a href="'+esc(b.link)+'">'+esc(b.ten)+'</a></h2><p class="mt">'+esc(b.moTa)+'</p>'
-+(b.banThu?'<p class="mt">Bản thử: nội dung đang được nghiệm thu, có thể còn chỉnh sửa.</p>':'')+'<div class="tt"><span>'+esc(b.loai)+', '+kb(b.dungLuong)+'</span><button class="chep" type="button" data-link="'+esc(b.link)+'">Sao chép link</button></div></article>';};
-let chon='Tất cả',hp='';
-const dsHp=[...new Set(BAI.map((b)=>b.hocPhan).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
-const coMat=CHU_DE.filter((c)=>BAI.some((b)=>b.chuDe===c));
-const san=BAI.filter((b)=>b.coSan).length;
-$('#dem').textContent=san+' bài sẵn sàng'+(BAI.length>san?', '+(BAI.length-san)+' bài sắp có':'')+'.';
-const veLoc=()=>{$('#loc').innerHTML=['Tất cả',...coMat].map((c)=>'<button type="button" aria-pressed="'+(c===chon)+'" data-c="'+esc(c)+'">'+esc(c)+'<span>'+(c==='Tất cả'?BAI.length:BAI.filter((b)=>b.chuDe===c).length)+'</span></button>').join('');};
-const veHp=()=>{if(dsHp.length<2)return;const n=$('#lochp');n.hidden=false;n.innerHTML=['',...dsHp].map((c)=>'<button type="button" aria-pressed="'+(c===hp)+'" data-h="'+esc(c)+'">'+esc(c||'Mọi học phần')+'</button>').join('');};
+const la=b.ngonNgu!==nn?' lang="'+b.ngonNgu+'"':'';
+if(!b.coSan)return '<article class="the sap"><div class="anh">'+hinh(b)+'<span class="huy">'+esc(t.sapCo)+'</span></div><span class="cd">'+esc(tenCd(b.chuDe))+'</span><h2'+la+'>'+esc(b.ten)+'</h2><p class="mt">'+esc(t.sapMt)+'</p></article>';
+const k=banKia(b),kia=SLUG.has(k)?BAI.find((x)=>x.slug===k):null;
+return '<article class="the"><div class="anh">'+hinh(b)+(b.banThu?'<span class="thu">'+esc(t.banThu)+'</span>':'')+'</div><span class="cd">'+esc(tenCd(b.chuDe))+(hp?'<span style="font-weight:400;color:var(--phu)">, <span'+la+'>'+esc(hp)+'</span></span>':'')+'</span>'
++'<h2'+la+'><a href="'+esc(b.link)+'">'+esc(b.ten)+'</a></h2><p class="mt"'+la+'>'+esc(b.moTa)+'</p>'
++(b.banThu?'<p class="mt">'+esc(t.banThuMt)+'</p>':'')
++(kia&&kia.coSan?'<p class="mt"><a class="ban" lang="'+kia.ngonNgu+'" href="'+esc(kia.link)+'">'+esc(t.ban)+'</a></p>':'')
++'<div class="tt"><span>'+esc(b.loai)+', '+kb(b.dungLuong)+'</span><button class="chep" type="button" data-link="'+esc(b.link)+'">'+esc(t.chep)+'</button></div></article>';};
+let chon='Tất cả',hp='',hienViet=false;
+const dsNn=()=>BAI.filter((b)=>b.ngonNgu===nn||(nn==='en'&&hienViet&&b.ngonNgu==='vi'&&!SLUG.has(b.slug+'-en')));
+const veLoc=()=>{const ds=dsNn();const coMat=CHU_DE.filter((c)=>ds.some((b)=>b.chuDe===c));if(chon!=='Tất cả'&&!coMat.includes(chon))chon='Tất cả';
+$('#loc').setAttribute('aria-label',t.locCd);
+$('#loc').innerHTML=['Tất cả',...coMat].map((c)=>'<button type="button" aria-pressed="'+(c===chon)+'" data-c="'+esc(c)+'">'+esc(c==='Tất cả'?t.tatCa:tenCd(c))+'<span>'+(c==='Tất cả'?ds.length:ds.filter((b)=>b.chuDe===c).length)+'</span></button>').join('');};
+const veHp=()=>{const dsHp=[...new Set(dsNn().map((b)=>b.hocPhan).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));const n=$('#lochp');
+if(dsHp.length<2){n.hidden=true;hp='';return;}if(hp&&!dsHp.includes(hp))hp='';n.hidden=false;n.setAttribute('aria-label',t.locHp);
+n.innerHTML=['',...dsHp].map((c)=>'<button type="button" aria-pressed="'+(c===hp)+'" data-h="'+esc(c)+'">'+esc(c||t.moiHp)+'</button>').join('');};
+const veDem=()=>{const ds=BAI.filter((b)=>b.ngonNgu===nn),san=ds.filter((b)=>b.coSan).length;$('#dem').textContent=t.san(san)+(ds.length>san?t.sap(ds.length-san):'')+'.';
+const viet=BAI.filter((b)=>b.ngonNgu==='vi'&&b.coSan&&!SLUG.has(b.slug+'-en')).length,n=$('#them');
+if(nn==='en'&&viet&&!hienViet){n.hidden=false;n.innerHTML='<span>'+esc(t.them(viet))+'</span><button type="button" id="hienviet">'+esc(t.themNut)+'</button>';}else{n.hidden=true;n.innerHTML='';}};
 const ve=()=>{
 const q=bo($('#q').value.trim());
-const ds=BAI.filter((b)=>(chon==='Tất cả'||b.chuDe===chon)&&(!hp||b.hocPhan===hp)&&(!q||bo([b.ten,b.moTa,b.chuDe,b.hocPhan,b.bai,...b.tags].join(' ')).includes(q)));
-$('#luoi').innerHTML=ds.length?ds.map(the).join(''):'<p class="rong">Không có bài nào khớp. Thử từ khác hoặc chọn Tất cả.</p>';};
+const ds=dsNn().filter((b)=>(chon==='Tất cả'||b.chuDe===chon)&&(!hp||b.hocPhan===hp)&&(!q||bo([b.ten,b.moTa,b.chuDe,tenCd(b.chuDe),b.hocPhan,b.bai,...b.tags].join(' ')).includes(q)));
+$('#luoi').innerHTML=ds.length?ds.map(the).join(''):'<p class="rong">'+esc(t.rong)+'</p>';};
+const datNn=(m,luu)=>{nn=m;t=T[m];hienViet=false;
+document.documentElement.lang=t.lang;document.title=t.title;
+document.querySelectorAll('[data-t]').forEach((e)=>{e.textContent=t[e.dataset.t];});
+document.querySelectorAll('[data-th]').forEach((e)=>{e.innerHTML=t[e.dataset.th];});
+$('#q').placeholder=t.q;$('#q').setAttribute('aria-label',t.qa);
+document.querySelectorAll('#nn button').forEach((b)=>b.setAttribute('aria-pressed',String(b.dataset.nn===m)));
+if(luu){try{localStorage.setItem('hmo-ngon-ngu',m);const u=new URL(location.href);if(m==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u);}catch{}}
+veDem();veLoc();veHp();ve();};
+$('#nn').addEventListener('click',(e)=>{const n=e.target.closest('button');if(!n||n.dataset.nn===nn)return;datNn(n.dataset.nn,true);});
+$('#them').addEventListener('click',(e)=>{if(!e.target.closest('#hienviet'))return;hienViet=true;veDem();veLoc();veHp();ve();});
 $('#loc').addEventListener('click',(e)=>{const n=e.target.closest('button');if(!n)return;chon=n.dataset.c;veLoc();ve();});
 $('#lochp').addEventListener('click',(e)=>{const n=e.target.closest('button');if(!n)return;hp=n.dataset.h;veHp();ve();});
 $('#q').addEventListener('input',ve);
 $('#luoi').addEventListener('click',async(e)=>{const n=e.target.closest('.chep');if(!n)return;
 const url=new URL(n.dataset.link,location.href).href;
-try{await navigator.clipboard.writeText(url);n.textContent='Đã sao chép';}catch{n.textContent='Không sao chép được';}
-setTimeout(()=>{n.textContent='Sao chép link';},2000);});
-veLoc();veHp();ve();
+try{await navigator.clipboard.writeText(url);n.textContent=t.daChep;}catch{n.textContent=t.khongChep;}
+setTimeout(()=>{n.textContent=t.chep;},2000);});
+datNn(nn,false);
 }
 </script>
 </body>
