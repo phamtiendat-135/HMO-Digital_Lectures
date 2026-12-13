@@ -38,7 +38,7 @@ export const wInter = (x) => -5 * gauss(x, 50, 25) + 1.2 * gauss(x, 155, 30);
 const doDocRanh = 0.268;
 const slabZ = (x) => (x <= 0 ? bathy(x) / 1000 : 7.5 + doDocRanh * x + 0.0012 * x * x);
 const slabS = (x) => (x <= 0 ? 0 : doDocRanh + 0.0024 * x);
-// Cảnh 2: nội suy Hermite từ đáy phẳng đến rãnh. Đoạn uốn dài
+// Cảnh 2–4: nội suy Hermite từ đáy phẳng đến rãnh. Đoạn uốn dài
 // tạo gờ thoải trước rãnh và nối đúng tiếp tuyến của mặt hút chìm.
 const daiUon = 40;
 const heSoUon = daiUon * doDocRanh;
@@ -54,7 +54,7 @@ function docMang(x) {
 }
 
 // Sườn phía lục địa thoải ở đáy rãnh, khớp cả độ sâu và độ dốc
-// với địa hình cũ sau 32 km. Chỉ dùng khi vẽ cảnh 2.
+// với địa hình cũ sau 32 km. Chỉ dùng khi vẽ cảnh 2–4.
 function dayRanh(x) {
   if (x <= 0) return 1000 * matMang(x);
   if (x >= 32) return bathy(x);
@@ -146,8 +146,10 @@ export function drawSection(c, t, idx = canhCua(t)) {
   const r = clamp((t - 55) * 7.5, 0, 150);
   const U = t < 55 ? 0 : ease(prog(r, 10, 75));
   const wdm = (x) => (geo ? wInter(x) * p3 * (1 - U) : 0);
-  const canh2 = idx === 1;
-  const dayBien = (x) => canh2 ? dayRanh(x) : bathy(x);
+  // Mảng đại dương vẽ trơn ở cảnh 2–4 (đới hút chìm, dồn nén, đứt gãy). Đầu cảnh 5, trong 2 s camera
+  // lùi xa (t 75–77), hòa dần về địa hình bathy() mà mô phỏng sóng dùng, để không có chỗ nhảy hình.
+  const wMoi = idx >= 1 && idx <= 4 ? 1 - ep(t, 75, 77) : 0, moi = wMoi > 0;
+  const dayBien = (x) => (moi ? lerp(bathy(x), dayRanh(x), wMoi) : bathy(x));
   const ground = (x) => (x < 180 ? -dayBien(x) + wdm(x) * 1000 : landElev(x));
   const ts = simT(t); if (!geo) E.at(ts);
   let xb = 180, bore = 0;
@@ -164,7 +166,7 @@ export function drawSection(c, t, idx = canhCua(t)) {
   const g = { X, Yd, Ye, Yw, ground, surf, U };
   const span = cm.xr - cm.xl, x0 = cm.xl - span * 0.03, x1 = cm.xr + span * 0.03, NS = 380;
   const sx = []; for (let i = 0; i <= NS; i++) sx.push(x0 + (x1 - x0) * i / NS);
-  if (canh2) {
+  if (moi) {
     // Lấy mẫu dày ở khúc uốn, chung nút rãnh với nước và mảng lục địa.
     for (let i = 0; i <= 120; i++) sx.push(-daiUon * i / 120);
     sx.sort((a, b) => a - b);
@@ -191,21 +193,23 @@ export function drawSection(c, t, idx = canhCua(t)) {
   const ag = c.createLinearGradient(0, Yd(0), 0, Yd(60)); ag.addColorStop(0, '#EE9445'); ag.addColorStop(1, '#8E2A1F'); c.fillStyle = ag; c.fillRect(0, TOP, W, SRC_Y - TOP + 50);
   const poly = (top, bot, xs) => { c.beginPath(); xs.forEach((x, i) => (i ? c.lineTo(X(x), top(x)) : c.moveTo(X(x), top(x)))); for (let i = xs.length - 1; i >= 0; i--) c.lineTo(X(xs[i]), bot(xs[i])); c.closePath(); };
   const th = (x) => Math.sqrt(1 + slabS(x) ** 2);
-  if (canh2) veMang(c, sx, X, Yd);
-  else {
+  if (wMoi < 1) {
     poly((x) => Yd(slabZ(x)), (x) => Yd(slabZ(x) + 28 * th(x)), sx); c.fillStyle = '#3E4C52'; c.fill();
     poly((x) => Yd(slabZ(x)), (x) => Yd(slabZ(x) + 7 * th(x)), sx); c.fillStyle = '#55695F'; c.fill();
   }
+  if (moi) { c.save(); c.globalAlpha = wMoi; veMang(c, sx, X, Yd); c.restore(); }
   const cx = sx.filter((x) => x >= 0); if (cx.length && cx[0] > 0) cx.unshift(0);
   if (cx.length > 1) { poly((x) => Ye(ground(x)), (x) => Yd(Math.min(slabZ(x), 35)), cx); const cg = c.createLinearGradient(0, Ye(0), 0, Yd(35)); cg.addColorStop(0, '#DDBD83'); cg.addColorStop(1, '#A47C47'); c.fillStyle = cg; c.fill(); }
   c.globalAlpha = 0.6; c.fillStyle = c.createPattern(NOISE, 'repeat'); c.fillRect(0, TOP, W, SRC_Y - TOP + 50); c.globalAlpha = 1;
   c.restore();
-  if (canh2) {
+  if (moi) {
+    c.save(); c.globalAlpha = wMoi;
     c.beginPath();
     sx.forEach((x) => c.lineTo(X(x), Yd(matMang(x))));
     c.strokeStyle = 'rgba(218,248,229,.8)';
     c.lineWidth = 3;
     c.stroke();
+    c.restore();
   }
   // lớp địa chất
   const gA = 1 - ep(t, 74, 76.5);
@@ -217,8 +221,8 @@ export function drawSection(c, t, idx = canhCua(t)) {
     // mũi tên chuyển động của mảng (mang nội dung: giữ khi giảm chuyển động)
     const chA = ep(t, 21, 22.5); if (chA > 0) { c.globalAlpha = gA * chA * 0.8; c.strokeStyle = '#fff'; c.lineWidth = 3; const sp = 24, off = ((t * 3.2) % sp);
       for (let x = -200 + off; x < 110; x += sp) { if (x < x0 || x > x1) continue;
-        const [u, z] = canh2 ? diemMang(x, 3.5) : [x, slabZ(x) + 3.5 * th(x)];
-        const px = X(u), py = Yd(z), ang = Math.atan2((canh2 ? docMang(x) : slabS(x)) * cm.kz, kx);
+        const [u, z] = moi ? diemMang(x, 3.5) : [x, slabZ(x) + 3.5 * th(x)];
+        const px = X(u), py = Yd(z), ang = Math.atan2((moi ? docMang(x) : slabS(x)) * cm.kz, kx);
         c.save(); c.translate(px, py); c.rotate(ang); c.beginPath(); c.moveTo(-6, -7); c.lineTo(3, 0); c.lineTo(-6, 7); c.stroke(); c.restore(); } c.globalAlpha = gA; }
     const maA = ep(t, 24, 25); if (maA > 0) { c.globalAlpha = gA * maA; const ya = Yd(slabZ(-75) + 3.5); c.setLineDash([16, 10]); c.lineDashOffset = -t * 30; arrow(c, X(-112), ya, X(-40), ya, C.orange, 9, 30); c.setLineDash([]); c.lineDashOffset = 0; c.globalAlpha = gA; }
     const mkA = ep(t, 36, 37.5) * (1 - ep(t, 70, 72));
@@ -302,8 +306,8 @@ export function drawSection(c, t, idx = canhCua(t)) {
   if (stL > 0) { const sxp = X(178.5), syp = Yw(surf(178.5)); label(c, 'Trạm ven bờ', W - 16, cm.ys + 60, stL, { align: 'right', anchor: [sxp, syp - 4] }); }
   const L1 = (x) => ep(t, x, x + 0.8) * (1 - ep(t, 55.6, 56.4));
   if (t < 57) {
-    label(c, 'Rãnh đại dương', X(0) - 40, cm.ys + 10, L1(21) * (1 - ep(t, 35.4, 36.4)), { align: 'right', anchor: [X(0), Yd(canh2 ? 7.5 : 7.7)] });
-    label(c, '*Mảng đại dương* vỏ bazan ~7 km · 3,0 g/cm³', X(-116), Yd(19), L1(22), { align: 'left', w: 400, bg: canh2 ? '#fff' : undefined });
+    label(c, 'Rãnh đại dương', X(0) - 40, cm.ys + 10, L1(21) * (1 - ep(t, 35.4, 36.4)), { align: 'right', anchor: [X(0), Yd(moi ? 7.5 : 7.7)] });
+    label(c, '*Mảng đại dương* vỏ bazan ~7 km · 3,0 g/cm³', X(-116), Yd(19), L1(22), { align: 'left', w: 400, bg: moi ? '#fff' : undefined });
     label(c, '*Mảng lục địa* vỏ ~35 km · 2,7 g/cm³', X(94), Yd(14), L1(23), { align: 'left', w: 420 });
     label(c, 'Quyển mềm', X(150), Yd(48), L1(24), { align: 'left' });
     label(c, 'Đường bờ', X(180) - 30, cm.ys + 40, ep(t, 25, 25.8) * (1 - ep(t, 35, 36)), { align: 'right', anchor: [X(180), cm.ys] });
