@@ -26,7 +26,7 @@ const QUY_TAC = [
   ['Sóng thần', /sóng thần|tsunami/],
   ['Âm học biển', /âm học|sofar|tốc độ âm/],
   ['Bão', /bão|xoáy thuận/],
-  ['Thủy triều', /triều/],
+  ['Thủy triều', /triều|tide/i],
   ['Sóng biển', /sóng/],
 ];
 const THU_TU_CHU_DE = ['Sóng biển', 'Thủy triều', 'Sóng thần', 'Âm học biển', 'Bão', 'Khác'];
