@@ -38,18 +38,27 @@ export const wInter = (x) => -5 * gauss(x, 50, 25) + 1.2 * gauss(x, 155, 30);
 const doDocRanh = 0.268;
 const slabZ = (x) => (x <= 0 ? bathy(x) / 1000 : 7.5 + doDocRanh * x + 0.0012 * x * x);
 const slabS = (x) => (x <= 0 ? 0 : doDocRanh + 0.0024 * x);
-// Riêng cảnh 2: tích phân độ dốc smoothstep từ 0 đến 0,268.
-// Độ dốc trung bình bằng một nửa độ dốc cuối, nên đáy hạ đúng 2 km.
-const daiUon = 4 / doDocRanh;
+// Cảnh 2: nội suy Hermite từ đáy phẳng đến rãnh. Đoạn uốn dài
+// tạo gờ thoải trước rãnh và nối đúng tiếp tuyến của mặt hút chìm.
+const daiUon = 40;
+const heSoUon = daiUon * doDocRanh;
 function matMang(x) {
   if (x > 0) return slabZ(x);
   const u = Math.max(0, 1 + x / daiUon);
-  return 5.5 + 2 * u ** 3 * (2 - u);
+  return 5.5 + u * u * (6 - heSoUon + (heSoUon - 4) * u);
 }
 function docMang(x) {
   if (x > 0) return slabS(x);
   const u = Math.max(0, 1 + x / daiUon);
-  return doDocRanh * u * u * (3 - 2 * u);
+  return u * (2 * (6 - heSoUon) + 3 * (heSoUon - 4) * u) / daiUon;
+}
+
+// Sườn phía lục địa thoải ở đáy rãnh, khớp cả độ sâu và độ dốc
+// với địa hình cũ sau 32 km. Chỉ dùng khi vẽ cảnh 2.
+function dayRanh(x) {
+  if (x <= 0) return 1000 * matMang(x);
+  if (x >= 32) return bathy(x);
+  return 7500 + (bathy(x) - 7500) * (1 - (1 - x / 32) ** 3);
 }
 
 // Dời theo pháp tuyến trong hệ km trước khi phóng đại trục đứng.
@@ -138,7 +147,7 @@ export function drawSection(c, t, idx = canhCua(t)) {
   const U = t < 55 ? 0 : ease(prog(r, 10, 75));
   const wdm = (x) => (geo ? wInter(x) * p3 * (1 - U) : 0);
   const canh2 = idx === 1;
-  const dayBien = (x) => canh2 && x <= 0 ? 1000 * matMang(x) : bathy(x);
+  const dayBien = (x) => canh2 ? dayRanh(x) : bathy(x);
   const ground = (x) => (x < 180 ? -dayBien(x) + wdm(x) * 1000 : landElev(x));
   const ts = simT(t); if (!geo) E.at(ts);
   let xb = 180, bore = 0;
@@ -293,7 +302,7 @@ export function drawSection(c, t, idx = canhCua(t)) {
   if (stL > 0) { const sxp = X(178.5), syp = Yw(surf(178.5)); label(c, 'Trạm ven bờ', W - 16, cm.ys + 60, stL, { align: 'right', anchor: [sxp, syp - 4] }); }
   const L1 = (x) => ep(t, x, x + 0.8) * (1 - ep(t, 55.6, 56.4));
   if (t < 57) {
-    label(c, 'Rãnh đại dương', X(0) - 40, cm.ys + 10, L1(21) * (1 - ep(t, 35.4, 36.4)), { align: 'right', anchor: [X(0), Yd(7.7)] });
+    label(c, 'Rãnh đại dương', X(0) - 40, cm.ys + 10, L1(21) * (1 - ep(t, 35.4, 36.4)), { align: 'right', anchor: [X(0), Yd(canh2 ? 7.5 : 7.7)] });
     label(c, '*Mảng đại dương* vỏ bazan ~7 km · 3,0 g/cm³', X(-116), Yd(19), L1(22), { align: 'left', w: 400, bg: canh2 ? '#fff' : undefined });
     label(c, '*Mảng lục địa* vỏ ~35 km · 2,7 g/cm³', X(94), Yd(14), L1(23), { align: 'left', w: 420 });
     label(c, 'Quyển mềm', X(150), Yd(48), L1(24), { align: 'left' });
