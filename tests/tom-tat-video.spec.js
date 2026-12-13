@@ -13,7 +13,7 @@ test('tóm tắt hiện ba mục ở đầu khung giải thích, gập khi sang 
   await page.goto(url(BAI)); await cho(page);
   const hop = page.locator('#hmo-tom-tat');
   await expect(hop).toHaveAttribute('open', '');
-  await expect(hop.locator('h3')).toHaveText(['Kiến thức cốt lõi', 'Kỹ năng cốt lõi', 'Ứng dụng']);
+  await expect(hop.locator('h3')).toHaveText(['Kiến thức', 'Kỹ năng', 'Ứng dụng']);
   await page.evaluate(() => window.HMO.denCanh(1));
   await expect(hop).not.toHaveAttribute('open', '');
   await expect(page.locator('#hmo-video')).toBeHidden(); // file:// không tải danh sách video
@@ -23,8 +23,8 @@ test('tóm tắt hiện ba mục ở đầu khung giải thích, gập khi sang 
 test('bản tiếng Anh: tiêu đề tóm tắt bằng tiếng Anh', async ({ page }) => {
   await canhGac(page);
   await page.goto(url(BAI_EN)); await cho(page);
-  await expect(page.locator('#hmo-tom-tat summary')).toHaveText('In this lesson');
-  await expect(page.locator('#hmo-tom-tat h3')).toHaveText(['Core knowledge', 'Core skills', 'Applications']);
+  await expect(page.locator('#hmo-tom-tat summary')).toHaveText('Learning goals');
+  await expect(page.locator('#hmo-tom-tat h3')).toHaveText(['Knowledge', 'Skills', 'Applications']);
 });
 
 test('video mở rộng: đọc video-lien-quan.json qua mạng, bỏ link không phải YouTube', async ({ page }) => {
@@ -53,17 +53,17 @@ test('video mở rộng: đọc video-lien-quan.json qua mạng, bỏ link khôn
   await expect(link.first()).toContainText('English');
 });
 
-test('trang chủ: phần Về kho học liệu và mục Học được gì trên thẻ', async ({ page }) => {
+test('trang chủ: phần Giới thiệu kho học liệu và mục Tóm tắt bài trên thẻ', async ({ page }) => {
   const { loi } = await canhGac(page);
   await page.goto(url(path.join(GOC, 'index.html')));
-  await expect(page.locator('#gioi h2')).toHaveText('Về kho học liệu');
+  await expect(page.locator('#gioi h2')).toHaveText('Giới thiệu kho học liệu');
   await expect(page.locator('#hocL li')).toHaveCount(3);
   await expect(page.locator('#cds button').first()).toBeVisible();
   const the = page.locator('.the', { hasText: 'Kênh SOFAR' });
   const hoc = the.locator('details.hoc');
   await hoc.locator('summary').click();
   await expect(hoc).toHaveAttribute('open', '');
-  await expect(hoc.locator('b')).toHaveText(['Kiến thức cốt lõi', 'Kỹ năng cốt lõi', 'Ứng dụng']);
+  await expect(hoc.locator('b')).toHaveText(['Kiến thức', 'Kỹ năng', 'Ứng dụng']);
   expect(page.url()).toMatch(/index\.html$/); // bấm mục gập không mở bài
   await page.locator('#nn button[data-nn=en]').click();
   await expect(page.locator('#gioi h2')).toHaveText('About the library');

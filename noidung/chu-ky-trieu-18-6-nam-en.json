@@ -23,9 +23,9 @@
       "Estimate how much stronger the tide-generating force is at perigee than on average."
     ],
     "ungDung": [
-      "Know which years bring higher-than-usual tides and a greater flood risk on the coast.",
+      "Identify years of higher-than-usual tides and increased coastal flood risk.",
       "Analyse long sea level records and separate the 18.61-year signal from the rising trend.",
-      "Understand why sea level records need to be long enough."
+      "Determine the record length needed for sea level analysis."
     ]
   },
   "nguon": "Source: Haigh, I. D., M. Eliot & C. Pattiaratchi (2011), Global influences of the 18.61 year nodal cycle and 8.85 year cycle of lunar perigee on high tidal levels, J. Geophys. Res. 116, C06025, doi:10.1029/2010JC006645. Node longitude, perigee longitude and nodal factors follow Pugh (1987), as cited in the paper. Perigee, apogee and mean distances: NASA Moon Fact Sheet (accessed 12 December 2026). Tide classification by the form factor F: Pugh (2004). A nodal signal of about 10 cm in southwestern Western Australia changes the likelihood of extreme flooding threefold: Eliot (2010), as cited in the paper.",

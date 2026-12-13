@@ -160,7 +160,7 @@ ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh h�
 <h1 data-t="h1">Kho học liệu số</h1>
 <p class="dan" data-t="dan">Animation tương tác cho các học phần hải dương học. Chọn một bài để xem ngay trên điện thoại hoặc máy tính.</p>
 <p class="dem" id="dem"></p>
-<a class="gioi-link" href="#gioi" data-t="gioiLink">Kho học liệu này là gì? Bạn học được gì?</a>
+<a class="gioi-link" href="#gioi" data-t="gioiLink">Giới thiệu kho học liệu</a>
 <div class="tim"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
 <input id="q" type="search" data-p="q" placeholder="Tìm bài, ví dụ: song than, thuy trieu" aria-label="Tìm bài giảng" autocomplete="off"></div>
 </div>
@@ -176,7 +176,7 @@ ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh h�
 <div class="luoi" id="luoi" aria-live="polite"></div>
 <div class="them" id="them" hidden></div>
 <section class="gioi" id="gioi" aria-labelledby="gioih">
-<h2 id="gioih" data-t="gioiH">Về kho học liệu</h2>
+<h2 id="gioih" data-t="gioiH">Giới thiệu kho học liệu</h2>
 <p data-t="gioiDan"></p>
 <div class="ba">
 <div><h3 data-t="hocH"></h3><ul id="hocL"></ul></div>
@@ -213,14 +213,14 @@ m1:'<b>Xoay ngang điện thoại</b>Hình và nhãn to hơn khi xem ngang. Màn
 m2:'<b>Dung lượng trên mỗi thẻ</b>Là lượng dữ liệu cần tải một lần. Mở xong, bài chạy không cần mạng.',
 m3:'<b>Trên máy chiếu</b>Phím Space để phát hoặc dừng, mũi tên trái phải để đổi cảnh, F để toàn màn hình.',
 cuoi:'Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội',dau:',',
-hocDuoc:'Học được gì?',kt:'Kiến thức cốt lõi',kn:'Kỹ năng cốt lõi',ud:'Ứng dụng',
-gioiLink:'Kho học liệu này là gì? Bạn học được gì?',gioiH:'Về kho học liệu',
-gioiDan:'Kho học liệu số HMO là bộ animation tương tác do giảng viên Khoa Khí tượng Thủy văn và Hải dương học soạn cho sinh viên. Mỗi bài dựng lại một hiện tượng biển từ số liệu và công thức có nguồn, để bạn nhìn thấy điều mà sách chỉ tả bằng chữ và hình tĩnh.',
-hocH:'Bạn học được gì',hocL:['Hiểu cơ chế vật lý của hiện tượng, không chỉ nhớ kết quả.','Tự tính các đại lượng chính bằng công thức trong bài.','Nối kiến thức trên lớp với hiện tượng thật ở biển Việt Nam.'],
-coH:'Mỗi bài có gì',coL:['Các cảnh ngắn chạy theo trình tự, mỗi cảnh có lời giải thích.','Tóm tắt kiến thức, kỹ năng và ứng dụng ngay đầu bài.','Câu hỏi tự kiểm tra có đáp án, nguồn số liệu, và video mở rộng khi có.'],
-dungH:'Cách dùng',dungL:['Tự học: xem từng cảnh, dừng lại đọc giải thích, rồi trả lời câu hỏi.','Trên lớp: giảng viên chiếu bài ở chế độ Trình chiếu.','Bài chạy ngay trong trình duyệt, không cần cài đặt.'],
-cdH:'Các chủ đề trong kho',soBai:(n)=>n+' bài',sapCd:'Sắp có',
-cdMoTa:{'Sóng biển':'Quỹ đạo hạt nước, sóng vào bờ, biến dạng, vỡ và khúc xạ.','Thủy triều':'Lực tạo triều, triều cường, triều kém và các chu kỳ triều nhiều năm.','Sóng thần':'Sóng thần sinh ra thế nào, lan nhanh ra sao và vì sao cao lên khi vào bờ.','Âm học biển':'Tốc độ âm trong nước biển và kênh SOFAR giữ âm đi xa.','Bão':'Bão hình thành và phát triển thế nào.','Khác':''},
+hocDuoc:'Tóm tắt bài',kt:'Kiến thức',kn:'Kỹ năng',ud:'Ứng dụng',
+gioiLink:'Giới thiệu kho học liệu',gioiH:'Giới thiệu kho học liệu',
+gioiDan:'Kho học liệu số HMO gồm các bài giảng dạng animation tương tác do giảng viên Khoa Khí tượng Thủy văn và Hải dương học xây dựng cho sinh viên. Mỗi bài mô phỏng một quá trình biển dựa trên số liệu và công thức có nguồn dẫn.',
+hocH:'Mục tiêu',hocL:['Hiểu cơ chế vật lý của các quá trình biển.','Tính các đại lượng chính bằng công thức trong bài.','Liên hệ kiến thức với các hiện tượng ở biển Việt Nam.'],
+coH:'Cấu trúc bài',coL:['Chuỗi cảnh ngắn theo trình tự, mỗi cảnh có phần giải thích.','Mục tiêu bài học: kiến thức, kỹ năng, ứng dụng.','Câu hỏi tự kiểm tra có đáp án, nguồn số liệu và video mở rộng (nếu có).'],
+dungH:'Cách sử dụng',dungL:['Tự học: xem lần lượt từng cảnh, đọc phần giải thích, làm câu hỏi tự kiểm tra.','Trên lớp: giảng viên dùng chế độ Trình chiếu.','Bài chạy trực tiếp trên trình duyệt, không cần cài đặt.'],
+cdH:'Chủ đề',soBai:(n)=>n+' bài',sapCd:'Sắp có',
+cdMoTa:{'Sóng biển':'Quỹ đạo hạt nước, sóng vào bờ, biến dạng, vỡ và khúc xạ.','Thủy triều':'Lực tạo triều, triều cường, triều kém và các chu kỳ triều nhiều năm.','Sóng thần':'Nguồn phát sinh, tốc độ lan truyền và sự tăng độ cao của sóng thần khi vào bờ.','Âm học biển':'Tốc độ âm trong nước biển và kênh âm SOFAR.','Bão':'Sự hình thành và phát triển của bão.','Khác':''},
 cd:{}},
 en:{lang:'en',title:'HMO Digital Learning Library',h1:'Digital learning library',dan:'Interactive animations for oceanography courses. Pick a lesson to open it on your phone or computer.',
 khoa:'Faculty of Meteorology, Hydrology and Oceanography<br>VNU University of Science, Vietnam National University, Hanoi',
@@ -233,14 +233,14 @@ m1:'<b>Turn your phone sideways</b>Figures and labels are larger in landscape. P
 m2:'<b>Size on each card</b>The amount of data to download once. After it opens, the lesson runs without a connection.',
 m3:'<b>On a projector</b>Space plays or pauses, the left and right arrows change scene, F goes full screen.',
 cuoi:'Faculty of Meteorology, Hydrology and Oceanography, 334 Nguyen Trai, Thanh Xuan, Hanoi, Vietnam',dau:'.',
-hocDuoc:'What you will learn',kt:'Core knowledge',kn:'Core skills',ud:'Applications',
-gioiLink:'What is this library? What will you learn?',gioiH:'About the library',
-gioiDan:'The HMO Digital Learning Library is a set of interactive animations written by lecturers of the Faculty of Meteorology, Hydrology and Oceanography for their students. Each lesson rebuilds an ocean process from sourced data and formulas, so you can see what textbooks only describe in words and still pictures.',
-hocH:'What you will learn',hocL:['Understand the physics behind each process, not just the result.','Work out the key quantities yourself with the formulas in the lesson.','Connect what you learn in class with real processes in the seas around Vietnam.'],
-coH:'What each lesson contains',coL:['Short scenes in a set order, each with an explanation.','A summary of core knowledge, skills and applications at the start.','Self-check questions with answers, data sources, and related videos where available.'],
-dungH:'How to use it',dungL:['Self-study: go scene by scene, pause to read, then answer the questions.','In class: the lecturer shows the lesson in Presentation mode.','Lessons run in the browser with nothing to install.'],
-cdH:'Topics in the library',soBai:(n)=>n+(n===1?' lesson':' lessons'),sapCd:'Coming soon',
-cdMoTa:{'Sóng biển':'Water particle orbits, waves approaching the shore, shoaling, breaking and refraction.','Thủy triều':'The tide-generating force, spring and neap tides, and multi-year tidal cycles.','Sóng thần':'How tsunamis form, how fast they travel and why they grow near the coast.','Âm học biển':'The speed of sound in seawater and the SOFAR channel that carries sound far.','Bão':'How tropical cyclones form and grow.','Khác':''},
+hocDuoc:'Overview',kt:'Knowledge',kn:'Skills',ud:'Applications',
+gioiLink:'About the library',gioiH:'About the library',
+gioiDan:'The HMO Digital Learning Library is a collection of interactive animated lessons developed by lecturers of the Faculty of Meteorology, Hydrology and Oceanography for their students. Each lesson simulates an ocean process using sourced data and formulas.',
+hocH:'Objectives',hocL:['Understand the physical mechanisms of ocean processes.','Calculate the key quantities with the formulas in each lesson.','Relate the concepts to processes observed in the seas of Vietnam.'],
+coH:'Lesson structure',coL:['A sequence of short scenes, each with an explanation.','Learning goals: knowledge, skills and applications.','Self-check questions with answers, data sources and related videos (where available).'],
+dungH:'How to use',dungL:['Self-study: view the scenes in order, read the explanations and answer the self-check questions.','In class: lecturers use Presentation mode.','Lessons run directly in a web browser; no installation is needed.'],
+cdH:'Topics',soBai:(n)=>n+(n===1?' lesson':' lessons'),sapCd:'Coming soon',
+cdMoTa:{'Sóng biển':'Water particle orbits, waves approaching the shore, shoaling, breaking and refraction.','Thủy triều':'The tide-generating force, spring and neap tides, and multi-year tidal cycles.','Sóng thần':'Tsunami generation, propagation speed and amplification near the coast.','Âm học biển':'The speed of sound in seawater and the SOFAR sound channel.','Bão':'Formation and development of tropical cyclones.','Khác':''},
 cd:{'Sóng biển':'Ocean waves','Thủy triều':'Tides','Sóng thần':'Tsunamis','Âm học biển':'Ocean acoustics','Bão':'Tropical cyclones','Khác':'Other'}}};
 const docNn=()=>{try{const u=new URLSearchParams(location.search).get('lang');if(u==='en'||u==='vi')return u;const l=localStorage.getItem('hmo-ngon-ngu');if(l==='en'||l==='vi')return l;}catch{}
 // Chưa có link hay lựa chọn đã lưu: máy không cài tiếng Việt ở vị trí nào thì mở English, còn lại mở Tiếng Việt.

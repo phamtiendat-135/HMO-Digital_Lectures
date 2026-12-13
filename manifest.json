@@ -16,7 +16,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-30",
       "phienBan": "1.0.0",
-      "dungLuong": 147011,
+      "dungLuong": 146985,
       "giayThumb": 24,
       "canhThumb": 2,
       "tomTat": {
@@ -52,7 +52,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 176613,
+      "dungLuong": 176605,
       "giayThumb": 11,
       "canhThumb": 3,
       "tomTat": {
@@ -67,9 +67,9 @@
           "Ước lượng lực tạo triều ở cận điểm tăng bao nhiêu so với trung bình."
         ],
         "ungDung": [
-          "Biết những năm triều cao hơn thường lệ và nguy cơ ngập ven biển.",
+          "Xác định những năm triều cao hơn thường lệ và nguy cơ ngập ven biển.",
           "Phân tích chuỗi mực nước dài hạn và tách dao động 18,61 năm khỏi xu thế dâng.",
-          "Hiểu vì sao chuỗi số liệu mực nước cần đủ dài."
+          "Xác định độ dài cần thiết của chuỗi số liệu mực nước."
         ]
       }
     },
@@ -91,7 +91,7 @@
       "ngayCapNhat": "2026-12-12",
       "ngonNgu": "en",
       "phienBan": "1.0.0",
-      "dungLuong": 175645,
+      "dungLuong": 175611,
       "giayThumb": 11,
       "canhThumb": 3,
       "tomTat": {
@@ -106,9 +106,9 @@
           "Estimate how much stronger the tide-generating force is at perigee than on average."
         ],
         "ungDung": [
-          "Know which years bring higher-than-usual tides and a greater flood risk on the coast.",
+          "Identify years of higher-than-usual tides and increased coastal flood risk.",
           "Analyse long sea level records and separate the 18.61-year signal from the rising trend.",
-          "Understand why sea level records need to be long enough."
+          "Determine the record length needed for sea level analysis."
         ]
       }
     },
@@ -126,7 +126,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-15",
       "phienBan": "1.0.0",
-      "dungLuong": 124836,
+      "dungLuong": 124820,
       "giayThumb": 12,
       "canhThumb": 2,
       "tomTat": {
@@ -141,7 +141,7 @@
           "Phân biệt nước sâu, vùng chuyển tiếp và nước nông theo tỉ số h/L."
         ],
         "ungDung": [
-          "Giải thích vì sao tàu ngầm lặn đủ sâu thì không còn bị sóng lắc.",
+          "Giải thích vì sao tàu ngầm lặn đủ sâu thì không chịu tác động của sóng.",
           "Giải thích vì sao sóng khuấy được cát đáy ở vùng nước nông.",
           "Chọn độ sâu đặt thiết bị đo, ống dẫn hay công trình để tránh tác động của sóng."
         ]
@@ -163,7 +163,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-18",
       "phienBan": "1.0.0",
-      "dungLuong": 145101,
+      "dungLuong": 145075,
       "giayThumb": 15,
       "canhThumb": 4,
       "tomTat": {
@@ -197,7 +197,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 161038,
+      "dungLuong": 161012,
       "giayThumb": 40,
       "canhThumb": 5,
       "tomTat": {
@@ -235,7 +235,7 @@
       "loai": "3D",
       "ngayCapNhat": "2026-11-15",
       "phienBan": "1.0.0",
-      "dungLuong": 646026,
+      "dungLuong": 646000,
       "giayThumb": 2,
       "canhThumb": 2,
       "tomTat": {
@@ -272,7 +272,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 172096,
+      "dungLuong": 172067,
       "giayThumb": 28,
       "canhThumb": 5,
       "tomTat": {
@@ -287,7 +287,7 @@
           "Giải thích vì sao có lúc nước rút xa trước khi sóng tới."
         ],
         "ungDung": [
-          "Nhận biết dấu hiệu tự nhiên của sóng thần và chạy ngay lên chỗ cao.",
+          "Nhận biết dấu hiệu tự nhiên của sóng thần và sơ tán lên vùng cao.",
           "Hiểu nguy cơ sóng thần từ rãnh Manila đối với bờ biển miền Trung.",
           "Làm cơ sở cho hệ thống cảnh báo sóng thần sớm."
         ]
