@@ -35,8 +35,70 @@ function camAt(t) {
 }
 // S-09: biến dạng thời kỳ dồn nén. Chỗ phồng +1,2 m đặt ở x = 155 km (bề rộng 30 km), trùng vùng sụt khi động đất (đàn hồi bật lại).
 export const wInter = (x) => -5 * gauss(x, 50, 25) + 1.2 * gauss(x, 155, 30);
-const slabZ = (x) => (x <= 0 ? bathy(x) / 1000 : 7.5 + 0.268 * x + 0.0012 * x * x);
-const slabS = (x) => (x <= 0 ? 0 : 0.268 + 0.0024 * x);
+const doDocRanh = 0.268;
+const slabZ = (x) => (x <= 0 ? bathy(x) / 1000 : 7.5 + doDocRanh * x + 0.0012 * x * x);
+const slabS = (x) => (x <= 0 ? 0 : doDocRanh + 0.0024 * x);
+// Cảnh 2–4: nội suy Hermite từ đáy phẳng đến rãnh. Đoạn uốn dài
+// tạo gờ thoải trước rãnh và nối đúng tiếp tuyến của mặt hút chìm.
+const daiUon = 40;
+const heSoUon = daiUon * doDocRanh;
+function matMang(x) {
+  if (x > 0) return slabZ(x);
+  const u = Math.max(0, 1 + x / daiUon);
+  return 5.5 + u * u * (6 - heSoUon + (heSoUon - 4) * u);
+}
+function docMang(x) {
+  if (x > 0) return slabS(x);
+  const u = Math.max(0, 1 + x / daiUon);
+  return u * (2 * (6 - heSoUon) + 3 * (heSoUon - 4) * u) / daiUon;
+}
+
+// Sườn phía lục địa thoải ở đáy rãnh, khớp cả độ sâu và độ dốc
+// với địa hình cũ sau 32 km. Chỉ dùng khi vẽ cảnh 2–4.
+function dayRanh(x) {
+  if (x <= 0) return 1000 * matMang(x);
+  if (x >= 32) return bathy(x);
+  return 7500 + (bathy(x) - 7500) * (1 - (1 - x / 32) ** 3);
+}
+
+// Dời theo pháp tuyến trong hệ km trước khi phóng đại trục đứng.
+function diemMang(x, d) {
+  const s = docMang(x), dz = d / Math.hypot(1, s);
+  return [x - s * dz, matMang(x) + dz];
+}
+
+function veMang(c, xs, X, Yd) {
+  const mep = (d) => xs.map((x) => {
+    const [u, z] = diemMang(x, d);
+    return [X(u), Yd(z)];
+  });
+  const tren = mep(0);
+  function lop(d, giua, mau) {
+    c.beginPath();
+    tren.forEach(([x, y]) => c.lineTo(x, y));
+    mep(d).reverse().forEach(([x, y]) => c.lineTo(x, y));
+    c.closePath();
+    const g = c.createLinearGradient(0, Yd(5.5), 0, Yd(5.5 + 2 * giua));
+    mau.forEach((m, i) => g.addColorStop(i / 2, m));
+    c.fillStyle = g;
+    c.fill();
+  }
+  c.save();
+  c.shadowColor = 'rgba(40,18,12,.38)';
+  c.shadowBlur = 16;
+  c.shadowOffsetY = 8;
+  lop(28, 17, ['#61757A', '#3E4C52', '#26353E']);
+  c.restore();
+  lop(7, 5, ['#81988A', '#55695F', '#41584F']);
+  for (const d of [2, 6.6, 10, 17, 25]) {
+    c.beginPath();
+    mep(d).forEach(([x, y]) => c.lineTo(x, y));
+    c.strokeStyle = 'rgba(218,243,227,.09)';
+    c.lineWidth = 1.5;
+    c.stroke();
+  }
+}
+
 const HYPO = 70;
 // Bảng tốc độ: c = √(g·h) tính ngay khi vẽ.
 const TABLE = [[5500, 'máy bay phản lực'], [4000, ''], [1000, 'tàu cao tốc'], [200, ''], [50, 'ô tô trên quốc lộ'], [10, '≈ Usain Bolt chạy 100 m (37,6 km/h): *không ai chạy thoát*']];
@@ -84,7 +146,11 @@ export function drawSection(c, t, idx = canhCua(t)) {
   const r = clamp((t - 55) * 7.5, 0, 150);
   const U = t < 55 ? 0 : ease(prog(r, 10, 75));
   const wdm = (x) => (geo ? wInter(x) * p3 * (1 - U) : 0);
-  const ground = (x) => (x < 180 ? -bathy(x) + wdm(x) * 1000 : landElev(x));
+  // Mảng đại dương vẽ trơn ở cảnh 2–4 (đới hút chìm, dồn nén, đứt gãy). Đầu cảnh 5, trong 2 s camera
+  // lùi xa (t 75–77), hòa dần về địa hình bathy() mà mô phỏng sóng dùng, để không có chỗ nhảy hình.
+  const wMoi = idx >= 1 && idx <= 4 ? 1 - ep(t, 75, 77) : 0, moi = wMoi > 0;
+  const dayBien = (x) => (moi ? lerp(bathy(x), dayRanh(x), wMoi) : bathy(x));
+  const ground = (x) => (x < 180 ? -dayBien(x) + wdm(x) * 1000 : landElev(x));
   const ts = simT(t); if (!geo) E.at(ts);
   let xb = 180, bore = 0;
   if (!geo) {
@@ -100,6 +166,11 @@ export function drawSection(c, t, idx = canhCua(t)) {
   const g = { X, Yd, Ye, Yw, ground, surf, U };
   const span = cm.xr - cm.xl, x0 = cm.xl - span * 0.03, x1 = cm.xr + span * 0.03, NS = 380;
   const sx = []; for (let i = 0; i <= NS; i++) sx.push(x0 + (x1 - x0) * i / NS);
+  if (moi) {
+    // Lấy mẫu dày ở khúc uốn, chung nút rãnh với nước và mảng lục địa.
+    for (let i = 0; i <= 120; i++) sx.push(-daiUon * i / 120);
+    sx.sort((a, b) => a - b);
+  }
   if (xb > x0 && xb < x1) { sx.push(xb); sx.sort((a, b) => a - b); }
   const gy = sx.map((x) => Ye(ground(x)));
   const wi = []; sx.forEach((x, i) => { if (x <= xb) wi.push(i); });
@@ -122,12 +193,24 @@ export function drawSection(c, t, idx = canhCua(t)) {
   const ag = c.createLinearGradient(0, Yd(0), 0, Yd(60)); ag.addColorStop(0, '#EE9445'); ag.addColorStop(1, '#8E2A1F'); c.fillStyle = ag; c.fillRect(0, TOP, W, SRC_Y - TOP + 50);
   const poly = (top, bot, xs) => { c.beginPath(); xs.forEach((x, i) => (i ? c.lineTo(X(x), top(x)) : c.moveTo(X(x), top(x)))); for (let i = xs.length - 1; i >= 0; i--) c.lineTo(X(xs[i]), bot(xs[i])); c.closePath(); };
   const th = (x) => Math.sqrt(1 + slabS(x) ** 2);
-  poly((x) => Yd(slabZ(x)), (x) => Yd(slabZ(x) + 28 * th(x)), sx); c.fillStyle = '#3E4C52'; c.fill();
-  poly((x) => Yd(slabZ(x)), (x) => Yd(slabZ(x) + 7 * th(x)), sx); c.fillStyle = '#55695F'; c.fill();
+  if (wMoi < 1) {
+    poly((x) => Yd(slabZ(x)), (x) => Yd(slabZ(x) + 28 * th(x)), sx); c.fillStyle = '#3E4C52'; c.fill();
+    poly((x) => Yd(slabZ(x)), (x) => Yd(slabZ(x) + 7 * th(x)), sx); c.fillStyle = '#55695F'; c.fill();
+  }
+  if (moi) { c.save(); c.globalAlpha = wMoi; veMang(c, sx, X, Yd); c.restore(); }
   const cx = sx.filter((x) => x >= 0); if (cx.length && cx[0] > 0) cx.unshift(0);
   if (cx.length > 1) { poly((x) => Ye(ground(x)), (x) => Yd(Math.min(slabZ(x), 35)), cx); const cg = c.createLinearGradient(0, Ye(0), 0, Yd(35)); cg.addColorStop(0, '#DDBD83'); cg.addColorStop(1, '#A47C47'); c.fillStyle = cg; c.fill(); }
   c.globalAlpha = 0.6; c.fillStyle = c.createPattern(NOISE, 'repeat'); c.fillRect(0, TOP, W, SRC_Y - TOP + 50); c.globalAlpha = 1;
   c.restore();
+  if (moi) {
+    c.save(); c.globalAlpha = wMoi;
+    c.beginPath();
+    sx.forEach((x) => c.lineTo(X(x), Yd(matMang(x))));
+    c.strokeStyle = 'rgba(218,248,229,.8)';
+    c.lineWidth = 3;
+    c.stroke();
+    c.restore();
+  }
   // lớp địa chất
   const gA = 1 - ep(t, 74, 76.5);
   if (gA > 0 && t >= 20) {
@@ -137,7 +220,9 @@ export function drawSection(c, t, idx = canhCua(t)) {
       poly((x) => Yd(slabZ(x)) - hw, (x) => Yd(slabZ(x)) + hw, xs); c.fillStyle = c.createPattern(STRIPES, 'repeat'); c.fill(); c.strokeStyle = C.red; c.lineWidth = 2; c.stroke(); c.globalAlpha = gA; }
     // mũi tên chuyển động của mảng (mang nội dung: giữ khi giảm chuyển động)
     const chA = ep(t, 21, 22.5); if (chA > 0) { c.globalAlpha = gA * chA * 0.8; c.strokeStyle = '#fff'; c.lineWidth = 3; const sp = 24, off = ((t * 3.2) % sp);
-      for (let x = -200 + off; x < 110; x += sp) { if (x < x0 || x > x1) continue; const z = slabZ(x) + 3.5 * th(x); const px = X(x), py = Yd(z); const ang = Math.atan2(slabS(x) * cm.kz, kx);
+      for (let x = -200 + off; x < 110; x += sp) { if (x < x0 || x > x1) continue;
+        const [u, z] = moi ? diemMang(x, 3.5) : [x, slabZ(x) + 3.5 * th(x)];
+        const px = X(u), py = Yd(z), ang = Math.atan2((moi ? docMang(x) : slabS(x)) * cm.kz, kx);
         c.save(); c.translate(px, py); c.rotate(ang); c.beginPath(); c.moveTo(-6, -7); c.lineTo(3, 0); c.lineTo(-6, 7); c.stroke(); c.restore(); } c.globalAlpha = gA; }
     const maA = ep(t, 24, 25); if (maA > 0) { c.globalAlpha = gA * maA; const ya = Yd(slabZ(-75) + 3.5); c.setLineDash([16, 10]); c.lineDashOffset = -t * 30; arrow(c, X(-112), ya, X(-40), ya, C.orange, 9, 30); c.setLineDash([]); c.lineDashOffset = 0; c.globalAlpha = gA; }
     const mkA = ep(t, 36, 37.5) * (1 - ep(t, 70, 72));
@@ -221,8 +306,8 @@ export function drawSection(c, t, idx = canhCua(t)) {
   if (stL > 0) { const sxp = X(178.5), syp = Yw(surf(178.5)); label(c, 'Trạm ven bờ', W - 16, cm.ys + 60, stL, { align: 'right', anchor: [sxp, syp - 4] }); }
   const L1 = (x) => ep(t, x, x + 0.8) * (1 - ep(t, 55.6, 56.4));
   if (t < 57) {
-    label(c, 'Rãnh đại dương', X(0) - 40, cm.ys + 10, L1(21) * (1 - ep(t, 35.4, 36.4)), { align: 'right', anchor: [X(0), Yd(7.7)] });
-    label(c, '*Mảng đại dương* vỏ bazan ~7 km · 3,0 g/cm³', X(-116), Yd(19), L1(22), { align: 'left', w: 400 });
+    label(c, 'Rãnh đại dương', X(0) - 40, cm.ys + 10, L1(21) * (1 - ep(t, 35.4, 36.4)), { align: 'right', anchor: [X(0), Yd(moi ? 7.5 : 7.7)] });
+    label(c, '*Mảng đại dương* vỏ bazan ~7 km · 3,0 g/cm³', X(-116), Yd(19), L1(22), { align: 'left', w: 400, bg: moi ? '#fff' : undefined });
     label(c, '*Mảng lục địa* vỏ ~35 km · 2,7 g/cm³', X(94), Yd(14), L1(23), { align: 'left', w: 420 });
     label(c, 'Quyển mềm', X(150), Yd(48), L1(24), { align: 'left' });
     label(c, 'Đường bờ', X(180) - 30, cm.ys + 40, ep(t, 25, 25.8) * (1 - ep(t, 35, 36)), { align: 'right', anchor: [X(180), cm.ys] });
