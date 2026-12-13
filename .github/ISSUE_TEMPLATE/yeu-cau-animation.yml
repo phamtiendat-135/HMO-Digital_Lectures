@@ -1,0 +1,67 @@
+name: Yêu cầu animation bài giảng
+description: Đề xuất một animation mới cho Kho học liệu số HMO. 5 mục, khoảng 15 phút.
+title: "[Animation] <tên khái niệm>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Mỗi phiếu cho **một** animation. Thầy cô chỉ cần điền 5 mục; không cần tính số liệu hay ghi nguồn cho từng số. Claude soạn bản kịch bản chi tiết (số liệu, nguồn, câu hỏi, thuật ngữ) rồi gửi lại để thầy cô duyệt trước khi dựng.
+        Ví dụ điền sẵn: [Phiếu yêu cầu animation](https://github.com/phamtiendat-135/HMO-Digital_Lectures/blob/claude/relaxed-meitner-q01202/docs/PHIEU_YEU_CAU_ANIMATION.md). Quy trình: [Quy trình tạo animation](https://github.com/phamtiendat-135/HMO-Digital_Lectures/blob/claude/relaxed-meitner-q01202/docs/QUY_TRINH_TAO_ANIMATION.md).
+        Repo này công khai: không ghi số điện thoại, MSSV, tên hay điểm sinh viên. Bản PDF có bản quyền thì gửi riêng cho người phụ trách kho, không đính kèm ở đây.
+        Tên vùng biển chỉ dùng "Biển Đông" (tiếng Việt) và "East Vietnam Sea" (tiếng Anh).
+  - type: input
+    id: nguoi-de-xuat
+    attributes:
+      label: Họ tên, bộ môn
+    validations:
+      required: true
+  - type: input
+    id: hoc-phan
+    attributes:
+      label: 1. Học phần, bài, sinh viên năm mấy
+      placeholder: "Hải dương học đại cương, chương Sóng biển, sinh viên năm 1 ngành Hải dương học"
+    validations:
+      required: true
+  - type: textarea
+    id: khai-niem
+    attributes:
+      label: 2. Khái niệm cần minh họa (một câu) và điều sinh viên phải hiểu sau khi xem
+      placeholder: |
+        Khúc xạ sóng: phần đỉnh sóng ở nước nông chạy chậm, phần ở nước sâu vẫn chạy nhanh, nên đỉnh sóng xoay dần về phía nước nông.
+        Sau khi xem, sinh viên hiểu vì sao sóng vào bờ gần như song song bờ, và vì sao mũi đất hứng sóng lớn còn đáy vịnh thì êm.
+    validations:
+      required: true
+  - type: textarea
+    id: canh
+    attributes:
+      label: 3. Các cảnh mong muốn (3–6 ý, gạch đầu dòng)
+      description: Mỗi ý là một điều muốn sinh viên nhìn thấy. Không cần câu chốt, thời lượng hay số liệu.
+      placeholder: |
+        - Sóng ngoài khơi chạy xiên, vào gần bờ đỉnh sóng xoay gần song song bờ.
+        - Một đỉnh sóng có hai đầu ở hai độ sâu, chạy nhanh chậm khác nhau nên đỉnh xoay.
+        - Bờ có mũi đất và vịnh: tia sóng dồn vào mũi đất, tỏa ra trong vịnh.
+        - Sinh viên tự đổi góc tới và chu kỳ sóng.
+    validations:
+      required: true
+  - type: textarea
+    id: tai-lieu
+    attributes:
+      label: 4. Một tài liệu gốc đang dùng để dạy phần này
+      description: Chương giáo trình, slide hoặc bài báo (tên sách, tác giả, năm, chương, hoặc DOI). Không cần ghi nguồn cho từng con số; Claude đối chiếu và tìm nguồn, số nào chưa có nguồn sẽ được liệt kê để thầy cô xác nhận.
+      placeholder: "Slide chương Sóng biển của học phần, dựa trên Segar, D. A., Introduction to Ocean Sciences, phần khúc xạ sóng"
+    validations:
+      required: true
+  - type: textarea
+    id: hieu-sai
+    attributes:
+      label: 5. Điều sinh viên hay hiểu sai, hoặc điều không được vẽ sai
+      placeholder: "Sinh viên hay nghĩ chu kỳ sóng đổi khi vào bờ; thật ra chỉ bước sóng và tốc độ đổi. Không nhầm khúc xạ với nhiễu xạ hay phản xạ."
+    validations:
+      required: true
+  - type: textarea
+    id: them
+    attributes:
+      label: Thêm nếu muốn (không bắt buộc)
+      description: Tương tác, số liệu có sẵn, hình tham khảo, ví dụ đời thường, bản tiếng Anh, câu hỏi kiểm tra, điều không đưa vào bài. Bỏ trống thì Claude đề xuất trong bản kịch bản.
+    validations:
+      required: false
