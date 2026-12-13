@@ -10,6 +10,23 @@
   "ngayCapNhat": "2026-11-15",
   "canhThumb": 2,
   "giayThumb": 12,
+  "tomTat": {
+    "kienThuc": [
+      "Sóng mang năng lượng đi xa, còn mỗi hạt nước gần như chỉ quay vòng tại chỗ.",
+      "Bán kính quỹ đạo giảm theo hàm mũ e^(kz); xuống dưới độ sâu L/2, nước gần như không còn chịu tác động của sóng.",
+      "Vào vùng nước nông, đáy biển ép quỹ đạo tròn thành elip dẹt dần."
+    ],
+    "kyNang": [
+      "Tính bước sóng và tốc độ sóng nước sâu từ chu kỳ T.",
+      "Ước lượng đường kính quỹ đạo hạt nước ở một độ sâu cho trước.",
+      "Phân biệt nước sâu, vùng chuyển tiếp và nước nông theo tỉ số h/L."
+    ],
+    "ungDung": [
+      "Giải thích vì sao tàu ngầm lặn đủ sâu thì không chịu tác động của sóng.",
+      "Giải thích vì sao sóng khuấy được cát đáy ở vùng nước nông.",
+      "Chọn độ sâu đặt thiết bị đo, ống dẫn hay công trình để tránh tác động của sóng."
+    ]
+  },
   "nguon": "Nguồn: Lý thuyết sóng tuyến tính (Airy); T = 10 s, H = 2 m là giá trị minh hoạ; L, C và bán kính quỹ đạo tính từ nghiệm Airy với g = 9,81 m/s². Hình vẽ: 1 giây hoạt hình = 2,5 giây thực; biên độ phóng đại 8 lần (nước sâu) và 2 lần (cận cảnh vùng nước nông dần).",
   "canh": [
     {

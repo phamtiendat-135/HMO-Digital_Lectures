@@ -7,6 +7,22 @@
   "tags": ["thủy triều", "lực tạo triều", "Mặt Trăng", "triều cường", "triều kém", "3D"],
   "phienBan": "1.0.0", "ngayCapNhat": "2026-11-15",
   "canhThumb": 2, "giayThumb": 2,
+  "tomTat": {
+    "kienThuc": [
+      "Trái Đất và Mặt Trăng quay quanh khối tâm chung; lực ly tâm do chuyển động này như nhau ở mọi điểm.",
+      "Lực tạo triều là hiệu của lực hấp dẫn và lực ly tâm, sinh ra hai múi nước dâng ở hai phía Trái Đất.",
+      "Xích vĩ Mặt Trăng làm hai lần nước lớn trong ngày không bằng nhau; Mặt Trời góp phần tạo triều cường và triều kém."
+    ],
+    "kyNang": [
+      "Tính vị trí khối tâm của hệ Trái Đất và Mặt Trăng.",
+      "Xác định hướng của lực tạo triều tại một điểm trên Trái Đất.",
+      "Giải thích vì sao nước lớn đến muộn khoảng 50 phút mỗi ngày."
+    ],
+    "ungDung": [
+      "Đọc bảng thủy triều cùng với pha Mặt Trăng.",
+      "Dự đoán những ngày triều cường theo ngày sóc và ngày vọng."
+    ]
+  },
   "nguon": "Nguồn: NASA Moon Fact Sheet; Pugh & Woodworth (2014), Sea-Level Science. Thư viện đồ hoạ: three.js 0.160.0 (giấy phép MIT).",
   "canh": [
     { "id": "tinh-tien", "ten": "Trái Đất tịnh tiến quanh khối tâm chung",

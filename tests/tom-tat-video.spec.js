@@ -1,0 +1,73 @@
+// Khối tóm tắt, khối video mở rộng trong bài, và phần giới thiệu kho trên trang chủ.
+import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+import { GOC, url, canhGac } from './chung.js';
+
+const BAI = path.join(GOC, 'animations/kenh-sofar/index.html');
+const BAI_EN = path.join(GOC, 'animations/chu-ky-trieu-18-6-nam-en/index.html');
+const cho = (page) => page.waitForFunction(() => window.HMO && window.HMO.trangThai().idCanh);
+
+test('tóm tắt hiện ba mục ở đầu khung giải thích, gập khi sang cảnh 2', async ({ page }) => {
+  const { loi } = await canhGac(page);
+  await page.goto(url(BAI)); await cho(page);
+  const hop = page.locator('#hmo-tom-tat');
+  await expect(hop).toHaveAttribute('open', '');
+  await expect(hop.locator('h3')).toHaveText(['Kiến thức', 'Kỹ năng', 'Ứng dụng']);
+  await page.evaluate(() => window.HMO.denCanh(1));
+  await expect(hop).not.toHaveAttribute('open', '');
+  await expect(page.locator('#hmo-video')).toBeHidden(); // file:// không tải danh sách video
+  expect(loi).toEqual([]);
+});
+
+test('bản tiếng Anh: tiêu đề tóm tắt bằng tiếng Anh', async ({ page }) => {
+  await canhGac(page);
+  await page.goto(url(BAI_EN)); await cho(page);
+  await expect(page.locator('#hmo-tom-tat summary')).toHaveText('Learning goals');
+  await expect(page.locator('#hmo-tom-tat h3')).toHaveText(['Knowledge', 'Skills', 'Applications']);
+});
+
+test('video mở rộng: đọc video-lien-quan.json qua mạng, bỏ link không phải YouTube', async ({ page }) => {
+  const GOC_WEB = 'https://kho.test/';
+  const du = { video: { 'chu-ky-trieu-18-6-nam': [
+    { url: 'https://youtu.be/dQw4w9WgXcQ?t=1m35s', tieuDe: 'Video một', ngonNgu: 'en', ghiChu: 'Xem đoạn đầu' },
+    { url: 'https://example.com/watch?v=dQw4w9WgXcQ', tieuDe: 'Không phải YouTube' },
+    { url: 'https://www.youtube.com/watch?v=abcdefghijk', tieuDe: 'Video hai', ngonNgu: 'vi' },
+  ] } };
+  await page.route('**/*', (r) => {
+    const u = r.request().url();
+    if (u === GOC_WEB + 'animations/chu-ky-trieu-18-6-nam-en/index.html') return r.fulfill({ contentType: 'text/html', body: fs.readFileSync(BAI_EN) });
+    if (u.startsWith(GOC_WEB + 'video-lien-quan.json')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(du) });
+    if (/^(data|blob|about):/.test(u)) return r.continue();
+    return r.abort();
+  });
+  await page.goto(GOC_WEB + 'animations/chu-ky-trieu-18-6-nam-en/index.html'); await cho(page);
+  const khoi = page.locator('#hmo-video');
+  await expect(khoi).toBeVisible();
+  await expect(khoi.locator('h3')).toHaveText('Related videos');
+  const link = khoi.locator('a');
+  await expect(link).toHaveCount(2);
+  await expect(link.first()).toHaveAttribute('href', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=95s');
+  await expect(link.first()).toHaveAttribute('target', '_blank');
+  await expect(link.first()).toHaveAttribute('rel', /noopener/);
+  await expect(link.first()).toContainText('English');
+});
+
+test('trang chủ: phần Giới thiệu kho học liệu và mục Tóm tắt bài trên thẻ', async ({ page }) => {
+  const { loi } = await canhGac(page);
+  await page.goto(url(path.join(GOC, 'index.html')));
+  await expect(page.locator('#gioi h2')).toHaveText('Giới thiệu kho học liệu');
+  await expect(page.locator('#hocL li')).toHaveCount(3);
+  await expect(page.locator('#cds button').first()).toBeVisible();
+  const the = page.locator('.the', { hasText: 'Kênh SOFAR' });
+  const hoc = the.locator('details.hoc');
+  await hoc.locator('summary').click();
+  await expect(hoc).toHaveAttribute('open', '');
+  await expect(hoc.locator('b')).toHaveText(['Kiến thức', 'Kỹ năng', 'Ứng dụng']);
+  expect(page.url()).toMatch(/index\.html$/); // bấm mục gập không mở bài
+  await page.locator('#nn button[data-nn=en]').click();
+  await expect(page.locator('#gioi h2')).toHaveText('About the library');
+  await page.locator('#cds button', { hasText: 'Ocean acoustics' }).click();
+  await expect(page.locator('#luoi .the')).toHaveCount(1);
+  expect(loi).toEqual([]);
+});

@@ -10,6 +10,23 @@
   "ngayCapNhat": "2026-12-12",
   "canhThumb": 5,
   "giayThumb": 40,
+  "tomTat": {
+    "kienThuc": [
+      "Sóng đi chậm lại ở nước nông nên đỉnh sóng xoay dần cho song song với đường bờ.",
+      "Định luật Snell: sin θ / c giữ không đổi dọc theo tia sóng.",
+      "Tia sóng hội tụ ở mũi đất và phân kỳ trong vịnh."
+    ],
+    "kyNang": [
+      "Tính góc của tia sóng ở nước nông bằng định luật Snell.",
+      "Tính hệ số khúc xạ Kr từ khoảng cách giữa hai tia sóng.",
+      "Đọc bản đồ đường đẳng sâu để dự đoán chỗ sóng hội tụ."
+    ],
+    "ungDung": [
+      "Giải thích vì sao mũi đất bị xói còn trong vịnh lại có bãi cát.",
+      "Xét đến khúc xạ khi chọn vị trí kè, đê chắn sóng hay khu nuôi trồng.",
+      "Hiểu dạng bờ mũi đá xen bãi cát thường gặp ở ven biển miền Trung."
+    ]
+  },
   "nguon": "Nguồn: mô hình sóng tuyến tính và phép dò tia trên địa hình giả định của bài Khúc xạ sóng.",
   "canh": [
     {

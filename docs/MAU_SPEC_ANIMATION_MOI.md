@@ -88,6 +88,14 @@ Nếu T3: thêm kịch bản camera (góc đặt sẵn, mức phóng), số tam 
 `moTa` (một câu): …  
 `nguon`: "Nguồn: …"
 
+### Mục tiêu bài học (`tomTat`)
+
+- **Kiến thức** (1–4 ý): …
+- **Kỹ năng** (1–4 ý, bắt đầu bằng động từ: tính, xác định, giải thích…): …
+- **Ứng dụng** (1–4 ý, dùng ở đâu, gắn với biển Việt Nam nếu được): …
+
+(Văn giáo trình giản dị, không câu hỏi tu từ. Không đưa số mới; số nào xuất hiện ở đây phải có trong cảnh và dòng nguồn.)
+
 ### Giải thích từng cảnh
 
 **Cảnh 1 — <tên>.** <tối đa 67 tiếng; giọng nói với sinh viên; có số cụ thể>

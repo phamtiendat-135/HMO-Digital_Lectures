@@ -13,6 +13,7 @@ const kemMau = thamSo.includes('--test');
 const chon = thamSo.filter((a) => !a.startsWith('--'));
 const cauHinhGoc = (await import(pathToFileURL(path.join(GOC, 'config.js')).href)).default;
 
+const MUC_TOM_TAT = ['kienThuc', 'kyNang', 'ungDung'];
 const timEntry = (thuMuc) => ['main.js', 'main.jsx'].map((f) => path.join(thuMuc, f)).find((f) => fs.existsSync(f));
 const anToan = (s) => s.replace(/<\/(script|style)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
 const html = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -31,6 +32,14 @@ async function buildMot(slug, thuMucRa, cauHinh = cauHinhGoc) {
     const oHopLe = (x) => typeof x === 'string' || typeof x === 'number';
     if (!Array.isArray(cot) || !cot.length || !cot.every(oHopLe)) throw new Error(`${slug}: cảnh ${c.id}: bang.cot phải là mảng chuỗi không rỗng`);
     if (!Array.isArray(dong) || !dong.every((d) => Array.isArray(d) && d.length === cot.length && d.every(oHopLe))) throw new Error(`${slug}: cảnh ${c.id}: mỗi dòng của bang.dong phải có đúng ${cot.length} ô (chuỗi hoặc số)`);
+  }
+  if (nd.tomTat != null) { // tóm tắt tuỳ chọn: {kienThuc:[chuỗi], kyNang:[chuỗi], ungDung:[chuỗi]}, mỗi mục 1–4 ý
+    for (const k of Object.keys(nd.tomTat)) if (!MUC_TOM_TAT.includes(k)) throw new Error(`${slug}: tomTat chỉ có ${MUC_TOM_TAT.join(', ')} (gặp "${k}")`);
+    for (const k of MUC_TOM_TAT) {
+      const ds = nd.tomTat[k];
+      if (!Array.isArray(ds) || ds.length < 1 || ds.length > 4 || !ds.every((x) => typeof x === 'string' && x.trim()))
+        throw new Error(`${slug}: tomTat.${k} phải là mảng 1–4 câu không rỗng`);
+    }
   }
   const kq = await build({
     stdin: {
@@ -58,7 +67,7 @@ async function buildMot(slug, thuMucRa, cauHinh = cauHinhGoc) {
 </head>
 <body>
 <noscript>${en ? 'This animation needs JavaScript.' : 'Animation này cần JavaScript.'}</noscript>
-<script>window.HMO_CONFIG=${anToan(JSON.stringify(cauHinh))};window.HMO_NOIDUNG=${anToan(JSON.stringify({ slug: nd.slug, ten: nd.ten, canh: nd.canh, cauHoi: nd.cauHoi, nguon: nd.nguon, ...(en ? { ngonNgu: 'en' } : {}) }))};</script>
+<script>window.HMO_CONFIG=${anToan(JSON.stringify(cauHinh))};window.HMO_NOIDUNG=${anToan(JSON.stringify({ slug: nd.slug, ten: nd.ten, canh: nd.canh, cauHoi: nd.cauHoi, nguon: nd.nguon, ...(nd.tomTat ? { tomTat: nd.tomTat } : {}), ...(en ? { ngonNgu: 'en' } : {}) }))};</script>
 <script>${anToan(js)}</script>
 </body>
 </html>
@@ -82,7 +91,7 @@ for (const slug of ds) {
   const { nd, byte, loai, dat } = await buildMot(slug, path.join(GOC, 'animations'));
   if (!dat) loi = true;
   muc.push({ slug, ten: nd.ten, hocPhan: nd.hocPhan || '', bai: nd.bai || '', moTa: nd.moTa || '', tags: nd.tags || [], loai,
-    ngayCapNhat: nd.ngayCapNhat || '', ...(nd.ngonNgu === 'en' ? { ngonNgu: 'en' } : {}), phienBan: nd.phienBan || '1.0.0', dungLuong: byte, giayThumb: nd.giayThumb ?? 0, canhThumb: nd.canhThumb ?? 0 });
+    ngayCapNhat: nd.ngayCapNhat || '', ...(nd.ngonNgu === 'en' ? { ngonNgu: 'en' } : {}), phienBan: nd.phienBan || '1.0.0', dungLuong: byte, giayThumb: nd.giayThumb ?? 0, canhThumb: nd.canhThumb ?? 0, ...(nd.tomTat ? { tomTat: nd.tomTat } : {}) });
 }
 if (!chon.length) fs.writeFileSync(path.join(GOC, 'manifest.json'), JSON.stringify({ animations: muc }, null, 2) + '\n');
 else if (fs.existsSync(path.join(GOC, 'manifest.json'))) { // build lẻ: cập nhật riêng các mục đó
@@ -90,6 +99,24 @@ else if (fs.existsSync(path.join(GOC, 'manifest.json'))) { // build lẻ: cập 
   for (const x of muc) { const i = m.animations.findIndex((a) => a.slug === x.slug); if (i >= 0) m.animations[i] = x; else m.animations.push(x); }
   m.animations.sort((a, b) => a.slug.localeCompare(b.slug));
   fs.writeFileSync(path.join(GOC, 'manifest.json'), JSON.stringify(m, null, 2) + '\n');
+}
+// video-lien-quan.json (giảng viên sửa trực tiếp trên GitHub, bài đọc lúc chạy): kiểm cú pháp và link để lỗi lộ ra khi build.
+const tepVideo = path.join(GOC, 'video-lien-quan.json');
+if (fs.existsSync(tepVideo)) {
+  const { tachYouTube } = await import(pathToFileURL(path.join(GOC, 'lib/khung-video.js')).href);
+  let du;
+  try { du = JSON.parse(fs.readFileSync(tepVideo, 'utf8')); } catch (e) { console.error(`✗ video-lien-quan.json sai cú pháp JSON: ${e.message}`); process.exit(1); }
+  const slugCo = new Set(tatCa.map((s) => s.replace(/-en$/, '')));
+  let n = 0;
+  for (const [slug, ds] of Object.entries((du && du.video) || {})) {
+    if (!slugCo.has(slug)) console.warn(`! video-lien-quan.json: "${slug}" không phải bài nào trong src/`);
+    if (!Array.isArray(ds)) { console.error(`✗ video-lien-quan.json: "${slug}" phải là danh sách […]`); process.exit(1); }
+    for (const v of ds) {
+      if (!v || !tachYouTube(v.url)) { console.error(`✗ video-lien-quan.json: "${slug}" có link không phải YouTube: ${v && v.url}`); process.exit(1); }
+      n += 1;
+    }
+  }
+  console.log(`✓ video-lien-quan.json: ${n} video`);
 }
 // Bản mẫu dùng URL sổ điểm giả để test gửi điểm bằng route của Playwright.
 if (kemMau) await buildMot('_mau', path.join(GOC, 'dist-test'), { ...cauHinhGoc, soDiemUrl: 'https://so-diem.test/exec' });

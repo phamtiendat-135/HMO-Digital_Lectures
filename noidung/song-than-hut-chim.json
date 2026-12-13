@@ -10,6 +10,23 @@
   "ngayCapNhat": "2026-12-12",
   "canhThumb": 5,
   "giayThumb": 28,
+  "tomTat": {
+    "kienThuc": [
+      "Sóng thần sinh ra khi đáy biển bị nâng hoặc hạ đột ngột, đẩy cả cột nước.",
+      "Sóng thần là sóng nước nông: tốc độ c = √(g·h).",
+      "Khi vào gần bờ, sóng chậm lại và cao lên theo định luật Green."
+    ],
+    "kyNang": [
+      "Tính tốc độ sóng thần từ độ sâu nước.",
+      "Ước lượng độ cao sóng gần bờ bằng định luật Green.",
+      "Giải thích vì sao có lúc nước rút xa trước khi sóng tới."
+    ],
+    "ungDung": [
+      "Nhận biết dấu hiệu tự nhiên của sóng thần và sơ tán lên vùng cao.",
+      "Hiểu nguy cơ sóng thần từ rãnh Manila đối với bờ biển miền Trung.",
+      "Làm cơ sở cho hệ thống cảnh báo sóng thần sớm."
+    ]
+  },
   "nguon": "Nguồn: NOAA NCEI và ITIC, áp phích Tsunami Sources 1610 B.C. to A.D. 2026 (3/2026, tr. 2; tỉ lệ nguyên nhân, dữ liệu tới năm 2025); Quy trình vận hành liên hồ chứa trên lưu vực sông Hồng kèm Quyết định 1936/QĐ-TTg ngày 06/10/2026, Điều 5 (dung tích hồ Hòa Bình); Fujiwara và nnk. (2011), Science (Tōhoku 2011); Nguyễn Hồng Phương và nnk. (2014), Physics of the Earth and Planetary Interiors 236: 95–108 (kịch bản rãnh Manila, mô phỏng COMCOT). Mặt cắt dùng nghiệm nước nông tuyến tính 1D; độ cao sóng leo và khoảng cách ngập là ước lượng minh họa. Bản đồ là sơ đồ giản lược, không theo tỉ lệ.",
   "canh": [
     { "id": "nguyen-nhan", "ten": "Điều gì tạo ra sóng thần?", "giaiThich": "Sóng thần sinh ra khi một khối nước lớn bị dịch chuyển đột ngột, rồi trọng lực kéo mặt nước về cân bằng. Khoảng 79% trường hợp là do động đất đáy biển, thêm 7% do trượt lở mà động đất gây ra; số còn lại do núi lửa, trượt lở đất, hiếm hơn là thiên thạch hoặc biến động khí áp. Bảng dưới có ví dụ. Bài này đi sâu vào nguyên nhân phổ biến nhất.",

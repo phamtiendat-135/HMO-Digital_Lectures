@@ -11,6 +11,23 @@
   "ngayCapNhat": "2026-12-12",
   "canhThumb": 3,
   "giayThumb": 11,
+  "tomTat": {
+    "kienThuc": [
+      "The 18.61-year nodal cycle changes tidal range from year to year, most clearly in diurnal regions.",
+      "The 8.85-year perigee cycle creates a signal of about 4.4 years, most clearly in semidiurnal regions.",
+      "The tide-generating force scales as 1/r³, so tides are stronger when the Moon is closer."
+    ],
+    "kyNang": [
+      "Calculate the Moon's maximum declination over the nodal cycle.",
+      "Classify the tidal regime with the form factor F.",
+      "Estimate how much stronger the tide-generating force is at perigee than on average."
+    ],
+    "ungDung": [
+      "Identify years of higher-than-usual tides and increased coastal flood risk.",
+      "Analyse long sea level records and separate the 18.61-year signal from the rising trend.",
+      "Determine the record length needed for sea level analysis."
+    ]
+  },
   "nguon": "Source: Haigh, I. D., M. Eliot & C. Pattiaratchi (2011), Global influences of the 18.61 year nodal cycle and 8.85 year cycle of lunar perigee on high tidal levels, J. Geophys. Res. 116, C06025, doi:10.1029/2010JC006645. Node longitude, perigee longitude and nodal factors follow Pugh (1987), as cited in the paper. Perigee, apogee and mean distances: NASA Moon Fact Sheet (accessed 12 December 2026). Tide classification by the form factor F: Pugh (2004). A nodal signal of about 10 cm in southwestern Western Australia changes the likelihood of extreme flooding threefold: Eliot (2010), as cited in the paper.",
   "canh": [
     { "id": "hinh-hoc", "ten": "The Moon's orbit and the reference planes", "giaiThich": "Three planes need to be told apart. The ecliptic is the plane in which Earth orbits the Sun. The equator is tilted 23°27′ to the ecliptic because Earth's axis is tilted. The Moon's orbit is tilted a further 5°9′ to the ecliptic. So the Moon is sometimes north and sometimes south of the equator; that angle is called the declination δ." },
