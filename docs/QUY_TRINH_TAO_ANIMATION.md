@@ -1,13 +1,15 @@
 # Quy trình tạo một animation bài giảng mới (Kho học liệu số HMO)
 
-Tài liệu này dành cho thầy cô muốn có thêm animation trong kho, và cho người dựng (Claude, Codex hoặc lập trình viên). Quy trình đúc kết từ cách 8 animation hiện có được làm ra: phiếu đầu vào có số liệu tính sẵn và nguồn → bản đặc tả (spec) → dựng trên bộ khung chung → kiểm thử tự động → nghiệm thu độc lập → gắn vào trang chủ.
+Tài liệu này dành cho thầy cô muốn có thêm animation trong kho, và cho người dựng (Claude, Codex hoặc lập trình viên). Quy trình đúc kết từ cách 8 animation hiện có được làm ra: phiếu ngắn 5 mục → bản kịch bản (spec) do Claude viết → thầy cô duyệt → dựng trên bộ khung chung → kiểm thử tự động → nghiệm thu độc lập → gắn vào trang chủ.
+
+**Phần việc của thầy cô** chỉ có ba lần: điền phiếu 5 mục (khoảng 15 phút), duyệt bản kịch bản, xem bản thử. Tính số liệu, tìm nguồn, viết kịch bản chi tiết, câu hỏi kiểm tra và thuật ngữ là việc của người dựng.
 
 Ba tài liệu đi kèm:
 
 | Tài liệu | Dùng khi nào |
 |---|---|
-| [`PHIEU_YEU_CAU_ANIMATION.md`](PHIEU_YEU_CAU_ANIMATION.md) | Bước 1: thầy cô điền thông tin, có ví dụ điền sẵn từ bài thật |
-| [`MAU_SPEC_ANIMATION_MOI.md`](MAU_SPEC_ANIMATION_MOI.md) | Bước 3: khung 9 mục của bản đặc tả `specs/<slug>.md` |
+| [`PHIEU_YEU_CAU_ANIMATION.md`](PHIEU_YEU_CAU_ANIMATION.md) | Bước 1: thầy cô điền 5 mục, có ví dụ điền sẵn từ bài thật |
+| [`MAU_SPEC_ANIMATION_MOI.md`](MAU_SPEC_ANIMATION_MOI.md) | Bước 3: khung 9 mục của bản kịch bản `specs/<slug>.md` (Claude viết, thầy cô không điền) |
 | [`PROMPT_TAO_ANIMATION.md`](PROMPT_TAO_ANIMATION.md) | Bước 3 và 5: lời nhờ dán sẵn cho Claude hoặc Codex |
 
 Chuẩn kỹ thuật bắt buộc nằm ở [`STANDARDS.md`](STANDARDS.md); tài liệu này không chép lại mà chỉ nêu những điểm thầy cô cần biết khi chuẩn bị nội dung.
@@ -18,22 +20,22 @@ Chuẩn kỹ thuật bắt buộc nằm ở [`STANDARDS.md`](STANDARDS.md); tài
 
 | Vai | Ai | Việc |
 |---|---|---|
-| **Chủ bài** | Thầy cô đề xuất | Điền phiếu, gửi nguồn (PDF, trang giáo trình), trả lời câu hỏi khoa học, duyệt spec (Duyệt 1), xem bản thử và duyệt khoa học (Duyệt 2) |
-| **Người dựng** | Claude hoặc Codex (hoặc lập trình viên) | Tính lại độc lập mọi số, soạn spec, dựng animation, viết nội dung tự học, chạy build và test, viết báo cáo |
+| **Chủ bài** | Thầy cô đề xuất | Điền phiếu 5 mục kèm một tài liệu gốc, duyệt bản kịch bản và xác nhận các số chưa có nguồn (Duyệt 1), xem bản thử và duyệt khoa học (Duyệt 2) |
+| **Người dựng** | Claude hoặc Codex (hoặc lập trình viên) | Tính số liệu, đối chiếu với tài liệu gốc và tìm nguồn đã công bố, soạn bản kịch bản, dựng animation, viết nội dung tự học, chạy build và test, viết báo cáo |
 | **Người nghiệm thu** | Một phiên Claude khác (agent `anim-reviewer`), không phải phiên đã dựng | Kiểm độc lập theo checklist của spec và STANDARDS, kết luận ĐẠT hoặc KHÔNG ĐẠT |
 | **Người phụ trách kho** | TS. Phạm Tiến Đạt | Nhận phiếu, đặt slug, xếp hàng đợi, gộp PR, cập nhật `audit/STATUS.md`, xuất bản lên GitHub Pages |
 
-Người dựng **không** tự quyết điều khoa học. Số nào không có nguồn thì ghi `[CẦN NGUỒN]` và không hiển thị; câu hỏi khoa học thì hỏi chủ bài.
+Người dựng **không** tự quyết điều khoa học. Số nào không tìm được nguồn thì ghi `[CẦN NGUỒN]`, đưa vào danh sách để chủ bài xác nhận ở Duyệt 1, và không hiển thị cho tới khi được xác nhận.
 
 ## 2. Tổng quan các bước
 
 | Bước | Việc | Ai làm | Đầu ra | Dừng chờ duyệt? |
 |---|---|---|---|---|
 | 0 | Chọn chủ đề phù hợp với animation | Chủ bài | Một ý tưởng xuyên suốt | |
-| 1 | Điền phiếu, gom nguồn | Chủ bài | Phiếu + PDF nguồn | |
+| 1 | Điền phiếu 5 mục | Chủ bài | Phiếu + một tài liệu gốc | |
 | 2 | Tiếp nhận: đặt slug, chọn 2D/3D, kiểm phiếu đủ mục bắt buộc | Người phụ trách | Slug, tầng T2/T3 | |
-| 3 | Soạn spec: tính lại số, kịch bản theo giây, nội dung tự học, 4 câu hỏi, checklist | Người dựng | `specs/<slug>.md` (PR nháp) | |
-| 4 | **Duyệt 1: duyệt spec** | Chủ bài | Spec đã duyệt, các `[CẦN NGUỒN]` đã có câu trả lời | **Có** |
+| 3 | Soạn bản kịch bản: tính số, tìm nguồn, kịch bản theo giây, nội dung tự học, 4 câu hỏi, thuật ngữ, checklist | Người dựng | `specs/<slug>.md` (PR nháp) | |
+| 4 | **Duyệt 1: duyệt bản kịch bản** | Chủ bài | Kịch bản đã duyệt, các số `[CẦN NGUỒN]` đã được xác nhận hoặc bỏ | **Có** |
 | 5 | Dựng animation trên bộ khung, build, test | Người dựng | `src/<slug>/`, `noidung/<slug>.json`, `animations/<slug>/index.html` | |
 | 6 | Nghiệm thu độc lập | Người nghiệm thu | Biên bản ĐẠT / KHÔNG ĐẠT | |
 | 7 | **Duyệt 2: chủ bài xem bản thử** trên điện thoại và máy chiếu | Chủ bài | Danh sách sửa hoặc "duyệt" | **Có** |
@@ -53,17 +55,16 @@ Nên làm khi khái niệm **thay đổi theo thời gian hoặc theo một tham
 
 Không nên làm khi nội dung là hình tĩnh, bảng số hay định nghĩa: dùng slide sẽ nhanh và rõ hơn.
 
-Phép thử: viết được **một câu ý tưởng xuyên suốt** (phiếu, mục A4). Viết không được thì chủ đề quá rộng; tách thành hai bài.
+Phép thử: viết được **khái niệm trong một câu** (phiếu, mục 2). Viết không được thì chủ đề quá rộng; tách thành hai bài.
 
 ### Bước 1. Điền phiếu
 
-Điền [`PHIEU_YEU_CAU_ANIMATION.md`](PHIEU_YEU_CAU_ANIMATION.md). Thứ quyết định chất lượng nhiều nhất, theo kinh nghiệm 8 bài đầu:
+Điền [`PHIEU_YEU_CAU_ANIMATION.md`](PHIEU_YEU_CAU_ANIMATION.md): 5 mục (học phần và đối tượng; khái niệm một câu và điều sinh viên phải hiểu; 3–6 cảnh mong muốn; một tài liệu gốc; điều hay hiểu sai). Phiếu cố ý ngắn. Theo kinh nghiệm 8 bài đầu, hai thứ giúp nhiều nhất là:
 
-1. **Số liệu tính sẵn kèm bảng kiểm tra** (mục B3). Bài Khúc xạ sóng có bảng 7 độ sâu × 7 đại lượng; người nghiệm thu tính lại bằng Python và khớp tới chữ số cuối. Bài không có bảng kiểm tra thì phải đối chiếu nguồn ngoài, mất thêm vòng hỏi.
-2. **Nguồn tới trang, bảng, hình** (mục B4). Bài Chu kỳ triều đối chiếu được 6 con số với bản PDF Haigh và nnk. (2011) vì thầy gửi kèm PDF. Bài Khúc xạ sóng chỉ ghi "Munk & Arthur (1952)", nên tên đầy đủ công trình vẫn đang chờ xác nhận.
-3. **Điều không được vẽ sai** (mục B6). Người dựng dựa vào mục này để tự kiểm.
+1. **Tài liệu gốc** (mục 4). Bài Chu kỳ triều đối chiếu được 6 con số với bản PDF Haigh và nnk. (2011) vì có PDF gửi kèm. Bài Khúc xạ sóng chỉ có tên "Munk & Arthur (1952)" nên tên đầy đủ công trình vẫn đang chờ xác nhận. Thầy cô không cần ghi nguồn cho từng số; một tài liệu gốc là đủ để người dựng đối chiếu và tìm tiếp.
+2. **Điều hay hiểu sai, điều không được vẽ sai** (mục 5). Người dựng dựa vào mục này để tự kiểm.
 
-Lưu ý: phiếu (và prompt cũ trong `_nguon/prompts/`) có thể có số sai; ở bài Khúc xạ sóng, bảng mũi đất – vịnh của prompt có 4 giá trị lệch so với tính lại. Vì vậy ở bước 3 người dựng **tính lại độc lập** mọi số, không chép.
+Số liệu nào thầy cô có sẵn thì gửi kèm (phần không bắt buộc), nhưng người dựng vẫn **tính lại độc lập**: ở bài Khúc xạ sóng, bảng mũi đất – vịnh trong prompt cũ có 4 giá trị lệch so với tính lại.
 
 ### Bước 2. Tiếp nhận
 
@@ -73,24 +74,25 @@ Người phụ trách:
 - **Chọn tầng**: T2 = 2D (Canvas/SVG), ngưỡng 500 KB; T3 = 3D (three.js), ngưỡng 1,5 MB, **bắt buộc có bản 2D dự phòng** cho máy không có WebGL2. Chỉ chọn 3D khi ý chính nằm ở cấu trúc không gian mà 2D làm mất (ví dụ bài Lực tạo triều, cảnh mô hình Trái Đất – Mặt Trăng). Mặc định là 2D.
 - Kiểm phiếu đủ mục **[BẮT BUỘC]**; thiếu thì gửi lại chủ bài.
 
-### Bước 3. Soạn spec
+### Bước 3. Soạn bản kịch bản (spec)
 
-Người dựng dán lời nhờ số 1 trong [`PROMPT_TAO_ANIMATION.md`](PROMPT_TAO_ANIMATION.md), kèm phiếu và nguồn. Kết quả là `specs/<slug>.md` theo khung [`MAU_SPEC_ANIMATION_MOI.md`](MAU_SPEC_ANIMATION_MOI.md), gồm:
+Người dựng dán lời nhờ số 1 trong [`PROMPT_TAO_ANIMATION.md`](PROMPT_TAO_ANIMATION.md), kèm phiếu và tài liệu gốc. Kết quả là `specs/<slug>.md` theo khung [`MAU_SPEC_ANIMATION_MOI.md`](MAU_SPEC_ANIMATION_MOI.md), gồm:
 
-- Mục tiêu học tập; **số liệu tính lại bằng mã** (ghi rõ công thức, so với phiếu, chỗ nào lệch thì nói lệch bao nhiêu);
+- Mục tiêu học tập (viết từ mục 2 của phiếu); **số liệu tính bằng mã** (ghi rõ công thức; nếu phiếu có số thì so với phiếu, lệch bao nhiêu);
+- **Bảng nguồn**: mỗi số đối chiếu với tài liệu gốc của phiếu hoặc một công bố tìm được (tác giả, năm, DOI, trang/bảng/hình); số chưa tìm được nguồn gom thành danh sách `[CẦN NGUỒN]` cho chủ bài xác nhận;
 - Kịch bản cảnh **theo giây** (cảnh có giờ: `batDau`, `ketThuc`; cảnh thử nghiệm: cảnh tự do lặp);
 - Đoạn Giải thích cho từng cảnh (tối đa 67 tiếng) và **4 câu hỏi** tự kiểm tra;
-- Bảng nguồn và bản quyền hình; danh sách câu hỏi cho chủ bài; checklist nghiệm thu có số cụ thể; phần ngoài phạm vi.
+- Thuật ngữ Việt – Anh; bản quyền hình; danh sách câu hỏi cho chủ bài; checklist nghiệm thu có số cụ thể; phần ngoài phạm vi.
 
 Người dựng mở **PR nháp** chỉ chứa spec, trên nhánh `anim/<slug>`.
 
 Lưu ý: khi spec được gộp vào nhánh xuất bản, trang chủ tự hiện thẻ **"Sắp có"** cho bài đó (lấy tên từ dòng tiêu đề spec). Muốn chưa hiện thì giữ spec trong PR nháp tới khi dựng xong.
 
-### Bước 4. Duyệt 1: chủ bài duyệt spec
+### Bước 4. Duyệt 1: chủ bài duyệt bản kịch bản
 
-Đây là điểm duyệt quan trọng nhất: sửa trên spec rẻ hơn nhiều so với sửa trên animation. Chủ bài đọc bốn chỗ:
+Đây là điểm duyệt quan trọng nhất: sửa trên kịch bản rẻ hơn nhiều so với sửa trên animation. Mọi thứ phiếu không hỏi (thuật ngữ, câu hỏi kiểm tra, tương tác) được đề xuất ở đây. Chủ bài đọc bốn chỗ:
 
-1. Mục **số liệu**: mọi con số đúng và có nguồn.
+1. Mục **số liệu và nguồn**: mọi con số đúng; xác nhận hoặc bỏ từng số trong danh sách `[CẦN NGUỒN]`.
 2. Mục **kịch bản**: thứ tự cảnh, câu chốt, thời lượng.
 3. Mục **nội dung tự học**: đoạn Giải thích và 4 câu hỏi, đáp án.
 4. Mục **câu hỏi cho chủ bài**: trả lời từng câu (thường là các `[CẦN NGUỒN]`).
@@ -160,7 +162,7 @@ Các ràng buộc này ảnh hưởng tới cách viết kịch bản (chi tiế
 | Đúng 4 câu hỏi, mỗi câu 4 phương án | Nên 2 câu nhớ – hiểu, 2 câu vận dụng có tính toán |
 | Một file tự chứa, chạy không cần mạng; 2D ≤ 500 KB | Không tải ảnh, font hay video từ ngoài; ảnh nhúng tính vào ngưỡng dung lượng |
 | Không có thông tin chỉ hiện khi rê chuột | Điện thoại không rê chuột được |
-| Mọi số liệu có dòng nguồn; số chưa có nguồn không hiển thị | Phiếu phải có nguồn tới trang, bảng, hình |
+| Mọi số liệu có dòng nguồn; số chưa có nguồn không hiển thị | Phiếu chỉ cần một tài liệu gốc; người dựng tìm nguồn cho từng số, số nào không tìm được thì chủ bài xác nhận ở Duyệt 1 |
 | Không đưa hình chụp từ sách vào bản phát hành | Hình vẽ bằng mã, hoặc hình của chính thầy cô |
 | Thuật ngữ: "độ muối"; tên vùng biển chỉ dùng **"Biển Đông"** (tiếng Việt) và **"East Vietnam Sea"** (tiếng Anh); bản đồ có Biển Đông phải có quần đảo Hoàng Sa và quần đảo Trường Sa (Việt Nam) | Tên gọi bị cấm được quét tự động khi chạy test và khi xuất bản |
 | Số viết kiểu Việt Nam: 1.483,5 m/s | |

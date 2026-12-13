@@ -1,127 +1,67 @@
 name: Yêu cầu animation bài giảng
-description: Đề xuất một animation mới cho Kho học liệu số HMO. Các mục giống docs/PHIEU_YEU_CAU_ANIMATION.md (có ví dụ điền sẵn).
-title: "[Animation] <tên animation>"
+description: Đề xuất một animation mới cho Kho học liệu số HMO. 5 mục, khoảng 15 phút; ví dụ điền sẵn ở docs/PHIEU_YEU_CAU_ANIMATION.md.
+title: "[Animation] <tên khái niệm>"
 body:
   - type: markdown
     attributes:
       value: |
-        Mỗi phiếu cho **một** animation. Ví dụ điền sẵn cho từng mục: `docs/PHIEU_YEU_CAU_ANIMATION.md`. Quy trình: `docs/QUY_TRINH_TAO_ANIMATION.md`.
-        Repo này công khai: không ghi số điện thoại, MSSV, tên hay điểm sinh viên. Bản PDF nguồn có bản quyền thì gửi riêng cho người phụ trách kho, không đính kèm ở đây.
+        Mỗi phiếu cho **một** animation. Thầy cô chỉ cần điền 5 mục; không cần tính số liệu hay ghi nguồn cho từng số. Claude soạn bản kịch bản chi tiết (số liệu, nguồn, câu hỏi, thuật ngữ) rồi gửi lại để thầy cô duyệt trước khi dựng.
+        Ví dụ điền sẵn: `docs/PHIEU_YEU_CAU_ANIMATION.md`. Quy trình: `docs/QUY_TRINH_TAO_ANIMATION.md`.
+        Repo này công khai: không ghi số điện thoại, MSSV, tên hay điểm sinh viên. Bản PDF có bản quyền thì gửi riêng cho người phụ trách kho, không đính kèm ở đây.
         Tên vùng biển chỉ dùng "Biển Đông" (tiếng Việt) và "East Vietnam Sea" (tiếng Anh).
   - type: input
-    id: a1
+    id: nguoi-de-xuat
     attributes:
-      label: A1. Người đề xuất
-      description: Họ tên, bộ môn; người trả lời câu hỏi khoa học nếu khác.
+      label: Họ tên, bộ môn
     validations:
       required: true
   - type: input
-    id: a2
+    id: hoc-phan
     attributes:
-      label: A2. Học phần · bài/chương · đối tượng sinh viên
-      placeholder: "Hải dương học đại cương · chương Sóng biển · năm 1 ngành Hải dương học; đã học sóng nước sâu"
-    validations:
-      required: true
-  - type: input
-    id: a3
-    attributes:
-      label: A3. Tên animation (≤ 12 từ) và một câu mô tả
+      label: 1. Học phần, bài, sinh viên năm mấy
+      placeholder: "Hải dương học đại cương, chương Sóng biển, sinh viên năm 1 ngành Hải dương học"
     validations:
       required: true
   - type: textarea
-    id: a4
+    id: khai-niem
     attributes:
-      label: A4. Ý tưởng xuyên suốt (một câu)
-      placeholder: "Phần đỉnh sóng ở nước nông chạy chậm, phần ở nước sâu vẫn chạy nhanh, nên đỉnh sóng xoay dần về phía nước nông."
+      label: 2. Khái niệm cần minh họa (một câu) và điều sinh viên phải hiểu sau khi xem
+      placeholder: |
+        Khúc xạ sóng: phần đỉnh sóng ở nước nông chạy chậm, phần ở nước sâu vẫn chạy nhanh, nên đỉnh sóng xoay dần về phía nước nông.
+        Sau khi xem, sinh viên hiểu vì sao sóng vào bờ gần như song song bờ, và vì sao mũi đất hứng sóng lớn còn đáy vịnh thì êm.
     validations:
       required: true
   - type: textarea
-    id: a5
+    id: canh
     attributes:
-      label: A5. Mục tiêu học tập (2–4 mục, bắt đầu bằng động từ đo được)
-      placeholder: "1. Giải thích …\n2. Tính …\n3. So sánh …"
+      label: 3. Các cảnh mong muốn (3–6 ý, gạch đầu dòng)
+      description: Mỗi ý là một điều muốn sinh viên nhìn thấy. Không cần câu chốt, thời lượng hay số liệu.
+      placeholder: |
+        - Sóng ngoài khơi chạy xiên, vào gần bờ đỉnh sóng xoay gần song song bờ.
+        - Một đỉnh sóng có hai đầu ở hai độ sâu, chạy nhanh chậm khác nhau nên đỉnh xoay.
+        - Bờ có mũi đất và vịnh: tia sóng dồn vào mũi đất, tỏa ra trong vịnh.
+        - Sinh viên tự đổi góc tới và chu kỳ sóng.
     validations:
       required: true
   - type: textarea
-    id: a6
+    id: tai-lieu
     attributes:
-      label: A6. Hình dung chung và 2D hay 3D
-      description: Hướng nhìn (mặt bằng, mặt cắt, bản đồ, đồ thị), vẽ gì, có phóng đại không. Nếu cần 3D, vì sao 2D không đủ.
+      label: 4. Một tài liệu gốc đang dùng để dạy phần này
+      description: Chương giáo trình, slide hoặc bài báo (tên sách, tác giả, năm, chương, hoặc DOI). Không cần ghi nguồn cho từng con số; Claude đối chiếu và tìm nguồn, số nào chưa có nguồn sẽ được liệt kê để thầy cô xác nhận.
+      placeholder: "Slide chương Sóng biển của học phần, dựa trên Segar, D. A., Introduction to Ocean Sciences, phần khúc xạ sóng"
     validations:
       required: true
   - type: textarea
-    id: b1
+    id: hieu-sai
     attributes:
-      label: B1. Kịch bản cảnh (4–8 cảnh)
-      description: Mỗi cảnh một dòng. Đánh dấu cảnh thử nghiệm (tự do).
-      value: |
-        | # | Tên cảnh | Người xem thấy gì | Câu chốt (≤ 20 từ) | Thời lượng hoặc "tự do" |
-        |---|---|---|---|---|
-        | 1 | | | | |
+      label: 5. Điều sinh viên hay hiểu sai, hoặc điều không được vẽ sai
+      placeholder: "Sinh viên hay nghĩ chu kỳ sóng đổi khi vào bờ; thật ra chỉ bước sóng và tốc độ đổi. Không nhầm khúc xạ với nhiễu xạ hay phản xạ."
     validations:
       required: true
   - type: textarea
-    id: b2
+    id: them
     attributes:
-      label: B2. Công thức, phương trình, phương pháp số
-      description: Ký hiệu, đơn vị, điều kiện áp dụng. Bắt buộc nếu animation có tính toán.
-  - type: textarea
-    id: b3
-    attributes:
-      label: B3. Tham số và số liệu (kèm bảng kiểm tra nếu có)
-      description: Dấu phẩy thập phân, dấu chấm phân nhóm nghìn (1.483,5 m/s).
+      label: Thêm nếu muốn (không bắt buộc)
+      description: Tương tác, số liệu có sẵn, hình tham khảo, ví dụ đời thường, bản tiếng Anh, câu hỏi kiểm tra, điều không đưa vào bài. Bỏ trống thì Claude đề xuất trong bản kịch bản.
     validations:
-      required: true
-  - type: textarea
-    id: b4
-    attributes:
-      label: B4. Nguồn cho từng số và công thức
-      description: Tác giả, năm, tên công trình, tạp chí, DOI/URL, trang/bảng/hình. Ghi "giá trị minh họa" cho số tự đặt. Số không có nguồn sẽ không được hiển thị.
-    validations:
-      required: true
-  - type: textarea
-    id: b5
-    attributes:
-      label: B5. Thuật ngữ chính (Tiếng Việt | English)
-    validations:
-      required: true
-  - type: textarea
-    id: b6
-    attributes:
-      label: B6. Hiểu sai thường gặp và điều không được vẽ sai
-    validations:
-      required: true
-  - type: textarea
-    id: c1
-    attributes:
-      label: C1. Tương tác mong muốn (tùy chọn)
-      description: Thanh trượt (min, max, bước, đơn vị, mặc định), bật/tắt, chọn, nút; và bộ giá trị kiểm tra.
-  - type: textarea
-    id: c2
-    attributes:
-      label: C2. Hình tham khảo (tùy chọn)
-      description: Ghi rõ hình chỉ để tham khảo hay muốn đưa vào bài, và quyền sử dụng. Hình chụp từ sách không đưa vào bản phát hành.
-  - type: textarea
-    id: c3
-    attributes:
-      label: C3. Ví dụ đời thường, liên hệ Việt Nam (tùy chọn)
-  - type: dropdown
-    id: c4
-    attributes:
-      label: C4. Cần bản tiếng Anh?
-      options:
-        - Không
-        - Có (làm sau khi bản tiếng Việt đã duyệt)
-  - type: textarea
-    id: c5
-    attributes:
-      label: C5. 4 câu hỏi tự kiểm tra (tùy chọn)
-      description: Mỗi câu 4 phương án, đáp án, một câu giải thích. Bỏ trống thì người dựng soạn, thầy cô duyệt.
-  - type: textarea
-    id: c6
-    attributes:
-      label: C6. Ảnh bìa và thời lượng mong muốn (tùy chọn)
-  - type: textarea
-    id: c7
-    attributes:
-      label: C7. Ngoài phạm vi (tùy chọn)
+      required: false
