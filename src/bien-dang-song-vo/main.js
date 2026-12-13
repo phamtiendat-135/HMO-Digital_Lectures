@@ -6,13 +6,17 @@ import { TAU2, kep, lerp, BO, XW0, XW1, NXG, CHI_SO_VO, XI_TRAN, XI_DANG, TAU_B,
 /* ===================== HẰNG SỐ VÀ KỊCH BẢN ===================== */
 const W = 1440, HS = 1080;
 const FONT = '"Be Vietnam Pro","Segoe UI",Arial,sans-serif';
+// Bản tiếng Anh (noidung/bien-dang-song-vo-en.json, "ngonNgu": "en") dùng chung mã này: ng(vi, en) chọn chuỗi theo ngôn ngữ.
+const LA_EN = (window.HMO_NOIDUNG || {}).ngonNgu === 'en';
+const ng = (vi, en) => (LA_EN ? en : vi);
 const C = { navy: '#0A2E5C', ocean: '#1B4E8F', sky: '#60C0F0', orange: '#F07800', camDam: '#B45500', ink: '#0F1E3A', slate: '#546E8F', red: '#D7263D', nau: '#6E4A18' };
 const NEN = '#F4F8FC';
 const Y_DAY = 950;                         // dải đáy: chỉ nội dung hiện suốt cảnh
 
 // Thứ tự cảnh và mốc thời gian (giây hoạt hình). S-07: phần có giờ = 234 s.
 const CANH = ['nuoc-sau', 'cham-day', 'h-l-c', 'vi-sao-vo', 'ba-kieu-vo', 'vung-sat-bo', 'thu-nghiem'];
-const TEN = ['Sóng ở nước sâu', 'Sóng chạm đáy', 'H, L, c thay đổi thế nào?', 'Vì sao sóng vỡ?', 'Ba kiểu sóng vỡ', 'Vùng sóng đổ và vùng sóng vỗ', 'Thử nghiệm'];
+const TEN = ng(['Sóng ở nước sâu', 'Sóng chạm đáy', 'H, L, c thay đổi thế nào?', 'Vì sao sóng vỡ?', 'Ba kiểu sóng vỡ', 'Vùng sóng đổ và vùng sóng vỗ', 'Thử nghiệm'],
+  ['Waves in deep water', 'Waves feel the bottom', 'How H, L and c change', 'Why waves break', 'Three types of breakers', 'Surf zone and swash zone', 'Experiment']);
 const MOC = [[0, 20], [20, 40], [40, 100], [100, 184], [184, 214], [214, 234]];
 const THOI_LUONG = 234, LAP_THU = 8;
 
@@ -34,39 +38,48 @@ function tauCua(t, i) {
 
 // Kịch bản chữ: [bắt đầu, kết thúc] theo t của cảnh. Hai chú thích cùng chỗ không bao giờ trùng giờ.
 const KB = {
-  c1a: { tu: 3, den: 11, text: 'Hạt nước chỉ *quay tròn tại chỗ*: sóng truyền năng lượng, không mang nước đi.' },
-  c1b: { tu: 11.4, den: 20, text: 'Ở độ sâu L/2, chuyển động chỉ còn *dưới 1/10* so với mặt.' },     // S-04
-  c2: { tu: 26, den: 40, text: 'Đáy cản chuyển động của nước → *sóng chậm lại*, bắt đầu biến dạng.' }, // S-01
+  c1a: { tu: 3, den: 11, text: ng('Hạt nước chỉ *quay tròn tại chỗ*: sóng truyền năng lượng, không mang nước đi.', 'Water particles only *circle in place*: the wave carries energy, not water.') },
+  c1b: { tu: 11.4, den: 20, text: ng('Ở độ sâu L/2, chuyển động chỉ còn *dưới 1/10* so với mặt.', 'At depth L/2, the motion is *under 1/10* of that at the surface.') },     // S-04
+  c2: { tu: 26, den: 40, text: ng('Đáy cản chuyển động của nước → *sóng chậm lại*, bắt đầu biến dạng.', 'The bottom drags on the water → *the wave slows* and deforms.') }, // S-01
   dai2: { tu: 21, den: 40 }, quyDao2: { tu: 22.5, den: 40 }, congThuc: { tu: 0.5, den: 40 },
-  c3a: { tu: 41.5, den: 52, text: 'Chu kỳ *KHÔNG ĐỔI*. c = L/T: L ngắn lại thì c giảm.' },
+  c3a: { tu: 41.5, den: 52, text: ng('Chu kỳ *KHÔNG ĐỔI*. c = L/T: L ngắn lại thì c giảm.', 'The period *STAYS THE SAME*. c = L/T: shorter L, lower c.') },
   c3b: { tu: 60, den: 71 },
-  c3d: { tu: 74, den: 83, text: 'Như dòng ô tô từ cao tốc vào đường làng: xe chậm lại thì *dồn sát nhau*.' },
-  c3e: { tu: 83.4, den: 99, text: 'Sóng chậm lại → năng lượng dồn lại → *sóng cao lên*.' },
+  c3d: { tu: 74, den: 83, text: ng('Như dòng ô tô từ cao tốc vào đường làng: xe chậm lại thì *dồn sát nhau*.', 'Like cars leaving a highway for a village road: slower cars *bunch up*.') },
+  c3e: { tu: 83.4, den: 99, text: ng('Sóng chậm lại → năng lượng dồn lại → *sóng cao lên*.', 'The wave slows → energy piles up → *the wave grows*.') },
   c3c: { tu: 88, den: 99 },
   demDinh: { tu: 41, den: 100 }, vachVo: { tu: 91, den: 93 },
   r1: 101, r2: 118, r3: 135,
   hop1: { tu: 101, den: 118 }, muiTen2: { tu: 118, den: 135 }, thuoc3: { tu: 135, den: 160 },
-  c4a: { tu: 118.6, den: 135, text: 'Đỉnh nhanh hơn chân khoảng 50% → *mặt trước dựng đứng*.' },
-  c4b: { tu: 160, den: 176, text: 'Nước ở đỉnh chạy nhanh hơn chính con sóng → *đổ nhào*.' },
+  c4a: { tu: 118.6, den: 135, text: ng('Đỉnh nhanh hơn chân khoảng 50% → *mặt trước dựng đứng*.', 'The crest outruns the trough by about 50% → *the front steepens*.') },
+  c4b: { tu: 160, den: 176, text: ng('Nước ở đỉnh chạy nhanh hơn chính con sóng → *đổ nhào*.', 'Water at the crest outruns the wave itself → *it topples over*.') },
   boLanLuot: [184, 194, 204],
-  c5a: { tu: 186, den: 199, text: 'Bờ càng dốc, sóng vỡ *càng gần bờ* và *càng mạnh*.' },
+  c5a: { tu: 186, den: 199, text: ng('Bờ càng dốc, sóng vỡ *càng gần bờ* và *càng mạnh*.', 'Steeper beach: waves break *closer to shore* and *harder*.') },
   c5b: { tu: 199.4, den: 214 },
-  c6a: { tu: 216, den: 224.5, text: 'Sau khi vỡ, nước mới *thực sự chảy vào bờ*…' },
-  c6b: { tu: 225, den: 234, text: '…tạo dòng chảy ven bờ và *vận chuyển bùn cát*.' },
-  c7: { text: 'Sóng lừng chu kỳ dài vỡ ở chỗ *sâu hơn hay nông hơn*? Thử kéo T lên 12 s.' },
+  c6a: { tu: 216, den: 224.5, text: ng('Sau khi vỡ, nước mới *thực sự chảy vào bờ*…', 'Only after breaking does water *really flow shoreward*…') },
+  c6b: { tu: 225, den: 234, text: ng('…tạo dòng chảy ven bờ và *vận chuyển bùn cát*.', '…driving longshore currents and *sediment transport*.') },
+  c7: { text: ng('Sóng lừng chu kỳ dài vỡ ở chỗ *sâu hơn hay nông hơn*? Thử kéo T lên 12 s.', 'Do long-period swells break in *deeper or shallower* water? Set T to 12 s.') },
 };
 
-const KIEU = {
+const KIEU = ng({
   spill: ['VỠ TRÀN', 'bọt tràn dần trên đỉnh · bãi tắm thoải'],
   plunge: ['VỠ CUỘN', 'đỉnh cuộn thành ống, đổ ập · lướt ván'],
   surge: ['VỠ DÂNG', 'không đổ, dâng lên bờ rồi rút · kè đá'],
-};
-const NGUON = [
+}, {
+  spill: ['SPILLING', 'crest spills foam · gentle beaches'],
+  plunge: ['PLUNGING', 'crest curls over and crashes · surfing'],
+  surge: ['SURGING', 'surges up and back · rock revetments'],
+});
+const NGUON = ng([
   'Không theo tỉ lệ (hình trên): độ sâu phóng đại 6 lần, độ cao sóng phóng đại 18 lần. Kính lúp: tỉ lệ thật 1:1.',
   'Nguồn: lý thuyết sóng tuyến tính; tiêu chuẩn vỡ McCowan (1894); phân loại sóng vỡ theo số Iribarren, Battjes (1974).',
-];
-const NGUON3 = 'Sóng mẫu: H₀ = 1,5 m, T = 8 s. Chỉ số vỡ 0,78 dùng chung cho mọi độ dốc bờ (giản lược).';
-const NGUON3_THU = 'Mỗi vòng lặp 8 s chiếu đúng một chu kỳ T. Chỉ số vỡ 0,78 dùng chung cho mọi độ dốc bờ (giản lược).';
+], [
+  'Not to scale (top panel): depth exaggerated 6 times, wave height 18 times. Magnifier: true scale 1:1.',
+  'Sources: linear wave theory; breaking criterion of McCowan (1894); breaker types by Iribarren number, Battjes (1974).',
+]);
+const NGUON3 = ng('Sóng mẫu: H₀ = 1,5 m, T = 8 s. Chỉ số vỡ 0,78 dùng chung cho mọi độ dốc bờ (giản lược).',
+  'Example wave: H₀ = 1.5 m, T = 8 s. One breaker index, 0.78, is used for every beach slope (simplified).');
+const NGUON3_THU = ng('Mỗi vòng lặp 8 s chiếu đúng một chu kỳ T. Chỉ số vỡ 0,78 dùng chung cho mọi độ dốc bờ (giản lược).',
+  'Each 8 s loop shows exactly one period T. One breaker index, 0.78, is used for every beach slope (simplified).');
 
 /* ===================== TRẠNG THÁI NGOÀI t ===================== */
 let cv, ctx, dpr = 1, giam = false, mucNhan = 'day-du';
@@ -83,7 +96,8 @@ const ep = (t, a, b) => ease(prog(t, a, b));
 const fadeA = (t, t0, t1, d = 0.4) => (t < t0 || t > t1) ? 0 : Math.min(1, (t - t0) / d, (t1 - t) / d);
 const cua = (w) => fadeA(TT, w.tu, w.den);
 const NB = '\u00A0';
-const vn = (x, d = 0) => { const s = x.toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return s.join(','); };
+// Số: tiếng Việt dùng dấu phẩy thập phân, dấu chấm hàng nghìn; tiếng Anh ngược lại
+const vn = (x, d = 0) => { const s = x.toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, LA_EN ? ',' : '.'); return s.join(LA_EN ? '.' : ','); };
 const F = (sz, w, it) => `${it ? 'italic ' : ''}${w || 400} ${sz}px ${FONT}`;
 const coChu = () => mucNhan !== 'tat';
 const dayDu = () => mucNhan === 'day-du';
@@ -176,7 +190,7 @@ function arrow(c, x1, y1, x2, y2, col, lw, head) {
   c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - Math.cos(a - 0.42) * head, y2 - Math.sin(a - 0.42) * head);
   c.lineTo(x2 - Math.cos(a + 0.42) * head, y2 - Math.sin(a + 0.42) * head); c.closePath(); c.fill();
 }
-function fmtClock(s) { s = Math.max(0, Math.floor(s)); const m = Math.floor(s / 60), r = s % 60; return m ? m + ' phút ' + String(r).padStart(2, '0') + ' s' : r + ' s'; }
+function fmtClock(s) { s = Math.max(0, Math.floor(s)); const m = Math.floor(s / 60), r = s % 60; return m ? m + ng(' phút ', ' min ') + String(r).padStart(2, '0') + ' s' : r + ' s'; }
 
 /* ===================== TRỘN BỜ (chỉ theo t và điều khiển) ===================== */
 function tronBo(t, i) {
@@ -358,7 +372,7 @@ function veToanCanh(c, t, i) {
   if (dayDu() && i !== 5) {
     c.save();
     const tuX = i === 3 ? 760 : 0;            // cảnh 4: ba hộp lý do chiếm nửa trái
-    if (!tuX) chuVien(c, 'Độ sâu:', V.r.x + 10, V.r.y + 34, 30, 600, C.slate);
+    if (!tuX) chuVien(c, ng('Độ sâu:', 'Depth:'), V.r.x + 10, V.r.y + 34, 30, 600, C.slate);
     let lastPx = -1e9;
     for (const h of [50, 20, 10, 5, 2]) {
       if (h < 10 && i === 4) continue;      // cảnh 5 đổi bờ lần lượt: chỉ ghi các độ sâu trên dốc cố định 1:20
@@ -373,26 +387,26 @@ function veToanCanh(c, t, i) {
   if (bandA > 0) {
     // S-02: dải thứ ba là "GẦN BỜ"; ngưỡng nước nông thật sự tính theo L tại chỗ
     const y1 = V.ys + 34, y2 = y1 + 54, x3 = xForDepth(3.5);
-    nhan(c, 'NƯỚC SÂU', V.X(-70), y1, bandA, { bg: 'rgba(10,46,92,.9)', color: '#fff', minX: 24 });
+    nhan(c, ng('NƯỚC SÂU', 'DEEP WATER'), V.X(-70), y1, bandA, { bg: 'rgba(10,46,92,.9)', color: '#fff', minX: 24 });
     nhan(c, 'h > L₀/2 = 50 m', 24, y2, bandA, { wt: 400, align: 'left' });
-    nhan(c, 'TRUNG GIAN', V.X(380), y1, bandA);
-    nhan(c, 'GẦN BỜ', V.r.x + V.r.w - 6, y1, bandA, { align: 'right' });
-    nhan(c, 'nước nông thật sự: h < L/20 ≈ ' + vn(hNN, 1) + ' m', V.r.x + V.r.w - 6, y2, bandA, { wt: 400, align: 'right', anchor: [V.X(xn), V.Yz(ground(xn)) - 2] });
+    nhan(c, ng('TRUNG GIAN', 'INTERMEDIATE'), V.X(380), y1, bandA);
+    nhan(c, ng('GẦN BỜ', 'NEARSHORE'), V.r.x + V.r.w - 6, y1, bandA, { align: 'right' });
+    nhan(c, ng('nước nông thật sự: h < L/20 ≈ ', 'true shallow water: h < L/20 ≈ ') + vn(hNN, 1) + ' m', V.r.x + V.r.w - 6, y2, bandA, { wt: 400, align: 'right', anchor: [V.X(xn), V.Yz(ground(xn)) - 2] });
   }
   if (i === 1) {
     const oA = cua(KB.quyDao2), x3 = xForDepth(3.5);
     if (oA > 0) {
-      nhan(c, 'tròn', V.X(70), V.ys + 228, oA);
-      nhan(c, 'elip dẹt', V.X(600) - 14, V.ys + 132, oA, { align: 'right' });
-      nhan(c, 'sát đáy: tới – lui', V.X(x3) - 12, V.Yz(ground(x3)) + 14, oA, { align: 'right' });
+      nhan(c, ng('tròn', 'circles'), V.X(70), V.ys + 228, oA);
+      nhan(c, ng('elip dẹt', 'flat ellipses'), V.X(600) - 14, V.ys + 132, oA, { align: 'right' });
+      nhan(c, ng('sát đáy: tới – lui', 'at the bottom: to and fro'), V.X(x3) - 12, V.Yz(ground(x3)) + 14, oA, { align: 'right' });
     }
   }
   if (i <= 1) {
     const L0 = SH[0].L0, c0 = SH[0].c0;
     const fA = fadeA(t, KB.congThuc.tu, KB.congThuc.den);
-    if (fA > 0) nhan(c, 'L₀ = g·T²/2π = 9,81 × 8² / 6,28 = *' + vn(L0, 1) + ' m*   c₀ = ' + vn(c0, 1) + ' m/s', V.r.x + 190, Y_HANG1 + 4, fA, { align: 'left', w: 1100 });
+    if (fA > 0) nhan(c, 'L₀ = g·T²/2π = ' + vn(9.81, 2) + ' × 8² / ' + vn(6.28, 2) + ' = *' + vn(L0, 1) + ' m*   c₀ = ' + vn(c0, 1) + ' m/s', V.r.x + 190, Y_HANG1 + 4, fA, { align: 'left', w: 1100 });
   }
-  if (i === 4 || i === 6) nhan(c, 'Đường sóng vỡ', V.X(xb) - 10, Y_HANG1 + 2, 1, { align: 'right', color: C.red, minX: 24 });
+  if (i === 4 || i === 6) nhan(c, ng('Đường sóng vỡ', 'Breaker line'), V.X(xb) - 10, Y_HANG1 + 2, 1, { align: 'right', color: C.red, minX: 24 });
 }
 // Máy đếm đỉnh sóng (cảnh 3). 'vach': nét dọc trong hình; 'hop': hộp chữ
 function mayDem(c, V, x, h, a, phan) {
@@ -410,8 +424,8 @@ function mayDem(c, V, x, h, a, phan) {
     // Viền cam sáng lên khi có đỉnh đi qua; nền giữ trắng nên chữ luôn đủ tương phản
     if (fl > 0) { c.globalAlpha = a * fl; c.strokeStyle = C.orange; c.lineWidth = 5; c.stroke(); c.globalAlpha = a; }
     c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-    c.font = F(30, 600); c.fillStyle = C.slate; c.fillText('Máy đếm · h = ' + h + ' m', bx + 12, by + 36);
-    c.font = F(30, 700); c.fillStyle = C.ink; c.fillText('đỉnh ' + n + (n >= 2 ? ' · T = ' + vn(MX.set[MX.b].T, 1) + ' s' : ''), bx + 12, by + 76);
+    c.font = F(30, 600); c.fillStyle = C.slate; c.fillText(ng('Máy đếm', 'Counter') + ' · h = ' + h + ' m', bx + 12, by + 36);
+    c.font = F(30, 700); c.fillStyle = C.ink; c.fillText(ng('đỉnh ', 'crests ') + n + (n >= 2 ? ' · T = ' + vn(MX.set[MX.b].T, 1) + ' s' : ''), bx + 12, by + 76);
   }
   c.restore();
 }
@@ -421,14 +435,14 @@ function zoneBar(c, V, a) {
   c.save(); c.globalAlpha = a; segs.forEach(([x0, x1, col]) => { c.fillStyle = col; c.fillRect(V.X(x0), y, Math.max(2, V.X(x1) - V.X(x0)), 12); }); c.restore();
   // Hàng 1: NGOÀI KHƠI · VÙNG BIẾN DẠNG SÓNG · ĐƯỜNG SÓNG VỠ; hàng 2: VÙNG SÓNG ĐỔ (vị trí chỉ theo x_b của bờ đang chọn)
   const Xb = V.X(xb), Xd = V.X((xb + xs - Rh * 0.3) / 2), y1 = y + 22, y2 = y1 + 52;
-  c.font = F(30, 600); const wDo = c.measureText('VÙNG SÓNG ĐỔ').width + 20;
+  c.font = F(30, 600); const TXT_DO = ng('VÙNG SÓNG ĐỔ', 'SURF ZONE'), TXT_BD = ng('VÙNG BIẾN DẠNG SÓNG', 'SHOALING ZONE'); const wDo = c.measureText(TXT_DO).width + 20;
   const doPhai = Xb + 10 + wDo > V.r.x + V.r.w - 6;
-  const k1 = nhan(c, 'ĐƯỜNG SÓNG VỠ', Xb - 8, y1, a, { align: 'right', color: C.red, anchor: [Xb, y + 12] });
-  nhan(c, 'VÙNG SÓNG ĐỔ', doPhai ? V.r.x + V.r.w - 6 : Xb + 10, y2, a, { align: doPhai ? 'right' : 'left', anchor: [Xd, y + 12] });
-  c.font = F(30, 600); const wBd = c.measureText('VÙNG BIẾN DẠNG SÓNG').width + 20;
+  const k1 = nhan(c, ng('ĐƯỜNG SÓNG VỠ', 'BREAKER LINE'), Xb - 8, y1, a, { align: 'right', color: C.red, anchor: [Xb, y + 12] });
+  nhan(c, TXT_DO, doPhai ? V.r.x + V.r.w - 6 : Xb + 10, y2, a, { align: doPhai ? 'right' : 'left', anchor: [Xd, y + 12] });
+  c.font = F(30, 600); const wBd = c.measureText(TXT_BD).width + 20;
   const xBd = Math.min(V.X(xb / 2), (k1 ? k1.x0 : W) - 14 - wBd / 2);
-  nhan(c, 'NGOÀI KHƠI', V.X(-70), y1, a, { minX: 24 });
-  nhan(c, 'VÙNG BIẾN DẠNG SÓNG', xBd, y1, a);
+  nhan(c, ng('NGOÀI KHƠI', 'OFFSHORE'), V.X(-70), y1, a, { minX: 24 });
+  nhan(c, TXT_BD, xBd, y1, a);
 }
 
 /* ===================== KÍNH LÚP (tỉ lệ thật 1:1) ===================== */
@@ -483,7 +497,7 @@ function veKinhLup(c, t, i) {
   if (!coChu()) return V;
   // Nhãn của kính lúp
   if (dayDu()) {
-    c.save(); c.font = F(30, 700); const chip = 'KÍNH LÚP · TỈ LỆ THẬT 1:1'; const cw = c.measureText(chip).width + 24;
+    c.save(); c.font = F(30, 700); const chip = ng('KÍNH LÚP · TỈ LỆ THẬT 1:1', 'MAGNIFIER · TRUE SCALE 1:1'); const cw = c.measureText(chip).width + 24;
     rrect(c, r.x + 10, r.y + 10, cw, 46, 8); c.fillStyle = C.navy; c.fill(); c.fillStyle = '#fff'; c.textBaseline = 'alphabetic'; c.fillText(chip, r.x + 22, r.y + 44);
     // Thước tỉ lệ
     // Thước tỉ lệ: chữ đứng yên ở góc, thanh dài theo độ phóng
@@ -491,7 +505,7 @@ function veKinhLup(c, t, i) {
     c.fillStyle = C.ink; c.fillRect(r.x + 76, r.y + r.h - 26, sb * V.kx, 4);
     // Đáy nằm ngoài khung?
     const cxw = V.Xi(r.x + r.w * 0.5), hc = mixArr('h', cxw);
-    if (V.Yz(-hc) > r.y + r.h - 8) { const ax = r.x + r.w * 0.5; arrow(c, ax, r.y + r.h - 70, ax, r.y + r.h - 40, C.navy, 3, 12); chuVien(c, 'đáy ở độ sâu ' + vn(hc, 0) + ' m', ax, r.y + r.h - 82, 30, 700, C.navy, 'center'); }
+    if (V.Yz(-hc) > r.y + r.h - 8) { const ax = r.x + r.w * 0.5; arrow(c, ax, r.y + r.h - 70, ax, r.y + r.h - 40, C.navy, 3, 12); chuVien(c, ng('đáy ở độ sâu ', 'bottom at ') + vn(hc, 0) + ' m', ax, r.y + r.h - 82, 30, 700, C.navy, 'center'); }
     c.restore();
   }
   return V;
@@ -530,22 +544,22 @@ function canh4KinhLup(c, V, t, phan) {
     const k = 6, y1 = by + 70, y2 = by + 150;
     c.strokeStyle = '#5D7FA3'; c.lineWidth = 2.5; c.beginPath(); for (let px = 0; px <= bw - 40; px += 2) { const x = px / k; const e = 0.5 * A.H0 * Math.cos(TAU2 * x / A.L0); px ? c.lineTo(bx + 20 + px, y1 - e * k) : c.moveTo(bx + 20 + px, y1 - e * k); } c.stroke();
     c.strokeStyle = C.orange; c.beginPath(); for (let px = 0; px <= bw - 40; px += 2) { const x = px / k; const e = 0.5 * A.Hb * prof(TAU2 * x / A.Lb, 0.35, 0.35) - 0.2; px ? c.lineTo(bx + 20 + px, y2 - e * k) : c.moveTo(bx + 20 + px, y2 - e * k); } c.stroke();
-    chuVien(c, 'Ngoài khơi: H/L = ' + vn(A.H0, 1) + ' / ' + vn(A.L0, 1) + ' = ' + vn(A.H0 / A.L0, 3), bx + 20, by + 38, 30, 600, C.slate);
-    chuVien(c, 'Tại điểm vỡ: H/L = ' + vn(A.Hb, 2) + ' / ' + vn(A.Lb, 1) + ' = ' + vn(A.Hb / A.Lb, 3), bx + 20, by + 114, 30, 600, C.camDam);
-    chuVien(c, 'cùng tỉ lệ thật', bx + bw - 16, by + bh - 8, 22, 400, C.slate, 'right');
+    chuVien(c, ng('Ngoài khơi', 'Offshore') + ': H/L = ' + vn(A.H0, 1) + ' / ' + vn(A.L0, 1) + ' = ' + vn(A.H0 / A.L0, 3), bx + 20, by + 38, 30, 600, C.slate);
+    chuVien(c, ng('Tại điểm vỡ', 'At breaking') + ': H/L = ' + vn(A.Hb, 2) + ' / ' + vn(A.Lb, 1) + ' = ' + vn(A.Hb / A.Lb, 3), bx + 20, by + 114, 30, 600, C.camDam);
+    chuVien(c, ng('cùng tỉ lệ thật', 'same true scale'), bx + bw - 16, by + bh - 8, 22, 400, C.slate, 'right');
     c.restore();
   }
   if (a2 > 0) {
     const { xt, et } = chanSong(xo); const cy = V.Yw(etaAt(xo)) - 16, ty = V.Yw(et) + 16;
-    nhan(c, 'ĐỈNH (độ sâu nước h + H/2 = ' + vn(hDinh, 2) + ' m): c ≈ √(9,81 × ' + vn(hDinh, 2) + ') = *' + vn(cDinh, 1) + ' m/s*', V.X(xo) - 10, cy - 16, a2, { valign: 'bottom', align: 'left', w: 640, maxX: r.x + r.w - 10 });
-    nhan(c, 'CHÂN SÓNG (h − H/2 = ' + vn(hChan, 2) + ' m): c ≈ *' + vn(cChan, 1) + ' m/s*', V.X(xt) + 4, ty + 14, a2, { align: 'left', w: 700, maxX: r.x + r.w - 10 });
+    nhan(c, ng('ĐỈNH (độ sâu nước h + H/2 = ', 'CREST (water depth h + H/2 = ') + vn(hDinh, 2) + ' m): c ≈ √(' + vn(9.81, 2) + ' × ' + vn(hDinh, 2) + ') = *' + vn(cDinh, 1) + ' m/s*', V.X(xo) - 10, cy - 16, a2, { valign: 'bottom', align: 'left', w: 640, maxX: r.x + r.w - 10 });
+    nhan(c, ng('CHÂN SÓNG', 'TROUGH') + ' (h − H/2 = ' + vn(hChan, 2) + ' m): c ≈ *' + vn(cChan, 1) + ' m/s*', V.X(xt) + 4, ty + 14, a2, { align: 'left', w: 700, maxX: r.x + r.w - 10 });
   }
   if (a3 > 0) {
     const { hh, Hl } = thuocHh(xo), ratio = Hl / hh, red = ratio >= 0.775; const bx = V.X(xo) - 74;
     const yc = V.Yw(Hl / 2), ytr = V.Yw(-Hl / 2);
     nhan(c, 'h = ' + vn(hh, 2) + ' m', bx - 8, V.Yz(-hh / 2), a3, { align: 'right', valign: 'middle', color: C.navy });
     nhan(c, 'H = ' + vn(Hl, 2) + ' m', bx - 8, Math.min((yc + ytr) / 2, V.Yz(-hh / 2) - 60), a3, { align: 'right', valign: 'middle', color: red ? C.red : C.camDam });
-    nhan(c, 'H/h = ' + vn(ratio, 2) + (red ? ' → VỠ' : ''), r.x + r.w - 20, r.y + 16, a3, { sz: dayDu() ? 36 : 60, wt: 700, align: 'right', color: red ? '#fff' : C.ink, bg: red ? C.red : 'rgba(255,255,255,.95)', border: red ? C.red : '#B9C8DB', toiGian: true });
+    nhan(c, 'H/h = ' + vn(ratio, 2) + (red ? ng(' → VỠ', ' → BREAKS') : ''), r.x + r.w - 20, r.y + 16, a3, { sz: dayDu() ? 36 : 60, wt: 700, align: 'right', color: red ? '#fff' : C.ink, bg: red ? C.red : 'rgba(255,255,255,.95)', border: red ? C.red : '#B9C8DB', toiGian: true });
   }
 }
 // Thước H, h dưới sóng cam: lúc dừng hình đúng tại điểm vỡ dùng nghiệm nội suy (H_b, h_b) như hộp lý do 3
@@ -564,8 +578,9 @@ function veBang(c, t, i) {
   const xo = i >= 2 ? xOrange() : 0; const x = kep(xo, 0, mixS('xs') - 0.5); const A = MX.set[MX.b];
   const h = mixArr('h', x), L = mixArr('L', x), cc = mixArr('c', x), Hh = x < mixS('xb') ? mixArr('Hs', x) : mixArr('Hf', x);
   c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-  c.font = F(30, 700); c.fillStyle = C.ink; c.fillText(i >= 2 ? 'Số đo tại sóng cam' : 'Số đo tại x = 0 (nước sâu)', r.x + 18, r.y + 40);
-  if (i >= 2) { c.fillStyle = C.orange; c.beginPath(); c.arc(r.x + 318, r.y + 30, 9, 0, 7); c.fill(); }
+  c.font = F(30, 700); c.fillStyle = C.ink; const tdBang = i >= 2 ? ng('Số đo tại sóng cam', 'At the orange wave') : ng('Số đo tại x = 0 (nước sâu)', 'At x = 0 (deep water)');
+  c.fillText(tdBang, r.x + 18, r.y + 40);
+  if (i >= 2) { const xCham = r.x + 18 + c.measureText(tdBang).width + 22; c.fillStyle = C.orange; c.beginPath(); c.arc(xCham, r.y + 30, 9, 0, 7); c.fill(); }
   const Hhv = h > 0.05 ? Hh / h : CHI_SO_VO;
   const cells = [['h', 'm', h, 1, h / 50], ['H', 'm', Hh, 2, Hh / 2.2], ['L', 'm', L, 1, L / A.L0], ['H/L', '', Hh / L, 3, Hh / L / 0.06], ['c', 'm/s', cc, 2, cc / A.c0], ['H/h', '', Hhv, 2, Hhv / CHI_SO_VO], ['T', 's', A.T, 1, 1], ['L₀', 'm', A.L0, 1, -1]];
   cells.forEach((cl, k) => {
@@ -584,7 +599,7 @@ function veBang(c, t, i) {
     const line = (fn, col, lw) => { c.strokeStyle = col; c.lineWidth = lw || 3; c.beginPath(); let f = true; for (let xx = 0; xx <= xm; xx += 2) { const v = fn(xx); if (!isFinite(v)) continue; f ? c.moveTo(X(xx), Y(v)) : c.lineTo(X(xx), Y(v)); f = false; } c.stroke(); };
     line((xx) => (xx < xbA ? mixArr('Hs', xx) : mixArr('Hf', xx)) / A.H0, C.orange); line((xx) => mixArr('L', xx) / A.L0, C.sky, 7); c.setLineDash([8, 6]); line((xx) => mixArr('c', xx) / A.c0, C.navy); c.setLineDash([]);
   }
-  chuVien(c, '1,0', r.x + 14, Y(1) + 10, 30, 600, C.slate);
+  chuVien(c, vn(1, 1), r.x + 14, Y(1) + 10, 30, 600, C.slate);
   const ly = r.y + r.h - 12;
   chuVien(c, 'x_b', X(xbA) - 8, ly, 30, 600, C.red, 'right');
   [['H/H₀', C.orange, C.camDam], ['L/L₀', C.sky, '#1B5E8F'], ['c/c₀', C.navy, C.navy]].forEach(([s, col, chu], k) => {
@@ -598,7 +613,7 @@ function xiBox(c, V, a) {
   c.save(); c.globalAlpha = a; rrect(c, bx, by, bw, bh, 12); c.fillStyle = 'rgba(255,255,255,.97)'; c.fill(); c.strokeStyle = '#B9C8DB'; c.lineWidth = 1.5; c.stroke();
   c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.font = F(30, 700); c.fillStyle = C.ink; c.fillText('ξ₀ = tanβ / √(H₀/L₀) = ' + vn(xi, 2), bx + 18, by + 40);
   const gx = bx + 24, gw = bw - 48, gy = by + 88, X = (v) => gx + gw * kep(v, 0, 5) / 5;
-  [[0, XI_TRAN, '#7FCFF4', 'Tràn'], [XI_TRAN, XI_DANG, '#F2B66B', 'Cuộn'], [XI_DANG, 5, '#C9A46A', 'Dâng']].forEach(([a0, a1, col, tx]) => { c.fillStyle = col; c.fillRect(X(a0), gy, X(a1) - X(a0), 18); c.font = F(30, 600); c.fillStyle = C.ink; c.textAlign = 'center'; c.fillText(tx, a0 === 0 ? X(a0) + 40 : (X(a0) + X(a1)) / 2, gy + 62); });
+  [[0, XI_TRAN, '#7FCFF4', ng('Tràn', 'Spilling')], [XI_TRAN, XI_DANG, '#F2B66B', ng('Cuộn', 'Plunging')], [XI_DANG, 5, '#C9A46A', ng('Dâng', 'Surging')]].forEach(([a0, a1, col, tx]) => { c.fillStyle = col; c.fillRect(X(a0), gy, X(a1) - X(a0), 18); c.font = F(30, 600); c.fillStyle = C.ink; c.textAlign = 'center'; c.fillText(tx, a0 === 0 ? X(a0) + 40 : (X(a0) + X(a1)) / 2, gy + 62); });
   // Số ngưỡng ghi trên dải, chỗ mũi chỉ ξ₀ không đi qua (mũi chỉ chỉ nằm từ gy tới gy + 34)
   c.font = F(30, 600); c.fillStyle = C.slate; c.textAlign = 'right'; c.fillText(vn(XI_TRAN, 1), X(XI_TRAN) - 6, gy - 8); c.textAlign = 'left'; c.fillText(vn(XI_DANG, 1), X(XI_DANG) + 6, gy - 8);
   const px = X(xi); c.fillStyle = C.navy; c.beginPath(); c.moveTo(px, gy + 20); c.lineTo(px - 10, gy + 34); c.lineTo(px + 10, gy + 34); c.closePath(); c.fill(); c.fillRect(px - 2, gy, 4, 20);
@@ -609,14 +624,14 @@ function veKetQua(c) {
   const r = TBR, A = EXPS[DK.bo];
   rrect(c, r.x, r.y + 5, r.w, r.h, 14); c.fillStyle = 'rgba(10,30,60,.12)'; c.fill(); rrect(c, r.x, r.y, r.w, r.h, 14); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#B9C8DB'; c.lineWidth = 1.5; c.stroke();
   c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-  c.font = F(30, 700); c.fillStyle = C.ink; c.fillText('H₀ = ' + vn(A.H0, 1) + ' m · T = ' + vn(A.T, 1) + ' s · bờ ' + BO[DK.bo].ten, r.x + 18, r.y + 44);
-  const items = [['h_b (m)', vn(A.hb, 2)], ['H_b (m)', vn(A.Hb, 2)], ['L_b (m)', vn(A.Lb, 1)], ['Cách bờ (m)', vn(A.xs - A.xb, 0)], ['L₀ (m)', vn(A.L0, 1)], ['ξ₀', vn(A.xi, 2)]];
+  c.font = F(30, 700); c.fillStyle = C.ink; c.fillText('H₀ = ' + vn(A.H0, 1) + ' m · T = ' + vn(A.T, 1) + ' s · ' + ng('bờ', 'slope') + ' ' + BO[DK.bo].ten, r.x + 18, r.y + 44);
+  const items = [['h_b (m)', vn(A.hb, 2)], ['H_b (m)', vn(A.Hb, 2)], ['L_b (m)', vn(A.Lb, 1)], [ng('Cách bờ (m)', 'From shore (m)'), vn(A.xs - A.xb, 0)], ['L₀ (m)', vn(A.L0, 1)], ['ξ₀', vn(A.xi, 2)]];
   items.forEach(([k, v], j) => {
     const col = j % 2, row = (j / 2) | 0; const x0 = r.x + 18 + col * 330, y0 = r.y + 70 + row * 66;
     c.font = F(30, 600); c.fillStyle = C.slate; c.fillText(k, x0, y0 + 34); c.font = F(32, 700); c.fillStyle = C.ink; c.textAlign = 'right'; c.fillText(v, x0 + 300, y0 + 34); c.textAlign = 'left';
     c.fillStyle = '#E6EDF5'; c.fillRect(x0, y0 + 46, 300, 2);
   });
-  c.font = F(30, 600); c.fillStyle = C.slate; c.fillText('Kiểu vỡ', r.x + 18, r.y + 314);
+  c.font = F(30, 600); c.fillStyle = C.slate; c.fillText(ng('Kiểu vỡ', 'Breaker type'), r.x + 18, r.y + 314);
   c.font = F(44, 700); c.fillStyle = C.camDam; c.textAlign = 'right'; c.fillText(KIEU[A.kieu][0], r.x + r.w - 22, r.y + 318); c.textAlign = 'left';
   c.font = F(30, 400); c.fillStyle = C.ink; c.fillText(KIEU[A.kieu][1], r.x + 18, r.y + 360);
 }
@@ -639,16 +654,18 @@ function veChuCanh(c, t, i, MV) {
   if (i === 2) {
     const x5 = xForDepth(5), p5 = SH[0];
     chuThich(c, { text: KB.c3a.text, x: 740, y: 300, w: 660 }, cua(KB.c3a));
-    chuThich(c, { text: 'H giảm nhẹ còn *' + vn(Hmin.H, 2) + NB + 'm* quanh độ sâu ' + vn(Hmin.h, 0) + NB + 'm: năng lượng tạm dàn mỏng vì cg tăng.', x: 40, y: 300, w: 860, anchor: [PV.X(Hmin.x), PV.Yw(0.7)] }, cua(KB.c3b));
+    chuThich(c, { text: ng('H giảm nhẹ còn *' + vn(Hmin.H, 2) + NB + 'm* quanh độ sâu ' + vn(Hmin.h, 0) + NB + 'm: năng lượng tạm dàn mỏng vì cg tăng.',
+      'H dips slightly to *' + vn(Hmin.H, 2) + NB + 'm* near ' + vn(Hmin.h, 0) + NB + 'm depth: energy spreads thinner as cg rises.'), x: 40, y: 300, w: 860, anchor: [PV.X(Hmin.x), PV.Yw(0.7)] }, cua(KB.c3b));
     chuThich(c, { text: KB.c3d.text, x: 40, y: 300, w: 860 }, cua(KB.c3d));
     chuThich(c, { text: KB.c3e.text, x: 40, y: 300, w: 660 }, cua(KB.c3e));
-    chuThich(c, { text: 'Tại 5' + NB + 'm: L ' + vn(p5.L0, 0) + ' → *' + vn(samp(p5.L, x5), 0) + NB + 'm*; c ' + vn(p5.c0, 1) + ' → *' + vn(samp(p5.c, x5), 1) + NB + 'm/s*; H ' + vn(p5.H0, 1) + ' → *' + vn(samp(p5.Hs, x5), 2) + NB + 'm*.', x: 720, y: 300, w: 680, anchor: [PV.X(x5), PV.ys + 10] }, cua(KB.c3c));
+    chuThich(c, { text: ng('Tại 5', 'At 5') + NB + 'm: L ' + vn(p5.L0, 0) + ' → *' + vn(samp(p5.L, x5), 0) + NB + 'm*; c ' + vn(p5.c0, 1) + ' → *' + vn(samp(p5.c, x5), 1) + NB + 'm/s*; H ' + vn(p5.H0, 1) + ' → *' + vn(samp(p5.Hs, x5), 2) + NB + 'm*.', x: 720, y: 300, w: 680, anchor: [PV.X(x5), PV.ys + 10] }, cua(KB.c3c));
   }
   if (i === 3) {
     let y = PR.y + 4;
-    y += 10 + hopLyDo(c, 1, 'Sóng dốc lên: H/L tăng từ ' + vn(A.H0 / A.L0, 3) + ' lên *' + vn(A.Hb / A.Lb, 3) + '* (gấp ' + vn((A.Hb / A.Lb) / (A.H0 / A.L0), 1) + ' lần).', y, ep(t, KB.r1, KB.r1 + 0.6));
-    y += 10 + hopLyDo(c, 2, '*Đỉnh đi nhanh hơn* chân sóng.', y, ep(t, KB.r2, KB.r2 + 0.6));
-    hopLyDo(c, 3, 'Không đủ nước bên dưới: H/h = ' + vn(A.Hb, 2) + '/' + vn(A.hb, 2) + ' = *' + vn(CHI_SO_VO, 2) + ' → VỠ*.', y, ep(t, KB.r3, KB.r3 + 0.6));
+    y += 10 + hopLyDo(c, 1, ng('Sóng dốc lên: H/L tăng từ ' + vn(A.H0 / A.L0, 3) + ' lên *' + vn(A.Hb / A.Lb, 3) + '* (gấp ' + vn((A.Hb / A.Lb) / (A.H0 / A.L0), 1) + ' lần).',
+      'The wave steepens: H/L rises from ' + vn(A.H0 / A.L0, 3) + ' to *' + vn(A.Hb / A.Lb, 3) + '* (' + vn((A.Hb / A.Lb) / (A.H0 / A.L0), 1) + ' times).'), y, ep(t, KB.r1, KB.r1 + 0.6));
+    y += 10 + hopLyDo(c, 2, ng('*Đỉnh đi nhanh hơn* chân sóng.', '*The crest moves faster* than the trough.'), y, ep(t, KB.r2, KB.r2 + 0.6));
+    hopLyDo(c, 3, ng('Không đủ nước bên dưới', 'Not enough water below') + ': H/h = ' + vn(A.Hb, 2) + '/' + vn(A.hb, 2) + ' = *' + vn(CHI_SO_VO, 2) + ng(' → VỠ*.', ' → BREAKS*.'), y, ep(t, KB.r3, KB.r3 + 0.6));
     chuThich(c, { text: KB.c4a.text, x: 720, y: 300, w: 680 }, cua(KB.c4a));
     chuThich(c, { text: KB.c4b.text, x: 720, y: 300, w: 680 }, cua(KB.c4b));
   }
@@ -657,15 +674,16 @@ function veChuCanh(c, t, i, MV) {
     nhan(c, ty[0], MV.r.x + 20, MV.r.y + (dayDu() ? 66 : 20), a, { sz: dayDu() ? 44 : 60, wt: 700, align: 'left', color: C.camDam, toiGian: true });
     nhan(c, ty[1], MV.r.x + 20, MV.r.y + 130, a, { wt: 400, align: 'left', w: 700 });
     chuThich(c, { text: KB.c5a.text, x: 40, y: 300, w: 660 }, cua(KB.c5a));
-    chuThich(c, { text: 'Bờ 1:50 vỡ cách bờ *' + vn(SH[0].xs - SH[0].xb, 0) + ' m*; bờ 1:10 vỡ cách bờ *' + vn(SH[1].xs - SH[1].xb, 0) + ' m*.', x: 40, y: 300, w: 660 }, cua(KB.c5b));
+    chuThich(c, { text: ng('Bờ 1:50 vỡ cách bờ *' + vn(SH[0].xs - SH[0].xb, 0) + ' m*; bờ 1:10 vỡ cách bờ *' + vn(SH[1].xs - SH[1].xb, 0) + ' m*.',
+      'On a 1:50 slope waves break *' + vn(SH[0].xs - SH[0].xb, 0) + ' m* from shore; on 1:10, *' + vn(SH[1].xs - SH[1].xb, 0) + ' m*.'), x: 40, y: 300, w: 660 }, cua(KB.c5b));
   }
   if (i === 5) {
     const a = ep(t, MOC[5][0] + 1, MOC[5][0] + 2), xs = mixS('xs');
-    nhan(c, 'Sau điểm vỡ: H = 0,78·h (h = 2 m → *' + vn(1.56, 2) + ' m*; h = 1 m → *' + vn(0.78, 2) + ' m*)', MV.r.x + 20, MV.r.y + 66, a, { align: 'left', wt: 400 });
+    nhan(c, ng('Sau điểm vỡ', 'After breaking') + ': H = ' + vn(0.78, 2) + '·h (h = 2 m → *' + vn(1.56, 2) + ' m*; h = 1 m → *' + vn(0.78, 2) + ' m*)', MV.r.x + 20, MV.r.y + 66, a, { align: 'left', wt: 400 });
     const xw = xs + mixS('Rh') * 0.5;
     // Nhãn vùng sóng vỗ đặt trong cát, dưới vệt ướt, nối lên giữa vùng nước trườn
     const gy = MV.Yz(ground(xw));
-    nhan(c, 'VÙNG SÓNG VỖ (vệt ướt)', MV.X(xw), Math.min(gy + 34, MV.r.y + MV.r.h - 60), a, { color: C.nau, maxX: MV.r.x + MV.r.w - 10, minX: MV.r.x + 10, anchor: [MV.X(xw), gy + 3] });
+    nhan(c, ng('VÙNG SÓNG VỖ (vệt ướt)', 'SWASH ZONE (wet strip)'), MV.X(xw), Math.min(gy + 34, MV.r.y + MV.r.h - 60), a, { color: C.nau, maxX: MV.r.x + MV.r.w - 10, minX: MV.r.x + 10, anchor: [MV.X(xw), gy + 3] });
     chuThich(c, { text: KB.c6a.text, x: 40, y: 300, w: 660 }, cua(KB.c6a));
     chuThich(c, { text: KB.c6b.text, x: 40, y: 300, w: 660 }, cua(KB.c6b));
   }
@@ -685,9 +703,9 @@ function veKhungTren(c, t, i) {
   if (!dayDu()) { c.font = F(60, 700); c.fillText(TEN[i], 24, 68); return; }
   c.font = F(48, 700); c.fillText(TEN[i], 24, 62);
   if (i <= 5) {
-    let s = 'Thời gian thực: ' + fmtClock(TAUv);
-    if (i === 2) s = 'Nhanh ' + vn(TOC3, 1) + ' lần · ' + s.toLowerCase();
-    if (i === 3) s = t < TAU.c4.giu1 || t >= TAU.c4.giu2 ? 'Dừng hình để quan sát' : 'Chậm ' + TAU.c4.cham + ' lần · ' + s.toLowerCase();
+    let s = ng('Thời gian thực: ', 'Real time: ') + fmtClock(TAUv);
+    if (i === 2) s = ng('Nhanh ' + vn(TOC3, 1) + ' lần', vn(TOC3, 1) + '× faster') + ' · ' + s.toLowerCase();
+    if (i === 3) s = t < TAU.c4.giu1 || t >= TAU.c4.giu2 ? ng('Dừng hình để quan sát', 'Paused for a closer look') : ng('Chậm ' + TAU.c4.cham + ' lần', TAU.c4.cham + '× slower') + ' · ' + s.toLowerCase();
     c.font = F(30, 600); c.fillStyle = '#fff'; c.textAlign = 'right'; c.fillText(s, W - 24, 56); c.textAlign = 'left';
   }
 }
@@ -728,14 +746,14 @@ function tinhSan() {
   hNN = hNuocNong(8);
   let mn = 1e9; for (let x = 0; x < A.xb; x += 0.5) { const H = samp(A.Hs, x); if (H < mn) { mn = H; Hmin = { H, h: samp(A.h, x), x }; } }
 }
-const BO_CHON = BO.map((b, k) => ({ giaTri: k, nhan: ['Thoải ', 'Vừa ', 'Dốc '][k] + b.ten }));
+const BO_CHON = BO.map((b, k) => ({ giaTri: k, nhan: ng(['Thoải ', 'Vừa ', 'Dốc '], ['Gentle ', 'Moderate ', 'Steep '])[k] + b.ten }));
 HMO.dangKy({
   canh: [
-    ...MOC.map(([a, b], k) => ({ id: CANH[k], batDau: a, ketThuc: b, ...(k === 4 ? { dieuKhien: [{ id: 'bo-c5', loai: 'chon', nhan: 'Độ dốc bờ', giaTri: 'lan-luot', luaChon: [{ giaTri: 'lan-luot', nhan: 'Lần lượt' }, ...BO_CHON.map((o) => ({ giaTri: String(o.giaTri), nhan: o.nhan }))] }] } : {}), ...(k === 5 ? { dieuKhien: [{ id: 'bo', loai: 'chon', nhan: 'Độ dốc bờ', giaTri: 0, luaChon: BO_CHON }] } : {}) })),
+    ...MOC.map(([a, b], k) => ({ id: CANH[k], batDau: a, ketThuc: b, ...(k === 4 ? { dieuKhien: [{ id: 'bo-c5', loai: 'chon', nhan: ng('Độ dốc bờ', 'Beach slope'), giaTri: 'lan-luot', luaChon: [{ giaTri: 'lan-luot', nhan: ng('Lần lượt', 'One by one') }, ...BO_CHON.map((o) => ({ giaTri: String(o.giaTri), nhan: o.nhan }))] }] } : {}), ...(k === 5 ? { dieuKhien: [{ id: 'bo', loai: 'chon', nhan: ng('Độ dốc bờ', 'Beach slope'), giaTri: 0, luaChon: BO_CHON }] } : {}) })),
     { id: CANH[6], lap: LAP_THU, dieuKhien: [
-      { id: 'h0', loai: 'truot', nhan: 'Độ cao sóng H₀', min: 0.5, max: 3, buoc: 0.1, thapPhan: 1, giaTri: 1.5, donVi: 'm' },
-      { id: 'chu-ky', loai: 'truot', nhan: 'Chu kỳ T', min: 5, max: 14, buoc: 0.5, thapPhan: 1, giaTri: 8, donVi: 's' },
-      { id: 'bo', loai: 'chon', nhan: 'Độ dốc bờ', giaTri: 0, luaChon: BO_CHON },
+      { id: 'h0', loai: 'truot', nhan: ng('Độ cao sóng H₀', 'Wave height H₀'), min: 0.5, max: 3, buoc: 0.1, thapPhan: 1, giaTri: 1.5, donVi: 'm' },
+      { id: 'chu-ky', loai: 'truot', nhan: ng('Chu kỳ T', 'Period T'), min: 5, max: 14, buoc: 0.5, thapPhan: 1, giaTri: 8, donVi: 's' },
+      { id: 'bo', loai: 'chon', nhan: ng('Độ dốc bờ', 'Beach slope'), giaTri: 0, luaChon: BO_CHON },
     ] },
   ],
   thoiLuong: THOI_LUONG,
@@ -743,7 +761,8 @@ HMO.dangKy({
     dpr = mt.dpr; giam = !!mt.giamChuyenDong;
     cv = document.createElement('canvas'); cv.width = Math.round(W * dpr); cv.height = Math.round(HS * dpr); cv.style.width = W + 'px'; cv.style.height = HS + 'px';
     cv.setAttribute('role', 'img');
-    cv.setAttribute('aria-label', 'Mặt cắt sóng từ ngoài khơi vào bờ: bước sóng và tốc độ giảm, độ cao sóng tăng rồi sóng vỡ; kính lúp tỉ lệ thật bên dưới');
+    cv.setAttribute('aria-label', ng('Mặt cắt sóng từ ngoài khơi vào bờ: bước sóng và tốc độ giảm, độ cao sóng tăng rồi sóng vỡ; kính lúp tỉ lệ thật bên dưới',
+      'Cross-section of a wave moving from offshore to the shore: wavelength and speed decrease, wave height increases, then the wave breaks; true-scale magnifier below'));
     ctx = cv.getContext('2d'); sanKhau.append(cv);
     tinhSan();
     if (document.fonts && document.fonts.load) Promise.all([400, 600, 700].map((w) => document.fonts.load(`${w} 36px "Be Vietnam Pro"`, 'Sóng ạ'))).then(() => HMO.yeuCauVe(), () => {});
