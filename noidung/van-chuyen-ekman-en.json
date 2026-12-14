@@ -1,0 +1,122 @@
+{
+  "slug": "van-chuyen-ekman-en",
+  "ten": "Ekman transport: where does the wind push the ocean?",
+  "moTa": "Sea ice drifting to the right of the wind, the Ekman spiral, transport at right angles to the wind, coastal upwelling, Ekman pumping, and why the sea off south-central Vietnam turns cold in summer.",
+  "loai": "2D",
+  "ngonNgu": "en",
+  "hocPhan": "",
+  "bai": "",
+  "tags": ["Ekman transport", "Ekman spiral", "Ekman layer", "upwelling", "Ekman pumping", "wind-driven circulation", "Coriolis", "English"],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-14",
+  "canhThumb": 2,
+  "giayThumb": 50,
+  "tomTat": {
+    "kienThuc": [
+      "Because of the Coriolis force, the wind-driven surface current flows about 45° from the wind: to the right in the Northern Hemisphere, to the left in the Southern Hemisphere.",
+      "With depth the current weakens and turns further, tracing the Ekman spiral; at the bottom of the Ekman layer it is only about 4% as fast and flows the opposite way.",
+      "The total water moved in the Ekman layer goes at right angles to the wind, Q = τ/(ρf).",
+      "Ekman transport drives coastal upwelling and downwelling, and Ekman pumping in the open ocean."
+    ],
+    "kyNang": [
+      "Work out the direction of the surface current and of the Ekman transport from the wind in each hemisphere.",
+      "Compute the wind stress τ, the Ekman transport Q and the Ekman depth D_E from wind speed and latitude.",
+      "Predict upwelling or downwelling from an alongshore wind or a rotating wind pattern."
+    ],
+    "ungDung": [
+      "Explain the cold water off south-central Vietnam during the southwest monsoon.",
+      "Explain why coastal upwelling regions are rich in nutrients and support large fisheries.",
+      "Understand equatorial upwelling and the raised sea surface in the middle of ocean gyres."
+    ]
+  },
+  "nguon": "Sources: D_E = 7.6·U₁₀/√sin|φ|, V₀ = 0.0127·U₁₀/√sin|φ| (Stewart 2008, Introduction to Physical Oceanography, section 9.2; Segar, Introduction to Ocean Sciences); Q = τ/(ρf), τ = ρa·C_D·U₁₀² with ρa = 1 kg/m³, C_D = 2 × 10⁻³ (HMO lecture on Ekman transport); upwelling off Vietnam: Xie et al. (2003), J. Geophys. Res. 108; To Duy et al. (2022), Ocean Science 18. The Ekman pumping example is illustrative.",
+  "canh": [
+    {
+      "id": "cau-hoi",
+      "ten": "Why is the sea off south-central Vietnam cold in summer?",
+      "giaiThich": "In August most of the East Vietnam Sea is about 29 °C, yet a patch of water below 27.6 °C appears off south-central Vietnam. At that time the southwest monsoon blows almost parallel to the coast, not towards it. This lesson answers the question: where does the cold water come from?"
+    },
+    {
+      "id": "nansen",
+      "ten": "Nansen: sea ice drifts to the right of the wind",
+      "giaiThich": "On his Arctic expedition, Nansen saw sea ice drift 20–40° to the right of the wind. Three forces act on the ice: the wind stress W, the water drag F opposite to the drift, and the Coriolis force C at right angles to the right of the drift (see the lesson on the Coriolis effect). The three can only balance (W + F + C = 0) if the ice drifts to the right of the wind. Ekman, then a doctoral student, solved the same problem for seawater."
+    },
+    {
+      "id": "xoan-oc",
+      "ten": "The Ekman spiral",
+      "giaiThich": "The wind drags the surface layer, which drags the layer below, and so on downward. Coriolis turns each layer a little further to the right, so the velocity rotates and weakens with depth and the arrow tips trace the Ekman spiral. The surface current is 45° from the wind. At depth D_E (the bottom of the Ekman layer) the speed is only e^−π ≈ 4% of the surface current and flows the opposite way. The theory assumes deep water, a steady wind and constant eddy viscosity, so real spirals are usually flatter and very hard to measure.",
+      "bang": {
+        "cot": ["Depth", "Angle to the right of the wind", "Speed relative to the surface"],
+        "dong": [
+          ["Surface", "45°", "100%"],
+          ["D_E/4", "90°", "46%"],
+          ["D_E/2", "135°", "21%"],
+          ["D_E", "225° (opposite to the surface current)", "4%"]
+        ]
+      }
+    },
+    {
+      "id": "van-chuyen-tong",
+      "ten": "Ekman transport is at right angles to the wind",
+      "giaiThich": "Multiply each layer's velocity by its thickness and add the results tail to head: the sum is the total water pushed by the wind, the Ekman transport. It points at right angles to the wind, to the right in the Northern Hemisphere and to the left in the Southern Hemisphere. Switch hemispheres with the selector to see the picture flip."
+    },
+    {
+      "id": "tinh-toan",
+      "ten": "Computing Ekman transport and Ekman depth",
+      "giaiThich": "Wind stress τ = ρa·C_D·U₁₀², with ρa = 1 kg/m³ and C_D = 2 × 10⁻³ as in the exercises. Mass transport M = τ/f; volume transport per metre across, Q = τ/(ρf). Following Stewart, D_E = 7.6·U₁₀/√sin|φ| and the surface current V₀ = 0.0127·U₁₀/√sin|φ|, valid for |φ| ≥ 10°. Example, a 10 m/s wind at 21°N: τ = 0.2 N/m², Q ≈ 3.7 m²/s, about 0.37 Sv per 100 km of coast (1 Sv = 10⁶ m³/s), D_E ≈ 127 m. Move the two sliders to see Q grow with the square of the wind speed.",
+      "bang": {
+        "cot": ["Wind U₁₀", "D_E at 15°", "D_E at 45°"],
+        "dong": [
+          ["5 m/s", "75 m", "45 m"],
+          ["10 m/s", "150 m", "90 m"],
+          ["20 m/s", "300 m", "180 m"]
+        ]
+      }
+    },
+    {
+      "id": "ven-bo",
+      "ten": "Coastal upwelling and downwelling",
+      "giaiThich": "The coast runs north–south with the sea to the east. A wind blowing north along the coast drives the Ekman transport offshore; surface water is carried away and cold, nutrient-rich water from about 100–300 m rises to replace it, lifting the thermocline towards the surface. Reverse the wind to the south and water piles up against the coast and sinks. This is why many coastal upwelling regions have rich fisheries and a cooler coastal climate."
+    },
+    {
+      "id": "bom-ekman",
+      "ten": "Ekman pumping in the open ocean",
+      "giaiThich": "In the Northern Hemisphere a cyclonic wind drives the Ekman transport away from the centre; the water diverges, the sea surface drops and deep water is drawn up (upwelling). An anticyclonic wind gathers water towards the centre, the sea surface rises and water is pushed down (downwelling). The vertical speed is w = curl(τ/ρf); as an illustrative example, a change in wind stress of 0.1 N/m² over 100 km at 12°N gives w of about 2.8 m per day. At the equator, westward trade winds split the Ekman transport northward and southward, producing a band of equatorial upwelling."
+    },
+    {
+      "id": "tra-loi",
+      "ten": "Answer: the southwest monsoon and the upwelling off Vietnam",
+      "giaiThich": "From June to September the southwest monsoon blows along the coast of south-central Vietnam with the sea on its right. The Ekman transport therefore points offshore and cold water upwells near the coast. With τ ≈ 0.09 N/m² near 11°N, f = 2.78 × 10⁻⁵ s⁻¹, so Q ≈ 3.2 m²/s, about 0.32 Sv per 100 km of coast. The strong offshore wind jet also has positive wind curl, which adds Ekman pumping and stretches the cold tongue seaward. Upwelled water near the coast is below 27.6 °C, while offshore it is about 29.2 °C."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "van-chuyen-ekman-en-q1",
+      "hoi": "In the Northern Hemisphere the wind blows towards the north. Where does the total Ekman transport go?",
+      "phuongAn": ["East", "West", "North, with the wind", "South, against the wind"],
+      "dapAn": 0,
+      "giaiThich": "Ekman transport is at right angles to the wind, to the right in the Northern Hemisphere. To the right of north is east."
+    },
+    {
+      "id": "van-chuyen-ekman-en-q2",
+      "hoi": "In Ekman theory, how far from the wind does the current at the very surface flow in the Northern Hemisphere?",
+      "phuongAn": ["45° to the right", "90° to the right", "45° to the left", "Not at all"],
+      "dapAn": 0,
+      "giaiThich": "The surface current is 45° to the right. The 90° angle belongs to the total transport of the whole Ekman layer, not the surface current."
+    },
+    {
+      "id": "van-chuyen-ekman-en-q3",
+      "hoi": "Wind stress τ = 0.2 N/m² at 21°N (f ≈ 5.23 × 10⁻⁵ s⁻¹, ρ = 1025 kg/m³). What is the Ekman transport Q per metre across, approximately?",
+      "phuongAn": ["3.7 m²/s", "0.37 m²/s", "37 m²/s", "3,827 m²/s"],
+      "dapAn": 0,
+      "giaiThich": "Q = τ/(ρf) = 0.2 / (1025 × 5.23 × 10⁻⁵) ≈ 3.7 m²/s. The figure 3,827 is the mass transport M = τ/f, in kg/(m·s)."
+    },
+    {
+      "id": "van-chuyen-ekman-en-q4",
+      "hoi": "A coast runs north–south with the sea to the east, in the Northern Hemisphere. What happens near the coast when the wind blows south along it?",
+      "phuongAn": ["Downwelling", "Upwelling", "Nothing, because the wind is parallel to the coast", "Equatorial upwelling"],
+      "dapAn": 0,
+      "giaiThich": "To the right of south is west, which is towards the coast. Surface water piles up against the coast and sinks."
+    }
+  ]
+}

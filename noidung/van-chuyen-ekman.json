@@ -1,0 +1,121 @@
+{
+  "slug": "van-chuyen-ekman",
+  "ten": "Vận chuyển Ekman: gió đẩy nước biển đi về đâu?",
+  "moTa": "Băng trôi lệch phải gió, xoắn ốc Ekman, vận chuyển vuông góc với gió, nước trồi ven bờ, bơm Ekman và lời giải cho vùng nước lạnh Nam Trung Bộ mùa hè.",
+  "loai": "2D",
+  "hocPhan": "Hải dương học đại cương",
+  "bai": "",
+  "tags": ["vận chuyển Ekman", "xoắn ốc Ekman", "lớp Ekman", "nước trồi", "bơm Ekman", "hoàn lưu do gió", "Coriolis"],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-14",
+  "canhThumb": 2,
+  "giayThumb": 50,
+  "tomTat": {
+    "kienThuc": [
+      "Do lực Coriolis, dòng chảy mặt do gió lệch khoảng 45° so với hướng gió: sang phải ở Bắc bán cầu, sang trái ở Nam bán cầu.",
+      "Càng xuống sâu, dòng chảy càng yếu và càng xoay, tạo thành xoắn ốc Ekman; ở đáy lớp Ekman tốc độ chỉ còn khoảng 4 % và ngược chiều dòng mặt.",
+      "Tổng lượng nước trong lớp Ekman bị đẩy đi vuông góc với gió, Q = τ/(ρf).",
+      "Vận chuyển Ekman gây nước trồi, nước chìm ven bờ và bơm Ekman ở giữa đại dương."
+    ],
+    "kyNang": [
+      "Xác định hướng dòng mặt và hướng vận chuyển Ekman từ hướng gió ở mỗi bán cầu.",
+      "Tính ứng suất gió τ, vận chuyển Ekman Q và độ sâu lớp Ekman D_E từ tốc độ gió và vĩ độ.",
+      "Dự đoán nước trồi hay nước chìm từ hướng gió dọc bờ hoặc kiểu gió xoáy."
+    ],
+    "ungDung": [
+      "Giải thích vùng nước lạnh ngoài khơi Nam Trung Bộ trong mùa gió Tây Nam.",
+      "Giải thích vì sao các vùng nước trồi ven bờ giàu dinh dưỡng và có nghề cá phát triển.",
+      "Hiểu nước trồi ở xích đạo và mặt biển dâng cao ở giữa các xoáy nghịch đại dương."
+    ]
+  },
+  "nguon": "Nguồn: D_E = 7,6·U₁₀/√sin|φ|, V₀ = 0,0127·U₁₀/√sin|φ| (Stewart 2008, Introduction to Physical Oceanography, mục 9.2; Segar, Introduction to Ocean Sciences); Q = τ/(ρf), τ = ρa·C_D·U₁₀² với ρa = 1 kg/m³, C_D = 2 × 10⁻³ (bài giảng Vận chuyển Ekman, Khoa KTTV&HDH); nước trồi Nam Trung Bộ: Xie và nnk. (2003), J. Geophys. Res. 108; To Duy và nnk. (2022), Ocean Science 18. Ví dụ bơm Ekman là giá trị minh họa.",
+  "canh": [
+    {
+      "id": "cau-hoi",
+      "ten": "Vì sao mùa hè nước Nam Trung Bộ lạnh?",
+      "giaiThich": "Tháng 8, hầu hết Biển Đông ấm khoảng 29 °C, nhưng ngoài khơi Nam Trung Bộ lại có một vùng nước dưới 27,6 °C. Lúc này gió mùa Tây Nam thổi gần như song song với bờ chứ không thổi vào bờ. Bài học này trả lời câu hỏi: nước lạnh đó từ đâu ra?"
+    },
+    {
+      "id": "nansen",
+      "ten": "Nansen: băng trôi lệch sang phải gió",
+      "giaiThich": "Khi thám hiểm Bắc Băng Dương, Nansen thấy băng trôi lệch 20–40° sang bên phải hướng gió. Trên tảng băng có ba lực: lực gió W, ma sát của nước F ngược hướng trôi và lực Coriolis C vuông góc về bên phải hướng trôi (xem bài Hiệu ứng Coriolis). Ba lực chỉ cân bằng (W + F + C = 0) khi băng trôi lệch sang phải gió. Ekman, khi đó là nghiên cứu sinh, đã giải bài toán này cho nước biển."
+    },
+    {
+      "id": "xoan-oc",
+      "ten": "Xoắn ốc Ekman",
+      "giaiThich": "Gió kéo lớp nước mặt, lớp mặt kéo lớp bên dưới, cứ thế xuống sâu. Mỗi lớp lại bị Coriolis làm lệch thêm sang phải, nên vận tốc xoay dần và yếu đi theo độ sâu, đầu các mũi tên vẽ thành xoắn ốc Ekman. Dòng mặt lệch 45° so với gió. Ở độ sâu D_E (đáy lớp Ekman), tốc độ chỉ còn e^−π ≈ 4 % dòng mặt và chảy ngược chiều. Lý thuyết giả thiết biển sâu, gió đều và hệ số nhớt rối không đổi, nên ngoài thực tế xoắn ốc thường dẹt hơn và rất khó đo.",
+      "bang": {
+        "cot": ["Độ sâu", "Góc lệch phải so với gió", "Tốc độ so với dòng mặt"],
+        "dong": [
+          ["Mặt biển", "45°", "100 %"],
+          ["D_E/4", "90°", "46 %"],
+          ["D_E/2", "135°", "21 %"],
+          ["D_E", "225° (ngược dòng mặt)", "4 %"]
+        ]
+      }
+    },
+    {
+      "id": "van-chuyen-tong",
+      "ten": "Vận chuyển Ekman vuông góc với gió",
+      "giaiThich": "Nhân vận tốc của mỗi lớp với bề dày lớp rồi cộng nối đuôi nhau, ta được tổng lượng nước bị gió đẩy đi, gọi là vận chuyển Ekman. Tổng này vuông góc với gió: về bên phải ở Bắc bán cầu, về bên trái ở Nam bán cầu. Đổi bán cầu bằng nút chọn để thấy hình lật lại."
+    },
+    {
+      "id": "tinh-toan",
+      "ten": "Tính vận chuyển Ekman và độ sâu lớp Ekman",
+      "giaiThich": "Ứng suất gió τ = ρa·C_D·U₁₀², với ρa = 1 kg/m³ và C_D = 2 × 10⁻³ như trong bài tập. Vận chuyển khối lượng M = τ/f, vận chuyển thể tích trên mỗi mét chiều ngang Q = τ/(ρf). Theo Stewart, D_E = 7,6·U₁₀/√sin|φ| và dòng mặt V₀ = 0,0127·U₁₀/√sin|φ|, chỉ dùng khi |φ| ≥ 10°. Ví dụ gió 10 m/s ở 21°N: τ = 0,2 N/m², Q ≈ 3,7 m²/s, tức khoảng 0,37 Sv cho 100 km bờ (1 Sv = 10⁶ m³/s), D_E ≈ 127 m. Kéo hai thanh trượt để thấy Q tăng theo bình phương tốc độ gió.",
+      "bang": {
+        "cot": ["Gió U₁₀", "D_E ở 15°", "D_E ở 45°"],
+        "dong": [
+          ["5 m/s", "75 m", "45 m"],
+          ["10 m/s", "150 m", "90 m"],
+          ["20 m/s", "300 m", "180 m"]
+        ]
+      }
+    },
+    {
+      "id": "ven-bo",
+      "ten": "Nước trồi và nước chìm ven bờ",
+      "giaiThich": "Bờ chạy theo hướng Bắc – Nam, biển ở phía Đông. Gió thổi về phía Bắc dọc bờ thì vận chuyển Ekman hướng ra khơi; nước mặt bị kéo đi và nước sâu lạnh, giàu dinh dưỡng từ độ sâu khoảng 100–300 m trồi lên thay chỗ, nêm nhiệt nâng lên sát mặt. Gió đổi chiều về phía Nam thì nước bị dồn vào bờ và chìm xuống. Vì thế nhiều vùng nước trồi ven bờ có nghề cá phát triển và khí hậu ven biển mát hơn."
+    },
+    {
+      "id": "bom-ekman",
+      "ten": "Bơm Ekman giữa đại dương",
+      "giaiThich": "Ở Bắc bán cầu, gió xoáy thuận đẩy vận chuyển Ekman ra xa tâm, nước phân kỳ nên mặt biển ở tâm hạ xuống và nước dưới sâu bị hút lên (nước trồi). Gió xoáy nghịch dồn nước vào tâm, mặt biển dâng lên và nước bị nén xuống (nước chìm). Tốc độ thẳng đứng w = curl(τ/ρf); ví dụ minh họa: ứng suất gió đổi 0,1 N/m² trên 100 km ở 12°N cho w khoảng 2,8 m mỗi ngày. Ở xích đạo, gió mậu dịch thổi về phía Tây làm vận chuyển Ekman tách về phía Bắc và phía Nam, nên có dải nước trồi xích đạo."
+    },
+    {
+      "id": "tra-loi",
+      "ten": "Trả lời: gió Tây Nam và nước trồi Nam Trung Bộ",
+      "giaiThich": "Từ tháng 6 đến tháng 9, gió mùa Tây Nam thổi dọc bờ Nam Trung Bộ, biển nằm bên phải hướng gió. Vận chuyển Ekman vì thế hướng ra khơi và nước lạnh trồi lên sát bờ. Với τ ≈ 0,09 N/m² ở khoảng 11°N, f = 2,78 × 10⁻⁵ s⁻¹ nên Q ≈ 3,2 m²/s, khoảng 0,32 Sv cho 100 km bờ. Dải gió mạnh ngoài khơi còn có xoáy gió dương, tạo bơm Ekman và kéo lưỡi nước lạnh ra xa bờ. Nước trồi ven bờ dưới 27,6 °C, ngoài khơi khoảng 29,2 °C."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "van-chuyen-ekman-q1",
+      "hoi": "Ở Bắc bán cầu, gió thổi về phía Bắc. Vận chuyển Ekman tổng cộng hướng về đâu?",
+      "phuongAn": ["Về phía Đông", "Về phía Tây", "Về phía Bắc, cùng chiều gió", "Về phía Nam, ngược chiều gió"],
+      "dapAn": 0,
+      "giaiThich": "Vận chuyển Ekman vuông góc với gió, về bên phải ở Bắc bán cầu. Bên phải của hướng Bắc là hướng Đông."
+    },
+    {
+      "id": "van-chuyen-ekman-q2",
+      "hoi": "Theo lý thuyết Ekman, dòng chảy ở ngay mặt biển lệch bao nhiêu so với hướng gió ở Bắc bán cầu?",
+      "phuongAn": ["45° sang phải", "90° sang phải", "45° sang trái", "Không lệch"],
+      "dapAn": 0,
+      "giaiThich": "Dòng mặt lệch 45° sang phải. Góc 90° là hướng của vận chuyển tổng cộng trong cả lớp Ekman, không phải của dòng mặt."
+    },
+    {
+      "id": "van-chuyen-ekman-q3",
+      "hoi": "Ứng suất gió τ = 0,2 N/m² ở vĩ độ 21°N (f ≈ 5,23 × 10⁻⁵ s⁻¹, ρ = 1025 kg/m³). Vận chuyển Ekman Q trên mỗi mét chiều ngang xấp xỉ bao nhiêu?",
+      "phuongAn": ["3,7 m²/s", "0,37 m²/s", "37 m²/s", "3.827 m²/s"],
+      "dapAn": 0,
+      "giaiThich": "Q = τ/(ρf) = 0,2 / (1025 × 5,23 × 10⁻⁵) ≈ 3,7 m²/s. Con số 3.827 là vận chuyển khối lượng M = τ/f, đơn vị kg/(m·s)."
+    },
+    {
+      "id": "van-chuyen-ekman-q4",
+      "hoi": "Bờ chạy theo hướng Bắc – Nam, biển ở phía Đông, Bắc bán cầu. Gió thổi dọc bờ về phía Nam thì ven bờ xảy ra gì?",
+      "phuongAn": ["Nước chìm", "Nước trồi", "Không có gì vì gió song song với bờ", "Nước trồi ở xích đạo"],
+      "dapAn": 0,
+      "giaiThich": "Bên phải của hướng Nam là hướng Tây, tức là hướng vào bờ. Nước mặt bị dồn vào bờ và chìm xuống."
+    }
+  ]
+}

@@ -20,6 +20,8 @@ Trạng thái: audited → spec-approved → in-progress → in-review → appro
 | `chu-ky-trieu-18-6-nam-en` | T2 | approved | bản tiếng Anh (chuỗi dịch trong chuoi-en.js); nghiệm thu 14/12/2026 |
 | `hieu-ung-coriolis` | T2 | approved | dựng 14/12/2026 theo kịch bản và bộ slide của thầy Phạm Tiến Đạt (PR #33); thầy Đạt duyệt nội dung, nghiệm thu 14/12/2026 |
 | `hieu-ung-coriolis-en` | T2 | approved | bản tiếng Anh 14/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); thầy Phạm Tiến Đạt duyệt, nghiệm thu 14/12/2026 |
+| `van-chuyen-ekman` | T2 | approved | dựng 14/12/2026 theo phiếu đã duyệt và bài giảng Vận chuyển Ekman của thầy Phạm Tiến Đạt; thầy Đạt duyệt nội dung khi gộp PR |
+| `van-chuyen-ekman-en` | T2 | approved | bản tiếng Anh 14/12/2026, dùng chung mã sân khấu với bản tiếng Việt; thầy Phạm Tiến Đạt duyệt khi gộp PR |
 | `su-hinh-thanh-bao` | T2 | spec-approved | dựng lại; giao Codex (task 1) |
 
 Không phát hành: `_nguon/Chu ky trieu Mat Trang.html` (bản cũ, đã có bản `-latest`).
