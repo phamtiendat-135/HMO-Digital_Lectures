@@ -1,0 +1,33 @@
+:root{--navy:#0A2E5C;--ocean:#1B4E8F;--orange:#F07800;--ink:#0F1E3A;--slate:#546E8F;--nen:#F4F8FC;--vien:#D3DEEA}
+body{margin:0;background:var(--nen);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5}
+#quan-ly{max-width:960px;margin:0 auto;padding:16px}
+h1{margin:0;font-size:24px;color:var(--navy)}
+.ql-phu-de{font-size:13px;color:var(--slate);margin:0 0 8px}
+.ql-tb:empty{display:none}
+.ql-tb[data-loai="loi"],.ql-loi{color:#B3261E}
+.ql-tb[data-loai="tot"]{color:#1E6B35}
+.ql-email{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ql-email input{flex:1 1 240px;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--slate);font:inherit}
+button{font:inherit;cursor:pointer}
+.ql-chinh,.ql-phu,.ql-xoa{min-height:40px;padding:0 14px;border-radius:10px;font-weight:600}
+.ql-chinh{border:0;background:var(--orange);color:#fff}
+.ql-phu{border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+.ql-xoa{border:1.5px solid #B3261E;background:#fff;color:#B3261E}
+.ql-lien-ket{border:0;background:none;color:var(--ocean);text-decoration:underline;padding:0}
+.ql-tab{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.ql-tab button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--vien);background:#fff;color:var(--navy);font-weight:600}
+.ql-tab button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.ql-ds{list-style:none;margin:0;padding:0}
+.ql-ds li{background:#fff;border:1px solid var(--vien);border-left:4px solid var(--ocean);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.ql-ds li[data-trang-thai="cho_duyet"]{border-left-color:var(--orange)}
+.ql-ds li[data-trang-thai="an"]{opacity:.7;border-left-color:var(--slate)}
+.ql-dau{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px}
+.ql-nhom,.ql-tt{font-size:12px;padding:1px 8px;border-radius:8px;background:var(--nen);color:var(--navy)}
+.ql-ds p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ql-nut{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ql-rong{font-style:italic;color:var(--slate)}
+.ql-bang-cuon{overflow-x:auto;background:#fff;border:1px solid var(--vien);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--navy);color:#fff;text-align:left;padding:6px 8px;font-weight:600}
+td{padding:6px 8px;border-bottom:1px solid var(--vien)}
+tfoot td{font-weight:700}

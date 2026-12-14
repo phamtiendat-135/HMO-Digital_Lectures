@@ -4,4 +4,12 @@ export default {
   soDiemUrl: '',
   // Đường dẫn từ animations/<slug>/ về trang chủ kho.
   khoUrl: '../../',
+  // Đánh giá và bình luận dưới mỗi bài (xem docs/HUONG_DAN_BINH_LUAN.md). Để rỗng: không hiện khối bình luận.
+  // supabaseKey là khóa CÔNG KHAI (publishable / anon). Không bao giờ dán khóa bí mật (secret / service_role) vào đây.
+  phanHoi: {
+    supabaseUrl: '',
+    supabaseKey: '',
+    dangNhapGoogle: true, // đăng nhập bằng tài khoản Google (Supabase → Authentication → Providers → Google)
+    dangNhapEmail: false, // link đăng nhập qua email: chỉ bật khi Supabase đã có hộp thư gửi đi riêng (SMTP)
+  },
 };
