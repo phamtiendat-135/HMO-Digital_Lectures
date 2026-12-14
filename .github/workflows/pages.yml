@@ -42,6 +42,7 @@ jobs:
           cp -r animations _site/
           cp -r lib/fonts _site/lib/
           if [ -d assets ]; then cp -r assets _site/; fi
+          cp -r quan-ly _site/
           touch _site/.nojekyll
       - name: Quét tên gọi bị cấm trong mọi tệp sẽ xuất bản
         run: node tools/tu-cam.mjs _site

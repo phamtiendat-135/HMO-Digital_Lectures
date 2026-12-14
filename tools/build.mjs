@@ -100,6 +100,19 @@ else if (fs.existsSync(path.join(GOC, 'manifest.json'))) { // build lẻ: cập 
   m.animations.sort((a, b) => a.slug.localeCompare(b.slug));
   fs.writeFileSync(path.join(GOC, 'manifest.json'), JSON.stringify(m, null, 2) + '\n');
 }
+// Khối bình luận (assets/phan-hoi.js) và trang quản lý (assets/quan-ly.js): dựng riêng một lần cho cả kho,
+// bài chỉ tải khi cần (xem lib/phan-hoi/ và docs/HUONG_DAN_BINH_LUAN.md). Cấu hình lấy từ config.js → phanHoi.
+for (const [vao, ra] of [['lib/phan-hoi/phan-hoi.js', 'assets/phan-hoi.js'], ['lib/phan-hoi/quan-ly.js', 'assets/quan-ly.js']]) {
+  const kqPH = await build({
+    entryPoints: [path.join(GOC, vao)], bundle: true, minify: true, format: 'iife', target: 'es2020',
+    write: false, legalComments: 'none', loader: { '.css': 'text' }, logLevel: 'warning',
+    define: { __PHAN_HOI__: JSON.stringify(cauHinhGoc.phanHoi || {}) },
+  });
+  const maPH = kqPH.outputFiles[0].text;
+  fs.mkdirSync(path.dirname(path.join(GOC, ra)), { recursive: true });
+  fs.writeFileSync(path.join(GOC, ra), maPH);
+  console.log(`✓ ${ra.padEnd(26)}    ${(Buffer.byteLength(maPH) / 1024).toFixed(0).padStart(5)} KB (tải khi cần)`);
+}
 // video-lien-quan.json (giảng viên sửa trực tiếp trên GitHub, bài đọc lúc chạy): kiểm cú pháp và link để lỗi lộ ra khi build.
 const tepVideo = path.join(GOC, 'video-lien-quan.json');
 if (fs.existsSync(tepVideo)) {

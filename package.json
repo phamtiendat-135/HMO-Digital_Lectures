@@ -12,6 +12,7 @@
     "esbuild": "0.28.2"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "preact": "10.29.8",
     "three": "0.160.0"
   }

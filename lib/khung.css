@@ -79,6 +79,8 @@ button,input,select{font:inherit}
 .hmo-video-muc b{display:block;font-weight:600;font-size:15px;line-height:1.35;color:var(--ink)}
 .hmo-video-muc small{display:block;font-size:13px;color:var(--slate)}
 .hmo-video-muc small a{color:var(--ocean)}
+#hmo-phan-hoi{margin:22px 0 0;padding:12px 14px 14px;border-radius:12px;background:var(--nen);border-left:4px solid var(--ocean)}
+#hmo-phan-hoi h3{margin:0 0 8px;font-size:17px;color:var(--navy)}
 #hmo-ket-qua{font-weight:700;color:var(--navy);margin:14px 0 6px}
 
 /* Màn dọc hẹp: nhắc xoay ngang */
