@@ -238,7 +238,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-18",
       "phienBan": "1.0.0",
-      "dungLuong": 145320,
+      "dungLuong": 147339,
       "giayThumb": 15,
       "canhThumb": 4,
       "tomTat": {
@@ -255,6 +255,44 @@
         "ungDung": [
           "Giải thích vì sao âm tần số thấp truyền được hàng nghìn km trong đại dương.",
           "Làm cơ sở cho sonar, liên lạc dưới nước và đo đạc đại dương bằng âm học."
+        ]
+      }
+    },
+    {
+      "slug": "kenh-sofar-en",
+      "ten": "How does the SOFAR channel form?",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "The sound speed profile of the East Vietnam Sea and how sound rays are trapped around the SOFAR axis by Snell's law. English version.",
+      "tags": [
+        "ocean acoustics",
+        "SOFAR channel",
+        "sound speed",
+        "Snell's law",
+        "East Vietnam Sea",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-14",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 147260,
+      "giayThumb": 15,
+      "canhThumb": 4,
+      "tomTat": {
+        "kienThuc": [
+          "The speed of sound in seawater depends on temperature, pressure and salinity, and is lowest at the SOFAR axis.",
+          "According to the Argo float data used in this lesson, the SOFAR axis in the East Vietnam Sea lies at a depth of about 1,140 m.",
+          "A sound ray always bends toward water with a lower sound speed, so it is trapped around the axis."
+        ],
+        "kyNang": [
+          "Read a sound speed profile and locate the depth of the SOFAR axis.",
+          "Use Snell's law to find the depth at which a sound ray turns back.",
+          "Calculate the critical angle at which a sound ray escapes the channel."
+        ],
+        "ungDung": [
+          "Explain why low-frequency sound can travel thousands of kilometres in the ocean.",
+          "Provide the basis for sonar, underwater communication and acoustic ocean measurements."
         ]
       }
     },

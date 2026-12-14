@@ -1,0 +1,213 @@
+{
+  "slug": "kenh-sofar-en",
+  "ngonNgu": "en",
+  "ten": "How does the SOFAR channel form?",
+  "moTa": "The sound speed profile of the East Vietnam Sea and how sound rays are trapped around the SOFAR axis by Snell's law. English version.",
+  "loai": "2D",
+  "hocPhan": "",
+  "bai": "",
+  "tags": [
+    "ocean acoustics",
+    "SOFAR channel",
+    "sound speed",
+    "Snell's law",
+    "East Vietnam Sea",
+    "English"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-14",
+  "canhThumb": 4,
+  "giayThumb": 15,
+  "tomTat": {
+    "kienThuc": [
+      "The speed of sound in seawater depends on temperature, pressure and salinity, and is lowest at the SOFAR axis.",
+      "According to the Argo float data used in this lesson, the SOFAR axis in the East Vietnam Sea lies at a depth of about 1,140 m.",
+      "A sound ray always bends toward water with a lower sound speed, so it is trapped around the axis."
+    ],
+    "kyNang": [
+      "Read a sound speed profile and locate the depth of the SOFAR axis.",
+      "Use Snell's law to find the depth at which a sound ray turns back.",
+      "Calculate the critical angle at which a sound ray escapes the channel."
+    ],
+    "ungDung": [
+      "Explain why low-frequency sound can travel thousands of kilometres in the ocean.",
+      "Provide the basis for sonar, underwater communication and acoustic ocean measurements."
+    ]
+  },
+  "nguon": "Source: Argo float 2902696, East Vietnam Sea (12.0°N, 114.5°E), 22 September 2016; sound speed computed with TEOS-10; ρ is the in situ density, not σθ. Rays are traced on the full profile; the figure shows only 13 representative levels.",
+  "canh": [
+    {
+      "id": "lop-nuoc",
+      "ten": "Water layers",
+      "giaiThich": "The cross-section shows East Vietnam Sea water from the surface down to 2,000 m, divided into horizontal layers. The darker the colour, the more slowly sound travels. Note that the darkest layer is neither at the surface nor at the bottom, but in between, around 1,140 m. The table below lists 13 levels measured by an Argo float on 22 September 2016.",
+      "bang": {
+        "cot": [
+          "Depth (m)",
+          "Temperature (°C)",
+          "ρ (kg/m³)",
+          "c (m/s)"
+        ],
+        "dong": [
+          [
+            "0",
+            "29.5",
+            "1,020.6",
+            "1,542.4"
+          ],
+          [
+            "50",
+            "27.9",
+            "1,021.8",
+            "1,540.4"
+          ],
+          [
+            "100",
+            "22.1",
+            "1,024.2",
+            "1,528.0"
+          ],
+          [
+            "200",
+            "14.7",
+            "1,026.5",
+            "1,508.4"
+          ],
+          [
+            "300",
+            "11.8",
+            "1,027.5",
+            "1,500.2"
+          ],
+          [
+            "500",
+            "8.7",
+            "1,029.0",
+            "1,492.6"
+          ],
+          [
+            "700",
+            "6.5",
+            "1,030.3",
+            "1,487.3"
+          ],
+          [
+            "900",
+            "5.0",
+            "1,031.5",
+            "1,484.8"
+          ],
+          [
+            "1,140",
+            "3.7",
+            "1,032.7",
+            "1,483.5"
+          ],
+          [
+            "1,300",
+            "3.3",
+            "1,033.5",
+            "1,484.1"
+          ],
+          [
+            "1,500",
+            "2.9",
+            "1,034.5",
+            "1,486.0"
+          ],
+          [
+            "1,700",
+            "2.7",
+            "1,035.4",
+            "1,488.3"
+          ],
+          [
+            "2,000",
+            "2.5",
+            "1,036.8",
+            "1,492.5"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "profile",
+      "ten": "Sound speed profile",
+      "giaiThich": "Water density increases steadily from the surface to the bottom, but sound speed does not. From the surface down to 1,140 m the water gets colder, so sound slows down, from 1,542 to 1,483.5 m/s. Deeper still, temperature hardly changes while pressure keeps rising, so sound speeds up again. The depth of minimum speed is called the SOFAR axis."
+    },
+    {
+      "id": "nguon-am",
+      "ten": "Source on the axis",
+      "giaiThich": "A sound source is placed right on the SOFAR axis. Sound spreads in all directions, but to make it easy to follow, only individual sound rays are drawn: the path of a small part of the wavefront. Each ray leaves the source at a different angle to the horizontal. The figure is 90 km long and the vertical axis is exaggerated about 35 times."
+    },
+    {
+      "id": "tia-4",
+      "ten": "A 4° ray",
+      "giaiThich": "The ray leaves the axis pointing 4° downward. The deeper it goes, the faster sound travels, so the ray bends, levels off at 1,591 m and turns upward. Deep water is denser but also compressed, and its stiffness grows faster than its density, so c still increases. Above the axis the water is warmer, so sound is faster; the ray turns down at 714 m. The ray curves smoothly toward slower sound and has no sharp kinks."
+    },
+    {
+      "id": "bo-tia",
+      "ten": "Bundle of rays",
+      "giaiThich": "More rays are emitted at 2°, 4° and 6°, upward and downward. The steeper the ray, the farther from the axis it turns back: the 6° ray reaches up to 513 m and down to 1,926 m. No ray touches the surface or the bottom, so the sound loses almost no energy. The blue band only marks the zone crossed by rays of 6° or less; the actual channel is wider."
+    },
+    {
+      "id": "tia-thoat",
+      "ten": "An escaping ray",
+      "giaiThich": "The 18° ray is too steep. The sound speed at the sea surface, 1,542 m/s, is not high enough to bend it to the horizontal, so the ray hits the surface after about 4 km and is reflected. Each time it hits the surface or the bottom, the sound loses some energy. For this profile, rays steeper than about 16° escape, while rays below about 16° stay trapped."
+    },
+    {
+      "id": "tong-ket",
+      "ten": "Summary",
+      "giaiThich": "Three points to remember. First, in the East Vietnam Sea the speed of sound is lowest at about 1,140 m; this depth is the SOFAR axis. Second, a sound ray always bends toward water with a lower sound speed, not toward denser water. Third, sound is trapped around the axis, so low-frequency sound can travel thousands of kilometres."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "kenh-sofar-en-q1",
+      "hoi": "According to the Argo float profile in the animation, at about what depth does the SOFAR axis lie in the East Vietnam Sea?",
+      "phuongAn": [
+        "100 m",
+        "500 m",
+        "1,140 m",
+        "2,000 m"
+      ],
+      "dapAn": 2,
+      "giaiThich": "The minimum sound speed, 1,483.5 m/s, is measured at 1,140 m; that is the channel axis."
+    },
+    {
+      "id": "kenh-sofar-en-q2",
+      "hoi": "Why does the sound speed increase with depth below the SOFAR axis?",
+      "phuongAn": [
+        "Because the water gets warmer",
+        "Because salinity drops sharply",
+        "Because pressure increases while temperature hardly changes",
+        "Because density decreases"
+      ],
+      "dapAn": 2,
+      "giaiThich": "From 1,140 m to 2,000 m the temperature only drops from 3.7 to 2.5 °C, while pressure rises by about 87 bar, so c increases from 1,483.5 to 1,492.5 m/s."
+    },
+    {
+      "id": "kenh-sofar-en-q3",
+      "hoi": "A sound ray leaves the SOFAR axis (c = 1,483.5 m/s) at 4° to the horizontal. At what sound speed does the ray turn back? (cos 4° = 0.99756)",
+      "phuongAn": [
+        "1,479.9 m/s",
+        "1,483.5 m/s",
+        "1,487.1 m/s",
+        "1,542.4 m/s"
+      ],
+      "dapAn": 2,
+      "giaiThich": "By Snell's law, the ray becomes horizontal where c = c_axis / cos θ₀ = 1,483.5 / 0.99756 ≈ 1,487.1 m/s."
+    },
+    {
+      "id": "kenh-sofar-en-q4",
+      "hoi": "The sound speed is 1,483.5 m/s at the axis and 1,542.4 m/s at the sea surface. How steep must a ray leaving the axis be to reach the sea surface?",
+      "phuongAn": [
+        "About 4°",
+        "About 6°",
+        "About 16°",
+        "About 45°"
+      ],
+      "dapAn": 2,
+      "giaiThich": "cos θ = 1,483.5 / 1,542.4 = 0.9618, so θ ≈ 15.9°; a less steep ray turns back before reaching the surface."
+    }
+  ]
+}

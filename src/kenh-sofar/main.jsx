@@ -8,6 +8,10 @@ import {
 } from './du-lieu.js';
 
 const FONT = '"Be Vietnam Pro","Segoe UI",Arial,sans-serif';
+// Bản tiếng Anh (kenh-sofar-en) dùng chung mã này: chuỗi chọn bằng ng(vi, en), số viết theo kiểu tiếng Anh.
+const LA_EN = (window.HMO_NOIDUNG || {}).ngonNgu === 'en';
+const ng = (vi, en) => (LA_EN ? en : vi);
+const so = (v, d = 0) => (LA_EN ? vn(v, d).replace(/[.,]/g, (k) => (k === '.' ? ',' : '.')) : vn(v, d));
 // Mốc giây của 7 cảnh
 const L = 0, P = 8, S = 18, R = 22, B = 55, E = 72, Z = 84, HET = 100;
 
@@ -21,20 +25,24 @@ const win = (T, a, b, f = 0.4) => Math.min(MOTION.enter(T, a, f), 1 - MOTION.ent
 // Chú thích của tia 4° (giây sau mốc R). Mỗi chú thích ≤ 20 từ, đúng các dòng ghi sẵn (≤ 2 dòng).
 // Vùng đặt: khi tia ở múi dưới (x 510–735 px) dùng góc dưới-phải hoặc nửa trên; khi tia ở múi trên dùng nửa trên-phải hoặc góc dưới-phải.
 const CALLOUTS = [
-  { a: 1.2, b: 5.6, x: 770, top: 628, tx: 4.0, dong: ['↓ Xuống lớp ĐẶC HƠN:', 'ρ 1.032,7 → 1.034,5 kg/m³'] },
-  { a: 3.2, b: 5.8, x: 700, top: 766, dong: ['Nhưng c TĂNG: 1.483,5 → 1.486,0 m/s', '→ tia bị bẻ dần về phương ngang.'] },
-  { a: 6.4, b: 10.6, x: 540, bot: 548, tx: 11.25, dong: ['Điểm quay đầu: c = 1.483,5 / cos 4°', '= 1.487,1 m/s → tia nằm ngang rồi đi lên.'] },
-  { a: 10.8, b: 14.0, x: 770, top: 700, tx: 17.0, dong: ['↑ Về lớp có c nhỏ hơn', '→ tia dốc lại.'] },
-  { a: 14.2, b: 17.4, x: 790, top: 640, tx: 22.5, dong: ['Qua trục SOFAR —', 'chỗ âm đi chậm nhất.'] },
-  { a: 16.6, b: 21.0, x: 900, bot: 408, tx: 26.5, dong: ['↑ Lên lớp NHẸ HƠN:', 'ρ 1.032,7 → 1.030,3 kg/m³'] },
-  { a: 18.4, b: 21.0, x: 790, top: 766, dong: ['nhưng ẤM HƠN: 3,7 → 6,5 °C', '→ c TĂNG → tia bị bẻ xuống.'] },
-  { a: 21.2, b: 25.4, x: 900, bot: 400, tx: 33.65, dong: ['Điểm quay đầu phía trên', '→ tia quay xuống.'] },
+  { a: 1.2, b: 5.6, x: 770, top: 628, tx: 4.0, dong: ng(['↓ Xuống lớp ĐẶC HƠN:', 'ρ 1.032,7 → 1.034,5 kg/m³'], ['↓ Down into DENSER water:', 'ρ 1,032.7 → 1,034.5 kg/m³']) },
+  { a: 3.2, b: 5.8, x: 700, top: 766, dong: ng(['Nhưng c TĂNG: 1.483,5 → 1.486,0 m/s', '→ tia bị bẻ dần về phương ngang.'], ['But c RISES: 1,483.5 → 1,486.0 m/s', '→ the ray bends toward horizontal.']) },
+  { a: 6.4, b: 10.6, x: 540, bot: 548, tx: 11.25, dong: ng(['Điểm quay đầu: c = 1.483,5 / cos 4°', '= 1.487,1 m/s → tia nằm ngang rồi đi lên.'], ['Turning point: c = 1,483.5 / cos 4°', '= 1,487.1 m/s → ray levels off, then rises.']) },
+  { a: 10.8, b: 14.0, x: 770, top: 700, tx: 17.0, dong: ng(['↑ Về lớp có c nhỏ hơn', '→ tia dốc lại.'], ['↑ Back toward smaller c', '→ the ray steepens again.']) },
+  { a: 14.2, b: 17.4, x: 790, top: 640, tx: 22.5, dong: ng(['Qua trục SOFAR —', 'chỗ âm đi chậm nhất.'], ['Crossing the SOFAR axis,', 'where sound is slowest.']) },
+  { a: 16.6, b: 21.0, x: 900, bot: 408, tx: 26.5, dong: ng(['↑ Lên lớp NHẸ HƠN:', 'ρ 1.032,7 → 1.030,3 kg/m³'], ['↑ Up into LIGHTER water:', 'ρ 1,032.7 → 1,030.3 kg/m³']) },
+  { a: 18.4, b: 21.0, x: 790, top: 766, dong: ng(['nhưng ẤM HƠN: 3,7 → 6,5 °C', '→ c TĂNG → tia bị bẻ xuống.'], ['but WARMER: 3.7 → 6.5 °C', '→ c RISES → ray bends down.']) },
+  { a: 21.2, b: 25.4, x: 900, bot: 400, tx: 33.65, dong: ng(['Điểm quay đầu phía trên', '→ tia quay xuống.'], ['Upper turning point', '→ the ray turns down.']) },
 ];
-const THE_TONG_KET = [
+const THE_TONG_KET = ng([
   ['Tốc độ âm nhỏ nhất ở ≈ 1.140 m (Biển Đông) = trục SOFAR.'],
   ['Tia âm luôn bẻ về phía c nhỏ hơn, không phải phía nước', 'đặc hơn: c = √(K/ρ).'],
   ['Âm bị nhốt quanh trục, không chạm mặt, không chạm đáy', '→ âm tần thấp đi được hàng nghìn km.'],
-];
+], [
+  ['Sound speed is lowest at ≈ 1,140 m', '(East Vietnam Sea): this is the SOFAR axis.'],
+  ['A ray always bends toward smaller c, not toward', 'denser water: c = √(K/ρ).'],
+  ['Trapped near the axis, sound touches neither surface', 'nor bottom → low frequencies travel thousands of km.'],
+]);
 // Nhãn ρ · c chỉ cho 4 lớp mốc (S-10): mặt, 200 m, trục 1.140 m, 2.000 m. Các lớp khác ở khung Giải thích.
 const NHAN_LOP = [{ i: 0, top: 198 }, { i: 3, top: 286 }, { i: 8, top: 540 }, { i: 12, top: 798 }];
 const VOLUME = 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728';
@@ -135,14 +143,14 @@ function Piece({ T, idCanh }) {
   const esc2Op = win(T, E + 8.4, Z + 0.6);
 
   // ---- Ô góc tia (S-06): Snell thuần, gần đỉnh múi làm tròn về 0,0° khi < 0,8°
-  let angTitle = 'Tia 4°', ang = 4;
-  if (T >= E) { angTitle = 'Tia 18°'; ang = goc18(p18.z); }
+  let angTitle = ng('Tia 4°', 'Ray 4°'), ang = 4;
+  if (T >= E) { angTitle = ng('Tia 18°', 'Ray 18°'); ang = goc18(p18.z); }
   else {
     ang = goc4(RAYS.p4.z(xp4));
     const vt = RAYS.p4.viTriMui(xp4);
     if (Math.abs(vt - 0.5) <= 0.15 && ang < 0.8) ang = 0;
   }
-  st.goc = { tieuDe: angTitle, giaTri: vn(ang, 1) };
+  st.goc = { tieuDe: angTitle, giaTri: so(ang, 1) };
   const angOp = st.muc !== 'tat' ? Math.max(win(T, R + 0.3, B + 0.8), win(T, E + 0.6, Z + 0.5)) : 0;
 
   // ---- Tổng kết: tối đa 2 thẻ cùng lúc. Thẻ 1 ở ô trên, thẻ 2 ô dưới; thẻ 1 rút đi, thẻ 2 lên ô trên, thẻ 3 vào ô dưới.
@@ -164,7 +172,7 @@ function Piece({ T, idCanh }) {
     <div style={{ position: 'absolute', left: 0, top: 0, width: W + 'px', height: H + 'px', background: '#FFFFFF', fontFamily: FONT, color: MAU.ink, overflow: 'hidden' }}>
       {/* thanh tiêu đề */}
       <div style={{ position: 'absolute', left: 0, top: 0, width: W + 'px', height: '96px', background: MAU.navy, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px', boxSizing: 'border-box' }}>
-        {coChu && <div class="tieu-de" style={{ font: (du ? '700 44px/1.2 ' : '700 60px/1.2 ') + FONT, color: '#FFFFFF', whiteSpace: 'nowrap' }}>Kênh SOFAR hình thành như thế nào?</div>}
+        {coChu && <div class="tieu-de" style={{ font: (du ? '700 44px/1.2 ' : '700 60px/1.2 ') + FONT, color: '#FFFFFF', whiteSpace: 'nowrap' }}>{ng('Kênh SOFAR hình thành như thế nào?', 'How does the SOFAR channel form?')}</div>}
         {du && <div class="ten-canh" style={{ font: '600 30px/1.2 ' + FONT, color: MAU.sky, whiteSpace: 'nowrap' }}>{tenCanh}</div>}
       </div>
       <div style={{ position: 'absolute', left: 0, top: '96px', width: W + 'px', height: '6px', background: MAU.orange }}></div>
@@ -185,11 +193,11 @@ function Piece({ T, idCanh }) {
           <rect x={CX0} y={SY0} width={CX1 - CX0} height={SY1 - SY0} fill="none" stroke={MAU.slate} stroke-opacity="0.5" />
           <rect x={RX0} y={SY0} width={RX1 - RX0} height={SY1 - SY0} fill="none" stroke={MAU.slate} stroke-opacity="0.5" />
           {du && <g class="nhan-truc">
-            <SVGT x={24} y={142} font-size="30" font-weight="600" fill={MAU.navy}>Tốc độ âm c (m/s)</SVGT>
+            <SVGT x={24} y={142} font-size="30" font-weight="600" fill={MAU.navy}>{ng('Tốc độ âm c (m/s)', 'Sound speed c (m/s)')}</SVGT>
             <SVGT x={(RX0 + RX1) / 2} y={142} font-size="30" font-weight="600" fill={MAU.navy} text-anchor="middle">ρ</SVGT>
-            {[1490, 1540].map((v) => <SVGT key={v} x={CX(v)} y={178} font-size="30" fill={MAU.slate} text-anchor="middle">{vn(v)}</SVGT>)}
-            {[0, 500, 1000, 1500, 2000].map((z) => <SVGT key={z} x={CX0 - 12} y={Y(z) + 10} font-size="30" fill={MAU.slate} text-anchor="end">{vn(z)}</SVGT>)}
-            <SVGT transform={`translate(30 ${(SY0 + SY1) / 2}) rotate(-90)`} font-size="30" fill={MAU.slate} text-anchor="middle">Độ sâu (m)</SVGT>
+            {[1490, 1540].map((v) => <SVGT key={v} x={CX(v)} y={178} font-size="30" fill={MAU.slate} text-anchor="middle">{so(v)}</SVGT>)}
+            {[0, 500, 1000, 1500, 2000].map((z) => <SVGT key={z} x={CX0 - 12} y={Y(z) + 10} font-size="30" fill={MAU.slate} text-anchor="end">{so(z)}</SVGT>)}
+            <SVGT transform={`translate(30 ${(SY0 + SY1) / 2}) rotate(-90)`} font-size="30" fill={MAU.slate} text-anchor="middle">{ng('Độ sâu (m)', 'Depth (m)')}</SVGT>
           </g>}
         </g>
         {LAYERS.map((l, i) => zMax > l.z0 && <rect key={'r' + i} x={RX0} y={Y(l.z0)} width={RX1 - RX0} height={Y(Math.min(l.z1, zMax)) - Y(l.z0)} fill={l.rfill} />)}
@@ -203,10 +211,10 @@ function Piece({ T, idCanh }) {
           <rect x={SX0} y={SY0} width={SX1 - SX0} height={SY1 - SY0} fill="#F4F8FB" />
           {[0, 10, 20, 30, 40, 50, 60, 70, 80, 90].map((k) => <line key={k} x1={X(k)} y1={SY1} x2={X(k)} y2={SY1 + 8} stroke={MAU.slate} stroke-width="1.5" />)}
           {du && <g class="nhan-truc">
-            <SVGT x={SX0} y={142} font-size="30" font-weight="600" fill={MAU.navy}>Mặt cắt đại dương</SVGT>
-            <SVGT class="ghi-chu" x={SX1} y={140} font-size="22" fill={MAU.slate} text-anchor="end">Không theo tỉ lệ: trục đứng phóng đại ≈ 35 lần</SVGT>
+            <SVGT x={SX0} y={142} font-size="30" font-weight="600" fill={MAU.navy}>{ng('Mặt cắt đại dương', 'Ocean cross-section')}</SVGT>
+            <SVGT class="ghi-chu" x={SX1} y={140} font-size="22" fill={MAU.slate} text-anchor="end">{ng('Không theo tỉ lệ: trục đứng phóng đại ≈ 35 lần', 'Not to scale: vertical exaggeration ≈ 35 times')}</SVGT>
             {[0, 10, 20, 30, 40, 50, 60, 70, 80, 90].map((k) => <SVGT key={k} x={X(k)} y={SY1 + 40} font-size="30" fill={MAU.slate} text-anchor="middle">{k}</SVGT>)}
-            <SVGT x={SX0} y={SY1 + 78} font-size="30" fill={MAU.slate}>Khoảng cách (km)</SVGT>
+            <SVGT x={SX0} y={SY1 + 78} font-size="30" fill={MAU.slate}>{ng('Khoảng cách (km)', 'Distance (km)')}</SVGT>
           </g>}
         </g>
         {LAYERS.map((l, i) => <rect key={'l' + i} x={SX0} y={Y(l.z0)} width={SX1 - SX0} height={Y(l.z1) - Y(l.z0)} fill={l.fill} opacity={layerOp(i)} />)}
@@ -280,36 +288,36 @@ function Piece({ T, idCanh }) {
         const op = layerOp(i) * MOTION.enter(T, L + 1.0 + i * 0.5, 0.5) * nhanLopTat; if (op <= 0) return null;
         const l = LAYERS[i];
         return <div key={'nl' + i} class="nhan" style={{ position: 'absolute', right: (W - 1384) + 'px', top: top + 'px', padding: '2px 12px', background: 'rgba(255,255,255,0.95)', borderRadius: '6px', font: '600 30px/38px ' + FONT, color: MAU.navy, whiteSpace: 'nowrap', opacity: op, fontVariantNumeric: 'tabular-nums' }}>
-          <div>ρ = {vn(l.rho, 1)} kg/m³</div><div>c = {vn(l.c, 1)} m/s</div>
+          <div>ρ = {so(l.rho, 1)} kg/m³</div><div>c = {so(l.c, 1)} m/s</div>
         </div>;
       })}
 
       {/* nhãn panel trái */}
-      {du && <Box cls="nhan" x={176} top={Y(AXIS) + 18} op={axisLabelOp} dong={['Trục SOFAR', '1.483,5 m/s']} style={{ padding: '4px 10px', font: '600 30px/1.25 ' + FONT, color: MAU.navy, border: '2px solid ' + MAU.orange, boxShadow: 'none' }} />}
-      {du && <div class="nhan" style={{ position: 'absolute', left: '24px', top: (SY1 + 26) + 'px', font: '600 30px/1.2 ' + FONT, color: MAU.navy, opacity: rhoLabelOp, whiteSpace: 'nowrap' }}><div>Mật độ tăng liên tục</div><div>từ mặt xuống đáy</div></div>}
+      {du && <Box cls="nhan" x={176} top={Y(AXIS) + 18} op={axisLabelOp} dong={ng(['Trục SOFAR', '1.483,5 m/s'], ['SOFAR axis', '1,483.5 m/s'])} style={{ padding: '4px 10px', font: '600 30px/1.25 ' + FONT, color: MAU.navy, border: '2px solid ' + MAU.orange, boxShadow: 'none' }} />}
+      {du && <div class="nhan" style={{ position: 'absolute', left: '24px', top: (SY1 + 26) + 'px', font: '600 30px/1.2 ' + FONT, color: MAU.navy, opacity: rhoLabelOp, whiteSpace: 'nowrap' }}><div>{ng('Mật độ tăng liên tục', 'Density rises steadily')}</div><div>{ng('từ mặt xuống đáy', 'from surface to bottom')}</div></div>}
 
-      {du && <Box x={530} top={392} op={msgOp} dong={['Mật độ chỉ tăng đều, nhưng tốc độ âm', 'GIẢM rồi lại TĂNG. Tia âm bị bẻ theo c.']} />}
-      {du && <Box x={540} top={Y(AXIS) + 30} op={srcLabelOp} dong={['Nguồn âm đặt trên trục SOFAR']} />}
+      {du && <Box x={530} top={392} op={msgOp} dong={ng(['Mật độ chỉ tăng đều, nhưng tốc độ âm', 'GIẢM rồi lại TĂNG. Tia âm bị bẻ theo c.'], ['Density only increases, but sound speed', 'DROPS, then RISES. Rays bend with c.'])} />}
+      {du && <Box x={540} top={Y(AXIS) + 30} op={srcLabelOp} dong={ng(['Nguồn âm đặt trên trục SOFAR'], ['Sound source on the SOFAR axis'])} />}
 
       {du && call.map((c, i) => <Box key={'cb' + i} x={c.x} top={c.top} bot={c.bot} op={c.op} dong={c.dong} />)}
-      {du && <Box x={540} top={208} op={sumOp} dong={['Lên hay xuống, tia đều gặp nước có c lớn hơn', '→ luôn bị đẩy về trục SOFAR.']} style={{ background: MAU.navy, color: '#fff', border: 'none', font: '600 36px/1.3 ' + FONT }} />}
+      {du && <Box x={540} top={208} op={sumOp} dong={ng(['Lên hay xuống, tia đều gặp nước có c lớn hơn', '→ luôn bị đẩy về trục SOFAR.'], ['Up or down, the ray meets larger c', '→ always pushed back toward the axis.'])} style={{ background: MAU.navy, color: '#fff', border: 'none', font: '600 36px/1.3 ' + FONT }} />}
 
       {/* bó tia */}
       {du && legendOp > 0.001 && <div class="nhan" style={{ position: 'absolute', left: '1086px', top: '196px', width: '316px', padding: '6px 14px', boxSizing: 'border-box', background: '#fff', border: '1.5px solid rgba(84,110,143,0.55)', borderRadius: '10px', font: '400 30px/1.2 ' + FONT, color: MAU.ink, opacity: legendOp, whiteSpace: 'nowrap' }}>
-        <div style={{ font: '600 30px/1.2 ' + FONT, color: MAU.navy }}>Độ sâu quay đầu</div>
-        {[[2, '927 / 1.322 m'], [4, '714 / 1.591 m'], [6, '513 / 1.926 m']].map(([k, t]) =>
-          <div key={k} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><span style={{ width: '26px', height: '6px', borderRadius: '3px', background: MAU_TIA[k], flexShrink: '0' }}></span>{k}°: {t}</div>)}
+        <div style={{ font: '600 30px/1.2 ' + FONT, color: MAU.navy }}>{ng('Độ sâu quay đầu', 'Turning depths')}</div>
+        {[[2, 927, 1322], [4, 714, 1591], [6, 513, 1926]].map(([k, tren, duoi]) =>
+          <div key={k} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><span style={{ width: '26px', height: '6px', borderRadius: '3px', background: MAU_TIA[k], flexShrink: '0' }}></span>{k}°: {so(tren)} / {so(duoi)} m</div>)}
       </div>}
-      {du && <Box cls="nhan" x={524} bot={Y(513) - 8} op={bandLabelOp} dong={['Bó tia ±6° đi trong dải 513–1.926 m']} style={{ padding: '4px 14px', font: '600 30px/1.25 ' + FONT, color: MAU.navy, border: '2px solid ' + MAU.sky, boxShadow: 'none' }} />}
+      {du && <Box cls="nhan" x={524} bot={Y(513) - 8} op={bandLabelOp} dong={ng(['Bó tia ±6° đi trong dải 513–1.926 m'], ['The ±6° rays stay within 513–1,926 m'])} style={{ padding: '4px 14px', font: '600 30px/1.25 ' + FONT, color: MAU.navy, border: '2px solid ' + MAU.sky, boxShadow: 'none' }} />}
 
       {/* tia thoát */}
-      {du && <Box x={640} top={206} op={escLabelOp} dong={['Góc lớn hơn ≈ 16°: tia thoát khỏi kênh,', 'chạm mặt biển và mất năng lượng.']} />}
-      {du && <Box x={640} top={206} op={esc2Op} dong={['Tia dưới ≈ 16° vẫn bị giữ trong kênh.']} />}
+      {du && <Box x={640} top={206} op={escLabelOp} dong={ng(['Góc lớn hơn ≈ 16°: tia thoát khỏi kênh,', 'chạm mặt biển và mất năng lượng.'], ['Steeper than ≈ 16°: the ray escapes,', 'hits the sea surface and loses energy.'])} />}
+      {du && <Box x={640} top={206} op={esc2Op} dong={ng(['Tia dưới ≈ 16° vẫn bị giữ trong kênh.'], ['Rays below ≈ 16° stay in the channel.'])} />}
 
       {/* ô góc tia */}
       {angOp > 0 && <div class="o-goc" style={{ position: 'absolute', right: (W - SX1) + 'px', top: du ? '942px' : '948px', display: 'flex', alignItems: 'baseline', gap: '14px', padding: du ? '4px 18px' : '6px 22px', background: '#fff', border: '2px solid rgba(84,110,143,0.55)', borderRadius: '10px', opacity: angOp, whiteSpace: 'nowrap' }}>
         {du && <span style={{ font: '400 30px/1.3 ' + FONT, color: MAU.slate }}>{angTitle}</span>}
-        <span style={{ font: (du ? '700 36px/1.3 ' : '700 60px/1.2 ') + FONT, color: MAU.navy, fontVariantNumeric: 'tabular-nums' }}>Góc tia: {vn(ang, 1)}°</span>
+        <span style={{ font: (du ? '700 36px/1.3 ' : '700 60px/1.2 ') + FONT, color: MAU.navy, fontVariantNumeric: 'tabular-nums' }}>{ng('Góc tia', 'Ray angle')}: {so(ang, 1)}°</span>
       </div>}
 
       {/* tổng kết */}
@@ -321,8 +329,8 @@ function Piece({ T, idCanh }) {
 
       {/* dòng nguồn */}
       {du && <div class="nguon" style={{ position: 'absolute', left: '24px', top: '1022px', font: '400 22px/1.3 ' + FONT, color: MAU.slate, whiteSpace: 'nowrap' }}>
-        <div>Số liệu: phao Argo 2902696, Biển Đông (12,0°N, 114,5°E), 22/9/2016 — tốc độ âm tính bằng TEOS-10; ρ: mật độ tại chỗ.</div>
-        <div>Quỹ đạo tia dò trên profile đầy đủ; hình chỉ vẽ 13 mức đại diện.</div>
+        <div>{ng('Số liệu: phao Argo 2902696, Biển Đông (12,0°N, 114,5°E), 22/9/2016 — tốc độ âm tính bằng TEOS-10; ρ: mật độ tại chỗ.', 'Data: Argo float 2902696, East Vietnam Sea (12.0°N, 114.5°E), 22 Sep 2016; sound speed: TEOS-10; ρ: in situ density.')}</div>
+        <div>{ng('Quỹ đạo tia dò trên profile đầy đủ; hình chỉ vẽ 13 mức đại diện.', 'Rays are traced on the full profile; the figure shows only 13 representative levels.')}</div>
       </div>}
     </div>
   );
