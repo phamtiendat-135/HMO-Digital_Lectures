@@ -8,7 +8,7 @@ Thầy Đạt muốn (13/12/2026): (1) phần giới thiệu chung về kho họ
 
 - **Giới thiệu kho**: mục "Giới thiệu kho học liệu" / "About the library" ở cuối trang chủ (sau lưới bài), có link nhảy tới ngay dưới tiêu đề. Lưới bài vẫn ở trên cùng để sinh viên quay lại tìm bài nhanh. Ba khối: Mục tiêu, Cấu trúc bài, Cách sử dụng; thêm danh sách chủ đề, bấm vào thì lọc lưới theo chủ đề.
 - **Tóm tắt**: trường `tomTat` trong `noidung/<slug>.json`. Bài không có màn bìa, nên "ngoài bìa" hiểu là thẻ bài trên trang chủ: mục gập "Tóm tắt bài" / "Overview". Trong bài: khối "Mục tiêu bài học" / "Learning goals" mở sẵn ở đầu khung giải thích, tự gập khi sang cảnh 2 (trừ khi người xem đã tự bấm mở/gập).
-- **Video**: một file `video-lien-quan.json` ở gốc kho, theo slug tiếng Việt, bản `-en` dùng chung. Bài `fetch` file lúc chạy nên thầy sửa trên GitHub không cần build lại. Thẻ video là link ra YouTube (ảnh thu nhỏ từ i.ytimg.com), không nhúng trình phát. Không có video thì khối ẩn. Mở bằng `file://` thì bỏ qua.
+- **Video**: một file `video-lien-quan.json` ở gốc kho, theo slug tiếng Việt, bản `-en` dùng chung. Bài `fetch` file lúc chạy nên thầy sửa trên GitHub không cần build lại. Thẻ video là link ra YouTube (ảnh thu nhỏ từ i.ytimg.com), không nhúng trình phát. Khối luôn hiện khi trang chạy qua mạng: chưa có video hoặc tải lỗi thì ghi rõ một dòng (cập nhật 14/12: trước đây khối ẩn đi nên khó biết có lỗi). Thanh điều khiển có nút "Video (n)" chuyển sang chế độ tự học và cuộn tới khối video; điện thoại dựng đứng gập sẵn mục tiêu bài học. Mở bằng `file://` thì bỏ qua.
 
 ## Ràng buộc
 
