@@ -3,6 +3,7 @@
 //   - specs/<slug>.md       các bài đã có spec nhưng chưa có bản phát hành → thẻ "Sắp có" (tên lấy từ dòng tiêu đề spec)
 //   Bộ lọc học phần tự hiện khi manifest có từ 2 học phần khác nhau trở lên (trường hocPhan trong noidung/<slug>.json).
 //   - logo                  assets/logo-hmo.webp (nếu có), đặt ở đầu trang
+//   - video-lien-quan.json  trang đọc lúc chạy (không cần build lại): mục "chuDe" → khối "Video liên quan theo chủ đề" cuối trang
 //   - audit/STATUS.md       bài đã build nhưng chưa approved/published → nhãn "Bản thử"
 //   - ảnh bìa               animations/<slug>/thumb.webp, nếu không có thì assets/thumb-ai/<slug>.webp, nếu không có nữa thì hình vẽ giữ chỗ
 //   - ngôn ngữ              trường ngonNgu trong manifest ('en' cho bản tiếng Anh, mặc định 'vi'). Nút Tiếng Việt / English ở đầu trang
@@ -13,7 +14,7 @@
 // Trang chủ tự chứa (dữ liệu nhúng sẵn), mở được bằng file:// và trên GitHub Pages. Font lấy từ lib/fonts/.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const thamSo = process.argv.slice(2);
@@ -21,6 +22,8 @@ const iRa = thamSo.indexOf('--ra');
 const tepRa = iRa >= 0 ? path.resolve(thamSo[iRa + 1]) : path.join(GOC, 'index.html');
 const xemTruoc = thamSo.includes('--xem-truoc');
 
+// Cùng hàm tách link YouTube với khung bài (lib/khung-video.js), chép nguyên văn vào script của trang.
+const { tachYouTube } = await import(pathToFileURL(path.join(GOC, 'lib/khung-video.js')).href);
 const docJson = (p) => JSON.parse(fs.readFileSync(path.join(GOC, p), 'utf8'));
 const coTep = (p) => fs.existsSync(path.join(GOC, p));
 
@@ -137,11 +140,22 @@ footer .khung{padding-top:20px;padding-bottom:32px;font-size:14px;color:var(--ph
 .hoc b{display:block;margin:6px 0 2px;color:var(--ink);font-weight:600}
 .hoc ul{margin:0;padding-left:20px}
 .gioi-link{display:inline-block;margin-top:14px;color:#BFDFF5;font-size:15px;text-underline-offset:4px}
-.gioi{border-top:1px solid var(--vien);padding:28px 0 36px}
+.gioi{padding:24px 0 8px}
+.vd{border-top:1px solid var(--vien);padding:28px 0 36px}
+.vd h2{margin:0 0 4px;font-size:clamp(24px,3.5vw,30px);line-height:1.2}
+.vd>p{margin:0 0 18px;font-size:15px;color:var(--phu)}
+.cds li{display:flex;flex-direction:column;gap:8px}
+.vds{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.vds a{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px;border:1px solid var(--vien);border-radius:10px;color:var(--ink);text-decoration:none}
+.vds a:hover{border-color:var(--nhan)}
+.vds img{width:112px;height:63px;object-fit:cover;border-radius:6px;flex:none;background:var(--navy)}
+.vds b{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.vds small{color:var(--phu);font-size:13px}
+.vd0{margin:0;padding:0 2px;font-size:14px;color:var(--phu);font-style:italic}
 .gioi h2{margin:0 0 8px;font-size:clamp(24px,3.5vw,30px);line-height:1.2}
 .gioi>p{margin:0 0 20px;max-width:70ch;font-size:17px}
 .ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 28px}
-.ba h3,.gioi .cdh{margin:0 0 6px;font-size:18px;color:var(--nhan)}
+.ba h3{margin:0 0 6px;font-size:18px;color:var(--nhan)}
 .ba ul{margin:0;padding-left:20px;color:var(--phu)}
 .ba li{margin:0 0 4px}
 .cds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px 22px}
@@ -160,7 +174,7 @@ ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh h�
 <h1 data-t="h1">Kho học liệu số</h1>
 <p class="dan" data-t="dan">Animation tương tác cho các học phần hải dương học. Chọn một bài để xem ngay trên điện thoại hoặc máy tính.</p>
 <p class="dem" id="dem"></p>
-<a class="gioi-link" href="#gioi" data-t="gioiLink">Giới thiệu kho học liệu</a>
+<a class="gioi-link" href="#video" data-t="vdLink">Video liên quan theo chủ đề</a>
 <div class="tim"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
 <input id="q" type="search" data-p="q" placeholder="Tìm bài, ví dụ: song than, thuy trieu" aria-label="Tìm bài giảng" autocomplete="off"></div>
 </div>
@@ -171,10 +185,6 @@ ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh h�
 </svg>
 </header>
 <main class="khung">
-<div class="loc" id="loc" role="group" aria-label="Lọc theo chủ đề"></div>
-<div class="loc" id="lochp" role="group" aria-label="Lọc theo học phần" hidden></div>
-<div class="luoi" id="luoi" aria-live="polite"></div>
-<div class="them" id="them" hidden></div>
 <section class="gioi" id="gioi" aria-labelledby="gioih">
 <h2 id="gioih" data-t="gioiH">Giới thiệu kho học liệu</h2>
 <p data-t="gioiDan"></p>
@@ -183,7 +193,14 @@ ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh h�
 <div><h3 data-t="coH"></h3><ul id="coL"></ul></div>
 <div><h3 data-t="dungH"></h3><ul id="dungL"></ul></div>
 </div>
-<h3 class="cdh" data-t="cdH" style="margin-top:24px"></h3>
+</section>
+<div class="loc" id="loc" role="group" aria-label="Lọc theo chủ đề"></div>
+<div class="loc" id="lochp" role="group" aria-label="Lọc theo học phần" hidden></div>
+<div class="luoi" id="luoi" aria-live="polite"></div>
+<div class="them" id="them" hidden></div>
+<section class="vd" id="video" aria-labelledby="vdh">
+<h2 id="vdh" data-t="vdH">Video liên quan theo chủ đề</h2>
+<p data-t="vdDan"></p>
 <ul class="cds" id="cds"></ul>
 </section>
 </main>
@@ -214,12 +231,13 @@ m2:'<b>Dung lượng trên mỗi thẻ</b>Là lượng dữ liệu cần tải m
 m3:'<b>Trên máy chiếu</b>Phím Space để phát hoặc dừng, mũi tên trái phải để đổi cảnh, F để toàn màn hình.',
 cuoi:'Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội',dau:',',
 hocDuoc:'Tóm tắt bài',kt:'Kiến thức',kn:'Kỹ năng',ud:'Ứng dụng',
-gioiLink:'Giới thiệu kho học liệu',gioiH:'Giới thiệu kho học liệu',
+vdLink:'Video liên quan theo chủ đề',gioiH:'Giới thiệu kho học liệu',
 gioiDan:'Kho học liệu số HMO gồm các bài giảng dạng animation tương tác do giảng viên Khoa Khí tượng Thủy văn và Hải dương học xây dựng cho sinh viên. Mỗi bài mô phỏng một quá trình biển dựa trên số liệu và công thức có nguồn dẫn.',
 hocH:'Mục tiêu',hocL:['Hiểu cơ chế vật lý của các quá trình biển.','Tính các đại lượng chính bằng công thức trong bài.','Liên hệ kiến thức với các hiện tượng ở biển Việt Nam.'],
 coH:'Cấu trúc bài',coL:['Chuỗi cảnh ngắn theo trình tự, mỗi cảnh có phần giải thích.','Mục tiêu bài học: kiến thức, kỹ năng, ứng dụng.','Câu hỏi tự kiểm tra có đáp án, nguồn số liệu và video mở rộng (nếu có).'],
 dungH:'Cách sử dụng',dungL:['Tự học: xem lần lượt từng cảnh, đọc phần giải thích, làm câu hỏi tự kiểm tra.','Trên lớp: giảng viên dùng chế độ Trình chiếu.','Bài chạy trực tiếp trên trình duyệt, không cần cài đặt.'],
-cdH:'Chủ đề',soBai:(n)=>n+' bài',sapCd:'Sắp có',
+vdH:'Video liên quan theo chủ đề',vdDan:'Video YouTube giới thiệu thêm về từng chủ đề, mở trong tab mới và cần kết nối mạng. Bấm tên chủ đề để lọc các bài thuộc chủ đề đó.',
+vd0:'Chưa có video cho chủ đề này.',nnVideo:{vi:'Tiếng Việt',en:'Tiếng Anh'},soBai:(n)=>n+' bài',sapCd:'Sắp có',
 cdMoTa:{'Sóng biển':'Quỹ đạo hạt nước, sóng vào bờ, biến dạng, vỡ và khúc xạ.','Thủy triều':'Lực tạo triều, triều cường, triều kém và các chu kỳ triều nhiều năm.','Sóng thần':'Nguồn phát sinh, tốc độ lan truyền và sự tăng độ cao của sóng thần khi vào bờ.','Âm học biển':'Tốc độ âm trong nước biển và kênh âm SOFAR.','Bão':'Sự hình thành và phát triển của bão.','Khác':''},
 cd:{}},
 en:{lang:'en',title:'HMO Digital Learning Library',h1:'Digital learning library',dan:'Interactive animations for oceanography courses. Pick a lesson to open it on your phone or computer.',
@@ -234,12 +252,13 @@ m2:'<b>Size on each card</b>The amount of data to download once. After it opens,
 m3:'<b>On a projector</b>Space plays or pauses, the left and right arrows change scene, F goes full screen.',
 cuoi:'Faculty of Meteorology, Hydrology and Oceanography, 334 Nguyen Trai, Thanh Xuan, Hanoi, Vietnam',dau:'.',
 hocDuoc:'Overview',kt:'Knowledge',kn:'Skills',ud:'Applications',
-gioiLink:'About the library',gioiH:'About the library',
+vdLink:'Related videos by topic',gioiH:'About the library',
 gioiDan:'The HMO Digital Learning Library is a collection of interactive animated lessons developed by lecturers of the Faculty of Meteorology, Hydrology and Oceanography for their students. Each lesson simulates an ocean process using sourced data and formulas.',
 hocH:'Objectives',hocL:['Understand the physical mechanisms of ocean processes.','Calculate the key quantities with the formulas in each lesson.','Relate the concepts to processes observed in the seas of Vietnam.'],
 coH:'Lesson structure',coL:['A sequence of short scenes, each with an explanation.','Learning goals: knowledge, skills and applications.','Self-check questions with answers, data sources and related videos (where available).'],
 dungH:'How to use',dungL:['Self-study: view the scenes in order, read the explanations and answer the self-check questions.','In class: lecturers use Presentation mode.','Lessons run directly in a web browser; no installation is needed.'],
-cdH:'Topics',soBai:(n)=>n+(n===1?' lesson':' lessons'),sapCd:'Coming soon',
+vdH:'Related videos by topic',vdDan:'YouTube videos that extend each topic. They open in a new tab and need an internet connection. Select a topic name to show its lessons.',
+vd0:'No videos for this topic yet.',nnVideo:{vi:'Vietnamese',en:'English'},soBai:(n)=>n+(n===1?' lesson':' lessons'),sapCd:'Coming soon',
 cdMoTa:{'Sóng biển':'Water particle orbits, waves approaching the shore, shoaling, breaking and refraction.','Thủy triều':'The tide-generating force, spring and neap tides, and multi-year tidal cycles.','Sóng thần':'Tsunami generation, propagation speed and amplification near the coast.','Âm học biển':'The speed of sound in seawater and the SOFAR sound channel.','Bão':'Formation and development of tropical cyclones.','Khác':''},
 cd:{'Sóng biển':'Ocean waves','Thủy triều':'Tides','Sóng thần':'Tsunamis','Âm học biển':'Ocean acoustics','Bão':'Tropical cyclones','Khác':'Other'}}};
 const docNn=()=>{try{const u=new URLSearchParams(location.search).get('lang');if(u==='en'||u==='vi')return u;const l=localStorage.getItem('hmo-ngon-ngu');if(l==='en'||l==='vi')return l;}catch{}
@@ -286,10 +305,17 @@ const ve=()=>{
 const q=bo($('#q').value.trim());
 const ds=dsNn().filter((b)=>(chon==='Tất cả'||b.chuDe===chon)&&(!hp||b.hocPhan===hp)&&(!q||bo([b.ten,b.moTa,b.chuDe,tenCd(b.chuDe),b.hocPhan,b.bai,...b.tags].join(' ')).includes(q)));
 $('#luoi').innerHTML=ds.length?ds.map(the).join(''):'<p class="rong">'+esc(t.rong)+'</p>';};
+// Video theo chủ đề: video-lien-quan.json, mục "chuDe" (khoá là tên chủ đề tiếng Việt). Đọc lúc chạy, giảng viên sửa trên GitHub không cần build.
+const tachYouTube=${tachYouTube};
+let VIDEO={};
+const veVideo=(c)=>{const ds=(Array.isArray(VIDEO[c])?VIDEO[c]:[]).map((v)=>[v,v&&tachYouTube(v.url)]).filter(([,y])=>y);
+if(!ds.length)return '<p class="vd0">'+esc(t.vd0)+'</p>';
+return '<ul class="vds">'+ds.map(([v,y])=>{const phu=[t.nnVideo[v.ngonNgu]||'',v.ghiChu||''].filter(Boolean).join(' · ');
+return '<li><a href="https://www.youtube.com/watch?v='+y.id+(y.giay?'&amp;t='+y.giay+'s':'')+'" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/'+y.id+'/mqdefault.jpg" alt="" loading="lazy" width="160" height="90"><span><b>'+esc(v.tieuDe||'YouTube')+'</b>'+(phu?'<small>'+esc(phu)+'</small>':'')+'</span></a></li>';}).join('')+'</ul>';};
 const veGioi=()=>{for(const k of ['hocL','coL','dungL'])$('#'+k).innerHTML=t[k].map((x)=>'<li>'+esc(x)+'</li>').join('');
 const ds=BAI.filter((b)=>b.ngonNgu==='vi');
 $('#cds').innerHTML=CHU_DE.filter((c)=>c!=='Khác'&&ds.some((b)=>b.chuDe===c)).map((c)=>{const n=ds.filter((b)=>b.chuDe===c&&b.coSan).length;
-return '<li><button type="button" data-c="'+esc(c)+'"><b>'+esc(tenCd(c))+' · '+esc(n?t.soBai(n):t.sapCd)+'</b>'+esc(t.cdMoTa[c]||'')+'</button></li>';}).join('');};
+return '<li><button type="button" data-c="'+esc(c)+'"><b>'+esc(tenCd(c))+' · '+esc(n?t.soBai(n):t.sapCd)+'</b>'+esc(t.cdMoTa[c]||'')+'</button>'+veVideo(c)+'</li>';}).join('');};
 const datNn=(m,luu)=>{nn=m;t=T[m];hienViet=false;
 document.documentElement.lang=t.lang;document.title=t.title;
 document.querySelectorAll('[data-t]').forEach((e)=>{e.textContent=t[e.dataset.t];});
@@ -311,6 +337,7 @@ const url=new URL(n.dataset.link,location.href).href;
 try{await navigator.clipboard.writeText(url);n.textContent=t.daChep;}catch{n.textContent=t.khongChep;}
 setTimeout(()=>{n.textContent=t.chep;},2000);});
 datNn(nn,false);
+if(/^https?:$/.test(location.protocol))fetch('video-lien-quan.json',{cache:'no-cache'}).then((r)=>r.ok?r.json():null).then((du)=>{if(du&&du.chuDe&&typeof du.chuDe==='object'){VIDEO=du.chuDe;veGioi();}}).catch(()=>{});
 }
 </script>
 </body>

@@ -107,16 +107,25 @@ if (fs.existsSync(tepVideo)) {
   let du;
   try { du = JSON.parse(fs.readFileSync(tepVideo, 'utf8')); } catch (e) { console.error(`✗ video-lien-quan.json sai cú pháp JSON: ${e.message}`); process.exit(1); }
   const slugCo = new Set(tatCa.map((s) => s.replace(/-en$/, '')));
-  let n = 0;
+  let n = 0, nCd = 0;
+  const kiemDs = (ten, ds) => {
+    if (!Array.isArray(ds)) { console.error(`✗ video-lien-quan.json: "${ten}" phải là danh sách […]`); process.exit(1); }
+    for (const v of ds) {
+      if (!v || !tachYouTube(v.url)) { console.error(`✗ video-lien-quan.json: "${ten}" có link không phải YouTube: ${v && v.url}`); process.exit(1); }
+    }
+    return ds.length;
+  };
   for (const [slug, ds] of Object.entries((du && du.video) || {})) {
     if (!slugCo.has(slug)) console.warn(`! video-lien-quan.json: "${slug}" không phải bài nào trong src/`);
-    if (!Array.isArray(ds)) { console.error(`✗ video-lien-quan.json: "${slug}" phải là danh sách […]`); process.exit(1); }
-    for (const v of ds) {
-      if (!v || !tachYouTube(v.url)) { console.error(`✗ video-lien-quan.json: "${slug}" có link không phải YouTube: ${v && v.url}`); process.exit(1); }
-      n += 1;
-    }
+    n += kiemDs(slug, ds);
   }
-  console.log(`✓ video-lien-quan.json: ${n} video`);
+  // Mục "chuDe": khoá là tên chủ đề tiếng Việt, đúng như THU_TU_CHU_DE trong tools/trang-chu.mjs
+  const CHU_DE = ['Sóng biển', 'Thủy triều', 'Sóng thần', 'Âm học biển', 'Bão'];
+  for (const [cd, ds] of Object.entries((du && du.chuDe) || {})) {
+    if (!CHU_DE.includes(cd)) console.warn(`! video-lien-quan.json: chủ đề "${cd}" không có trên trang chủ (${CHU_DE.join(', ')})`);
+    nCd += kiemDs(cd, ds);
+  }
+  console.log(`✓ video-lien-quan.json: ${n} video theo bài, ${nCd} video theo chủ đề`);
 }
 // Bản mẫu dùng URL sổ điểm giả để test gửi điểm bằng route của Playwright.
 if (kemMau) await buildMot('_mau', path.join(GOC, 'dist-test'), { ...cauHinhGoc, soDiemUrl: 'https://so-diem.test/exec' });
