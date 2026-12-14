@@ -7,12 +7,15 @@ let cv, ctx, LAY, overlay, DPR, reducedMotion;
 let mucNhan = 'day-du';
 const fullLabels = () => mucNhan === 'day-du';
 const minimalLabels = () => mucNhan === 'toi-gian';
+// Bản tiếng Anh dùng chung mã: noidung có ngonNgu = 'en' thì chọn chuỗi tiếng Anh, số viết dấu chấm thập phân.
+const LA_EN = (window.HMO_NOIDUNG || {}).ngonNgu === 'en';
+const ng = (vi, en) => (LA_EN ? en : vi);
 
 function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 function lerp(a, b, f) { return a + (b - a) * f; }
 function smooth(a, b, x) { var f = clamp((x - a) / (b - a), 0, 1); return f * f * (3 - 2 * f); }
-function vn(v, d) { var s = v.toFixed(d); return s.replace('.', ','); }               // 12,45
-function vth(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); } // 1.146
+function vn(v, d) { var s = v.toFixed(d); return LA_EN ? s : s.replace('.', ','); }               // 12,45
+function vth(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, LA_EN ? ',' : '.'); } // 1.146
 function hex2rgb(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
 function mixc(a, b, f) { var A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + Math.round(lerp(A[0], B[0], f)) + ',' + Math.round(lerp(A[1], B[1], f)) + ',' + Math.round(lerp(A[2], B[2], f)) + ')'; }
 var NS = 'http://www.w3.org/2000/svg';
@@ -325,7 +328,7 @@ function incidentArrow(id, X, Y, dx, dy, len) {
   var L = Math.hypot(dx, dy); dx /= L; dy /= L;
   ln(id + 'h', X, Y, X + dx * len, Y + dy * len, { stroke: C.navy, w: 9, op: 0.5 });
   ln(id + 'a', X, Y, X + dx * len, Y + dy * len, { stroke: '#fff', w: 5, me: 'url(#arW)' });
-  txt(id + 't', X, Y - 14, 'Hướng sóng tới', { size: 30, weight: 700, fill: '#fff', halo: C.navy, hw: 6, anchor: 'middle', compact: true });
+  txt(id + 't', X, Y - 14, ng('Hướng sóng tới', 'Wave direction'), { size: 30, weight: 700, fill: '#fff', halo: C.navy, hw: 6, anchor: 'middle', compact: true });
 }
 
 /* ---------------- headland map pieces ---------------- */
@@ -423,7 +426,7 @@ var SC = [];
 function scene(o) { SC.push(o); }
 
 /* ===== SCENE 1 — Câu hỏi ===== */
-scene({ title: 'Câu hỏi', P: 60, spd: 4,
+scene({ title: ng('Câu hỏi', 'The question'), P: 60, spd: 4,
   draw: function (u, fd) {
     var v = V1, S = SA; clipView(v); bgA(v, 'A1'); isoA(v, ISO_A);
     var base = W8 * u;
@@ -432,7 +435,7 @@ scene({ title: 'Câu hỏi', P: 60, spd: 4,
     ctx.restore(); frameView(v);
     isoLabelsA(v, ISO_A, 's1', [0, 0, 0, 0, 0, 80]);
     scaleBar('s1sb', v, 1220, 880); incidentArrow('s1ia', 1030, 300, 1, 1, 70);
-    if (fullLabels()) txt('s1-question', 32, 133, 'Vì sao đỉnh sóng xoay gần song song với bờ?', { size: 36 });
+    if (fullLabels()) txt('s1-question', 32, 133, ng('Vì sao đỉnh sóng xoay gần song song với bờ?', 'Why do wave crests turn almost parallel to the shore?'), { size: 36 });
     gaugeCrest('s1g1', v.X(2530), v.Y(-40), 45, '45°', fade(u, 4, 999, fd), false);
     var thetaV = S.at(PHY.hA(S.xb)).theta;
     gaugeCrest('s1g2', v.X(3000), v.Y(S.xb), thetaV, vn(thetaV, 0) + '°', fade(u, 10, 999, fd), true);
@@ -458,7 +461,7 @@ var S2 = (function () { // cross-section: h linear 50 → 2 over D chosen for 5.
   return { D: D, N: N, phi: phi, h: hh, ks: ks };
 })();
 var S2BARS = [50, 20, 10, 5, 2].map(function (h) { return { h: h, c: PHY.props(h, 8).c }; });
-scene({ title: 'Nước càng nông, sóng càng chậm', P: 25, spd: 1,
+scene({ title: ng('Nước càng nông, sóng càng chậm', 'Shallower water, slower waves'), P: 25, spd: 1,
   draw: function (u, fd) {
     var X0 = 60, X1 = 1380, Ys = 236, vs = 5.2, N = S2.N;
     var Xi = function (i) { return X0 + (X1 - X0) * i / N; };
@@ -488,14 +491,14 @@ scene({ title: 'Nước càng nông, sóng càng chậm', P: 25, spd: 1,
       if (h < 50) ln('s2dk' + h, X, Yb, X, Yb + off - 26, { stroke: C.slate, w: 2 });
       txt('s2dl' + h, X + (h === 50 ? 8 : 0), Yb + off, 'h = ' + h + ' m', { size: 30, weight: 700, fill: C.navy, anchor: h === 50 ? 'start' : (h === 2 ? 'end' : 'middle'), halo: 'rgba(232,211,162,0.95)', hw: 5, compact: h === 50 || h === 2 });
     });
-    txt('s2L1', 80, 186, 'L = 99,6 m', { size: 30, weight: 700, fill: C.ocean });
-    txt('s2L2', 1370, 186, 'L = 34,7 m', { size: 30, weight: 700, fill: C.ocean, anchor: 'end' });
-    txt('s2T', 720, 186, 'Chu kỳ T = 8 s ở mọi nơi', { size: 30, weight: 700, fill: C.orange, anchor: 'middle', layer: 'top' });
-    txt('s2nt', 1380, 556, 'Mặt cắt minh họa, độ dốc đáy và độ cao sóng phóng đại', { size: 22, italic: true, fill: C.slate, anchor: 'end' });
+    txt('s2L1', 80, 186, ng('L = 99,6 m', 'L = 99.6 m'), { size: 30, weight: 700, fill: C.ocean });
+    txt('s2L2', 1370, 186, ng('L = 34,7 m', 'L = 34.7 m'), { size: 30, weight: 700, fill: C.ocean, anchor: 'end' });
+    txt('s2T', 720, 186, ng('Chu kỳ T = 8 s ở mọi nơi', 'Period T = 8 s everywhere'), { size: 30, weight: 700, fill: C.orange, anchor: 'middle', layer: 'top' });
+    txt('s2nt', 1380, 556, ng('Mặt cắt minh họa, độ dốc đáy và độ cao sóng phóng đại', 'Schematic section; bottom slope and wave height exaggerated'), { size: 22, italic: true, fill: C.slate, anchor: 'end' });
     // bar chart
-    caption('s2c', { x: 950, y: 670, w: 470, text: 'Nước càng nông,\nsóng càng chậm.', style: 'navy', op: fade(u, 5, 999, fd) });
+    caption('s2c', { x: 950, y: 670, w: 470, text: ng('Nước càng nông,\nsóng càng chậm.', 'Shallower water,\nslower waves.'), style: 'navy', op: fade(u, 5, 999, fd) });
     var bx = 110, base = 880, sc = 19, bw = 110, gap = 52;
-    txt('s2ct', 60, 578, 'Tốc độ pha c (m/s) theo độ sâu h', { size: 30, weight: 700, fill: C.ink, layer: 'top' });
+    txt('s2ct', 60, 578, ng('Tốc độ pha c (m/s) theo độ sâu h', 'Phase speed c (m/s) versus depth h'), { size: 30, weight: 700, fill: C.ink, layer: 'top' });
     ln('s2ax', 70, base, 70 + 5 * (bw + gap) + 30, base, { stroke: C.slate, w: 2, layer: 'top' });
     S2BARS.forEach(function (b, i) {
       var grow = smooth(1 + i * 0.6, 3.5 + i * 0.6, u), H = b.c * sc * grow, X = bx + i * (bw + gap);
@@ -550,7 +553,7 @@ var AN = (function () {
   }
   return { frames: frames, car: car, edge: edge };
 })();
-scene({ title: 'Một đỉnh sóng, hai tốc độ', P: 44, spd: 0.5,
+scene({ title: ng('Một đỉnh sóng, hai tốc độ', 'One crest, two speeds'), P: 44, spd: 0.5,
   draw: function (u, fd) {
     var v = V3, S = SA, D = S3, tau = Math.min(u, 12), P = D.P0 + W8 * tau;
     clipView(v); bgA(v, 'A3'); isoA(v, [20, 10, 5, 3]);
@@ -583,8 +586,8 @@ scene({ title: 'Một đỉnh sóng, hai tốc độ', P: 44, spd: 0.5,
       txt('s3tc', 1400, 190, 't = ' + vn(clamp(u - 4, 0, 8), 1) + ' s', { size: 34, weight: 700, fill: C.orange, anchor: 'end', halo: C.navy, hw: 6, layer: 'top', op: u < 14 ? 1 : 0.0 });
       var m = fade(u, 12, 999, fd);
       if (m > 0) {
-        txt('s3ma', gA[0] - 44, gA[1] - 52, '11,1 m/s × 8 s = 88,8 m', { anchor: 'end', size: 30, weight: 700, fill: '#fff', halo: C.navy, hw: 6, op: m });
-        txt('s3mb', gB[0] + 44, gB[1] + 24, '6,64 m/s × 8 s = 53,1 m', { size: 30, weight: 700, fill: C.navy, halo: '#fff', hw: 6, op: m });
+        txt('s3ma', gA[0] - 44, gA[1] - 52, ng('11,1 m/s × 8 s = 88,8 m', '11.1 m/s × 8 s = 88.8 m'), { anchor: 'end', size: 30, weight: 700, fill: '#fff', halo: C.navy, hw: 6, op: m });
+        txt('s3mb', gB[0] + 44, gB[1] + 24, ng('6,64 m/s × 8 s = 53,1 m', '6.64 m/s × 8 s = 53.1 m'), { size: 30, weight: 700, fill: C.navy, halo: '#fff', hw: 6, op: m });
       }
       // rotation arc (step 2)
       if (r2 > 0) {
@@ -593,12 +596,12 @@ scene({ title: 'Một đỉnh sóng, hai tốc độ', P: 44, spd: 0.5,
         ln('s3r0', B1[0], B1[1], B1[0] + R * Math.cos(a0), B1[1] + R * Math.sin(a0), { stroke: '#fff', w: 2.5, dash: '8 8', op: r2 });
         ln('s3r1', B1[0], B1[1], B1[0] + R * Math.cos(a1), B1[1] + R * Math.sin(a1), { stroke: C.orange, w: 3, op: r2 });
         pth('s3ra', arcD(B1[0], B1[1], R - 30, Math.min(a0, a1), Math.max(a0, a1)), { stroke: C.orange, w: 6, op: r2 });
-        txt('s3rt', B1[0] + (R - 20) * Math.cos(a1) + 26, B1[1] + (R - 20) * Math.sin(a1) + 44, 'xoay ≈ ' + vn(D.rot, 1) + '° sau 8 s', { size: 30, weight: 700, fill: C.orange, halo: '#fff', hw: 6, op: r2 });
+        txt('s3rt', B1[0] + (R - 20) * Math.cos(a1) + 26, B1[1] + (R - 20) * Math.sin(a1) + 44, ng('xoay ≈ ', 'turns ≈ ') + vn(D.rot, 1) + ng('° sau 8 s', '° in 8 s'), { size: 30, weight: 700, fill: C.orange, halo: '#fff', hw: 6, op: r2 });
       }
     }
-    const conclusion = u < 12 ? 'Đầu A ở độ sâu 20 m, đầu B ở 5 m.'
-      : u < 22 ? 'Trong 8 giây, đầu A vượt đầu B 35,7 m.'
-      : 'Đầu đi chậm làm đỉnh sóng xoay về phía nước nông.';
+    const conclusion = u < 12 ? ng('Đầu A ở độ sâu 20 m, đầu B ở 5 m.', 'End A is at 20 m depth, end B at 5 m.')
+      : u < 22 ? ng('Trong 8 giây, đầu A vượt đầu B 35,7 m.', 'In 8 seconds, end A travels 35.7 m farther than end B.')
+      : ng('Đầu đi chậm làm đỉnh sóng xoay về phía nước nông.', 'The slower end turns the crest toward shallow water.');
     if (fullLabels()) txt('s3-conclusion', 32, 133, conclusion, { size: 36 });
     const an = fade(u, 22, 38, fd);
     if (an > 0) analogies(u, an);
@@ -635,17 +638,17 @@ function analogies(u, op) {
   rct('ang1', gx, gy, gw, edge, { fill: '#E9EEF5', rx: 6, op: op, layer: 'top' });
   rct('ang2', gx, gy + edge, gw, gh - edge, { fill: C.sand, rx: 6, op: op, layer: 'top' });
   ln('ange', gx, gy + edge, gx + gw, gy + edge, { stroke: C.slate, w: 2, dash: '6 6', op: op, layer: 'top' });
-  txt('anl1', gx + gw - 8, gy + 28, part === 'a' ? 'Sân bê tông' : 'Đường nhựa', { size: 30, fill: C.slate, anchor: 'end', op: op, layer: 'top' });
-  txt('anl2', gx + gw - 8, gy + gh - 12, part === 'a' ? 'Bãi cát' : 'Cát lún', { size: 30, fill: C.ink, anchor: 'end', op: op, layer: 'top' });
+  txt('anl1', gx + gw - 8, gy + 28, part === 'a' ? ng('Sân bê tông', 'Concrete') : ng('Đường nhựa', 'Asphalt'), { size: 30, fill: C.slate, anchor: 'end', op: op, layer: 'top' });
+  txt('anl2', gx + gw - 8, gy + gh - 12, part === 'a' ? ng('Bãi cát', 'Sand') : ng('Cát lún', 'Soft sand'), { size: 30, fill: C.ink, anchor: 'end', op: op, layer: 'top' });
   if (part === 'a') {
-    txt('anh1', FX + 18, FY + 40, 'Hàng người đi chéo', { size: 30, weight: 700, fill: C.navy, op: op, layer: 'top' });
-    txt('anh2', FX + 18, FY + 76, 'vào bãi cát', { size: 30, weight: 700, fill: C.navy, op: op, layer: 'top' });
+    txt('anh1', FX + 18, FY + 40, ng('Hàng người đi chéo', 'A row of people walks'), { size: 30, weight: 700, fill: C.navy, op: op, layer: 'top' });
+    txt('anh2', FX + 18, FY + 76, ng('vào bãi cát', 'at an angle onto sand'), { size: 30, weight: 700, fill: C.navy, op: op, layer: 'top' });
     var F0 = AN.frames[k], F1 = AN.frames[Math.min(240, k + 1)], P = F0.map(function (p, i) { return [gx + lerp(p[0], F1[i][0], fr), gy + lerp(p[1], F1[i][1], fr)]; });
     pth('anarm', 'M' + P.map(function (p) { return r1(p[0]) + ',' + r1(p[1]); }).join(' L'), { stroke: C.navy, w: 5, op: op, layer: 'top' });
     P.forEach(function (p, i) { var inS = p[1] > gy + edge; cir('anp' + i, p[0], p[1], 15, { fill: inS ? C.orange : C.ocean, stroke: '#fff', w: 3, op: op, layer: 'top' }); });
   } else {
-    txt('anh1', FX + 18, FY + 40, 'Ô tô chạy xiên', { size: 30, weight: 700, fill: C.navy, op: op, layer: 'top' });
-    txt('anh2', FX + 18, FY + 76, 'vào cát lún', { size: 30, weight: 700, fill: C.navy, op: op, layer: 'top' });
+    txt('anh1', FX + 18, FY + 40, ng('Ô tô chạy xiên', 'A car drives at an angle'), { size: 30, weight: 700, fill: C.navy, op: op, layer: 'top' });
+    txt('anh2', FX + 18, FY + 76, ng('vào cát lún', 'onto soft sand'), { size: 30, weight: 700, fill: C.navy, op: op, layer: 'top' });
     var c0 = AN.car[k], c1 = AN.car[Math.min(240, k + 1)], x = gx + lerp(c0[0], c1[0], fr), y = gy + lerp(c0[1], c1[1], fr), hd = lerp(c0[2], c1[2], fr);
     var fx = Math.sin(hd), fy = Math.cos(hd), rx = -fy, ry = fx, L = 64, Wd = 36;
     function q(a, b) { return r1(x + fx * a + rx * b) + ',' + r1(y + fy * a + ry * b); }
@@ -678,7 +681,7 @@ function trackX(S, y0, P, xb) { // x where crest P meets ray y0 (monotone)
   var lo = V4.xTop - 200, hi = xb; for (var i = 0; i < 40; i++) { var m = (lo + hi) / 2; if (f(m) < P) lo = m; else hi = m; }
   return (lo + hi) / 2;
 }
-scene({ title: 'Tia sóng và định luật Snell', P: 170, spd: 2,
+scene({ title: ng('Tia sóng và định luật Snell', 'Wave rays and Snell\'s law'), P: 170, spd: 2,
   draw: function (u, fd) {
     var v = fullLabels() ? V4 : V1, S = SA, D = S4, Po = D.S0 + W8 * u;
     clipView(v); bgA(v, fullLabels() ? 'A4' : 'A1'); isoA(v, ISO_A);
@@ -721,29 +724,29 @@ scene({ title: 'Tia sóng và định luật Snell', P: 170, spd: 2,
     // live table (tracked point)
     var xt = trackX(S, D.yTr, Po, S.xb), panelX = 916;
     rct('s4tbg', panelX, 152, 508, 352, { fill: '#fff', stroke: C.line, layer: 'top' });
-    txt('s4th', panelX + 20, 194, 'Theo dõi đỉnh sóng cam', { size: 30, weight: 700, fill: C.navy, layer: 'top' });
+    txt('s4th', panelX + 20, 194, ng('Theo dõi đỉnh sóng cam', 'Following the orange crest'), { size: 30, weight: 700, fill: C.navy, layer: 'top' });
     var hh = xt == null ? 50 : Math.max(PHY.hA(xt), 2.0), q = S.at(hh), broke = xt != null && xt >= S.xb - 0.5;
     if (xt != null) cir('s4trk', v.X(D.yTr + S.Y(xt)), v.Y(xt), 11, { fill: '#fff', stroke: C.orange, w: 5, layer: 'top' });
-    var rows = [['Độ sâu h', vn(hh, 1) + ' m'], ['Tốc độ pha c', vn(q.c, 2) + ' m/s'], ['Góc tia θ', vn(q.theta, 1) + '°'], ['Hệ số khúc xạ Kr', vn(q.Kr, 2)], ['Độ cao sóng H', vn(q.H, 2) + ' m']];
+    var rows = [[ng('Độ sâu h', 'Depth h'), vn(hh, 1) + ' m'], [ng('Tốc độ pha c', 'Phase speed c'), vn(q.c, 2) + ' m/s'], [ng('Góc tia θ', 'Ray angle θ'), vn(q.theta, 1) + '°'], [ng('Hệ số khúc xạ Kr', 'Refraction coeff. Kr'), vn(q.Kr, 2)], [ng('Độ cao sóng H', 'Wave height H'), vn(q.H, 2) + ' m']];
     rows.forEach(function (r, i) {
       var Y = 248 + i * 50;
       if (i % 2 === 0) rct('s4rb' + i, panelX + 12, Y - 34, 484, 48, { fill: '#F2F7FC', rx: 6, layer: 'top' });
       txt('s4rl' + i, panelX + 24, Y, r[0], { size: 30, fill: C.slate, layer: 'top' });
       txt('s4rv' + i, panelX + 488, Y, r[1], { size: 34, weight: 700, fill: i === 2 ? C.orange : C.ink, anchor: 'end', layer: 'top' });
     });
-    txt('s4tn', panelX + 20, 494, broke ? 'Sóng vỡ' : 'H = H₀ · Ks · Kr', { size: 30, italic: !broke, weight: broke ? 700 : 400, fill: broke ? C.orange : C.slate, layer: 'top' });
+    txt('s4tn', panelX + 20, 494, broke ? ng('Sóng vỡ', 'Wave breaks') : 'H = H₀ · Ks · Kr', { size: 30, italic: !broke, weight: broke ? 700 : 400, fill: broke ? C.orange : C.slate, layer: 'top' });
     // formula box
     var fb = fade(u, 40, 9999, fd);
     if (fb > 0) {
       rct('s4fb', panelX, 690, 508, 228, { fill: '#fff', stroke: C.ocean, w: 2.5, op: fb, layer: 'top' });
-      txt('s4f1', panelX + 22, 738, 'sinθ / c = hằng số', { size: 38, weight: 700, fill: C.navy, op: fb, layer: 'top' });
-      txt('s4f2', panelX + 22, 776, 'Định luật Snell', { size: 30, fill: C.ink, op: fb, layer: 'top' });
+      txt('s4f1', panelX + 22, 738, ng('sinθ / c = hằng số', 'sinθ / c = constant'), { size: 38, weight: 700, fill: C.navy, op: fb, layer: 'top' });
+      txt('s4f2', panelX + 22, 776, ng('Định luật Snell', 'Snell\'s law'), { size: 30, fill: C.ink, op: fb, layer: 'top' });
       var ex = fade(u, 62, 9999, fd);
-      txt('s4f4', panelX + 22, 830, 'sin θ = 0,707 × 4,34 / 12,45', { size: 30, fill: C.ink, op: ex * fb, layer: 'top' });
-      txt('s4f5', panelX + 22, 880, 'Ở 2 m: θ = 14,3°', { size: 32, weight: 700, fill: C.orange, op: ex * fb, layer: 'top' });
+      txt('s4f4', panelX + 22, 830, ng('sin θ = 0,707 × 4,34 / 12,45', 'sin θ = 0.707 × 4.34 / 12.45'), { size: 30, fill: C.ink, op: ex * fb, layer: 'top' });
+      txt('s4f5', panelX + 22, 880, ng('Ở 2 m: θ = 14,3°', 'At 2 m: θ = 14.3°'), { size: 32, weight: 700, fill: C.orange, op: ex * fb, layer: 'top' });
     }
     caption('s4-conclusion', { x: panelX, y: 538, w: 508,
-      text: u < 100 ? 'Tia vuông góc\nvới đỉnh sóng.' : 'Ống tia rộng, sóng thấp đi.',
+      text: u < 100 ? ng('Tia vuông góc\nvới đỉnh sóng.', 'Rays are perpendicular\nto the crests.') : ng('Ống tia rộng, sóng thấp đi.', 'Rays spread apart,\nso the wave gets lower.'),
       op: fade(u, 3, 9999, fd) });
     scaleBar('s4sb', v, 694, 224);
     incidentArrow('s4ia', 520, 244, 1, 1, 60);
@@ -752,7 +755,7 @@ scene({ title: 'Tia sóng và định luật Snell', P: 170, spd: 2,
 /* ===== SCENE 5 — Mũi đất và vịnh ===== */
 var S5 = { uh: 0, hold: 12 };
 function tau5(u) { return u < S5.uh ? u : (u < S5.uh + S5.hold ? S5.uh : u - S5.hold); }
-scene({ title: 'Mũi đất và vịnh', P: 240, spd: 4,
+scene({ title: ng('Mũi đất và vịnh', 'Headland and bay'), P: 240, spd: 4,
   draw: function (u, fd) {
     var v = headlandView(), o = HL[8], tau = tau5(u);
     clipView(v); bgB(v);
@@ -786,17 +789,17 @@ scene({ title: 'Mũi đất và vịnh', P: 240, spd: 4,
         cir('s5ap' + i, a[0], a[1], 9, { fill: C.orange, op: ho });
         txt('s5at' + i, a[0] + 16, a[1] + a[2] * sc * 0.6, a[3], { size: 32, weight: 700, fill: i ? '#fff' : C.navy, halo: i ? C.navy : '#fff', hw: 7, op: ho });
       });
-      if (u >= S5.uh && u < S5.uh + S5.hold) txt('s5hold', 752, 340, 'Tạm dừng để so sánh', { size: 36, weight: 600, fill: C.navy, layer: 'top' });
+      if (u >= S5.uh && u < S5.uh + S5.hold) txt('s5hold', 752, 340, ng('Tạm dừng để so sánh', 'Paused for comparison'), { size: 36, weight: 600, fill: C.navy, layer: 'top' });
     }
-    const message = u < 120 ? 'Đáy nông nhô ra trước mũi đất.'
-      : u < 152 ? 'Đỉnh sóng cong ôm lấy mũi đất.'
-      : 'Tia hội tụ ở mũi đất,\nphân kỳ trong vịnh.';
+    const message = u < 120 ? ng('Đáy nông nhô ra trước mũi đất.', 'A shoal extends off the headland.')
+      : u < 152 ? ng('Đỉnh sóng cong ôm lấy mũi đất.', 'Crests bend around the headland.')
+      : ng('Tia hội tụ ở mũi đất,\nphân kỳ trong vịnh.', 'Rays converge on the headland\nand diverge in the bay.');
     caption('s5-summary', { x: 730, y: 170, w: 690, text: message, op: fade(u, 4, 99999, fd) });
     if (fullLabels() && u >= S5.uh) {
       rct('s5-speeds', 730, 480, 690, 164, { fill: '#F2F7FC', stroke: C.line, layer: 'top' });
-      txt('s5-speed-title', 752, 525, 'Tốc độ trên cùng một đỉnh sóng', { weight: 700, layer: 'top' });
-      txt('s5-speed-land', 752, 573, 'Mũi đất: c = 8,9 m/s', { layer: 'top' });
-      txt('s5-speed-bay', 752, 620, 'Vịnh: c ≈ 12 m/s', { layer: 'top' });
+      txt('s5-speed-title', 752, 525, ng('Tốc độ trên cùng một đỉnh sóng', 'Speeds along one crest'), { weight: 700, layer: 'top' });
+      txt('s5-speed-land', 752, 573, ng('Mũi đất: c = 8,9 m/s', 'Headland: c = 8.9 m/s'), { layer: 'top' });
+      txt('s5-speed-bay', 752, 620, ng('Vịnh: c ≈ 12 m/s', 'Bay: c ≈ 12 m/s'), { layer: 'top' });
     }
   } });
 function bgB(v) {
@@ -817,7 +820,7 @@ function y0ForEnd(o, yT) { // ray start y0 whose 3 m crossing is at y = yT
   for (var i = 0; i < H.rays.length; i++) { var e = H.atH(H.rays[i], 3); if (!e) continue; if (prev && prev[1] <= yT && e.y > yT) return prev[0] + 10 * (yT - prev[1]) / (e.y - prev[1]); prev = [i * 10, e.y]; }
   return null;
 }
-scene({ title: 'Năng lượng dồn về mũi đất', P: 90, spd: 2,
+scene({ title: ng('Năng lượng dồn về mũi đất', 'Energy focuses on the headland'), P: 90, spd: 2,
   draw: function (u, fd) {
     var v = headlandView(), o = HL[8], H = o.H, tau = u;
     clipView(v); bgB(v); isoB(v, ISO_B);
@@ -846,29 +849,29 @@ scene({ title: 'Năng lượng dồn về mũi đất', P: 90, spd: 2,
     ctx.restore(); frameView(v);
     headIncident('s6ia', v);
     if (minimalLabels()) {
-      txt('s6-mui', v.X(1500), 725, 'Mũi đất', { anchor: 'middle', compact: true, weight: 700, halo: '#fff' });
-      txt('s6-vinh', v.X(0), 843, 'Đáy vịnh', { anchor: 'middle', compact: true, weight: 700, halo: '#fff' });
+      txt('s6-mui', v.X(1500), 725, ng('Mũi đất', 'Headland'), { anchor: 'middle', compact: true, weight: 700, halo: '#fff' });
+      txt('s6-vinh', v.X(0), 843, ng('Đáy vịnh', 'Bay head'), { anchor: 'middle', compact: true, weight: 700, halo: '#fff' });
     }
     // tube labels
     if (to > 0) {
       var Y0 = v.ry + 158;
       txt('s6l1', v.X(1500), Y0, vth(Math.round((2 * (1500 - yh)) / 10) * 10) + ' m', { size: 30, weight: 700, fill: C.navy, halo: '#fff', hw: 6, anchor: 'middle', op: to });
       txt('s6l2', v.X(0), Y0, vth(Math.round(2 * yb / 10) * 10) + ' m', { size: 30, weight: 700, fill: '#fff', halo: C.ocean, hw: 6, anchor: 'middle', op: to });
-      txt('s6l3', v.X(1500), v.Y(rh0x()) + 120, '600 m bờ', { size: 30, weight: 700, fill: C.navy, halo: '#fff', hw: 6, anchor: 'middle', op: to });
-      txt('s6l4', v.X(0), v.Y(1700), '600 m bờ', { size: 30, weight: 700, fill: C.navy, halo: '#fff', hw: 6, anchor: 'middle', op: to });
+      txt('s6l3', v.X(1500), v.Y(rh0x()) + 120, ng('600 m bờ', '600 m of shore'), { size: 30, weight: 700, fill: C.navy, halo: '#fff', hw: 6, anchor: 'middle', op: to });
+      txt('s6l4', v.X(0), v.Y(1700), ng('600 m bờ', '600 m of shore'), { size: 30, weight: 700, fill: C.navy, halo: '#fff', hw: 6, anchor: 'middle', op: to });
     }
     if (fo > 0 && fullLabels()) {
       var rh = H.rays[150], rb = H.rays[0];
-      txt('s6b1', v.X(1500), v.Y(rh.x[rh.ib]) + 186, 'Vỡ: h ≈ ' + vn(rh.hb, 1) + ' m', { size: 30, weight: 700, fill: C.navy, halo: '#fff', hw: 6, op: fo, anchor: 'middle' });
-      txt('s6b2', v.X(0) + 16, v.Y(rb.x[rb.ib]) - 28, 'Vỡ: h ≈ ' + vn(rb.hb, 1) + ' m', { size: 30, weight: 700, fill: C.navy, halo: '#fff', hw: 6, op: fo });
+      txt('s6b1', v.X(1500), v.Y(rh.x[rh.ib]) + 186, ng('Vỡ: h ≈ ', 'Breaks at h ≈ ') + vn(rh.hb, 1) + ' m', { size: 30, weight: 700, fill: C.navy, halo: '#fff', hw: 6, op: fo, anchor: 'middle' });
+      txt('s6b2', v.X(0) + 16, v.Y(rb.x[rb.ib]) - 28, ng('Vỡ: h ≈ ', 'Breaks at h ≈ ') + vn(rb.hb, 1) + ' m', { size: 30, weight: 700, fill: C.navy, halo: '#fff', hw: 6, op: fo });
     }
     if (!fullLabels()) return;
     const PX = 730, co = fade(u, 16, 99999, fd), { qh, qb } = S6;
     rct('s6pb', PX, 152, 690, 442, { fill: '#fff', stroke: C.line, op: co, layer: 'top' });
-    txt('s6pt', PX + 20, 197, 'Tại độ sâu 3 m', { size: 36, weight: 700, fill: C.navy, op: co, layer: 'top' });
-    txt('s6ay', PX + 20, 243, 'Mức dồn năng lượng do khúc xạ', { size: 30, op: co, layer: 'top' });
+    txt('s6pt', PX + 20, 197, ng('Tại độ sâu 3 m', 'At 3 m depth'), { size: 36, weight: 700, fill: C.navy, op: co, layer: 'top' });
+    txt('s6ay', PX + 20, 243, ng('Mức dồn năng lượng do khúc xạ', 'Energy focusing by refraction'), { size: 30, op: co, layer: 'top' });
     txt('s6formula', PX + 20, 289, 'Kr² = b₀/b', { size: 30, weight: 700, op: co, layer: 'top' });
-    [[qh, 'Mũi đất', C.orange], [qb, 'Đáy vịnh', C.sky]].forEach(([q, name, color], i) => {
+    [[qh, ng('Mũi đất', 'Headland'), C.orange], [qb, ng('Đáy vịnh', 'Bay head'), C.sky]].forEach(([q, name, color], i) => {
       const X = PX + 192 + i * 290, base = 493, height = q.E * 82 * smooth(16 + i, 22 + i, u);
       rct('s6c' + i, X - 75, base - height, 150, height, { fill: color, rx: 4, op: co, layer: 'top' });
       txt('s6cv' + i, X, base - q.E * 82 - 12, vn(q.E, 2), { size: 34, weight: 700, anchor: 'middle', op: co, layer: 'top' });
@@ -877,19 +880,19 @@ scene({ title: 'Năng lượng dồn về mũi đất', P: 90, spd: 2,
     });
     ln('s6ax', PX + 50, 493, PX + 640, 493, { stroke: C.slate, w: 2, op: co, layer: 'top' });
     caption('s6-summary', { x: PX, y: 626, w: 690,
-      text: 'Kr² ở mũi đất gấp khoảng ' + Math.round(qh.E / qb.E) + ' lần\nso với đáy vịnh.',
+      text: ng('Kr² ở mũi đất gấp khoảng ', 'Headland Kr² is about ') + Math.round(qh.E / qb.E) + ng(' lần\nso với đáy vịnh.', ' times\nthat at the bay head.'),
       op: fade(u, 22, 99999, fd) });
     if (bo > 0) {
       for (let k = 0; k < 10; k++) rct('s6lgc' + k, PX + 20 + k * 22, 820, 23, 18, { fill: mixc(C.sky, C.orange, k / 9), rx: 0, op: bo, layer: 'top' });
-      txt('s6lg0', PX + 20, 877, '0,5', { fill: C.slate, op: bo, layer: 'top' });
-      txt('s6lg1', PX + 240, 877, '1,6', { fill: C.slate, op: bo, anchor: 'end', layer: 'top' });
-      txt('s6lgt', PX + 280, 837, 'Kr² dọc đường bờ', { op: bo, layer: 'top' });
+      txt('s6lg0', PX + 20, 877, ng('0,5', '0.5'), { fill: C.slate, op: bo, layer: 'top' });
+      txt('s6lg1', PX + 240, 877, ng('1,6', '1.6'), { fill: C.slate, op: bo, anchor: 'end', layer: 'top' });
+      txt('s6lgt', PX + 280, 837, ng('Kr² dọc đường bờ', 'Kr² along the shore'), { op: bo, layer: 'top' });
     }
   } });
 
 /* ===== SCENE 7 — Bờ biển tự "là phẳng" ===== */
 function shore7(y, p) { return 1400 - 800 * (1 - 0.6 * p) * Math.cos(TAU * (y - 1500) / 3000); }
-scene({ title: 'Bờ biển tự là phẳng', P: 30, spd: 1,
+scene({ title: ng('Bờ biển tự là phẳng', 'The coast straightens itself'), P: 30, spd: 1,
   draw: function (u, fd) {
     var v = headlandView(), p = smooth(2, 22, u);
     var g = ctx.createLinearGradient(0, v.ry, 0, v.ry + v.rh); g.addColorStop(0, C.navy); g.addColorStop(0.45, C.ocean); g.addColorStop(0.85, C.skyl); g.addColorStop(1, '#EEF7FC');
@@ -934,16 +937,16 @@ scene({ title: 'Bờ biển tự là phẳng', P: 30, spd: 1,
     var ao = fade(u, 3, 99999, 0.4);
     var hx = v.X(1500), hy = v.Y(shore7(1500, p));
     ln('s7e1', hx, hy - 120, hx, hy - 16, { stroke: C.orange, w: 7, me: 'url(#arO)', op: ao });
-    txt('s7e1t', hx + 14, hy - 94, 'Xói lở', { size: 30, weight: 700, fill: '#fff', halo: C.navy, op: ao, compact: true });
+    txt('s7e1t', hx + 14, hy - 94, ng('Xói lở', 'Erosion'), { size: 30, weight: 700, fill: '#fff', halo: C.navy, op: ao, compact: true });
     [[1300, 700, -1], [1700, 2300, 1]].forEach(function (a, i) {
       var y1 = a[0], y2 = a[1], X1 = v.X(y1), X2 = v.X(y2), Y1 = v.Y(shore7(y1, p)) - 26, Y2 = v.Y(shore7(y2, p)) - 26;
       pth('s7s' + i, 'M' + r1(X1) + ',' + r1(Y1) + ' Q' + r1((X1 + X2) / 2) + ',' + r1(Math.max(Y1, Y2) - 40) + ' ' + r1(X2) + ',' + r1(Y2), { stroke: '#fff', w: 5, me: 'url(#arW)', op: ao });
     });
-    txt('s7st', v.X(2050), v.Y(shore7(2050, p)) - 70, 'cát', { size: 30, weight: 700, fill: '#fff', halo: C.navy, op: ao, anchor: 'middle' });
-    txt('s7bt', v.X(0), v.Y(shore7(0, p)) + 64, 'Bãi cát bồi', { size: 30, weight: 700, fill: C.navy, halo: '#fff', op: ao, anchor: 'middle', compact: true });
+    txt('s7st', v.X(2050), v.Y(shore7(2050, p)) - 70, ng('cát', 'sand'), { size: 30, weight: 700, fill: '#fff', halo: C.navy, op: ao, anchor: 'middle' });
+    txt('s7bt', v.X(0), v.Y(shore7(0, p)) + 64, ng('Bãi cát bồi', 'Sand deposit'), { size: 30, weight: 700, fill: C.navy, halo: '#fff', op: ao, anchor: 'middle', compact: true });
     caption('s7-summary', { x: 730, y: 170, w: 690,
-      text: 'Mũi đất bị xói, vịnh được bồi.', op: fade(u, 4, 99999, fd) });
-    if (fullLabels()) txt('s7-note', 32, 133, 'Minh họa định tính', { size: 36 });
+      text: ng('Mũi đất bị xói, vịnh được bồi.', 'Headlands erode, bays fill in.'), op: fade(u, 4, 99999, fd) });
+    if (fullLabels()) txt('s7-note', 32, 133, ng('Minh họa định tính', 'Qualitative illustration'), { size: 36 });
   } });
 
 /* ===== SCENE 8 — Thử nghiệm ===== */
@@ -970,7 +973,7 @@ function selectHeadlandPeriod(period) {
   }
   rayTimer = setTimeout(nextBatch, 0);
 }
-scene({ title: 'Thử nghiệm', P: 60, spd: 1, open: true,
+scene({ title: ng('Thử nghiệm', 'Experiment'), P: 60, spd: 1, open: true,
   draw: function (u, fd) {
     if (S8.mode === 'A') {
       var v = fullLabels() ? V4 : V1, S = S8.SA, P = TAU * u / 8;
@@ -998,8 +1001,8 @@ scene({ title: 'Thử nghiệm', P: 60, spd: 1, open: true,
         txt('s8r1' + i, PX + 260, Y, vn(q.theta, 1) + '°', { size: 34, weight: 700, fill: C.orange, anchor: 'end', layer: 'top' });
         txt('s8r2' + i, PX + 480, Y, vn(q.H, 2) + ' m', { size: 34, weight: 700, fill: C.ink, anchor: 'end', layer: 'top' });
       });
-      txt('s8sb', PX + 20, Y0 + 320, 'Góc tới đo tại độ sâu 50 m', { size: 30, italic: true, fill: C.slate, layer: 'top' });
-      caption('s8ca', { x: PX, y: 620, w: 508, text: 'Đổi góc tới để xem\nđỉnh sóng xoay.', op: 1 });
+      txt('s8sb', PX + 20, Y0 + 320, ng('Góc tới đo tại độ sâu 50 m', 'Angle measured at 50 m depth'), { size: 30, italic: true, fill: C.slate, layer: 'top' });
+      caption('s8ca', { x: PX, y: 620, w: 508, text: ng('Đổi góc tới để xem\nđỉnh sóng xoay.', 'Change the angle to see\nthe crests turn.'), op: 1 });
     } else {
       var o = HL[S8.TB], vv = headlandView();
       clipView(vv); bgB(vv); isoB(vv, ISO_B);
@@ -1010,20 +1013,20 @@ scene({ title: 'Thử nghiệm', P: 60, spd: 1, open: true,
       const qh = o.H.quantAt(150, 3), qb = o.H.quantAt(0, 3), PX = 730;
       if (minimalLabels()) {
         txt('s8-bay-compact', 32, 93, S8.pendingPeriod === null
-          ? 'Kr²: mũi đất ' + vn(qh.E, 2) + ' · vịnh ' + vn(qb.E, 2)
-          : 'Đang tính lại tia sóng…', { compact: true, weight: 700 });
+          ? ng('Kr²: mũi đất ', 'Kr²: headland ') + vn(qh.E, 2) + ng(' · vịnh ', ' · bay ') + vn(qb.E, 2)
+          : ng('Đang tính lại tia sóng…', 'Recomputing wave rays…'), { compact: true, weight: 700 });
       }
       if (!fullLabels()) return;
-      if (S8.pendingPeriod !== null) txt('s8-wait', PX, 208, 'Đang tính lại tia sóng…', { weight: 600 });
+      if (S8.pendingPeriod !== null) txt('s8-wait', PX, 208, ng('Đang tính lại tia sóng…', 'Recomputing wave rays…'), { weight: 600 });
       rct('s8bp', PX, 242, 690, 282, { fill: '#fff', stroke: C.line, layer: 'top' });
-      txt('s8bt', PX + 20, 290, 'T = ' + S8.TB + ' s · Độ sâu 3 m', { size: 36, weight: 700, fill: C.navy, layer: 'top' });
-      txt('s8-formula', PX + 20, 344, 'Mức dồn năng lượng: Kr² = b₀/b', { size: 30, weight: 700, layer: 'top' });
-      const headlandWave = qh.H / 3 > 0.78 ? 'đã vỡ' : 'H = ' + vn(qh.H, 2) + ' m';
-      txt('s8b1', PX + 20, 412, 'Mũi đất: Kr² = ' + vn(qh.E, 2) + ' · ' + headlandWave, { size: 30, weight: 700, fill: C.navy, layer: 'top' });
-      txt('s8b2', PX + 20, 478, 'Đáy vịnh: Kr² = ' + vn(qb.E, 2) + ' · H = ' + vn(qb.H, 2) + ' m', { size: 30, weight: 700, fill: C.ocean, layer: 'top' });
-      txt('s8-ref', PX + 20, 569, 'So với sóng tại độ sâu 50 m', { size: 22, italic: true, fill: C.slate });
-      if (S8.TB === 12) txt('s8-ref12', PX + 20, 602, 'Với T = 12 s đó chưa phải nước sâu', { size: 22, italic: true, fill: C.slate });
-      caption('s8-compare', { x: PX, y: 665, w: 690, text: 'Sóng 6 s hay 12 s dồn mạnh\nhơn vào mũi đất?', op: 1 });
+      txt('s8bt', PX + 20, 290, 'T = ' + S8.TB + ng(' s · Độ sâu 3 m', ' s · Depth 3 m'), { size: 36, weight: 700, fill: C.navy, layer: 'top' });
+      txt('s8-formula', PX + 20, 344, ng('Mức dồn năng lượng: Kr² = b₀/b', 'Energy focusing: Kr² = b₀/b'), { size: 30, weight: 700, layer: 'top' });
+      const headlandWave = qh.H / 3 > 0.78 ? ng('đã vỡ', 'breaking') : 'H = ' + vn(qh.H, 2) + ' m';
+      txt('s8b1', PX + 20, 412, ng('Mũi đất: Kr² = ', 'Headland: Kr² = ') + vn(qh.E, 2) + ' · ' + headlandWave, { size: 30, weight: 700, fill: C.navy, layer: 'top' });
+      txt('s8b2', PX + 20, 478, ng('Đáy vịnh: Kr² = ', 'Bay head: Kr² = ') + vn(qb.E, 2) + ' · H = ' + vn(qb.H, 2) + ' m', { size: 30, weight: 700, fill: C.ocean, layer: 'top' });
+      txt('s8-ref', PX + 20, 569, ng('So với sóng tại độ sâu 50 m', 'Relative to the wave at 50 m depth'), { size: 22, italic: true, fill: C.slate });
+      if (S8.TB === 12) txt('s8-ref12', PX + 20, 602, ng('Với T = 12 s đó chưa phải nước sâu', 'With T = 12 s, 50 m is not yet deep water'), { size: 22, italic: true, fill: C.slate });
+      caption('s8-compare', { x: PX, y: 665, w: 690, text: ng('Sóng 6 s hay 12 s dồn mạnh\nhơn vào mũi đất?', 'Which period focuses more on\nthe headland: 6 s or 12 s?'), op: 1 });
     }
   } });
 
@@ -1033,17 +1036,17 @@ function raysOn(u, auto) { return ST.rays === null ? auto : ST.rays; }
 
 const sceneIds = ['cau-hoi', 'nuoc-nong', 'hai-toc-do', 'snell', 'mui-dat-va-vinh', 'don-nang-luong', 'xoi-boi', 'thu-nghiem'];
 const layers = [
-  { id: 'crests', loai: 'bat-tat', nhan: 'Đỉnh sóng', giaTri: true },
-  { id: 'rays', loai: 'bat-tat', nhan: 'Tia sóng', giaTri: true },
-  { id: 'iso', loai: 'bat-tat', nhan: 'Đường đẳng sâu', giaTri: true },
-  { id: 'shade', loai: 'bat-tat', nhan: 'Tô màu độ sâu', giaTri: true },
+  { id: 'crests', loai: 'bat-tat', nhan: ng('Đỉnh sóng', 'Wave crests'), giaTri: true },
+  { id: 'rays', loai: 'bat-tat', nhan: ng('Tia sóng', 'Wave rays'), giaTri: true },
+  { id: 'iso', loai: 'bat-tat', nhan: ng('Đường đẳng sâu', 'Depth contours'), giaTri: true },
+  { id: 'shade', loai: 'bat-tat', nhan: ng('Tô màu độ sâu', 'Depth shading'), giaTri: true },
 ];
 const experimentControls = [
-  { id: 'mode', loai: 'chon', nhan: 'Dạng bờ', giaTri: 'A',
-    luaChon: [{ giaTri: 'A', nhan: 'Bờ thẳng' }, { giaTri: 'B', nhan: 'Mũi đất – vịnh' }] },
-  { id: 'theta', loai: 'truot', nhan: 'Góc tới θ₀ (bờ thẳng)', min: 0, max: 60, buoc: 1, giaTri: 45, donVi: '°' },
-  { id: 'period', loai: 'truot', nhan: 'Chu kỳ T (bờ thẳng)', min: 6, max: 14, buoc: 0.5, giaTri: 8, donVi: 's' },
-  { id: 'headland-period', loai: 'chon', nhan: 'Chu kỳ T (mũi đất – vịnh)', giaTri: 8,
+  { id: 'mode', loai: 'chon', nhan: ng('Dạng bờ', 'Coast shape'), giaTri: 'A',
+    luaChon: [{ giaTri: 'A', nhan: ng('Bờ thẳng', 'Straight coast') }, { giaTri: 'B', nhan: ng('Mũi đất – vịnh', 'Headland – bay') }] },
+  { id: 'theta', loai: 'truot', nhan: ng('Góc tới θ₀ (bờ thẳng)', 'Incidence angle θ₀ (straight coast)'), min: 0, max: 60, buoc: 1, giaTri: 45, donVi: '°' },
+  { id: 'period', loai: 'truot', nhan: ng('Chu kỳ T (bờ thẳng)', 'Period T (straight coast)'), min: 6, max: 14, buoc: 0.5, giaTri: 8, donVi: 's' },
+  { id: 'headland-period', loai: 'chon', nhan: ng('Chu kỳ T (mũi đất – vịnh)', 'Period T (headland – bay)'), giaTri: 8,
     luaChon: [6, 8, 12].map(T => ({ giaTri: T, nhan: T + ' s' })) },
   ...layers,
 ];

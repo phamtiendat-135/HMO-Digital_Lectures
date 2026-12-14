@@ -8,6 +8,7 @@ Trạng thái: audited → spec-approved → in-progress → in-review → appro
 | `bien-dang-song-vo` | T2 | in-progress | nhánh anim/bien-dang-song-vo |
 | `bien-dang-song-vo-en` | T2 | in-review | bản tiếng Anh 13/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chưa xem trên trình duyệt thật |
 | `khuc-xa-song` | T2 | spec-approved | giao Codex (task 2) |
+| `khuc-xa-song-en` | T2 | in-review | bản tiếng Anh 14/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chưa xem trên trình duyệt thật |
 | `hat-nuoc-quay-vong` | T2 | approved | pilot; đạt nghiệm thu lần 3 ngày 18/11/2026; 117.506 byte |
 | `hat-nuoc-quay-vong-en` | T2 | in-review | bản tiếng Anh 14/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chưa xem trên trình duyệt thật |
 | `kenh-sofar` | T2 | approved | pilot; đạt nghiệm thu lần 2 ngày 18/11/2026; 137.906 byte |

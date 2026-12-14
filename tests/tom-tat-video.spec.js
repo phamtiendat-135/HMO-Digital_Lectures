@@ -75,6 +75,39 @@ test('video thực tế: bài chưa có video thì khối vẫn hiện, ghi chư
   await expect(khoi.locator('.hmo-video-muc')).toHaveCount(0);
 });
 
+test('video thực tế: tải danh sách lỗi thì khối vẫn hiện, báo lỗi thay vì ẩn đi', async ({ page }) => {
+  const GOC_WEB = 'https://kho.test/';
+  await page.route('**/*', (r) => {
+    const u = r.request().url();
+    if (u === GOC_WEB + 'animations/kenh-sofar/index.html') return r.fulfill({ contentType: 'text/html', body: fs.readFileSync(BAI) });
+    if (u.startsWith(GOC_WEB + 'video-lien-quan.json')) return r.fulfill({ status: 404, body: '' });
+    if (/^(data|blob|about):/.test(u)) return r.continue();
+    return r.abort();
+  });
+  await page.goto(GOC_WEB + 'animations/kenh-sofar/index.html?che-do=tu-hoc'); await cho(page);
+  await expect(page.locator('#hmo-video .hmo-video-rong')).toHaveText(/Chưa tải được danh sách video/);
+  await expect(page.locator('#hmo-nut-video')).toHaveText('Video');
+});
+
+test('nút Video trên thanh điều khiển: chuyển sang chế độ tự học và cuộn tới khối video', async ({ page }) => {
+  const GOC_WEB = 'https://kho.test/';
+  const du = { video: { 'kenh-sofar': [{ url: 'https://www.youtube.com/watch?v=abcdefghijk', tieuDe: 'Video một', ngonNgu: 'en' }] } };
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.route('**/*', (r) => {
+    const u = r.request().url();
+    if (u === GOC_WEB + 'animations/kenh-sofar/index.html') return r.fulfill({ contentType: 'text/html', body: fs.readFileSync(BAI) });
+    if (u.startsWith(GOC_WEB + 'video-lien-quan.json')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(du) });
+    if (/^(data|blob|about):/.test(u)) return r.continue();
+    return r.abort();
+  });
+  await page.goto(GOC_WEB + 'animations/kenh-sofar/index.html?che-do=trinh-chieu'); await cho(page);
+  const nut = page.locator('#hmo-nut-video');
+  await expect(nut).toHaveText('Video (1)');
+  await nut.click();
+  await expect.poll(() => page.evaluate(() => window.HMO.trangThai().cheDo)).toBe('tu-hoc');
+  await expect(page.locator('#hmo-video')).toBeInViewport();
+});
+
 test('trang chủ: phần Giới thiệu kho học liệu và mục Tóm tắt bài trên thẻ', async ({ page }) => {
   const { loi } = await canhGac(page);
   await page.goto(url(path.join(GOC, 'index.html')));
