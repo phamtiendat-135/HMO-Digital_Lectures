@@ -75,3 +75,9 @@ Create one finished 4:3 landscape thumbnail for a university oceanography lectur
 ```
 
 Ảnh bìa bài chu-ky-trieu-18-6-nam là ảnh khác, thêm riêng ở commit b14ee59, nên không ghi prompt ở đây. Ảnh của bài su-hinh-thanh-bao chưa đưa vào vì bài đang tạm dừng.
+
+## hieu-ung-coriolis.webp
+
+**Công cụ tạo** · Vẽ bằng mã (Python/Pillow), tệp `tools/anh-bia/hieu-ung-coriolis.py`. Chạy lại tệp này để tạo đúng ảnh. Bản tiếng Anh dùng chung ảnh.
+
+**Đối chiếu vật lý** · Trái Đất nhìn từ trên cực Bắc, quay ngược chiều kim đồng hồ. Vật ném từ cực đi thẳng trong hệ quán tính (vệt xanh đứt nét). Trong hệ quay cùng Trái Đất, đường đi là r = v·t, góc giảm đều theo Ω·t, nên cong về bên phải hướng chuyển động (vệt cam), đúng chiều lệch ở Bắc bán cầu. Trái Đất quay 60° trong lúc vật đi từ cực tới mép, phóng đại để dễ thấy.
