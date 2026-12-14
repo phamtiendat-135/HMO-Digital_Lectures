@@ -30,7 +30,7 @@ export const chuanHoa = (s) => s
 const DUOI_CHU = new Set(['.html', '.htm', '.js', '.mjs', '.cjs', '.jsx', '.ts', '.json', '.css', '.md', '.txt', '.svg', '.xml', '.yml', '.yaml', '.py', '.m', '.glsl', '.csv', '.webmanifest', '']);
 
 // Những tệp được xuất bản, tính từ gốc repo (khớp bước "Gom các tệp được xuất bản" trong pages.yml).
-const PHAT_HANH = ['index.html', 'manifest.json', 'video-lien-quan.json', 'animations', 'assets', 'lib/fonts', 'noidung', 'quan-ly'];
+const PHAT_HANH = ['index.html', 'manifest.json', 'video-lien-quan.json', 'animations', 'assets', 'lib/fonts', 'noidung', 'quan-ly', 'quyen-rieng-tu'];
 
 function* duyet(p) {
   if (!fs.existsSync(p)) return;
