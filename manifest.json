@@ -16,7 +16,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-30",
       "phienBan": "1.0.0",
-      "dungLuong": 146985,
+      "dungLuong": 150297,
       "giayThumb": 24,
       "canhThumb": 2,
       "tomTat": {
@@ -33,6 +33,44 @@
         "ungDung": [
           "Xác định vùng sóng đổ, vùng sóng vỗ và dòng chảy ven bờ.",
           "Làm cơ sở tính vận chuyển bùn cát và thiết kế công trình bảo vệ bờ."
+        ]
+      }
+    },
+    {
+      "slug": "bien-dang-song-vo-en",
+      "ten": "Waves approaching the shore: shoaling and breaking",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "In shallow water the wave period stays the same while wavelength and speed decrease; the wave grows taller and then breaks in one of three ways depending on beach slope. English version.",
+      "tags": [
+        "waves",
+        "wave shoaling",
+        "wave breaking",
+        "Iribarren number",
+        "linear wave theory",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-13",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 150098,
+      "giayThumb": 24,
+      "canhThumb": 2,
+      "tomTat": {
+        "kienThuc": [
+          "When a wave enters shallow water, its period T stays the same, while its wavelength and speed decrease and its height increases.",
+          "A wave breaks when its height reaches about 0.78 times the water depth (McCowan criterion).",
+          "Beach slope, expressed through the Iribarren number, determines the breaker type: spilling, plunging or surging."
+        ],
+        "kyNang": [
+          "Calculate the depth at which a wave starts to break from its wave height.",
+          "Calculate the deep-water wavelength from the period T.",
+          "Recognise the breaker type when observing a real beach."
+        ],
+        "ungDung": [
+          "Identify the surf zone, the swash zone and longshore currents.",
+          "Provide a basis for estimating sediment transport and designing coastal protection structures."
         ]
       }
     },
