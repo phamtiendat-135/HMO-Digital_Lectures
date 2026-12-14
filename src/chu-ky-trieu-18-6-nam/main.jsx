@@ -557,7 +557,7 @@ function CanhVung({ T }) {
     const o = the(i);
     if (o <= 0.001) return null;
     return <g opacity={o.toFixed(3)} transform={`translate(0 ${((1 - o) * 20).toFixed(1)})`}>
-      <rect x={x} y="132" width="652" height={tg ? 300 : 420} rx="12" fill={C.white} stroke={C.line} stroke-width="2" />
+      <rect x={x} y="132" width="652" height={tg ? 468 : 420} rx="12" fill={C.white} stroke={C.line} stroke-width="2" />
       {children}
     </g>;
   };
@@ -567,6 +567,10 @@ function CanhVung({ T }) {
       {du && <Lines x={80} y={240} s={36} w={700} dong={tieuDe1} />}
       <Spark x={80} y={tg ? 340 : 370} f={(u) => Math.cos(TAU * u * 1.5)} k={k1} mau={C.sky} />
       <Spark x={80} y={tg ? 340 : 370} f={(u) => -Math.cos(TAU * u * 1.5)} k={k1} mau={C.navy} />
+      {tg && <g opacity={enter(T, t0 + 4.2, 0.8).toFixed(3)}>
+        <Tx x={80} y={470} s={60} w={700} c={C.ink}>Nhật triều</Tx>
+        <Tx x={80} y={550} s={60} c={C.ink}>{'độ lớn triều ' + S.nguongNhatTrieu}</Tx>
+      </g>}
       {du && <g>
         <MucChuGiai x={80} y={460} kieu="net" mau={C.sky} nhan="Nhật triều: đỉnh khi N = 0°" op={1} />
         <MucChuGiai x={80} y={510} kieu="net" mau={C.navy} nhan="Bán nhật triều: đỉnh khi N = 180°" op={1} />
@@ -577,7 +581,12 @@ function CanhVung({ T }) {
       {du && <Lines x={772} y={240} s={36} w={700} dong={tieuDe2} />}
       <Spark x={772} y={tg ? 340 : 370} f={(u) => Math.cos(TAU * u * 6.3)} k={k2} mau={C.orange} />
       {du && <Lines x={772} y={462} s={36} dong={['Mạnh nhất khi cận điểm trùng', 'hướng xuân phân – thu phân.']} />}
+      {tg && <g opacity={enter(T, t0 + 4.2, 0.8).toFixed(3)}>
+        <Tx x={772} y={470} s={60} w={700} c={C.ink}>Bán nhật triều</Tx>
+        <Tx x={772} y={550} s={60} c={C.ink}>{'độ lớn triều ' + S.nguongBanNhatTrieu}</Tx>
+      </g>}
     </Card>
+    {tg && <Tx x={48} y={720} s={60} w={700} c={C.ocean} op={enter(T, t0 + 6.3, 0.8)}>Hòn Dấu (Hải Phòng): nhật triều</Tx>}
     {du && rows.map(([at, khoa, dong]) => {
       const o = enter(T, at, 0.8), i = rows.findIndex((r) => r[1] === khoa);
       return <g key={khoa} opacity={o.toFixed(3)}>
