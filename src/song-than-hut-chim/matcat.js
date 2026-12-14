@@ -1,5 +1,5 @@
 // Cảnh 2–7: một mặt cắt liên tục, camera trôi theo t (đới hút chìm → dồn nén → đứt gãy → tách sóng → vào nông → leo bờ).
-import { W, TOP, SRC_Y, C, F, ST, dayDu, clamp, lerp, ease, prog, ep, backOut, fadeA, gauss, vn, layout, drawLines, rrect, caption, label, arrow } from './chung.js';
+import { W, TOP, SRC_Y, C, F, ST, dayDu, clamp, lerp, ease, prog, ep, backOut, fadeA, gauss, vn, layout, drawLines, rrect, caption, label, arrow, ng } from './chung.js';
 import { bathy, landElev, eta0, SIM, PX, series, mepNuoc } from './vatly.js';
 
 let S = null, E = null, NOISE = null, STRIPES = null;
@@ -101,36 +101,36 @@ function veMang(c, xs, X, Yd) {
 
 const HYPO = 70;
 // Bảng tốc độ: c = √(g·h) tính ngay khi vẽ.
-const TABLE = [[5500, 'máy bay phản lực'], [4000, ''], [1000, 'tàu cao tốc'], [200, ''], [50, 'ô tô trên quốc lộ'], [10, '≈ Usain Bolt chạy 100 m (37,6 km/h): *không ai chạy thoát*']];
-const CHU_KY = 'Chu kỳ T ≈ 10–20 phút, gần như không đổi. Bước sóng λ = c·T co lại: ~140 km ở 5.500 m → ~6 km ở 10 m (với T = 10 phút)';
-const GREEN = 'Định luật Green: A₂ = A₁·(h₁/h₂)^¼ → 2 m × (4.000/10)^¼ ≈ *9 m*.';
+const TABLE = [[5500, ng('máy bay phản lực', 'jet airliner')], [4000, ''], [1000, ng('tàu cao tốc', 'high-speed train')], [200, ''], [50, ng('ô tô trên quốc lộ', 'car on a highway')], [10, ng('≈ Usain Bolt chạy 100 m (37,6 km/h): *không ai chạy thoát*', '≈ Usain Bolt running 100 m (37.6 km/h): *nobody can outrun it*')]];
+const CHU_KY = ng('Chu kỳ T ≈ 10–20 phút, gần như không đổi. Bước sóng λ = c·T co lại: ~140 km ở 5.500 m → ~6 km ở 10 m (với T = 10 phút)', 'Period T ≈ 10–20 min, almost unchanged. Wavelength λ = c·T shrinks: ~140 km at 5,500 m → ~6 km at 10 m (for T = 10 min)');
+const GREEN = ng('Định luật Green: A₂ = A₁·(h₁/h₂)^¼ → 2 m × (4.000/10)^¼ ≈ *9 m*.', 'Green\'s law: A₂ = A₁·(h₁/h₂)^¼ → 2 m × (4,000/10)^¼ ≈ *9 m*.');
 
 /*
  * S-15: mốc thời gian của mọi chú thích gom vào một bảng. a = [hiện, ẩn] (giây hoạt hình).
  * neo(g) trả về điểm neo trên hình (toạ độ sân khấu) từ hình học của khung đang vẽ, hoặc null.
  */
 const CHU_THICH = [
-  { a: [24.6, 35.4], x: 24, y: 98, w: 520, text: '*≈ 8 cm/năm*: gấp đôi tốc độ mọc móng tay', neo: (g) => [g.X(-76), g.Yd(slabZ(-76) + 3.5) - 10] },
-  { a: [28.8, 35.4], x: 600, y: 98, w: 620, text: '*VÙNG KHÓA:* hai mảng dính chặt, không trượt được', neo: (g) => [g.X(48), g.Yd(slabZ(48)) - 8] },
-  { a: [37, 44.4], x: 448, y: 98, w: 490, text: 'Mảng đại dương kéo mép mảng lục địa *cong xuống*', neo: (g) => [g.X(50), g.Ye(g.ground(50))] },
-  { a: [44.2, 55.4], x: 448, y: 98, w: 490, text: '8 cm/năm × 300 năm = *24 m* độ trượt bị “nợ” lại', neo: (g) => [g.X(48), g.Yd(slabZ(48)) - 6] },
-  { a: [56.6, 61.4], x: 760, y: 700, w: 656, text: 'Sóng địa chấn (P ≈ 6–8 km/s, S ≈ 3,5–4,5 km/s) gây *rung lắc mạnh*…', neo: (g) => [g.X(181.6), g.Ye(g.ground(181.6)) - 6] },
-  { a: [61.2, 65], x: 760, y: 700, w: 656, text: '…nhưng sóng địa chấn *KHÔNG* phải thứ tạo ra sóng thần.', neo: (g) => [g.X(181.6), g.Ye(g.ground(181.6)) - 6] },
-  { a: [64.8, 75.4], x: 24, y: 700, w: 640, text: 'Sóng thần sinh ra do *ĐÁY BIỂN BIẾN DẠNG VĨNH VIỄN*.', neo: (g) => [g.X(46), g.Yw(eta0(46) * g.U) - 4] },
+  { a: [24.6, 35.4], x: 24, y: 98, w: 520, text: ng('*≈ 8 cm/năm*: gấp đôi tốc độ mọc móng tay', '*≈ 8 cm/yr*: twice as fast as fingernails grow'), neo: (g) => [g.X(-76), g.Yd(slabZ(-76) + 3.5) - 10] },
+  { a: [28.8, 35.4], x: 600, y: 98, w: 620, text: ng('*VÙNG KHÓA:* hai mảng dính chặt, không trượt được', '*LOCKED ZONE:* the two plates stick together and cannot slip'), neo: (g) => [g.X(48), g.Yd(slabZ(48)) - 8] },
+  { a: [37, 44.4], x: 448, y: 98, w: 490, text: ng('Mảng đại dương kéo mép mảng lục địa *cong xuống*', 'The oceanic plate drags the edge of the continental plate *downward*'), neo: (g) => [g.X(50), g.Ye(g.ground(50))] },
+  { a: [44.2, 55.4], x: 448, y: 98, w: 490, text: ng('8 cm/năm × 300 năm = *24 m* độ trượt bị “nợ” lại', '8 cm/yr × 300 years = *24 m* of slip “owed”'), neo: (g) => [g.X(48), g.Yd(slabZ(48)) - 6] },
+  { a: [56.6, 61.4], x: 760, y: 700, w: 656, text: ng('Sóng địa chấn (P ≈ 6–8 km/s, S ≈ 3,5–4,5 km/s) gây *rung lắc mạnh*…', 'Seismic waves (P ≈ 6–8 km/s, S ≈ 3.5–4.5 km/s) cause *strong shaking*…'), neo: (g) => [g.X(181.6), g.Ye(g.ground(181.6)) - 6] },
+  { a: [61.2, 65], x: 760, y: 700, w: 656, text: ng('…nhưng sóng địa chấn *KHÔNG* phải thứ tạo ra sóng thần.', '…but seismic waves are *NOT* what creates the tsunami.'), neo: (g) => [g.X(181.6), g.Ye(g.ground(181.6)) - 6] },
+  { a: [64.8, 75.4], x: 24, y: 700, w: 640, text: ng('Sóng thần sinh ra do *ĐÁY BIỂN BIẾN DẠNG VĨNH VIỄN*.', 'The tsunami comes from *PERMANENT DEFORMATION OF THE SEABED*.'), neo: (g) => [g.X(46), g.Yw(eta0(46) * g.U) - 4] },
   // S-11: hộp phép tính tách làm ba chú thích nối tiếp (36 px, mỗi hộp ≤ 20 từ). So sánh hồ Hòa Bình: 20 km³ / 9,862 tỉ m³ = 2,03
   // (dung tích ứng với mực nước dâng bình thường, Quy trình kèm QĐ 1936/QĐ-TTg ngày 06/10/2026, Điều 5 khoản 2).
-  { a: [66, 69.6], x: 24, y: 98, w: 560, text: 'Một dải đáy biển *200 km × 50 km* nâng trung bình *2 m*…' },
-  { a: [69.4, 72.6], x: 24, y: 98, w: 560, text: '…đẩy lên *20 km³ nước* chỉ trong vài phút…' },
-  { a: [72.4, 75.4], x: 24, y: 98, w: 560, text: '…xấp xỉ *2 lần* dung tích hồ Hòa Bình (ở mực nước dâng bình thường).' },
-  { a: [68, 71.8], x: 760, y: 700, w: 656, text: 'Đứt gãy chỉ vài phút: quá nhanh, nước *không kịp chảy đi*…' },
-  { a: [71.6, 75.4], x: 760, y: 700, w: 656, text: '…nên mặt nước nhô lên *giống hệt đáy biển*.', neo: (g) => [g.X(60), g.Yw(eta0(60) * g.U) + 10] },
-  { a: [78, 89.6], x: 24, y: 98, w: 900, text: 'Trọng lực kéo gò nước sụp xuống → tách thành *hai sóng* chạy ngược chiều.' },
-  { a: [91.2, 104], x: 24, y: 98, w: 620, text: 'Sóng thần làm chuyển động *cả cột nước* từ mặt tới đáy.', neo: (g) => [g.X(-245), g.Yw(g.surf(-245)) - 4] },
-  { a: [95.6, 104], x: 300, y: 560, w: 860, text: 'Ngoài khơi: nước dâng 2–3 m trải trên hàng chục km, *tàu gần như không nhận ra*.', neo: (g) => [g.X(-150), g.Yw(g.surf(-150)) + 8] },
-  { a: [110, 124.6], x: 880, y: 194, w: 536, text: 'Đỉnh sóng *chậm lại và dồn cao* khi vào vùng nước nông.' },
-  { a: [127.8, 138.6], x: 24, y: 98, w: 900, tone: 'warn', text: '*NƯỚC RÚT BẤT THƯỜNG = DẤU HIỆU TỰ NHIÊN CỦA SÓNG THẦN.* Chạy ngay lên chỗ cao!', neo: (g) => [g.X(179.93), g.Ye(g.ground(179.93)) - 6] },
-  { a: [148.5, 155.4], x: 24, y: 98, w: 860, text: 'Sóng thần là *CHUỖI sóng* cách nhau hàng chục phút; sóng đầu chưa chắc lớn nhất.' },
-  { a: [151.4, 155.4], x: 24, y: 232, w: 600, text: 'Tōhoku 2011: sóng leo cao nhất *40,5 m*.' },
+  { a: [66, 69.6], x: 24, y: 98, w: 560, text: ng('Một dải đáy biển *200 km × 50 km* nâng trung bình *2 m*…', 'A strip of seabed *200 km × 50 km* rises *2 m* on average…') },
+  { a: [69.4, 72.6], x: 24, y: 98, w: 560, text: ng('…đẩy lên *20 km³ nước* chỉ trong vài phút…', '…lifting *20 km³ of water* in just a few minutes…') },
+  { a: [72.4, 75.4], x: 24, y: 98, w: 560, text: ng('…xấp xỉ *2 lần* dung tích hồ Hòa Bình (ở mực nước dâng bình thường).', '…about *twice* the storage of the Hoa Binh reservoir (at normal water level).') },
+  { a: [68, 71.8], x: 760, y: 700, w: 656, text: ng('Đứt gãy chỉ vài phút: quá nhanh, nước *không kịp chảy đi*…', 'The rupture takes only minutes: too fast for the water *to flow away*…') },
+  { a: [71.6, 75.4], x: 760, y: 700, w: 656, text: ng('…nên mặt nước nhô lên *giống hệt đáy biển*.', '…so the sea surface rises *in the same shape as the seabed*.'), neo: (g) => [g.X(60), g.Yw(eta0(60) * g.U) + 10] },
+  { a: [78, 89.6], x: 24, y: 98, w: 900, text: ng('Trọng lực kéo gò nước sụp xuống → tách thành *hai sóng* chạy ngược chiều.', 'Gravity pulls the water mound down → it splits into *two waves* running in opposite directions.') },
+  { a: [91.2, 104], x: 24, y: 98, w: 620, text: ng('Sóng thần làm chuyển động *cả cột nước* từ mặt tới đáy.', 'A tsunami moves *the whole water column* from surface to seabed.'), neo: (g) => [g.X(-245), g.Yw(g.surf(-245)) - 4] },
+  { a: [95.6, 104], x: 300, y: 560, w: 860, text: ng('Ngoài khơi: nước dâng 2–3 m trải trên hàng chục km, *tàu gần như không nhận ra*.', 'Offshore: a 2–3 m rise spread over tens of km; *ships barely notice it*.'), neo: (g) => [g.X(-150), g.Yw(g.surf(-150)) + 8] },
+  { a: [110, 124.6], x: 880, y: 194, w: 536, text: ng('Đỉnh sóng *chậm lại và dồn cao* khi vào vùng nước nông.', 'The wave crest *slows down and piles up* in shallow water.') },
+  { a: [127.8, 138.6], x: 24, y: 98, w: 900, tone: 'warn', text: ng('*NƯỚC RÚT BẤT THƯỜNG = DẤU HIỆU TỰ NHIÊN CỦA SÓNG THẦN.* Chạy ngay lên chỗ cao!', '*UNUSUAL WITHDRAWAL OF THE SEA = A NATURAL TSUNAMI WARNING.* Run to high ground now!'), neo: (g) => [g.X(179.93), g.Ye(g.ground(179.93)) - 6] },
+  { a: [148.5, 155.4], x: 24, y: 98, w: 860, text: ng('Sóng thần là *CHUỖI sóng* cách nhau hàng chục phút; sóng đầu chưa chắc lớn nhất.', 'A tsunami is a *SERIES of waves* tens of minutes apart; the first is not always the largest.') },
+  { a: [151.4, 155.4], x: 24, y: 232, w: 600, text: ng('Tōhoku 2011: sóng leo cao nhất *40,5 m*.', 'Tōhoku 2011: maximum run-up *40.5 m*.') },
 ];
 
 /** Chỉ số cảnh (0–7) chứa thời điểm t, dùng để gắn chú thích vào đúng cảnh. */
@@ -285,8 +285,8 @@ export function drawSection(c, t, idx = canhCua(t)) {
   // nhãn cận cảnh chỉ hiện khi camera đã dừng ở cận cảnh (sau 127,6 s)
   const cuL = ep(t, 127.6, 128.2);
   if (cuL > 0) {
-    label(c, 'Mực nước tĩnh', 24, Ye(0) + 24, cuL, { align: 'left' });
-    label(c, 'Đường bờ ban đầu', X(180), Ye(0) + 84, cuL * (1 - ep(t, 151.5, 152.3)), { anchor: [X(180), Ye(0)] });
+    label(c, ng('Mực nước tĩnh', 'Still water level'), 24, Ye(0) + 24, cuL, { align: 'left' });
+    label(c, ng('Đường bờ ban đầu', 'Original shoreline'), X(180), Ye(0) + 84, cuL * (1 - ep(t, 151.5, 152.3)), { anchor: [X(180), Ye(0)] });
     const mA = ep(t, 151.6, 152.6);
     if (mA > 0) {
       // S-06: R = 2,5 × (η_trạm − η_trạm(0)) lớn nhất, so với bờ đã sụt; mép nước leo xm có cao độ đúng bằng R; ghi rõ "ước lượng".
@@ -297,23 +297,23 @@ export function drawSection(c, t, idx = canhCua(t)) {
       c.setLineDash([6, 6]); c.strokeStyle = C.red; c.lineWidth = 2; c.beginPath(); c.moveTo(X(xm) - 10, Ye(Rm)); c.lineTo(X(xm) + 44, Ye(Rm)); c.stroke(); c.setLineDash([]);
       const hy = Ye(0) + 46; arrow(c, X(180), hy, X(xm), hy, C.navy, 4, 18); arrow(c, X(xm), hy, X(180), hy, C.navy, 4, 18);
       c.restore();
-      label(c, 'Độ cao sóng leo R ≈ ' + vn(Rm) + ' m (ước lượng)', Math.min(X(xm) + 40, W - 16), Ye(Rm) - 14, mA, { align: 'right', valign: 'bottom', color: C.red, w: 640 });
-      label(c, 'Khoảng cách ngập ≈ ' + vn(xm - 180, 0) + ' km (ước lượng)', (X(180) + X(xm)) / 2, hy + 12, mA, { color: C.navy, w: 640 });
+      label(c, ng('Độ cao sóng leo R ≈ ', 'Run-up height R ≈ ') + vn(Rm) + ng(' m (ước lượng)', ' m (estimate)'), Math.min(X(xm) + 40, W - 16), Ye(Rm) - 14, mA, { align: 'right', valign: 'bottom', color: C.red, w: 640 });
+      label(c, ng('Khoảng cách ngập ≈ ', 'Inundation distance ≈ ') + vn(xm - 180, 0) + ng(' km (ước lượng)', ' km (estimate)'), (X(180) + X(xm)) / 2, hy + 12, mA, { color: C.navy, w: 640 });
     }
   }
   // nhãn trạm: dưới mặt nước, trên phần vỏ lục địa, chỉ khi camera ở toàn cảnh (78–107 s), đường dẫn lên trạm
   const stL = ep(t, 78.5, 79.5) * (1 - ep(t, 106, 107));
-  if (stL > 0) { const sxp = X(178.5), syp = Yw(surf(178.5)); label(c, 'Trạm ven bờ', W - 16, cm.ys + 60, stL, { align: 'right', anchor: [sxp, syp - 4] }); }
+  if (stL > 0) { const sxp = X(178.5), syp = Yw(surf(178.5)); label(c, ng('Trạm ven bờ', 'Coastal station'), W - 16, cm.ys + 60, stL, { align: 'right', anchor: [sxp, syp - 4] }); }
   const L1 = (x) => ep(t, x, x + 0.8) * (1 - ep(t, 55.6, 56.4));
   if (t < 57) {
-    label(c, 'Rãnh đại dương', X(0) - 40, cm.ys + 10, L1(21) * (1 - ep(t, 35.4, 36.4)), { align: 'right', anchor: [X(0), Yd(moi ? 7.5 : 7.7)] });
-    label(c, '*Mảng đại dương* vỏ bazan ~7 km · 3,0 g/cm³', X(-116), Yd(19), L1(22), { align: 'left', w: 400, bg: moi ? '#fff' : undefined });
-    label(c, '*Mảng lục địa* vỏ ~35 km · 2,7 g/cm³', X(94), Yd(14), L1(23), { align: 'left', w: 420 });
-    label(c, 'Quyển mềm', X(150), Yd(48), L1(24), { align: 'left' });
-    label(c, 'Đường bờ', X(180) - 30, cm.ys + 40, ep(t, 25, 25.8) * (1 - ep(t, 35, 36)), { align: 'right', anchor: [X(180), cm.ys] });
+    label(c, ng('Rãnh đại dương', 'Ocean trench'), X(0) - 40, cm.ys + 10, L1(21) * (1 - ep(t, 35.4, 36.4)), { align: 'right', anchor: [X(0), Yd(moi ? 7.5 : 7.7)] });
+    label(c, ng('*Mảng đại dương* vỏ bazan ~7 km · 3,0 g/cm³', '*Oceanic plate* basaltic crust ~7 km · 3.0 g/cm³'), X(-116), Yd(19), L1(22), { align: 'left', w: 400, bg: moi ? '#fff' : undefined });
+    label(c, ng('*Mảng lục địa* vỏ ~35 km · 2,7 g/cm³', '*Continental plate* crust ~35 km · 2.7 g/cm³'), X(94), Yd(14), L1(23), { align: 'left', w: 420 });
+    label(c, ng('Quyển mềm', 'Asthenosphere'), X(150), Yd(48), L1(24), { align: 'left' });
+    label(c, ng('Đường bờ', 'Shoreline'), X(180) - 30, cm.ys + 40, ep(t, 25, 25.8) * (1 - ep(t, 35, 36)), { align: 'right', anchor: [X(180), cm.ys] });
   }
-  if (t >= 54.6 && t < 75) label(c, 'Tâm chấn', X(HYPO) + 22, Yd(slabZ(HYPO)) + 16, ep(t, 54.8, 55.6) * (1 - ep(t, 66.8, 67.6)), { align: 'left' });
-  if (t >= 55 && t < 64) label(c, 'Vết vỡ lan 2–3 km/s; toàn bộ đứt gãy kéo dài ~2–3 phút', X(-60), Yd(30), fadeA(t, 55.6, 63.4), { align: 'left', w: 420, color: '#8a3b00' });
+  if (t >= 54.6 && t < 75) label(c, ng('Tâm chấn', 'Hypocenter'), X(HYPO) + 22, Yd(slabZ(HYPO)) + 16, ep(t, 54.8, 55.6) * (1 - ep(t, 66.8, 67.6)), { align: 'left' });
+  if (t >= 55 && t < 64) label(c, ng('Vết vỡ lan 2–3 km/s; toàn bộ đứt gãy kéo dài ~2–3 phút', 'Rupture spreads at 2–3 km/s; the whole rupture lasts ~2–3 min'), X(-60), Yd(30), fadeA(t, 55.6, 63.4), { align: 'left', w: 420, color: '#8a3b00' });
   // P và S: nhãn nằm trên vòng sóng, phía bờ, cao hơn tâm chấn 40 px (tránh nhãn "Tâm chấn"); chỉ hiện khi hai vòng đã cách nhau đủ xa
   if (t >= 57.4 && t < 60.5) {
     const a = ep(t, 57.5, 58) * (1 - ep(t, 60, 60.4)); const hx = X(HYPO), hy = Yd(slabZ(HYPO)); const ag2 = r - 15; const dy = 40;
@@ -328,13 +328,13 @@ export function drawSection(c, t, idx = canhCua(t)) {
     const xl = SIM.X0 + im + 0.5, xt = SIM.X0 + it + 0.5; xc = SIM.X0 + ic + 0.5;
     const la = fadeA(t, 83.5, 106.4);
     if (la > 0) {
-      const txt = xl < -55 ? 'Sóng ra khơi: *232 m/s ≈ 836 km/h*' : 'Sóng ra khơi: *đỉnh* đi trước';
+      const txt = xl < -55 ? ng('Sóng ra khơi: *232 m/s ≈ 836 km/h*', 'Seaward wave: *232 m/s ≈ 836 km/h*') : ng('Sóng ra khơi: *đỉnh* đi trước', 'Seaward wave: *crest* first');
       // phía trên mặt nước, cao hơn cột buồm của tàu (đáy nhãn ở ys − 95)
       label(c, txt, Math.min(X(xl) + 40, 896), cm.ys - 95, la, { align: 'right', valign: 'bottom', anchor: [X(xl), Yw(vm)] });
-      label(c, 'Sóng vào bờ: *HÕM* đi trước (do vùng sụt nằm phía bờ)', W - 524, 200, la * (t < 101 ? 1 : 1 - ep(t, 101, 102)), { align: 'left', w: 500, anchor: [X(xt), Yw(vt)] });
+      label(c, ng('Sóng vào bờ: *HÕM* đi trước (do vùng sụt nằm phía bờ)', 'Landward wave: *TROUGH* first (the subsided zone is on the landward side)'), W - 524, 200, la * (t < 101 ? 1 : 1 - ep(t, 101, 102)), { align: 'left', w: 500, anchor: [X(xt), Yw(vt)] });
     }
     const lc = fadeA(t, 109, 125.4);
-    if (lc > 0) label(c, 'Đỉnh sóng vào bờ', clamp(X(xc) - 60, 880, W - 330), cm.ys + 50, lc, { align: 'left', anchor: [X(xc), Yw(vc)] });
+    if (lc > 0) label(c, ng('Đỉnh sóng vào bờ', 'Landward wave crest'), clamp(X(xc) - 60, 880, W - 330), cm.ys + 50, lc, { align: 'left', anchor: [X(xc), Yw(vc)] });
   }
   // thước nhựa và thanh ứng suất (cảnh 3–4)
   const sbA = ep(t, 36.5, 37.5) * (1 - ep(t, 69, 70.5));
@@ -351,9 +351,9 @@ export function drawSection(c, t, idx = canhCua(t)) {
 /** Ghi chú tỉ lệ của mặt cắt tại t (vẽ ở dải đáy). */
 export function ghiChuTiLe(t) {
   const cm = camAt(t); const kx = W / (cm.xr - cm.xl); const geo = t < 75;
-  if (t >= 125.5 && cm.kz > 1500) return 'Không theo tỉ lệ: độ cao phóng đại ' + Math.round(cm.kz / kx) + ' lần so với chiều ngang';
-  if (geo) return 'Không theo tỉ lệ: độ sâu phóng đại ' + vn(cm.kz / kx, 0) + ' lần' + (t >= 35 ? '; biến dạng vỏ và mặt nước phóng đại 1.000 lần' : '');
-  if (cm.kz < 1500) return 'Không theo tỉ lệ: độ sâu phóng đại ' + Math.round(cm.kz / kx) + ' lần; độ cao sóng phóng đại ' + Math.round(cm.kw * 1000 / cm.kz) + ' lần (so với độ sâu)';
+  if (t >= 125.5 && cm.kz > 1500) return ng('Không theo tỉ lệ: độ cao phóng đại ', 'Not to scale: heights exaggerated ') + Math.round(cm.kz / kx) + ng(' lần so với chiều ngang', ' times relative to the horizontal');
+  if (geo) return ng('Không theo tỉ lệ: độ sâu phóng đại ', 'Not to scale: depth exaggerated ') + vn(cm.kz / kx, 0) + ng(' lần', ' times') + (t >= 35 ? ng('; biến dạng vỏ và mặt nước phóng đại 1.000 lần', '; crust and sea-surface deformation exaggerated 1,000 times') : '');
+  if (cm.kz < 1500) return ng('Không theo tỉ lệ: độ sâu phóng đại ', 'Not to scale: depth exaggerated ') + Math.round(cm.kz / kx) + ng(' lần; độ cao sóng phóng đại ', ' times; wave height exaggerated ') + Math.round(cm.kw * 1000 / cm.kz) + ng(' lần (so với độ sâu)', ' times (relative to depth)');
   return null;
 }
 
@@ -380,7 +380,7 @@ function drawBoat(c, x, y, ang, s, a) {
 function drawFish(c) { c.fillStyle = '#8FA6BF'; c.strokeStyle = '#3b4f66'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(0, 0, 15, 6, 0, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(13, 0); c.lineTo(22, -6); c.lineTo(22, 6); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#000'; c.beginPath(); c.arc(-9, -1.5, 1.6, 0, 7); c.fill(); }
 function drawStress(c, x, y, w, h, v, a, t) {
   c.save(); c.globalAlpha = a;
-  if (dayDu()) { c.font = F(30, 700); const tw = c.measureText('Ứng suất').width; rrect(c, x + w - tw - 24 + 4, y - 50, tw + 24, 42, 10); c.fillStyle = 'rgba(255,255,255,.94)'; c.fill(); c.fillStyle = C.ink; c.textAlign = 'left'; c.fillText('Ứng suất', x + w - tw - 12 + 4, y - 18); }
+  if (dayDu()) { c.font = F(30, 700); const tw = c.measureText(ng('Ứng suất', 'Stress')).width; rrect(c, x + w - tw - 24 + 4, y - 50, tw + 24, 42, 10); c.fillStyle = 'rgba(255,255,255,.94)'; c.fill(); c.fillStyle = C.ink; c.textAlign = 'left'; c.fillText(ng('Ứng suất', 'Stress'), x + w - tw - 12 + 4, y - 18); }
   rrect(c, x - 6, y - 6, w + 12, h + 12, 12); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#B9C8DB'; c.lineWidth = 2; c.stroke();
   const g = c.createLinearGradient(0, y + h, 0, y); g.addColorStop(0, '#3FA9F5'); g.addColorStop(0.5, '#F2C230'); g.addColorStop(1, C.red);
   const fh = h * clamp(v, 0, 1); rrect(c, x, y + h - fh, w, Math.max(fh, 0.1), 8); c.fillStyle = g; c.fill();
@@ -395,7 +395,7 @@ function drawRuler(c, x, y, w, h, v, a) {
   c.strokeStyle = '#8a6d10'; c.lineWidth = 1.5; for (let k = 1; k < 12; k++) { const u = k / 12, px = cx - L / 2 + L * u, py = y0 + bend * 2 * 2 * u * (1 - u); c.beginPath(); c.moveTo(px, py - 6); c.lineTo(px, py + (k % 3 ? 0 : 6)); c.stroke(); }
   c.fillStyle = C.slate; c.fillRect(cx - L / 2 - 22, y0 - 22, 18, 44); c.fillRect(cx + L / 2 + 4, y0 - 22, 18, 44);
   if (v > 0.05) { arrow(c, cx - L / 2 - 44, y0, cx - L / 2 - 26, y0, C.ink, 3, 12); arrow(c, cx + L / 2 + 44, y0, cx + L / 2 + 26, y0, C.ink, 3, 12); }
-  if (dayDu()) { const L2 = layout(c, 'Như thước nhựa bị ép cong dần', w - 30, 30, 600); drawLines(c, L2, cx, y + h - 16 - L2.lines.length * 36, 30, 600, C.ink, 36, 'center'); }
+  if (dayDu()) { const L2 = layout(c, ng('Như thước nhựa bị ép cong dần', 'Like a plastic ruler slowly bent'), w - 30, 30, 600); drawLines(c, L2, cx, y + h - 16 - L2.lines.length * 36, 30, 600, C.ink, 36, 'center'); }
   c.restore();
 }
 function drawTable(c, x, y, hCrest, a) {
@@ -407,7 +407,7 @@ function drawTable(c, x, y, hCrest, a) {
   const hh = 56 + rows.reduce((s, r) => s + r.h, 0) + 20 + f1.lines.length * 37 + 12 + f2.lines.length * 37 + 22;
   c.shadowColor = 'rgba(10,30,60,.22)'; c.shadowBlur = 18; c.shadowOffsetY = 5; rrect(c, x, y, w, hh, 14); c.fillStyle = '#fff'; c.fill(); c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0; c.strokeStyle = '#B9C8DB'; c.lineWidth = 1.5; c.stroke();
   c.save(); rrect(c, x, y, w, hh, 14); c.clip(); c.fillStyle = C.navy; c.fillRect(x, y, w, 52); c.restore();
-  c.font = F(32, 700); c.fillStyle = '#fff'; c.textAlign = 'right'; c.fillText('Độ sâu h', x + 176, y + 38); c.fillText('c = √(g·h)', x + 390, y + 38); c.textAlign = 'left'; c.fillText('So sánh', x + 412, y + 38);
+  c.font = F(32, 700); c.fillStyle = '#fff'; c.textAlign = 'right'; c.fillText(ng('Độ sâu h', 'Depth h'), x + 176, y + 38); c.fillText('c = √(g·h)', x + 390, y + 38); c.textAlign = 'left'; c.fillText(ng('So sánh', 'Comparison'), x + 412, y + 38);
   let yy = y + 56;
   rows.forEach((o, i) => {
     if (i === best) { c.fillStyle = 'rgba(240,120,0,.16)'; c.fillRect(x + 4, yy, w - 8, o.h); }
