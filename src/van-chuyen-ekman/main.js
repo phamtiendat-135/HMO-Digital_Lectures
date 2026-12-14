@@ -1,7 +1,8 @@
 // Vận chuyển Ekman (HDHDC · Hoàn lưu): xoắn ốc Ekman, vận chuyển tổng vuông góc gió, nước trồi, bơm Ekman.
 // Một canvas 1440 × 1080, ve(t) là hàm thuần của t và trạng thái điều khiển.
 // Bản tiếng Anh dùng chung mã: noidung có ngonNgu = 'en' thì ng(vi, en) chọn chuỗi tiếng Anh.
-import { LAND, PARACEL, SPRATLY } from './bando-du-lieu.js';
+import { PARACEL, SPRATLY } from './bando-du-lieu.js';
+import { LAND } from './duong-bo.js';
 
 const W = 1440, H = 1080, TOP = 86, SRC_Y = 952;
 const C = { navy: '#0A2E5C', ocean: '#1B4E8F', sky: '#60C0F0', orange: '#F07800', orangeDark: '#9A4A00', ink: '#0F1E3A', slate: '#546E8F', line: '#B9C8DB', pale: '#EAF4FB', green: '#1E7B4A', red: '#B3261E', cold: '#2F7FD0', warm: '#F6C68E', land: '#EFE5CF', landLine: '#A8987A' };
@@ -71,13 +72,13 @@ const NGUON_1 = ng('Nguồn: D_E, V₀ theo Stewart (2008), Introduction to Phys
 const NGUON_2 = ng('Nước trồi Nam Trung Bộ: Xie và nnk. (2003), J. Geophys. Res.; To Duy và nnk. (2022), Ocean Science 18. Ví dụ bơm Ekman là giá trị minh họa.',
   'Upwelling off Vietnam: Xie et al. (2003), J. Geophys. Res.; To Duy et al. (2022), Ocean Science 18. The Ekman pumping example is illustrative.');
 const GHI_CHU = {
-  'cau-hoi': ng('Sơ đồ, không theo tỉ lệ: nhiệt độ mặt biển và gió tháng 8 vẽ phỏng theo Xie và nnk. (2003)', 'Schematic, not to scale: August sea surface temperature and winds sketched after Xie et al. (2003)'),
+  'cau-hoi': ng('Sơ đồ, không theo tỉ lệ: nhiệt độ mặt biển và gió tháng 8 vẽ phỏng theo Xie và nnk. (2003); đường bờ: Natural Earth', 'Schematic, not to scale: August sea surface temperature and winds sketched after Xie et al. (2003); coastline: Natural Earth'),
   nansen: ng('Sơ đồ: độ dài các mũi tên lực chỉ để so sánh', 'Schematic: force arrow lengths are for comparison only'),
   'xoan-oc': ng('Lý thuyết Ekman: biển sâu, gió thổi đều, hệ số nhớt rối không đổi theo độ sâu', 'Ekman theory: deep water, steady wind, eddy viscosity constant with depth'),
   'van-chuyen-tong': ng('Mỗi mũi tên là vận tốc của một lớp nước nhân với bề dày lớp', 'Each arrow is the velocity of one layer times its thickness'),
   'ven-bo': ng('Sơ đồ, không theo tỉ lệ: mặt cắt vuông góc với bờ, nhìn về phía Bắc', 'Schematic, not to scale: section at right angles to the coast, looking north'),
   'bom-ekman': ng('Sơ đồ, không theo tỉ lệ: độ dâng, hạ của mặt biển và nêm nhiệt được phóng đại', 'Schematic, not to scale: sea-surface bulge and thermocline shift exaggerated'),
-  'tra-loi': ng('Sơ đồ, không theo tỉ lệ: vùng nước lạnh vẽ phỏng theo Xie và nnk. (2003) và To Duy và nnk. (2022)', 'Schematic, not to scale: cold water sketched after Xie et al. (2003) and To Duy et al. (2022)'),
+  'tra-loi': ng('Sơ đồ, không theo tỉ lệ: vùng nước lạnh vẽ phỏng theo Xie và nnk. (2003) và To Duy và nnk. (2022); đường bờ: Natural Earth', 'Schematic, not to scale: cold water sketched after Xie et al. (2003) and To Duy et al. (2022); coastline: Natural Earth'),
 };
 
 let cv, ctx, dpr = 1;
@@ -169,8 +170,11 @@ const GR = { lon0: 101, lat0: 2, d: 0.1, nx: 221, ny: 231 };
 const MAP = { x0: 40, y0: 96, w: 820, h: 848, lon0: 102.5, lat1: 23.3, sx: 43.636, sy: 44.9 };
 const MX = (lon) => MAP.x0 + (lon - MAP.lon0) * MAP.sx, MY = (lat) => MAP.y0 + (MAP.lat1 - lat) * MAP.sy;
 const gs = (x, c0, s) => Math.exp(-(((x - c0) / s) ** 2));
+const KHUNG_DAT = LAND.map((p) => p.reduce((b, [x, y]) => [Math.min(b[0], x), Math.max(b[1], x), Math.min(b[2], y), Math.max(b[3], y)], [999, -999, 999, -999]));
 function trongDa(lon, lat) {
-  for (const p of LAND) {
+  for (let k = 0; k < LAND.length; k++) {
+    const p = LAND[k], b = KHUNG_DAT[k];
+    if (lon < b[0] || lon > b[1] || lat < b[2] || lat > b[3]) continue;
     let trong = false;
     for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
       const [xi, yi] = p[i], [xj, yj] = p[j];
@@ -205,12 +209,12 @@ let BD = null; // dữ liệu lưới tính một lần: mặt nạ đất, nề
 const ANH = { cv: null, khoa: -1, duong: [] };
 function chuanBiBanDo() {
   if (BD) return;
-  const N = GR.nx * GR.ny, dat = new Uint8Array(N), nen = new Float32Array(N), lanh = new Float32Array(N);
+  const N = GR.nx * GR.ny, nen = new Float32Array(N), lanh = new Float32Array(N);
   for (let j = 0; j < GR.ny; j++) for (let i = 0; i < GR.nx; i++) {
     const lon = GR.lon0 + i * GR.d, lat = GR.lat0 + j * GR.d, n = j * GR.nx + i;
-    dat[n] = trongDa(lon, lat) ? 1 : 0; nen[n] = nenSST(lon, lat); lanh[n] = lanhSST(lon, lat);
+    nen[n] = nenSST(lon, lat); lanh[n] = lanhSST(lon, lat);
   }
-  BD = { dat, nen, lanh };
+  BD = { nen, lanh };
   ANH.cv = document.createElement('canvas'); ANH.cv.width = GR.nx; ANH.cv.height = GR.ny;
 }
 // Đường đẳng nhiệt (marching squares) trên trường T, toạ độ sân khấu.
@@ -307,7 +311,9 @@ function veBanDo(c, oLanh, oGio, t) {
     c.strokeStyle = L < 28 ? 'rgba(10,46,92,.85)' : 'rgba(10,46,92,.4)'; c.lineWidth = L < 28 ? 2.4 : 1.6; c.setLineDash(L < 28 ? [9, 6] : []);
     c.beginPath(); for (let k = 0; k < seg.length; k += 4) { c.moveTo(seg[k], seg[k + 1]); c.lineTo(seg[k + 2], seg[k + 3]); } c.stroke(); c.setLineDash([]);
   }
-  for (const p of LAND) { c.beginPath(); p.forEach(([lo, la], i) => (i ? c.lineTo(MX(lo), MY(la)) : c.moveTo(MX(lo), MY(la)))); c.closePath(); c.fillStyle = C.land; c.fill(); c.strokeStyle = C.landLine; c.lineWidth = 1.5; c.stroke(); }
+  c.beginPath();
+  for (const p of LAND) { p.forEach(([lo, la], i) => (i ? c.lineTo(MX(lo), MY(la)) : c.moveTo(MX(lo), MY(la)))); c.closePath(); }
+  c.fillStyle = C.land; c.fill('nonzero'); c.strokeStyle = C.landLine; c.lineWidth = 1.1; c.lineJoin = 'round'; c.stroke();
   c.fillStyle = '#7A6A4E'; for (const [lo, la] of PARACEL.concat(SPRATLY)) { c.beginPath(); c.arc(MX(lo), MY(la), 3.2, 0, TAU); c.fill(); }
   // gió: mũi tên viền trắng; một vệt sáng chạy dọc thân cho thấy gió đang thổi
   if (oGio > 0.001) {
