@@ -9,6 +9,7 @@ Trạng thái: audited → spec-approved → in-progress → in-review → appro
 | `bien-dang-song-vo-en` | T2 | in-review | bản tiếng Anh 13/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chưa xem trên trình duyệt thật |
 | `khuc-xa-song` | T2 | spec-approved | giao Codex (task 2) |
 | `hat-nuoc-quay-vong` | T2 | approved | pilot; đạt nghiệm thu lần 3 ngày 18/11/2026; 117.506 byte |
+| `hat-nuoc-quay-vong-en` | T2 | in-review | bản tiếng Anh 14/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chưa xem trên trình duyệt thật |
 | `kenh-sofar` | T2 | approved | pilot; đạt nghiệm thu lần 2 ngày 18/11/2026; 137.906 byte |
 | `luc-tao-trieu` | T3 | approved | pilot; đạt nghiệm thu lần 5 ngày 19/11/2026; 638.724 byte; tam giác tối đa 14.482 |
 | `chu-ky-trieu-18-6-nam` | T2 | in-review | slug cũ: chu-ky-trieu-mat-trang; tag "nâng cao"; dựng lại 12/12/2026, 153947 byte; Playwright 15 đạt; sửa theo review; S-05 đã đối chiếu PDF; S-14 sửa tiêu chí (6 khai báo font khung); S-19 thêm Hòn Dấu; build lại với bộ khung PR #9 (thanh trình chiếu không che sân khấu) |

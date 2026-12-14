@@ -1,0 +1,89 @@
+{
+  "slug": "hat-nuoc-quay-vong-en",
+  "ngonNgu": "en",
+  "ten": "Ocean waves: water particles circle, energy travels on",
+  "moTa": "Why a wave carries energy over long distances while the water particles and a floating buoy only circle almost in place. English version.",
+  "loai": "2D",
+  "hocPhan": "",
+  "bai": "",
+  "tags": ["waves", "Airy wave theory", "water particle orbits", "English"],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-14",
+  "canhThumb": 2,
+  "giayThumb": 12,
+  "tomTat": {
+    "kienThuc": [
+      "A wave carries energy over long distances, while each water particle only circles almost in place.",
+      "Orbit radius decreases exponentially as e^(kz); below a depth of L/2 the water is almost unaffected by the wave.",
+      "In shallower water, the seabed squeezes the circular orbits into ellipses that become flatter with decreasing depth."
+    ],
+    "kyNang": [
+      "Calculate the deep-water wavelength and wave speed from the period T.",
+      "Estimate the orbit diameter of a water particle at a given depth.",
+      "Distinguish deep, transitional and shallow water using the ratio h/L."
+    ],
+    "ungDung": [
+      "Explain why a submarine that dives deep enough is not affected by surface waves.",
+      "Explain why waves can stir up sand on the seabed in shallow water.",
+      "Choose the depth at which to place instruments, pipelines or structures so that they avoid wave action."
+    ]
+  },
+  "nguon": "Sources: linear (Airy) wave theory; T = 10 s and H = 2 m are illustrative values; L, C and orbit radii are computed from the Airy solution with g = 9.81 m/s². Drawing: 1 animation second = 2.5 real seconds; amplitude exaggerated 8 times (deep water) and 2 times (close-up of the shallower water).",
+  "canh": [
+    {
+      "id": "phao",
+      "ten": "Is the buoy pushed toward the shore?",
+      "giaiThich": "The wave travels from left to right, and each crest moves 156 m in 10 seconds. Watch the buoy and the dashed marker line. The buoy rises, moves forward a little, sinks, moves back, and then returns almost to where it started. The wave passes by, but it does not carry the water or the buoy with it."
+    },
+    {
+      "id": "quay-vong",
+      "ten": "Water particles circle in place",
+      "giaiThich": "Each white dot is a water particle. The red particle at the sea surface traces a circle whose diameter equals the wave height, here 2 m. Under the crest the particle moves forward in the direction of the wave; under the trough it moves backward. What travels over a long distance is energy, while the water stays almost where it is."
+    },
+    {
+      "id": "theo-do-sau",
+      "ten": "The deeper, the smaller the circles",
+      "giaiThich": "Five red particles lie in the same water column. The orbit radius decreases exponentially as e^(kz): it is 50% of the surface value at 17 m, 21% at 39 m, 9% at 59 m and only 4% at 78 m, which is half a wavelength. Below a depth of L/2 the water is almost unaffected by the wave above. This is why a submarine that dives deep has a very smooth ride."
+    },
+    {
+      "id": "nong-dan",
+      "ten": "In shallower water, the orbits flatten",
+      "giaiThich": "The seabed is now only 7.8 m deep, shallower than L/2, so the wave \"feels the bottom\" (transitional water, h/L ≈ 0.09). The period is still 10 seconds, but the wave slows to 8.3 m/s and shortens to 83 m. The circle is squeezed into an ellipse 3.8 m wide and 2 m high. Near the seabed the water particles only move back and forth over 3.2 m, which is enough to stir up sand."
+    },
+    {
+      "id": "tu-kham-pha",
+      "ten": "Explore",
+      "giaiThich": "Drag the \"Wave height H\" slider and watch the diameter of the surface orbit change to match H. Turn on \"Velocity vectors\" to see the particles under the crest move forward and those under the trough move backward. Switch between deep water and shallower water to compare circles with ellipses. Use \"Step 1/8 period\" to look at each phase."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "hat-nuoc-quay-vong-en-q1",
+      "hoi": "When a deep-water wave passes, how does a water particle at the sea surface move?",
+      "phuongAn": ["It drifts with the wave at the wave speed", "It circles almost in place, along a circle whose diameter equals the wave height", "It only moves straight up and down", "It stays still; only the shape of the water surface changes"],
+      "dapAn": 1,
+      "giaiThich": "The water particle completes one circle per period and returns almost to where it started; the wave transports energy, not water."
+    },
+    {
+      "id": "hat-nuoc-quay-vong-en-q2",
+      "hoi": "At a depth of half a wavelength (L/2), the orbit radius of a water particle is about what fraction of its value at the surface?",
+      "phuongAn": ["50%", "21%", "9%", "4%"],
+      "dapAn": 3,
+      "giaiThich": "The radius decreases as e^(kz); at z = −L/2, e^(−π) ≈ 0.043, i.e. about 4%."
+    },
+    {
+      "id": "hat-nuoc-quay-vong-en-q3",
+      "hoi": "A deep-water swell has a period T = 8 s. Which pair of values is closest to its wavelength and propagation speed? (g = 9.81 m/s²)",
+      "phuongAn": ["50 m and 6.2 m/s", "100 m and 12.5 m/s", "156 m and 15.6 m/s", "200 m and 25 m/s"],
+      "dapAn": 1,
+      "giaiThich": "L = gT²/2π = 9.81 × 64/6.283 ≈ 100 m; C = L/T = 100/8 = 12.5 m/s."
+    },
+    {
+      "id": "hat-nuoc-quay-vong-en-q4",
+      "hoi": "A deep-water wave has H = 2 m and L = 156 m. What is the approximate orbit diameter of a water particle at a depth of 39 m (equal to L/4)?",
+      "phuongAn": ["1.0 m", "0.42 m", "0.18 m", "0.09 m"],
+      "dapAn": 1,
+      "giaiThich": "Diameter = H·e^(kz) = 2 × e^(−π/2) = 2 × 0.208 ≈ 0.42 m."
+    }
+  ]
+}

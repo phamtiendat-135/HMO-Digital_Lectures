@@ -24,13 +24,13 @@ const xemTruoc = thamSo.includes('--xem-truoc');
 const docJson = (p) => JSON.parse(fs.readFileSync(path.join(GOC, p), 'utf8'));
 const coTep = (p) => fs.existsSync(path.join(GOC, p));
 
-// Chủ đề suy từ tags và tên bài; thứ tự quy tắc là thứ tự ưu tiên (sóng thần trước sóng).
+// Chủ đề suy từ tags và tên bài (cả bản tiếng Anh); thứ tự quy tắc là thứ tự ưu tiên (sóng thần trước sóng).
 const QUY_TAC = [
   ['Sóng thần', /sóng thần|tsunami/],
-  ['Âm học biển', /âm học|sofar|tốc độ âm/],
-  ['Bão', /bão|xoáy thuận/],
+  ['Âm học biển', /âm học|sofar|tốc độ âm|acoustic|speed of sound/],
+  ['Bão', /bão|xoáy thuận|cyclone|typhoon/],
   ['Thủy triều', /triều|tide/i],
-  ['Sóng biển', /sóng/],
+  ['Sóng biển', /sóng|wave/],
 ];
 const THU_TU_CHU_DE = ['Sóng biển', 'Thủy triều', 'Sóng thần', 'Âm học biển', 'Bão', 'Khác'];
 const suyChuDe = (chu) => (QUY_TAC.find(([, re]) => re.test(chu.toLowerCase())) || ['Khác'])[0];

@@ -14,6 +14,11 @@ const BUOC = 0.5;                   // 1/8 chu kỳ = 0,5 s hoạt hình
 const HIEN_LOP = 0.4;               // lớp mới hiện trong 0,4 s đầu cảnh
 const BLEND = [48, 49], RAMP = [49, 57]; // cảnh 4: hoà sang vùng nông, rồi đáy nâng dần 16 → 7,8 m
 const FONT = '"Be Vietnam Pro","Segoe UI",Arial,sans-serif';
+// Bản tiếng Anh (noidung/hat-nuoc-quay-vong-en.json, "ngonNgu": "en") dùng chung mã này: ng(vi, en) chọn chuỗi theo ngôn ngữ.
+const LA_EN = (window.HMO_NOIDUNG || {}).ngonNgu === 'en';
+const ng = (vi, en) => (LA_EN ? en : vi);
+const TEN_HANG_EN = { 'Mặt · 0 m': 'Surface · 0 m', 'Mặt': 'Surface', 'Đáy': 'Bottom' };
+const tenHang = (s) => (LA_EN ? TEN_HANG_EN[s] ?? s : s);
 // Bố cục phần chữ phía trên mặt nước. Dải sóng cao nhất (H = 3 m, nước nông dần): đỉnh sóng y ≈ 376,
 // hạt và vectơ tới y ≈ 366, phao tới y ≈ 326 (chỉ trong khoảng x 813–1155). Mọi chữ phía trên đặt cao hơn dải đó.
 const Y_PHU = 118, DONG_PHU = 46;   // dòng phụ đề đầu và khoảng cách dòng
@@ -32,14 +37,20 @@ const LOP = {
 };
 const TRUOC = { phao: LOP0, 'quay-vong': LOP.phao, 'theo-do-sau': LOP['quay-vong'], 'nong-dan': LOP['theo-do-sau'], 'tu-kham-pha': LOP['tu-kham-pha'] };
 
-const CHU = {
+const CHU = ng({
   phao: ['Phao có bị sóng đẩy vào bờ không?', 'Nhìn mốc nét đứt: sóng đi qua, phao gần như quay về chỗ cũ.'],
   'quay-vong': ['Hạt nước quay vòng tròn tại chỗ', 'Sau mỗi chu kỳ (10 s) hạt đỏ gần như về chỗ cũ, còn đỉnh sóng đã đi 156 m.'],
   'theo-do-sau': ['Càng xuống sâu, vòng quay càng nhỏ', 'Bán kính quỹ đạo giảm theo hàm mũ: 100% → 50% → 21% → 9% → 4% ở độ sâu L/2.'],
   'nong-dan': ['Vào vùng nước nông dần, quỹ đạo bị đáy ép bẹt', 'T vẫn 10 s; sóng ngắn lại (L ≈ 83 m) và chậm lại (C ≈ 8,3 m/s).'],
   'tu-kham-pha': ['Tự khám phá', 'Đổi độ cao sóng, vùng nước, vectơ vận tốc bằng điều khiển của cảnh.'],
-};
-const NGUON = 'Lý thuyết sóng tuyến tính (Airy); T = 10 s, H = 2 m là giá trị minh hoạ.';
+}, {
+  phao: ['Is the buoy pushed toward the shore?', 'Watch the dashed marker: as the wave passes, the buoy returns almost to where it started.'],
+  'quay-vong': ['Water particles circle in place', 'After each 10 s period the red particle is nearly back where it started; the crest has moved 156 m.'],
+  'theo-do-sau': ['The deeper, the smaller the circles', 'Orbit radius decreases exponentially: 100% → 50% → 21% → 9% → 4% at depth L/2.'],
+  'nong-dan': ['In shallower water, the orbits flatten', 'T is still 10 s; the wave becomes shorter (L ≈ 83 m) and slower (C ≈ 8.3 m/s).'],
+  'tu-kham-pha': ['Explore', 'Change the wave height, water depth and velocity vectors with the scene controls.'],
+});
+const NGUON = ng('Lý thuyết sóng tuyến tính (Airy); T = 10 s, H = 2 m là giá trị minh hoạ.', 'Linear (Airy) wave theory; T = 10 s and H = 2 m are illustrative values.');
 
 /* ===================== TRẠNG THÁI NGOÀI t (chỉ cảnh tự do) ===================== */
 let cv, ctx, off, octx, dpr = 1, giam = false, mucNhan = 'day-du';
@@ -50,8 +61,9 @@ let BT = null;        // bố cục chữ của khung đang vẽ (tính lại tr
 /* ===================== TIỆN ÍCH ===================== */
 const kep = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const em = (x) => 1 - Math.pow(1 - kep(x), 3);
-const fmt = (x, d) => x.toFixed(d).replace('.', ',');
-const fmtNguyen = (x) => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+// Số: tiếng Việt dùng dấu phẩy thập phân, dấu chấm hàng nghìn; tiếng Anh ngược lại
+const fmt = (x, d) => (LA_EN ? x.toFixed(d) : x.toFixed(d).replace('.', ','));
+const fmtNguyen = (x) => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, LA_EN ? ',' : '.');
 const font = (dam, co) => `${dam} ${co}px ${FONT}`;
 
 function rrect(c, x, y, w, h, r) {
@@ -114,15 +126,16 @@ function boTri(c, st, sc) {
 function demSo(st, sc) {
   const dH = 2 * sc.Ah(0) / sc.E, dV = 2 * sc.Av(0) / sc.E;
   let d1;
-  if (st.tuDo) d1 = `Mỗi chu kỳ 10 s, đỉnh sóng đi ${fmtNguyen(sc.C * T)} m`;
+  if (st.tuDo) d1 = ng(`Mỗi chu kỳ 10 s, đỉnh sóng đi ${fmtNguyen(sc.C * T)} m`, `Each 10 s period, the crest travels ${fmtNguyen(sc.C * T)} m`);
   else {
     const tSau = st.tc;
     const quang = st.id === 'nong-dan' ? quangNong[Math.round(kep(tSau, 0, DAI_CANH) * 100)] : C_SAU * TG * tSau;
-    d1 = `Đỉnh sóng đã đi: ${fmtNguyen(quang)} m · ${Math.floor(TG * tSau / T + 0.003)} chu kỳ`;
+    const soCK = Math.floor(TG * tSau / T + 0.003);
+    d1 = ng(`Đỉnh sóng đã đi: ${fmtNguyen(quang)} m · ${soCK} chu kỳ`, `Crest has travelled ${fmtNguyen(quang)} m · ${soCK} ${soCK === 1 ? 'period' : 'periods'}`);
   }
-  const ai = st.id === 'phao' ? 'Phao' : 'Hạt đỏ';
-  const d2 = sc.deep ? `${ai}: quay vòng Ø ${fmt(dH, 1)} m` : `${ai}: quay elip ${fmt(dH, 1)} × ${fmt(dV, 1)} m`;
-  return [d1, d2, 'Dịch chuyển thực ≈ 0 m (lý thuyết tuyến tính)'];
+  const ai = st.id === 'phao' ? ng('Phao', 'Buoy') : ng('Hạt đỏ', 'Red particle');
+  const d2 = sc.deep ? `${ai}: ${ng('quay vòng', 'circle')} Ø ${fmt(dH, 1)} m` : `${ai}: ${ng('quay elip', 'ellipse')} ${fmt(dH, 1)} × ${fmt(dV, 1)} m`;
+  return [d1, d2, ng('Dịch chuyển thực ≈ 0 m (lý thuyết tuyến tính)', 'Net displacement ≈ 0 m (linear theory)')];
 }
 
 /* ===================== TRẠNG THÁI TẠI t ===================== */
@@ -285,7 +298,7 @@ function veNhanNuoc(c, sc, st) {
   const chiem = [];   // hình chữ nhật đã có chữ
   // Đáy, thước tỉ lệ
   c.font = font(600, 30); c.fillStyle = MAU.chuCat; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-  const chuDay = sc.deep ? 'Đáy biển (sâu hơn L/2)' : 'Đáy biển · h = ' + fmt(sc.h, 1) + ' m';
+  const chuDay = sc.deep ? ng('Đáy biển (sâu hơn L/2)', 'Seabed (deeper than L/2)') : ng('Đáy biển', 'Seabed') + ' · h = ' + fmt(sc.h, 1) + ' m';
   c.fillText(chuDay, 20, sc.bedY + 60);
   chiem.push({ x0: 16, y0: sc.bedY + 30, x1: 24 + c.measureText(chuDay).width, y1: sc.bedY + 70 });
   { const bw = sc.bar * s, x2 = W - 24, x1 = x2 - bw, yb = sc.bedY + 52;
@@ -295,7 +308,7 @@ function veNhanNuoc(c, sc, st) {
     chiem.push({ x0: x1 - 100, y0: yb - 30, x1: W, y1: yb + 20 }); }
   // Độ sâu tác động của sóng L/2
   if (sc.deep && ly.wave > 0.02) {
-    const yL2 = ys + (L_SAU / 2) * s, chu = 'Độ sâu tác động của sóng (L/2): chuyển động chỉ còn 4%';
+    const yL2 = ys + (L_SAU / 2) * s, chu = ng('Độ sâu tác động của sóng (L/2): chuyển động chỉ còn 4%', 'Wave base (L/2): only 4% of the surface motion remains');
     c.save(); c.globalAlpha = ly.wave; c.font = font(700, 30); c.fillStyle = '#FFFFFF'; c.textAlign = 'right'; c.textBaseline = 'alphabetic';
     // Đường chân ở yL2 − 36: dấu dưới (dấu nặng của "Độ") kết thúc trên mép nhãn "4%" (yL2 − 23) ít nhất 5 px
     c.fillText(chu, W - 24, yL2 - 36);
@@ -305,16 +318,16 @@ function veNhanNuoc(c, sc, st) {
   if (ly.depth > 0.02) {
     for (let r = 0; r < sc.rows.length; r++) {
       const z0 = sc.rows[r], Y = ys - z0 * s;
-      chiem.push(pill(c, sc.rowNames[r], 14, Y, ly.depth));
+      chiem.push(pill(c, tenHang(sc.rowNames[r]), 14, Y, ly.depth));
       const Xl = (x0r + sc.Ah(z0)) * s + 16;
       if (sc.deep) chiem.push(pill(c, Math.round(100 * Math.exp(sc.k * z0)) + '%', Xl, Y, ly.depth));
       // Nhãn elip đặt bên trái quỹ đạo hạt đỏ: đường đi của phao (bên phải) không bao giờ tới đây
-      else if (r === 0) chiem.push(pill(c, 'elip ' + fmt(2 * sc.Ah(0) / sc.E, 1) + ' × ' + fmt(2 * sc.Av(0) / sc.E, 1) + ' m', (x0r - sc.Ah(0)) * s - 16, Y - 2, ly.depth, 'right'));
-      else if (r === sc.rows.length - 1) chiem.push(pill(c, 'sát đáy: chỉ tới – lui ' + fmt(2 * sc.Ah(z0) / sc.E, 1) + ' m', Xl, Y - 30, ly.depth));
+      else if (r === 0) chiem.push(pill(c, ng('elip ', 'ellipse ') + fmt(2 * sc.Ah(0) / sc.E, 1) + ' × ' + fmt(2 * sc.Av(0) / sc.E, 1) + ' m', (x0r - sc.Ah(0)) * s - 16, Y - 2, ly.depth, 'right'));
+      else if (r === sc.rows.length - 1) chiem.push(pill(c, ng('sát đáy: chỉ tới – lui ', 'at the bottom: to and fro ') + fmt(2 * sc.Ah(z0) / sc.E, 1) + ' m', Xl, Y - 30, ly.depth));
     }
   }
   // Mốc ban đầu (đường dẫn đã vẽ trong phần hình)
-  chiem.push(pill(c, 'mốc ban đầu', (sc.buoyX0 + Ah0) * s + 34, BT.yMoc, 1));
+  chiem.push(pill(c, ng('mốc ban đầu', 'starting point'), (sc.buoyX0 + Ah0) * s + 34, BT.yMoc, 1));
   // Vùng chữ chung của veChu: tiêu đề + phụ đề, bảng bộ đếm, hàng mũi tên năng lượng
   chiem.push({ x0: 0, y0: 0, x1: W, y1: Y_PHU + DONG_PHU * (BT.soDong - 1) + 14 });
   chiem.push({ x0: BT.xb - 6, y0: BT.yb - 6, x1: BT.xb + BT.rong + 6, y1: BT.yb + CAO_BANG + 6 });
@@ -335,9 +348,9 @@ function veNhanNuoc(c, sc, st) {
     const n = Math.ceil(((360 / s - sc.xref) * sc.k - base) / PI2);
     const xc = (sc.xref + (base + PI2 * n) / sc.k) * s, yDinh = ys - Av0 * s, yChan = ys + Av0 * s;
     if (xc < 1200) {
-      thu('Ở đỉnh: hạt tiến →', [[xc - 16, yDinh + 60, 'right'], [xc + 16, yDinh + 60], [xc - 16, yDinh - 40, 'right'], [xc + 16, yDinh - 40]]);
+      thu(ng('Ở đỉnh: hạt tiến →', 'At the crest: forward →'), [[xc - 16, yDinh + 60, 'right'], [xc + 16, yDinh + 60], [xc - 16, yDinh - 40, 'right'], [xc + 16, yDinh - 40]]);
       const xt = xc + Lp / 2 < 1150 ? xc + Lp / 2 : xc - Lp / 2;
-      if (xt > 150) thu('← Ở chân: hạt lùi', [[xt + 16, yChan + 44], [xt - 16, yChan + 44, 'right'], [xt + 16, yChan - 44], [xt - 16, yChan - 44, 'right']]);
+      if (xt > 150) thu(ng('← Ở chân: hạt lùi', '← At the trough: backward'), [[xt + 16, yChan + 44], [xt - 16, yChan + 44, 'right'], [xt + 16, yChan - 44], [xt - 16, yChan - 44, 'right']]);
     }
   }
 }
@@ -351,7 +364,7 @@ function veChu(c, st, sc) {
   // Mũi tên hướng truyền năng lượng: cố định ở góc trên trái, trên dải sóng cao nhất, nền trắng
   const ya = Y_NANG_LUONG;
   arrow(c, 36, ya, 170, ya, 26, MAU.orange, 8);
-  if (mucNhan === 'day-du') { c.font = font(700, 30); c.fillStyle = MAU.navy; c.fillText('Hướng truyền năng lượng', 188, ya + 11); }
+  if (mucNhan === 'day-du') { c.font = font(700, 30); c.fillStyle = MAU.navy; c.fillText(ng('Hướng truyền năng lượng', 'Energy propagation'), 188, ya + 11); }
 
   if (mucNhan === 'tat') return;
   if (mucNhan === 'toi-gian') {
@@ -381,12 +394,12 @@ function veChu(c, st, sc) {
   // Dòng thông số
   const hL = sc.h / sc.L;
   const thongSo = sc.deep
-    ? `Nước sâu · H = ${fmt(st.H, 1)} m · T = 10 s · L = 156 m · C = 15,6 m/s`
-    : `Vùng chuyển tiếp · h = ${fmt(sc.h, 1)} m · h/L ≈ ${fmt(hL, 2)} · H = ${fmt(st.H, 1)} m · L ≈ ${Math.round(sc.L)} m · C ≈ ${fmt(sc.C, 1)} m/s`;
+    ? `${ng('Nước sâu', 'Deep water')} · H = ${fmt(st.H, 1)} m · T = 10 s · L = 156 m · C = ${fmt(15.6, 1)} m/s`
+    : `${ng('Vùng chuyển tiếp', 'Transitional water')} · h = ${fmt(sc.h, 1)} m · h/L ≈ ${fmt(hL, 2)} · H = ${fmt(st.H, 1)} m · L ≈ ${Math.round(sc.L)} m · C ≈ ${fmt(sc.C, 1)} m/s`;
   c.font = font(600, 30); c.fillStyle = MAU.ink; c.fillText(thongSo, 24, 1004);
   // Ghi chú tỉ lệ và dòng nguồn
   c.font = font(400, 24); c.fillStyle = MAU.slate;
-  c.fillText('1 giây hoạt hình = 2,5 giây thực · ' + (sc.deep ? 'biên độ phóng đại 8 lần' : 'biên độ phóng đại 2 lần, thang cận cảnh (xem thước)'), 24, 1038);
+  c.fillText(ng('1 giây hoạt hình = 2,5 giây thực · ', '1 animation second = 2.5 real seconds · ') + (sc.deep ? ng('biên độ phóng đại 8 lần', 'amplitude exaggerated 8 times') : ng('biên độ phóng đại 2 lần, thang cận cảnh (xem thước)', 'amplitude exaggerated 2 times, close-up scale (see scale bar)')), 24, 1038);
   c.fillText(NGUON, 24, 1068);
 }
 
@@ -398,11 +411,11 @@ HMO.dangKy({
     { id: 'theo-do-sau', batDau: 2 * DAI_CANH, ketThuc: 3 * DAI_CANH },
     { id: 'nong-dan', batDau: 3 * DAI_CANH, ketThuc: 4 * DAI_CANH },
     { id: 'tu-kham-pha', lap: LAP_TU_DO, dieuKhien: [
-      { id: 'do-cao', loai: 'truot', nhan: 'Độ cao sóng H', min: 0.5, max: 3, buoc: 0.1, thapPhan: 1, giaTri: 2, donVi: 'm' },
-      { id: 'vung-nuoc', loai: 'chon', nhan: 'Vùng nước', giaTri: 'sau', luaChon: [{ giaTri: 'sau', nhan: 'Nước sâu' }, { giaTri: 'nong', nhan: 'Nước nông dần' }] },
-      { id: 'vet', loai: 'bat-tat', nhan: 'Vệt quỹ đạo', giaTri: true },
-      { id: 'van-toc', loai: 'bat-tat', nhan: 'Vectơ vận tốc', giaTri: false },
-      { id: 'buoc', loai: 'nut', nhan: 'Bước 1/8 chu kỳ ▸' },
+      { id: 'do-cao', loai: 'truot', nhan: ng('Độ cao sóng H', 'Wave height H'), min: 0.5, max: 3, buoc: 0.1, thapPhan: 1, giaTri: 2, donVi: 'm' },
+      { id: 'vung-nuoc', loai: 'chon', nhan: ng('Vùng nước', 'Water depth'), giaTri: 'sau', luaChon: [{ giaTri: 'sau', nhan: ng('Nước sâu', 'Deep water') }, { giaTri: 'nong', nhan: ng('Nước nông dần', 'Shallower water') }] },
+      { id: 'vet', loai: 'bat-tat', nhan: ng('Vệt quỹ đạo', 'Orbit trails'), giaTri: true },
+      { id: 'van-toc', loai: 'bat-tat', nhan: ng('Vectơ vận tốc', 'Velocity vectors'), giaTri: false },
+      { id: 'buoc', loai: 'nut', nhan: ng('Bước 1/8 chu kỳ ▸', 'Step 1/8 period ▸') },
     ] },
   ],
   thoiLuong: 4 * DAI_CANH,
@@ -411,7 +424,7 @@ HMO.dangKy({
     const tao = () => { const c = document.createElement('canvas'); c.width = Math.round(W * dpr); c.height = Math.round(HS * dpr); c.style.width = W + 'px'; c.style.height = HS + 'px'; return c; };
     cv = tao(); ctx = cv.getContext('2d');
     cv.setAttribute('role', 'img');
-    cv.setAttribute('aria-label', 'Mặt cắt thẳng đứng của sóng truyền từ trái sang phải: hạt nước quay vòng tại chỗ, phao nhấp nhô');
+    cv.setAttribute('aria-label', ng('Mặt cắt thẳng đứng của sóng truyền từ trái sang phải: hạt nước quay vòng tại chỗ, phao nhấp nhô', 'Vertical cross-section of a wave travelling from left to right: water particles circle in place and a buoy bobs up and down'));
     off = tao(); octx = off.getContext('2d');
     sanKhau.append(cv);
     quangNong = tinhQuangNong();

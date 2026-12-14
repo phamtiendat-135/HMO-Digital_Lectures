@@ -164,7 +164,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-15",
       "phienBan": "1.0.0",
-      "dungLuong": 124820,
+      "dungLuong": 126790,
       "giayThumb": 12,
       "canhThumb": 2,
       "tomTat": {
@@ -182,6 +182,43 @@
           "Giải thích vì sao tàu ngầm lặn đủ sâu thì không chịu tác động của sóng.",
           "Giải thích vì sao sóng khuấy được cát đáy ở vùng nước nông.",
           "Chọn độ sâu đặt thiết bị đo, ống dẫn hay công trình để tránh tác động của sóng."
+        ]
+      }
+    },
+    {
+      "slug": "hat-nuoc-quay-vong-en",
+      "ten": "Ocean waves: water particles circle, energy travels on",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Why a wave carries energy over long distances while the water particles and a floating buoy only circle almost in place. English version.",
+      "tags": [
+        "waves",
+        "Airy wave theory",
+        "water particle orbits",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-14",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 126530,
+      "giayThumb": 12,
+      "canhThumb": 2,
+      "tomTat": {
+        "kienThuc": [
+          "A wave carries energy over long distances, while each water particle only circles almost in place.",
+          "Orbit radius decreases exponentially as e^(kz); below a depth of L/2 the water is almost unaffected by the wave.",
+          "In shallower water, the seabed squeezes the circular orbits into ellipses that become flatter with decreasing depth."
+        ],
+        "kyNang": [
+          "Calculate the deep-water wavelength and wave speed from the period T.",
+          "Estimate the orbit diameter of a water particle at a given depth.",
+          "Distinguish deep, transitional and shallow water using the ratio h/L."
+        ],
+        "ungDung": [
+          "Explain why a submarine that dives deep enough is not affected by surface waves.",
+          "Explain why waves can stir up sand on the seabed in shallow water.",
+          "Choose the depth at which to place instruments, pipelines or structures so that they avoid wave action."
         ]
       }
     },
