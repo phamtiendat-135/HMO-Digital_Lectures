@@ -40,6 +40,8 @@ button,input,select{font:inherit}
 .hmo-dkr button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--vien);background:#fff;color:var(--ink);font-weight:600;cursor:pointer}
 .hmo-dkr button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 #hmo-nguon{font-size:13px;font-style:italic;color:var(--slate);margin:14px 0 0}
+#hmo-ban-quyen{font-size:12px;line-height:1.45;color:var(--slate);margin:18px 0 0;padding-top:10px;border-top:1px solid var(--vien)}
+#hmo-ban-quyen a{color:var(--ocean)}
 #hmo-moi-hoi{min-height:48px;width:100%;border-radius:12px;border:0;background:var(--orange);color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin:8px 0}
 #hmo-hoi h3{margin:18px 0 8px;font-size:17px;color:var(--navy)}
 .hmo-pa{display:block;width:100%;text-align:left;min-height:48px;margin:6px 0;padding:10px 12px;border-radius:10px;border:1.5px solid var(--vien);background:#fff;color:var(--ink);font-size:16px;line-height:1.4;cursor:pointer}

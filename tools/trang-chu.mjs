@@ -132,6 +132,9 @@ h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700;lett
 .meo .khung{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 32px;padding-top:24px;padding-bottom:24px;font-size:15px;color:var(--phu)}
 .meo b{color:var(--ink);font-weight:600;display:block}
 footer .khung{padding-top:20px;padding-bottom:32px;font-size:14px;color:var(--phu)}
+footer p{margin:0}
+footer .bq{margin-top:6px;font-size:13px;line-height:1.45}
+footer .bq a{color:var(--nhan)}
 .hoc{position:relative;z-index:1;margin:8px 0 0;font-size:15px;color:var(--phu)}
 .hoc summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--nhan)}
 .hoc b{display:block;margin:6px 0 2px;color:var(--ink);font-weight:600}
@@ -192,7 +195,7 @@ ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh h�
 <p data-th="m3"><b>Trên máy chiếu</b>Phím Space để phát hoặc dừng, mũi tên trái phải để đổi cảnh, F để toàn màn hình.</p>
 </div>
 </section>
-<footer><div class="khung" data-t="cuoi">Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội</div></footer>
+<footer><div class="khung"><p data-t="cuoi">Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội</p><p class="bq" data-th="bq">© 2026 Khoa Khí tượng Thủy văn và Hải dương học, Trường Đại học Khoa học Tự nhiên, ĐHQGHN. Nội dung bài giảng phát hành theo giấy phép <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>. Video nhúng thuộc bản quyền của kênh gốc.</p></div></footer>
 <script>
 {
 const BAI=${anToan(JSON.stringify(bai))};
@@ -210,7 +213,8 @@ chep:'Sao chép link',daChep:'Đã sao chép',khongChep:'Không sao chép đư�
 m1:'<b>Xoay ngang điện thoại</b>Hình và nhãn to hơn khi xem ngang. Màn dọc có thêm khung giải thích từng cảnh.',
 m2:'<b>Dung lượng trên mỗi thẻ</b>Là lượng dữ liệu cần tải một lần. Mở xong, bài chạy không cần mạng.',
 m3:'<b>Trên máy chiếu</b>Phím Space để phát hoặc dừng, mũi tên trái phải để đổi cảnh, F để toàn màn hình.',
-cuoi:'Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội',dau:',',
+cuoi:'Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội',
+bq:'© 2026 Khoa Khí tượng Thủy văn và Hải dương học, Trường Đại học Khoa học Tự nhiên, ĐHQGHN. Nội dung bài giảng phát hành theo giấy phép <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>. Video nhúng thuộc bản quyền của kênh gốc.',dau:',',
 hocDuoc:'Tóm tắt bài',kt:'Kiến thức',kn:'Kỹ năng',ud:'Ứng dụng',
 gioiH:'Giới thiệu kho học liệu',
 gioiDan:'Kho học liệu số HMO gồm các bài giảng dạng animation tương tác do giảng viên Khoa Khí tượng Thủy văn và Hải dương học xây dựng cho sinh viên. Mỗi bài mô phỏng một quá trình biển dựa trên số liệu và công thức có nguồn dẫn.',
@@ -230,7 +234,8 @@ them:(n)=>n+(n===1?' more lesson is':' more lessons are')+' available in Vietnam
 m1:'<b>Turn your phone sideways</b>Figures and labels are larger in landscape. Portrait view adds a text panel for each scene.',
 m2:'<b>Size on each card</b>The amount of data to download once. After it opens, the lesson runs without a connection.',
 m3:'<b>On a projector</b>Space plays or pauses, the left and right arrows change scene, F goes full screen.',
-cuoi:'Faculty of Meteorology, Hydrology and Oceanography, 334 Nguyen Trai, Thanh Xuan, Hanoi, Vietnam',dau:'.',
+cuoi:'Faculty of Meteorology, Hydrology and Oceanography, 334 Nguyen Trai, Thanh Xuan, Hanoi, Vietnam',
+bq:'© 2026 Faculty of Meteorology, Hydrology and Oceanography, VNU University of Science. Lesson content is released under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a> license. Embedded videos remain the property of their original channels.',dau:'.',
 hocDuoc:'Overview',kt:'Knowledge',kn:'Skills',ud:'Applications',
 gioiH:'About the library',
 gioiDan:'The HMO Digital Learning Library is a collection of interactive animated lessons developed by lecturers of the Faculty of Meteorology, Hydrology and Oceanography for their students. Each lesson simulates an ocean process using sourced data and formulas.',
