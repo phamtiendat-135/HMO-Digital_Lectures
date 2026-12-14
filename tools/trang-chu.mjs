@@ -4,7 +4,7 @@
 //   Bộ lọc học phần tự hiện khi manifest có từ 2 học phần khác nhau trở lên (trường hocPhan trong noidung/<slug>.json).
 //   - logo                  assets/logo-hmo.webp (nếu có), đặt ở đầu trang
 //   - audit/STATUS.md       bài đã build nhưng chưa approved/published → nhãn "Bản thử"
-//   - ảnh bìa               animations/<slug>/thumb.webp, nếu không có thì assets/thumb-ai/<slug>.webp, nếu không có nữa thì hình vẽ giữ chỗ
+//   - ảnh bìa               assets/thumb-ai/<slug>.webp (bài -en dùng ảnh bản tiếng Việt), nếu không có thì animations/<slug>/thumb.webp, nếu không có nữa thì hình vẽ giữ chỗ
 //   - ngôn ngữ              trường ngonNgu trong manifest ('en' cho bản tiếng Anh, mặc định 'vi'). Nút Tiếng Việt / English ở đầu trang
 //                           chỉ hiện các bài cùng ngôn ngữ; ?lang=en mở thẳng bản tiếng Anh; lựa chọn được nhớ trong localStorage;
 //                           lần đầu vào, máy không cài tiếng Việt (navigator.languages) thì mở English.
@@ -35,7 +35,11 @@ const QUY_TAC = [
 const THU_TU_CHU_DE = ['Sóng biển', 'Thủy triều', 'Sóng thần', 'Âm học biển', 'Bão', 'Khác'];
 const suyChuDe = (chu) => (QUY_TAC.find(([, re]) => re.test(chu.toLowerCase())) || ['Khác'])[0];
 
-const anhBia = (slug) => [`animations/${slug}/thumb.webp`, `assets/thumb-ai/${slug}.webp`].find(coTep) || '';
+// Ảnh bìa minh họa (assets/thumb-ai) dùng trước; bài tiếng Anh (-en) dùng chung ảnh của bản tiếng Việt.
+const anhBia = (slug) => {
+  const goc = slug.replace(/-en$/, '');
+  return [`assets/thumb-ai/${slug}.webp`, `assets/thumb-ai/${goc}.webp`, `animations/${slug}/thumb.webp`, `animations/${goc}/thumb.webp`].find(coTep) || '';
+};
 
 // Trạng thái từ audit/STATUS.md: bài đã build nhưng chưa approved/published hiện nhãn "Bản thử".
 const trangThai = {};

@@ -1,0 +1,77 @@
+# Prompt tạo ảnh thu nhỏ HMO
+
+Các ảnh dùng bảng màu HMO và là minh họa định tính. Hình học được giản lược hoặc phóng đại để đọc được ở kích thước thu nhỏ. Pillow đổi kích thước và nén ảnh sang WebP.
+
+## luc-tao-trieu.webp
+
+**Công cụ tạo** · ImageGen.
+
+**Đối chiếu vật lý** · Hai múi triều cân bằng đối diện nhau trên trục Trái Đất – Mặt Trăng. Múi phía xa nằm đối diện múi hướng về Mặt Trăng.
+
+**Prompt tạo ảnh**
+
+```text
+Create one finished 4:3 landscape thumbnail for a university oceanography lecture collection. Match this series art direction: refined scientific editorial illustration, clean sculptural forms and subtly shaded surfaces, crisp edges, very low texture, generous negative space, beautifully composed, full bleed. HMO palette: deep Ink #0F1E3A and Navy #0A2E5C for the vignetted background, Ocean #1B4E8F and luminous Sky #60C0F0 for primary forms, pale blue highlights, restrained Orange #F07800 only as a focal accent. Make the phenomenon legible at thumbnail size. All content comfortably within the frame. Absolutely no text, digits, labels, glyphs, arrows, icons, symbols, axes with ticks, logos, watermarks, maps, outlines of continents or real coastlines. Use invented geometric landforms only when required. The image depicts a qualitative physical teaching model. Astronomical view with one rounded fully ocean-covered blue Earth centered slightly left and one smaller cratered warm-white Moon to its right. Show a SINGLE continuous transparent sky-blue water envelope gently elongated along the horizontal Earth–Moon line, with TWO clearly visible symmetric ocean bulges, one toward the Moon on the right and one directly opposite on the left. The circular solid planet remains circular and visible through this envelope, which hugs the planet at top and bottom. Exaggerate equally both lobes for legibility. No rings around Earth, connecting marks or other planets. Use orange only as subtle right hand rim light on the Moon.
+```
+
+## kenh-sofar.webp
+
+**Công cụ tạo** · ImageGen.
+
+**Đối chiếu vật lý** · Các tia âm uốn về vùng có tốc độ âm cực tiểu, đổi hướng ở phía trên và phía dưới rồi cắt lại trục kênh.
+
+**Prompt tạo ảnh**
+
+```text
+Create one finished 4:3 landscape thumbnail for a university oceanography lecture collection. Match this series art direction: refined scientific editorial illustration, clean sculptural forms and subtly shaded surfaces, crisp edges, very low texture, generous negative space, beautifully composed, full bleed. HMO palette: deep Ink #0F1E3A and Navy #0A2E5C for the vignetted background, Ocean #1B4E8F and luminous Sky #60C0F0 for primary forms, pale blue highlights, restrained Orange #F07800 only as a focal accent. Make the phenomenon legible at thumbnail size. All content comfortably within the frame. Absolutely no text, digits, labels, glyphs, arrows, icons, symbols, axes with ticks, logos, watermarks, maps, outlines of continents or real coastlines. Use invented geometric landforms only when required. The image depicts a qualitative physical teaching model. Side-on deep-ocean cutaway with a subtle upper water surface and a dark deep bottom. A long, pale blue slender horizontal band at intermediate depth represents the sound-speed minimum. A tiny amber light source at that depth near the left sends out smooth luminous sound-ray traces at shallow up and down launch angles. Rays travel continuously left to right, curve smoothly back toward the band at their upper and lower turning points, cross and recross it, confined to the interior, with no reflections against either the surface or seabed. The strongest traces are cyan and one is warm orange. Keep the seven-tenths center of the composition quiet and clear. This is refraction of sound, so neither bubbles nor wave crests follow these curves.
+```
+
+## hat-nuoc-quay-vong.webp
+
+**Công cụ tạo** · ImageGen.
+
+**Đối chiếu vật lý** · Trong sóng nước sâu, các hạt nước quay gần tại chỗ theo quỹ đạo gần tròn, với bán kính giảm theo độ sâu.
+
+**Prompt tạo ảnh**
+
+```text
+Create one finished 4:3 landscape thumbnail for a university oceanography lecture collection. Match this series art direction: refined scientific editorial illustration, clean sculptural forms and subtly shaded surfaces, crisp edges, very low texture, generous negative space, beautifully composed, full bleed. HMO palette: deep Ink #0F1E3A and Navy #0A2E5C for the vignetted background, Ocean #1B4E8F and luminous Sky #60C0F0 for primary forms, pale blue highlights, restrained Orange #F07800 only as a focal accent. Make the phenomenon legible at thumbnail size. All content comfortably within the frame. Absolutely no text, digits, labels, glyphs, arrows, icons, symbols, axes with ticks, logos, watermarks, maps, outlines of continents or real coastlines. Use invented geometric landforms only when required. The image depicts a qualitative physical teaching model. A cutaway side view of a deep-water wave train. Across the upper third show a smooth regular blue sinusoidal water surface, with a slightly warm light on the leading right-hand crest. Under one part of the wave, show five bright amber suspended tracer droplets, each with one smooth nearly circular faint cyan persistent exposure trail centered locally. Arrange the trace centers down a single vertical column as depth increases, with visibly smaller separate circular loops the deeper they lie. The top loop is immediately below the surface. The tracer dots are attached to their own loops. Keep the rest of the open water spacious, and omit a seabed from the frame. No detached circles or bubbly water.
+```
+
+## song-than-hut-chim.webp
+
+**Công cụ tạo** · ImageGen.
+
+**Đối chiếu vật lý** · Mảng đại dương chúi xuống dưới mảng phía bờ. Biến dạng đáy biển làm dịch chuyển cột nước, và đỉnh sóng dồn cao khi đi qua thềm lục địa nông.
+
+**Prompt tạo ảnh**
+
+```text
+Create one finished 4:3 landscape thumbnail for a university oceanography lecture collection. Match this series art direction: refined scientific editorial illustration, clean sculptural forms and subtly shaded surfaces, crisp edges, very low texture, generous negative space, beautifully composed, full bleed. HMO palette: deep Ink #0F1E3A and Navy #0A2E5C for the vignetted background, Ocean #1B4E8F and luminous Sky #60C0F0 for primary forms, pale blue highlights, restrained Orange #F07800 only as a focal accent. Make the phenomenon legible at thumbnail size. All content comfortably within the frame. Absolutely no text, digits, labels, glyphs, arrows, icons, symbols, axes with ticks, logos, watermarks, maps, outlines of continents or real coastlines. Use invented geometric landforms only when required. The image depicts a qualitative physical teaching model. Create a clean scientific side section of a fictional subduction zone and coast. Open ocean at left; continental shelf and low coast on the right. A darker oceanic plate advances from the left and bends DOWN beneath the overlying continental plate toward the lower right. The shallow part of the plate interface is subtly picked out in orange, below a small broad uplift of the overlying seafloor near the trench. The blue water surface carries a low, broad smooth dome over deep water, and a distinctly higher, narrower but still smooth wave crest above the shallowing shelf toward the right, without a curling breaker. The black-blue geological cross section fills the bottom third. Keep shoreline imaginary and unrecognizable. Readable separated water, individual plate bodies and air.
+```
+
+## bien-dang-song-vo.webp
+
+**Công cụ tạo** · ImageGen.
+
+**Đối chiếu vật lý** · Các đỉnh gần song song với bờ, sít lại và dốc lên khi nước nông dần, rồi đỉnh gần bờ tràn bọt về phía bãi.
+
+**Prompt tạo ảnh**
+
+```text
+Create one finished 4:3 landscape thumbnail for a university oceanography lecture collection. Match this series art direction: refined scientific editorial illustration, clean sculptural forms and subtly shaded surfaces, crisp edges, very low texture, generous negative space, beautifully composed, full bleed. HMO palette: deep Ink #0F1E3A and Navy #0A2E5C for the vignetted background, Ocean #1B4E8F and luminous Sky #60C0F0 for primary forms, pale blue highlights, restrained Orange #F07800 only as a focal accent. Make the phenomenon legible at thumbnail size. All content comfortably within the frame. Absolutely no text, digits, labels, glyphs, arrows, icons, symbols, axes with ticks, logos, watermarks, maps, outlines of continents or real coastlines. Use invented geometric landforms only when required. The image depicts a qualitative physical teaching model. An oblique cutaway of ocean waves shoaling onto an idealized perfectly straight sandy beach. Show the sandy underwater slope rising from front left to back right. Three to four ordered crest lines run along the beach with crests nearly parallel to its shoreline. Farther out the waves are lower, rounder, and spaced farther apart; successive crests toward the beach become more closely spaced and steeper, with one distinct nearshore crest gently spilling cyan-white foam down its landward face toward the beach. Use muted burnt orange for the sand's fine boundary and navy through sky blue for water. Entirely open coast, no buildings; captivating but very clear physics.
+```
+
+## khuc-xa-song.webp
+
+**Công cụ tạo** · ImageGen.
+
+**Đối chiếu vật lý** · Đỉnh sóng bẻ dần về song song với đường đẳng sâu gần bờ. Năng lượng sóng tập trung ở mũi đất và phân tán trong vịnh.
+
+**Prompt tạo ảnh**
+
+```text
+Create one finished 4:3 landscape thumbnail for a university oceanography lecture collection. Match this series art direction: refined scientific editorial illustration, clean sculptural forms and subtly shaded surfaces, crisp edges, very low texture, generous negative space, beautifully composed, full bleed. HMO palette: deep Ink #0F1E3A and Navy #0A2E5C for the vignetted background, Ocean #1B4E8F and luminous Sky #60C0F0 for primary forms, pale blue highlights, restrained Orange #F07800 only as a focal accent. Make the phenomenon legible at thumbnail size. All content comfortably within the frame. Absolutely no text, digits, labels, glyphs, arrows, icons, symbols, axes with ticks, logos, watermarks, maps, outlines of continents or real coastlines. Use invented geometric landforms only when required. The image depicts a qualitative physical teaching model. A directly overhead perspective of waves refracting at a wholly invented simple smooth coast. Water below, land above. On the left one smooth convex headland protrudes down into the water; on the right one open concave bay recesses upward into land. Pale blue subtly graduated shallow water hugs both features. Thin continuous glossy sky blue wave crest lines start slanted but mostly horizontal out at the bottom in deep water, and then smoothly turn toward parallel with the LOCAL coastline as they approach the shallows. The headland has higher contrast bright foam and more concentrated wave energy, while the bay has pale low-energy soft crests fanning in. Sparse warm sand at the coast only. The coastline is an abstract simple lab model and must not resemble any real geographic outline.
+```
+
+Ảnh bìa bài chu-ky-trieu-18-6-nam là ảnh khác, thêm riêng ở commit b14ee59, nên không ghi prompt ở đây. Ảnh của bài su-hinh-thanh-bao chưa đưa vào vì bài đang tạm dừng.
