@@ -90,9 +90,9 @@ Create one finished 4:3 landscape thumbnail for a university oceanography lectur
 
 ## van-chuyen-ekman.webp
 
-**Công cụ tạo** · Tạm thời là hình cảnh 3 (xoắn ốc Ekman) xuất từ chính bài, chưa có nhãn. Prompt dưới đây để thầy tạo ảnh bằng ImageGen (Codex) rồi thay file cùng tên. Bản tiếng Anh dùng chung ảnh.
+**Công cụ tạo** · ImageGen (Codex), thầy Phạm Tiến Đạt tạo ngày 14/12/2026 từ prompt dưới đây; ảnh gốc 1448 × 1086 thu về 800 × 600. Bản tiếng Anh dùng chung ảnh.
 
-**Đối chiếu vật lý** · Bắc bán cầu, gió thổi theo một hướng trên mặt biển. Mũi tên dòng mặt lệch 45° sang phải gió; các lớp sâu hơn ngắn dần và xoay tiếp sang phải, đầu mũi tên vẽ thành xoắn ốc. Lớp sâu nhất rất ngắn và gần như ngược chiều dòng mặt. Khi nhận ảnh cần kiểm tra chiều xoay: nhìn từ trên xuống, các mũi tên phải xoay theo chiều kim đồng hồ khi xuống sâu.
+**Đối chiếu vật lý** · Bắc bán cầu. Vệt gió trên mặt chạy về phía góc sau của khối nước; mũi tên cam (dòng mặt) chạy dọc cạnh phải, lệch 45° sang phải gió. Các mũi tên xanh ngắn dần và xoay theo chiều kim đồng hồ khi xuống sâu (nhìn từ trên): sang phải, về phía người xem, rồi sang trái; mũi tên sâu nhất gần ngược chiều dòng mặt. Đã kiểm tra: xoắn ốc đúng chiều.
 
 **Prompt tạo ảnh**
 

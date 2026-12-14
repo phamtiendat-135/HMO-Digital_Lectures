@@ -9,7 +9,7 @@
 | Đối tượng | sinh viên năm 1–2; đã học bài Hiệu ứng Coriolis |
 | Tầng | T2 (2D, ≤ 500 KB) |
 | Ý tưởng xuyên suốt | "Gió đẩy nước, Coriolis bẻ dòng chảy sang phải (Bắc bán cầu); cộng cả lớp nước lại thì nước bị đẩy đi vuông góc với gió, và chính điều đó làm nước lạnh trồi lên ở Nam Trung Bộ." |
-| Ảnh bìa | tạm thời: cảnh 3 (xoắn ốc), mức nhãn "tắt"; thầy thay bằng ảnh ImageGen theo prompt trong assets/thumb-ai/PROMPTS.md |
+| Ảnh bìa | assets/thumb-ai/van-chuyen-ekman.webp, ảnh ImageGen (Codex) do chủ bài tạo theo prompt trong assets/thumb-ai/PROMPTS.md |
 
 Mục tiêu học tập:
 1. **Giải thích** vì sao dòng mặt do gió lệch 45° và tổng vận chuyển trong lớp Ekman lệch 90° so với gió.
@@ -60,7 +60,7 @@ Không trích tên bài báo của To Duy và nnk. (2022) vì tên chứa địa
 | S-01 | Mã sân khấu 8 cảnh, src/van-chuyen-ekman/main.js; bản đồ chép từ song-than-hut-chim | xong |
 | S-02 | noidung VI + EN, tomTat, 4 câu hỏi, 2 bảng | xong |
 | S-03 | Trang chủ: tags "hoàn lưu do gió" / "wind-driven circulation" xếp vào chủ đề Hoàn lưu, không sửa tools/ | xong |
-| S-04 | Ảnh bìa tạm + prompt ImageGen | xong, chờ thầy thay ảnh |
+| S-04 | Ảnh bìa Codex của chủ bài + prompt ImageGen | xong |
 | S-05 | audit/STATUS.md: approved, có hiệu lực khi thầy gộp PR | xong |
 
 ## 5. Phân tầng
