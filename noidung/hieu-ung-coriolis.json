@@ -1,0 +1,113 @@
+{
+  "slug": "hieu-ung-coriolis",
+  "ten": "Hiệu ứng Coriolis: vì sao Trái Đất quay làm gió và dòng chảy đi lệch?",
+  "moTa": "Từ quả bóng ném trên Trái Đất quay đến tham số f, dao động quán tính, số Rossby và các đai gió toàn cầu.",
+  "loai": "2D",
+  "hocPhan": "Hải dương học đại cương",
+  "bai": "",
+  "tags": ["hiệu ứng Coriolis", "lực Coriolis", "tham số Coriolis", "dao động quán tính", "số Rossby", "hoàn lưu khí quyển"],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-14",
+  "canhThumb": 0,
+  "giayThumb": 12,
+  "tomTat": {
+    "kienThuc": [
+      "Hiệu ứng Coriolis là độ lệch biểu kiến của vật chuyển động khi ta quan sát trên Trái Đất đang quay.",
+      "Ở Bắc bán cầu vật bị lệch sang phải hướng chuyển động, ở Nam bán cầu lệch sang trái; ở xích đạo không có lực Coriolis.",
+      "Tham số Coriolis f = 2Ω·sin φ tăng từ 0 ở xích đạo đến 1,46 × 10⁻⁴ s⁻¹ ở cực.",
+      "Lực Coriolis chỉ đáng kể với chuyển động lớn và kéo dài, khi số Rossby nhỏ hơn hoặc xấp xỉ 1."
+    ],
+    "kyNang": [
+      "Tính tham số Coriolis f ở một vĩ độ cho trước.",
+      "Xác định hướng lệch của gió hoặc dòng chảy ở mỗi bán cầu.",
+      "Tính bán kính và chu kỳ dao động quán tính từ tốc độ dòng chảy và vĩ độ.",
+      "Dùng số Rossby để đánh giá khi nào phải tính đến lực Coriolis."
+    ],
+    "ungDung": [
+      "Giải thích vì sao bão ở Bắc bán cầu xoáy ngược chiều kim đồng hồ.",
+      "Giải thích hướng gió mậu dịch, gió Tây ôn đới và gió Đông cực.",
+      "Hiểu vì sao chiều xoáy của nước xả bồn rửa không cho biết ta đang ở bán cầu nào."
+    ]
+  },
+  "nguon": "Nguồn: Ω = 7,2921 × 10⁻⁵ rad/s, R = 6.371 km, f = 2Ω·sin φ, T = 2π/f (Stewart 2008, Introduction to Physical Oceanography; Segar, Introduction to Ocean Sciences); bài giảng Lực Coriolis, Khoa KTTV&HDH. Số liệu ở cảnh số Rossby là giá trị minh họa.",
+  "canh": [
+    {
+      "id": "nem-bong",
+      "ten": "Ném bóng từ Bắc Cực về Hà Nội",
+      "giaiThich": "Nhìn từ vũ trụ, quả bóng bay thẳng, còn Trái Đất quay về phía Đông bên dưới nó. Khi bóng tới vĩ độ của Hà Nội thì Hà Nội đã quay đi chỗ khác. Người đứng trên mặt đất quay cùng Trái Đất nên thấy bóng đi cong sang phải. Độ lệch này gọi là hiệu ứng Coriolis. Hình phóng đại tốc độ quay."
+    },
+    {
+      "id": "van-toc-quay",
+      "ten": "Vận tốc quay giảm dần từ xích đạo về cực",
+      "giaiThich": "Mọi điểm trên Trái Đất quay một vòng trong 23 giờ 56 phút, nhưng vòng vĩ tuyến ở xích đạo dài hơn nhiều so với gần cực. Vì vậy vận tốc hướng Đông v = Ω·R·cos φ giảm từ khoảng 1.670 km/h ở xích đạo xuống 836 km/h ở 60° và bằng 0 ở cực.",
+      "bang": {
+        "cot": ["Vĩ độ", "Vận tốc hướng Đông (km/h)"],
+        "dong": [["0°", "1.672"], ["30°", "1.448"], ["60°", "836"], ["90°", "0"]]
+      }
+    },
+    {
+      "id": "theo-kinh-tuyen",
+      "ten": "Đi theo kinh tuyến: luôn lệch sang phải",
+      "giaiThich": "Khối khí đi từ xích đạo lên phía Bắc vẫn mang vận tốc hướng Đông lớn của xích đạo, nên vượt lên trước mặt đất bên dưới và lệch về phía Đông. Khối khí đi từ vĩ độ cao về xích đạo mang vận tốc hướng Đông nhỏ, nên tụt lại phía Tây. Cả hai đều lệch sang phải hướng chuyển động."
+    },
+    {
+      "id": "tham-so-f",
+      "ten": "Tham số Coriolis thay đổi theo vĩ độ",
+      "giaiThich": "Độ mạnh của hiệu ứng Coriolis đo bằng tham số f = 2Ω·sin φ. Ở xích đạo f bằng 0, ở TP.HCM (10,8°N) là 2,73 × 10⁻⁵ s⁻¹, ở Hà Nội (21°N) là 5,23 × 10⁻⁵ s⁻¹, và lớn nhất ở cực là 1,46 × 10⁻⁴ s⁻¹. Kéo thanh trượt để đọc f ở vĩ độ khác.",
+      "bang": {
+        "cot": ["Nơi", "Vĩ độ", "f (s⁻¹)"],
+        "dong": [["Xích đạo", "0°", "0"], ["TP.HCM", "10,8°N", "2,73 × 10⁻⁵"], ["Hà Nội", "21°N", "5,23 × 10⁻⁵"], ["Vĩ độ trung bình", "45°N", "1,03 × 10⁻⁴"], ["Bắc Cực", "90°N", "1,46 × 10⁻⁴"]]
+      }
+    },
+    {
+      "id": "moi-huong",
+      "ten": "Đi hướng nào cũng bị lệch",
+      "giaiThich": "Bốn khối nước xuất phát cùng tốc độ về bốn hướng. Ở Bắc bán cầu, khối nào cũng lệch sang phải hướng chuyển động, kể cả khi đi về phía Đông hay phía Tây. Chọn Nam bán cầu thì tất cả lệch sang trái. Lực Coriolis luôn vuông góc với vận tốc nên chỉ đổi hướng, không làm vật nhanh hay chậm đi."
+    },
+    {
+      "id": "dao-dong-quan-tinh",
+      "ten": "Dao động quán tính: nước chạy vòng tròn",
+      "giaiThich": "Khi gió ngừng thổi, dòng nước còn lại chỉ chịu lực Coriolis nên chạy theo vòng tròn, ở Bắc bán cầu theo chiều kim đồng hồ. Bán kính r = U/f và chu kỳ T = 2π/f. Ở Hà Nội với U = 0,2 m/s, bán kính khoảng 3,8 km và một vòng mất khoảng 33,4 giờ. Thử đổi vĩ độ và tốc độ."
+    },
+    {
+      "id": "so-rossby",
+      "ten": "Khi nào phải tính đến Coriolis?",
+      "giaiThich": "Số Rossby Ro = U/(f·L) so sánh quán tính của chuyển động với lực Coriolis. Với nước xả bồn rửa, Ro khoảng 3.800 nên lực Coriolis không đáng kể. Với bão, Ro xấp xỉ 1. Với xoáy đại dương rộng 100 km, Ro khoảng 0,1 nên lực Coriolis chi phối chuyển động. Các số dùng f ở 21°N."
+    },
+    {
+      "id": "dai-gio",
+      "ten": "Coriolis và các đai gió toàn cầu",
+      "giaiThich": "Gió thổi từ vùng áp cao ở 30° và ở cực về vùng áp thấp ở xích đạo và 60°, rồi bị lực Coriolis bẻ lệch. Vì vậy có gió mậu dịch Đông Bắc, gió Tây ôn đới và gió Đông cực ở Bắc bán cầu, đối xứng ở Nam bán cầu. Cũng vì lệch phải, bão Yagi năm 2024 xoáy ngược chiều kim đồng hồ."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "hieu-ung-coriolis-q1",
+      "hoi": "Tham số Coriolis f ở xích đạo bằng bao nhiêu?",
+      "phuongAn": ["0", "7,29 × 10⁻⁵ s⁻¹", "1,46 × 10⁻⁴ s⁻¹", "Bằng ở cực"],
+      "dapAn": 0,
+      "giaiThich": "f = 2Ω·sin φ, mà sin 0° = 0 nên ở xích đạo không có lực Coriolis theo phương ngang."
+    },
+    {
+      "id": "hieu-ung-coriolis-q2",
+      "hoi": "Ở Bắc bán cầu, một dòng nước chảy về phía Tây sẽ bị lực Coriolis làm lệch về phía nào?",
+      "phuongAn": ["Phía Nam", "Phía Bắc", "Phía Đông", "Không bị lệch"],
+      "dapAn": 1,
+      "giaiThich": "Ở Bắc bán cầu vật lệch sang phải hướng chuyển động; đi về phía Tây thì bên phải là phía Bắc."
+    },
+    {
+      "id": "hieu-ung-coriolis-q3",
+      "hoi": "Nếu Trái Đất quay nhanh gấp đôi hiện nay thì tham số f ở Hà Nội (21°N, hiện là 5,23 × 10⁻⁵ s⁻¹) bằng bao nhiêu?",
+      "phuongAn": ["2,61 × 10⁻⁵ s⁻¹", "5,23 × 10⁻⁵ s⁻¹", "1,05 × 10⁻⁴ s⁻¹", "2,09 × 10⁻⁴ s⁻¹"],
+      "dapAn": 2,
+      "giaiThich": "f = 2Ω·sin φ tỉ lệ thuận với Ω, nên Ω gấp đôi thì f gấp đôi: 2 × 5,23 × 10⁻⁵ ≈ 1,05 × 10⁻⁴ s⁻¹."
+    },
+    {
+      "id": "hieu-ung-coriolis-q4",
+      "hoi": "Nước xả bồn rửa có U ≈ 0,1 m/s và L ≈ 0,5 m. Ở Hà Nội, số Rossby khoảng 3.800. Kết luận nào đúng?",
+      "phuongAn": ["Nước luôn xoáy ngược chiều kim đồng hồ", "Nước luôn xoáy theo chiều kim đồng hồ", "Lực Coriolis không đáng kể; chiều xoáy do hình dạng bồn và cách xả nước", "Nước không thể xoáy"],
+      "dapAn": 2,
+      "giaiThich": "Ro rất lớn hơn 1 nên quán tính lấn át lực Coriolis; chiều xoáy của bồn rửa không cho biết bán cầu."
+    }
+  ]
+}

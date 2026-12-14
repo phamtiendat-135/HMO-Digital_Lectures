@@ -1,0 +1,114 @@
+{
+  "slug": "hieu-ung-coriolis-en",
+  "ngonNgu": "en",
+  "ten": "The Coriolis effect: why Earth's rotation turns winds and currents",
+  "moTa": "From a ball thrown on the spinning Earth to the parameter f, inertial oscillations, the Rossby number and the global wind belts. English version.",
+  "loai": "2D",
+  "hocPhan": "",
+  "bai": "",
+  "tags": ["Coriolis effect", "Coriolis force", "Coriolis parameter", "inertial oscillation", "Rossby number", "atmospheric circulation", "English"],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-14",
+  "canhThumb": 0,
+  "giayThumb": 12,
+  "tomTat": {
+    "kienThuc": [
+      "The Coriolis effect is the apparent deflection of moving objects when we observe them on the rotating Earth.",
+      "Objects are deflected to the right of their motion in the Northern Hemisphere and to the left in the Southern Hemisphere; there is no Coriolis force at the equator.",
+      "The Coriolis parameter f = 2Ω·sin φ rises from 0 at the equator to 1.46 × 10⁻⁴ s⁻¹ at the poles.",
+      "The Coriolis force matters only for large, long-lasting motions, when the Rossby number is about 1 or less."
+    ],
+    "kyNang": [
+      "Calculate the Coriolis parameter f at a given latitude.",
+      "Determine which way winds or currents are deflected in each hemisphere.",
+      "Calculate the radius and period of an inertial oscillation from current speed and latitude.",
+      "Use the Rossby number to judge when the Coriolis force must be taken into account."
+    ],
+    "ungDung": [
+      "Explain why tropical cyclones in the Northern Hemisphere rotate counterclockwise.",
+      "Explain the directions of the trade winds, the westerlies and the polar easterlies.",
+      "Understand why the swirl of a draining sink does not tell you which hemisphere you are in."
+    ]
+  },
+  "nguon": "Sources: Ω = 7.2921 × 10⁻⁵ rad/s, R = 6,371 km, f = 2Ω·sin φ, T = 2π/f (Stewart 2008, Introduction to Physical Oceanography; Segar, Introduction to Ocean Sciences); HMO lecture slides on the Coriolis force. Values in the Rossby scene are illustrative.",
+  "canh": [
+    {
+      "id": "nem-bong",
+      "ten": "Throwing a ball from the North Pole to Hanoi",
+      "giaiThich": "Seen from space, the ball flies in a straight line while the Earth turns eastward beneath it. By the time the ball reaches Hanoi's latitude, Hanoi has already turned away. A person standing on the ground turns with the Earth, so the ball seems to curve to the right. This deflection is the Coriolis effect. The rotation speed is exaggerated in the picture."
+    },
+    {
+      "id": "van-toc-quay",
+      "ten": "Rotation speed falls from equator to pole",
+      "giaiThich": "Every point on the Earth turns once in 23 hours 56 minutes, but the circle of latitude at the equator is much longer than one near the pole. So the eastward speed v = Ω·R·cos φ falls from about 1,670 km/h at the equator to 836 km/h at 60° and to 0 at the pole.",
+      "bang": {
+        "cot": ["Latitude", "Eastward speed (km/h)"],
+        "dong": [["0°", "1,672"], ["30°", "1,448"], ["60°", "836"], ["90°", "0"]]
+      }
+    },
+    {
+      "id": "theo-kinh-tuyen",
+      "ten": "Moving north or south: always deflected right",
+      "giaiThich": "Air moving north from the equator keeps the large eastward speed of the equator, so it runs ahead of the ground below and is deflected east. Air moving from high latitudes toward the equator carries a small eastward speed, so it falls behind to the west. Both are deflected to the right of their motion."
+    },
+    {
+      "id": "tham-so-f",
+      "ten": "The Coriolis parameter changes with latitude",
+      "giaiThich": "The strength of the Coriolis effect is measured by the parameter f = 2Ω·sin φ. It is 0 at the equator, 2.73 × 10⁻⁵ s⁻¹ in Ho Chi Minh City (10.8°N), 5.23 × 10⁻⁵ s⁻¹ in Hanoi (21°N) and largest at the poles, 1.46 × 10⁻⁴ s⁻¹. Drag the slider to read f at other latitudes.",
+      "bang": {
+        "cot": ["Place", "Latitude", "f (s⁻¹)"],
+        "dong": [["Equator", "0°", "0"], ["Ho Chi Minh City", "10.8°N", "2.73 × 10⁻⁵"], ["Hanoi", "21°N", "5.23 × 10⁻⁵"], ["Mid-latitudes", "45°N", "1.03 × 10⁻⁴"], ["North Pole", "90°N", "1.46 × 10⁻⁴"]]
+      }
+    },
+    {
+      "id": "moi-huong",
+      "ten": "Every direction is deflected",
+      "giaiThich": "Four water parcels start at the same speed in four directions. In the Northern Hemisphere every parcel is deflected to the right of its motion, even when it moves east or west. Choose the Southern Hemisphere and all of them turn left. The Coriolis force is always at right angles to the velocity, so it changes direction without changing speed."
+    },
+    {
+      "id": "dao-dong-quan-tinh",
+      "ten": "Inertial oscillation: water moves in circles",
+      "giaiThich": "When the wind stops, the remaining current feels only the Coriolis force, so it moves in a circle, clockwise in the Northern Hemisphere. The radius is r = U/f and the period is T = 2π/f. In Hanoi with U = 0.2 m/s, the radius is about 3.8 km and one circle takes about 33.4 hours. Try other latitudes and speeds."
+    },
+    {
+      "id": "so-rossby",
+      "ten": "When does Coriolis matter?",
+      "giaiThich": "The Rossby number Ro = U/(f·L) compares the inertia of a motion with the Coriolis force. For a draining sink, Ro is about 3,800, so the Coriolis force is negligible. For a tropical storm, Ro is close to 1. For an ocean eddy 100 km across, Ro is about 0.1, so the Coriolis force controls the motion. All values use f at 21°N."
+    },
+    {
+      "id": "dai-gio",
+      "ten": "Coriolis and the global wind belts",
+      "giaiThich": "Air flows from the high-pressure belts at 30° and at the poles toward the low-pressure belts at the equator and at 60°, and the Coriolis force bends it. This gives the northeast trade winds, the westerlies and the polar easterlies in the Northern Hemisphere, mirrored in the south. Deflection to the right is also why Typhoon Yagi (2024) rotated counterclockwise."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "hieu-ung-coriolis-en-q1",
+      "hoi": "What is the Coriolis parameter f at the equator?",
+      "phuongAn": ["0", "7.29 × 10⁻⁵ s⁻¹", "1.46 × 10⁻⁴ s⁻¹", "The same as at the poles"],
+      "dapAn": 0,
+      "giaiThich": "f = 2Ω·sin φ and sin 0° = 0, so there is no horizontal Coriolis force at the equator."
+    },
+    {
+      "id": "hieu-ung-coriolis-en-q2",
+      "hoi": "In the Northern Hemisphere, which way does the Coriolis force deflect a current flowing west?",
+      "phuongAn": ["South", "North", "East", "It is not deflected"],
+      "dapAn": 1,
+      "giaiThich": "In the Northern Hemisphere objects are deflected to the right of their motion; for a westward current, right is north."
+    },
+    {
+      "id": "hieu-ung-coriolis-en-q3",
+      "hoi": "If the Earth spun twice as fast as it does now, what would f be in Hanoi (21°N, now 5.23 × 10⁻⁵ s⁻¹)?",
+      "phuongAn": ["2.61 × 10⁻⁵ s⁻¹", "5.23 × 10⁻⁵ s⁻¹", "1.05 × 10⁻⁴ s⁻¹", "2.09 × 10⁻⁴ s⁻¹"],
+      "dapAn": 2,
+      "giaiThich": "f = 2Ω·sin φ is proportional to Ω, so doubling Ω doubles f: 2 × 5.23 × 10⁻⁵ ≈ 1.05 × 10⁻⁴ s⁻¹."
+    },
+    {
+      "id": "hieu-ung-coriolis-en-q4",
+      "hoi": "A draining sink has U ≈ 0.1 m/s and L ≈ 0.5 m. In Hanoi its Rossby number is about 3,800. Which conclusion is correct?",
+      "phuongAn": ["The water always swirls counterclockwise", "The water always swirls clockwise", "The Coriolis force is negligible; the swirl depends on the basin shape and how the water is released", "The water cannot swirl"],
+      "dapAn": 2,
+      "giaiThich": "Ro is far greater than 1, so inertia outweighs the Coriolis force; a sink's swirl does not reveal the hemisphere."
+    }
+  ]
+}
