@@ -385,7 +385,7 @@
       "loai": "3D",
       "ngayCapNhat": "2026-11-15",
       "phienBan": "1.0.0",
-      "dungLuong": 648907,
+      "dungLuong": 654637,
       "giayThumb": 2,
       "canhThumb": 2,
       "tomTat": {
@@ -402,6 +402,45 @@
         "ungDung": [
           "Đọc bảng thủy triều cùng với pha Mặt Trăng.",
           "Dự đoán những ngày triều cường theo ngày sóc và ngày vọng."
+        ]
+      }
+    },
+    {
+      "slug": "luc-tao-trieu-en",
+      "ten": "Tide-generating force: why there are two tidal bulges",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Seven interactive scenes, including a 3D model, explain the centrifugal force, the Moon's gravity and the tide-generating force that creates two tidal bulges. English version.",
+      "tags": [
+        "tides",
+        "tide-generating force",
+        "Moon",
+        "spring tide",
+        "neap tide",
+        "3D",
+        "English"
+      ],
+      "loai": "3D",
+      "ngayCapNhat": "2026-12-14",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 654271,
+      "giayThumb": 2,
+      "canhThumb": 2,
+      "tomTat": {
+        "kienThuc": [
+          "The Earth and the Moon revolve around their common center of mass; the centrifugal force from this motion is the same at every point.",
+          "The tide-generating force is the difference between the gravitational and centrifugal forces, raising two bulges of water on opposite sides of the Earth.",
+          "The Moon's declination makes the two daily high waters unequal; the Sun contributes to spring and neap tides."
+        ],
+        "kyNang": [
+          "Calculate the position of the center of mass of the Earth–Moon system.",
+          "Determine the direction of the tide-generating force at a point on the Earth.",
+          "Explain why high water arrives about 50 minutes later each day."
+        ],
+        "ungDung": [
+          "Read a tide table together with the phases of the Moon.",
+          "Predict spring tide days from the dates of new and full moon."
         ]
       }
     },

@@ -1,5 +1,5 @@
 // Cảnh 4: một ngày có hai lần nước lớn. Nhìn từ cực Bắc: Mặt Trăng và điểm P đều quay ngược chiều kim đồng hồ.
-import { tt, MAU, A_KM, R_KM, T_THANG_SAO, T_SAO, T_TRIEU, PHONG_DAI_FT, TAU, gioPhut, nen, chu, nhanNgoai, tieuDe, chanTrang, tron, doan, matTrang, muiTen } from './chung.js';
+import { tt, MAU, A_KM, R_KM, T_THANG_SAO, T_SAO, T_TRIEU, PHONG_DAI_FT, TAU, gioPhut, nen, chu, nhanNgoai, tieuDe, chanTrang, tron, doan, matTrang, muiTen, ng } from './chung.js';
 
 export const GIO_MOI_GIAY = 2;                 // 1 giây hoạt hình = 2 giờ
 const LAP = T_THANG_SAO / GIO_MOI_GIAY;        // một tháng sao
@@ -24,8 +24,8 @@ export function ftDung(h) {
 
 export default {
   id: 'quy-dao', lap: LAP,
-  moTa: 'Nhìn từ cực Bắc: Mặt Trăng quay quanh Trái Đất, điểm P quay theo Trái Đất và lần lượt đi qua hai múi triều; đồ thị bên dưới cho thấy hai lần nước lớn mỗi ngày triều.',
-  dieuKhien: [{ id: 'c4-bao', loai: 'bat-tat', nhan: 'Bao hình triều', giaTri: true }],
+  moTa: ng('Nhìn từ cực Bắc: Mặt Trăng quay quanh Trái Đất, điểm P quay theo Trái Đất và lần lượt đi qua hai múi triều; đồ thị bên dưới cho thấy hai lần nước lớn mỗi ngày triều.', 'Seen from the North Pole: the Moon orbits the Earth, point P turns with the Earth and passes through the two tidal bulges in turn; the graph below shows two high waters in each tidal day.'),
+  dieuKhien: [{ id: 'c4-bao', loai: 'bat-tat', nhan: ng('Bao hình triều', 'Tidal envelope'), giaTri: true }],
   khiDoi(id, v) { if (id === 'c4-bao') st.bao = v; },
   ve(g, t) {
     const h = t * GIO_MOI_GIAY, al = gocTrang(h), be = gocP(h);
@@ -65,16 +65,16 @@ export default {
 
     // số đọc hai bên hình
     const dung = ftDung(h);
-    chu(g, 'Ngày triều', 48, 250, { co: 30, mau: MAU.slate, vien: null });
+    chu(g, ng('Ngày triều', 'Tidal day'), 48, 250, { co: 30, mau: MAU.slate, vien: null });
     chu(g, gioPhut(T_TRIEU), 48, 296, { co: 40, dam: 700, mau: MAU.navy, vien: null });
-    chu(g, 'Hai lần nước lớn', 48, 590, { co: 30, mau: MAU.slate, vien: null });
-    chu(g, 'cách nhau', 48, 628, { co: 30, mau: MAU.slate, vien: null });
+    chu(g, ng('Hai lần nước lớn', 'High waters'), 48, 590, { co: 30, mau: MAU.slate, vien: null });
+    chu(g, ng('cách nhau', 'repeat every'), 48, 628, { co: 30, mau: MAU.slate, vien: null });
     chu(g, gioPhut(T_TRIEU / 2), 48, 674, { co: 40, dam: 700, mau: MAU.navy, vien: null });
-    chu(g, 'Thời gian', 1392, 250, { co: 30, mau: MAU.slate, can: 'right', vien: null });
+    chu(g, ng('Thời gian', 'Time'), 1392, 250, { co: 30, mau: MAU.slate, can: 'right', vien: null });
     chu(g, gioPhut(h), 1392, 296, { co: 40, dam: 700, mau: MAU.navy, can: 'right', vien: null });
-    chu(g, 'Tại P', 1392, 590, { co: 30, mau: MAU.slate, can: 'right', vien: null });
-    chu(g, dung > 0 ? 'Nước lớn' : 'Nước ròng', 1392, 636, { co: 40, dam: 700, mau: dung > 0 ? MAU.camChu : MAU.ocean, can: 'right', vien: null });
-    chu(g, dung > 0 ? '(Ft hướng lên)' : '(Ft hướng xuống)', 1392, 676, { co: 30, mau: MAU.slate, can: 'right', vien: null });
+    chu(g, ng('Tại P', 'At P'), 1392, 590, { co: 30, mau: MAU.slate, can: 'right', vien: null });
+    chu(g, dung > 0 ? ng('Nước lớn', 'High water') : ng('Nước ròng', 'Low water'), 1392, 636, { co: 40, dam: 700, mau: dung > 0 ? MAU.camChu : MAU.ocean, can: 'right', vien: null });
+    chu(g, dung > 0 ? ng('(Ft hướng lên)', '(Ft points up)') : ng('(Ft hướng xuống)', '(Ft points down)'), 1392, 676, { co: 30, mau: MAU.slate, can: 'right', vien: null });
 
     // dải đồ thị
     const x0 = 100, x1 = 1392, y0 = 772, y1 = 944, DINH = 0.034;
@@ -89,27 +89,27 @@ export default {
     const xp = x0 + (x1 - x0) * (h - goc) / CUA_SO;
     doan(g, xp, y0, xp, y1, MAU.navy, 3);
     tron(g, xp, yV(dung), 9, MAU.cam, '#FFFFFF', 3);
-    chu(g, 'Ft theo phương thẳng đứng tại P (dương = hướng lên)', 48, 754, { co: 30, mau: MAU.navy, vien: null });
+    chu(g, ng('Ft theo phương thẳng đứng tại P (dương = hướng lên)', 'Vertical Ft at P (positive = upward)'), 48, 754, { co: 30, mau: MAU.navy, vien: null });
     chu(g, '0', x0 - 12, yV(0), { co: 30, mau: MAU.slate, can: 'right', goc: 'middle', vien: null });
     // trục giờ tính từ đầu cửa sổ 50 h đang xem (nhãn đứng yên; giờ tuyệt đối ở ô "Thời gian")
     [0, 12, 24, 36, 48].forEach((hh) => chu(g, hh + ' h', x0 + (x1 - x0) * hh / CUA_SO, y1 + 6, { co: 30, mau: MAU.slate, can: hh ? 'center' : 'left', goc: 'top', vien: null }));
 
-    tieuDe(g, 'Một ngày có hai lần nước lớn', 'Điểm P quay theo Trái Đất, lần lượt đi qua hai múi triều.');
-    chanTrang(g, `Nhìn từ cực Bắc. Không theo tỉ lệ: khoảng cách Trái Đất – Mặt Trăng thu ngắn; vector Ft phóng đại ${PHONG_DAI_FT} lần.`);
+    tieuDe(g, ng('Một ngày có hai lần nước lớn', 'Two high waters in one day'), ng('Điểm P quay theo Trái Đất, lần lượt đi qua hai múi triều.', 'Point P turns with the Earth and passes the two tidal bulges in turn.'));
+    chanTrang(g, ng(`Nhìn từ cực Bắc. Không theo tỉ lệ: khoảng cách Trái Đất – Mặt Trăng thu ngắn; vector Ft phóng đại ${PHONG_DAI_FT} lần.`, `Seen from the North Pole. Not to scale: Earth–Moon distance shortened; Ft vector exaggerated ${PHONG_DAI_FT} times.`));
 
     // Nhãn đặt theo quy tắc cố định:
     // P: phía ngược với mũi tên Ft của P (hướng nhãn đổi liên tục theo Ft, không bao giờ trùng mũi tên)
     const oP = { co: 32, dam: 700, mau: '#FFFFFF', vien: MAU.navy, khoa: true };
     nhanNgoai(g, 'P', px, py, 12, -pfx, pfy, 6, oP);
     // Mặt Trăng: phía ngoài đĩa theo hướng bán kính từ tâm Trái Đất
-    nhanNgoai(g, 'Mặt Trăng', mx, my, RMT, mx - CX, my - CY, 8, { co: 30, dam: 700, mau: MAU.navy, khoa: true });
+    nhanNgoai(g, ng('Mặt Trăng', 'Moon'), mx, my, RMT, mx - CX, my - CY, 8, { co: 30, dam: 700, mau: MAU.navy, khoa: true });
     if (tt.muc === 'toi-gian') {
       // Mức tối giản (S-17): chữ 60 px rộng hơn đĩa và nhãn P có lúc nằm trong đĩa, nên tên Trái Đất đứng yên ở dải trên
       // cùng (mức này không có tiêu đề), trên tầm với của Mặt Trăng và nhãn của nó; đường dẫn tới mép đĩa vẽ dưới Mặt Trăng.
-      chu(g, 'Trái Đất', CX, 47, { co: 30, dam: 700, mau: MAU.navy, can: 'center', goc: 'middle', khoa: true });
+      chu(g, ng('Trái Đất', 'Earth'), CX, 47, { co: 30, dam: 700, mau: MAU.navy, can: 'center', goc: 'middle', khoa: true });
     } else {
       // Mức đầy đủ: giữa đĩa, lệch 30 px về phía xa P để tránh đầu mũi tên Ft khi Ft hướng vào tâm
-      chu(g, 'Trái Đất', CX - Math.cos(be) * 30, CY + Math.sin(be) * 30, { co: 30, dam: 700, mau: '#FFFFFF', vien: MAU.navy, can: 'center', goc: 'middle' });
+      chu(g, ng('Trái Đất', 'Earth'), CX - Math.cos(be) * 30, CY + Math.sin(be) * 30, { co: 30, dam: 700, mau: '#FFFFFF', vien: MAU.navy, can: 'center', goc: 'middle' });
     }
   },
 };

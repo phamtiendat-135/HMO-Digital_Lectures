@@ -1,0 +1,160 @@
+{
+  "slug": "luc-tao-trieu-en",
+  "ngonNgu": "en",
+  "ten": "Tide-generating force: why there are two tidal bulges",
+  "moTa": "Seven interactive scenes, including a 3D model, explain the centrifugal force, the Moon's gravity and the tide-generating force that creates two tidal bulges. English version.",
+  "loai": "3D",
+  "hocPhan": "",
+  "bai": "",
+  "tags": [
+    "tides",
+    "tide-generating force",
+    "Moon",
+    "spring tide",
+    "neap tide",
+    "3D",
+    "English"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-14",
+  "canhThumb": 2,
+  "giayThumb": 2,
+  "tomTat": {
+    "kienThuc": [
+      "The Earth and the Moon revolve around their common center of mass; the centrifugal force from this motion is the same at every point.",
+      "The tide-generating force is the difference between the gravitational and centrifugal forces, raising two bulges of water on opposite sides of the Earth.",
+      "The Moon's declination makes the two daily high waters unequal; the Sun contributes to spring and neap tides."
+    ],
+    "kyNang": [
+      "Calculate the position of the center of mass of the Earth–Moon system.",
+      "Determine the direction of the tide-generating force at a point on the Earth.",
+      "Explain why high water arrives about 50 minutes later each day."
+    ],
+    "ungDung": [
+      "Read a tide table together with the phases of the Moon.",
+      "Predict spring tide days from the dates of new and full moon."
+    ]
+  },
+  "nguon": "Sources: NASA Moon Fact Sheet; Pugh & Woodworth (2014), Sea-Level Science. Graphics library: three.js 0.160.0 (MIT license).",
+  "canh": [
+    {
+      "id": "tinh-tien",
+      "ten": "The Earth translates around the common center of mass",
+      "giaiThich": "The Earth and the Moon both revolve around their common center of mass CM. CM lies 4,671 km from the Earth's center, that is, inside the Earth, about 1,700 km below the surface. In this motion the Earth only translates and does not rotate: follow points A, B and C, which trace three circles of the same radius, in the same direction, at the same time."
+    },
+    {
+      "id": "ly-tam",
+      "ten": "Why the centrifugal force has only one direction",
+      "giaiThich": "Because the three circles are equal and the three points always sit at the same position on their own circles, the centrifugal force Fc has the same magnitude at every point and all Fc vectors are parallel. Fc always points away from the Moon. Its magnitude equals the Moon's gravitational force at the Earth's center: Fc = G·M/a², with a = 384,400 km."
+    },
+    {
+      "id": "mo-hinh-3d",
+      "ten": "3D model: three forces at one point",
+      "giaiThich": "The Moon's gravitational force Fg is stronger on the near side (103.4%) and weaker on the far side (96.8%). The tide-generating force Ft = Fg + Fc is only about 3.4% of Fc. Drag the orange point: on the side nearest the Moon and on the opposite side, Ft points outward; on the belt at right angles, Ft points inward. Water gathers into the two bulges mainly because of the horizontal component of Ft.",
+      "bang": {
+        "cot": [
+          "Position",
+          "Fg / Fc",
+          "Ft / Fc",
+          "Ft direction"
+        ],
+        "dong": [
+          [
+            "Near point",
+            "103.4%",
+            "3.40%",
+            "away from center"
+          ],
+          [
+            "Earth's center",
+            "100%",
+            "0",
+            "—"
+          ],
+          [
+            "Belt θ = 90°",
+            "100.0%",
+            "1.66%",
+            "toward center"
+          ],
+          [
+            "Far point",
+            "96.8%",
+            "3.23%",
+            "away from center"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "quy-dao",
+      "ten": "Two high waters in one day",
+      "giaiThich": "The two tidal bulges always lie along the Earth–Moon line. The Earth rotates once in about a day, so point P passes through both bulges in turn: each day has two high waters and two low waters. Because the Moon also moves ahead in its orbit, P needs 24 hours 50 minutes to face the Moon again."
+    },
+    {
+      "id": "xich-vi",
+      "ten": "The Moon's declination makes the two high waters unequal",
+      "giaiThich": "The Moon is usually not over the equator but offset by a declination angle δ, so the two tidal bulges lie oblique to the equator. A point at mid-latitude passes through one high bulge and one low bulge each day. Drag δ to 0°: the two high waters are equal. Increase δ: the difference grows, and at high latitudes only one remains."
+    },
+    {
+      "id": "nhin-ngang",
+      "ten": "Declination changes over a month",
+      "giaiThich": "Seen edge-on to the equatorial plane, the Moon's orbit is a tilted line. Over 27.3 days the Moon moves north of the equator and then south, and its declination δ oscillates between +i and −i. The difference between the two daily high waters therefore grows and shrinks, twice a month."
+    },
+    {
+      "id": "trieu-cuong-kem",
+      "ten": "Spring tides and neap tides",
+      "giaiThich": "The Sun also raises tides, 0.46 times as strong as the Moon. At new moon and full moon the three bodies are aligned and the two effects add up to 1.46: spring tide. At first and last quarter the two axes are at right angles, leaving 0.54: neap tide. The cycle repeats every 14.77 days, half of the 29.53-day lunar month."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "luc-tao-trieu-en-q1",
+      "hoi": "Why is the centrifugal force Fc the same at every point on the Earth?",
+      "phuongAn": [
+        "Because every point is the same distance from the common center of mass",
+        "Because the Earth translates around the common center of mass, so every point traces a circle of the same radius",
+        "Because the Earth rotates about its axis at a constant angular speed",
+        "Because the Moon's gravity is the same at every point"
+      ],
+      "dapAn": 1,
+      "giaiThich": "The motion is a translation, so every point traces a circle of radius 4,671 km, in phase; the acceleration is therefore identical everywhere."
+    },
+    {
+      "id": "luc-tao-trieu-en-q2",
+      "hoi": "At the point on the Earth facing directly away from the Moon, which way does the tide-generating force Ft point?",
+      "phuongAn": [
+        "Toward the Moon, through the Earth's center",
+        "Toward the Earth's center",
+        "Away from the Earth's center, on the side away from the Moon",
+        "It is zero"
+      ],
+      "dapAn": 2,
+      "giaiThich": "There Fg is only 96.8% while Fc is still 100% and points away from the Moon, so the net force points outward and forms the second bulge."
+    },
+    {
+      "id": "luc-tao-trieu-en-q3",
+      "hoi": "The Earth–Moon distance is 384,400 km and the Earth is 81.3 times as massive as the Moon. About how far is the common center of mass from the Earth's center?",
+      "phuongAn": [
+        "1,700 km",
+        "4,671 km",
+        "6,371 km",
+        "60,336 km"
+      ],
+      "dapAn": 1,
+      "giaiThich": "d = 384,400 / (81.3 + 1) = 384,400 / 82.3 ≈ 4,671 km, less than the Earth's radius of 6,371 km, so it lies inside the Earth."
+    },
+    {
+      "id": "luc-tao-trieu-en-q4",
+      "hoi": "The Sun's tide-generating effect is 0.46 times that of the Moon. About how many times larger is the spring tide range than the neap tide range?",
+      "phuongAn": [
+        "1.5 times",
+        "2.2 times",
+        "2.7 times",
+        "3.2 times"
+      ],
+      "dapAn": 2,
+      "giaiThich": "Spring tide: 1 + 0.46 = 1.46; neap tide: 1 − 0.46 = 0.54; ratio 1.46 / 0.54 ≈ 2.7."
+    }
+  ]
+}

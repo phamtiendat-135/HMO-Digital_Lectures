@@ -1,5 +1,5 @@
 // Cảnh 1: Trái Đất tịnh tiến quanh khối tâm chung CM. Nhìn từ cực Bắc, quay ngược chiều kim đồng hồ.
-import { tt, MAU, TI_SO_CM, TAU, nghin, CM_KM, nen, chu, nhanNgoai, trongCung, tieuDe, chanTrang, tron, doan, matTrang } from './chung.js';
+import { tt, MAU, TI_SO_CM, TAU, nghin, CM_KM, nen, chu, nhanNgoai, trongCung, tieuDe, chanTrang, tron, doan, matTrang, ng } from './chung.js';
 
 const LAP = 7, N = 8;
 const st = { ma: true, duong: true, trang: true };
@@ -22,12 +22,12 @@ export const viTriTrang = (a) => [CX - RM * Math.cos(a), CY + RM * Math.sin(a)];
 
 export default {
   id: 'tinh-tien', lap: LAP,
-  moTa: 'Trái Đất và Mặt Trăng quay quanh khối tâm chung CM. Trái Đất chỉ tịnh tiến: ba điểm A, B, C vẽ ba đường tròn bằng nhau.',
+  moTa: ng('Trái Đất và Mặt Trăng quay quanh khối tâm chung CM. Trái Đất chỉ tịnh tiến: ba điểm A, B, C vẽ ba đường tròn bằng nhau.', 'The Earth and the Moon revolve around their common center of mass CM. The Earth only translates: points A, B and C trace three equal circles.'),
   dieuKhien: [
-    { id: 'c1-tam-thoi-diem', loai: 'bat-tat', nhan: '8 thời điểm chồng lên nhau', giaTri: true },
-    { id: 'c1-duong-tron', loai: 'bat-tat', nhan: 'Đường tròn của A, B, C', giaTri: true },
-    { id: 'c1-mat-trang', loai: 'bat-tat', nhan: 'Mặt Trăng', giaTri: true },
-    { id: 'c1-thoi-diem', loai: 'truot', nhan: 'Tua tới thời điểm', min: 0, max: 355, buoc: 5, giaTri: 0, donVi: '°' },
+    { id: 'c1-tam-thoi-diem', loai: 'bat-tat', nhan: ng('8 thời điểm chồng lên nhau', '8 moments overlaid'), giaTri: true },
+    { id: 'c1-duong-tron', loai: 'bat-tat', nhan: ng('Đường tròn của A, B, C', 'Circles of A, B, C'), giaTri: true },
+    { id: 'c1-mat-trang', loai: 'bat-tat', nhan: ng('Mặt Trăng', 'Moon'), giaTri: true },
+    { id: 'c1-thoi-diem', loai: 'truot', nhan: ng('Tua tới thời điểm', 'Jump to moment'), min: 0, max: 355, buoc: 5, giaTri: 0, donVi: '°' },
   ],
   khiDoi(id, v) {
     if (id === 'c1-tam-thoi-diem') st.ma = v; else if (id === 'c1-duong-tron') st.duong = v; else if (id === 'c1-mat-trang') st.trang = v;
@@ -36,9 +36,9 @@ export default {
   ve(g, t) {
     const a = TAU * t / LAP;
     nen(g);
-    tieuDe(g, 'Trái Đất tịnh tiến quanh khối tâm chung CM',
-      `A, B trên mặt đất, C ở tâm: ba đường tròn bằng nhau, bán kính ${nghin(CM_KM)} km.`);
-    chanTrang(g, 'Nhìn từ cực Bắc. Không theo tỉ lệ: khoảng cách Trái Đất – Mặt Trăng thu ngắn. Vòng mờ: tám thời điểm trong một vòng.');
+    tieuDe(g, ng('Trái Đất tịnh tiến quanh khối tâm chung CM', 'The Earth translates around the barycenter CM'),
+      ng(`A, B trên mặt đất, C ở tâm: ba đường tròn bằng nhau, bán kính ${nghin(CM_KM)} km.`, `A, B on the surface, C at the center: equal circles, radius ${nghin(CM_KM)} km.`));
+    chanTrang(g, ng('Nhìn từ cực Bắc. Không theo tỉ lệ: khoảng cách Trái Đất – Mặt Trăng thu ngắn. Vòng mờ: tám thời điểm trong một vòng.', 'Seen from the North Pole. Not to scale: Earth–Moon distance shortened. Faint rings: eight moments in one orbit.'));
     if (st.ma) {
       for (let i = 0; i < N; i++) {
         const ai = i * TAU / N, [x, y] = tamTraiDat(ai);
@@ -82,16 +82,16 @@ export default {
       chu(g, 'CM', CX + 18, CY, { ...oDiem, can: 'left', goc: 'middle' });
     } else chu(g, 'CM', CX, CY + 18, { ...oDiem, can: 'center', goc: 'top' });
     // Mặt Trăng: phía ngoài đĩa theo hướng bán kính từ CM, cách mép 8 px
-    if (st.trang) nhanNgoai(g, 'Mặt Trăng', mx, my, RMT, mx - CX, my - CY, 8, { co: 30, dam: 700, mau: MAU.navy, khoa: true });
+    if (st.trang) nhanNgoai(g, ng('Mặt Trăng', 'Moon'), mx, my, RMT, mx - CX, my - CY, 8, { co: 30, dam: 700, mau: MAU.navy, khoa: true });
     if (toiGian) {
       // Mức tối giản (S-17): độ lệch cố định so với tâm Trái Đất, phía trên đĩa và trên nhãn B (chữ 60 px rộng gần bằng đĩa,
       // trong đĩa không đủ chỗ), có đường dẫn tới mép đĩa. Mặt Trăng luôn ở phía đối diện qua CM nên không tới gần nhãn.
       doan(g, ex, ey - 232, ex, ey - R - 6, MAU.slate, 6, [14, 10]);   // nét 6 px sân khấu: vẫn thấy được ở khung dọc
-      chu(g, 'Trái Đất', ex, ey - 270, { co: 30, dam: 700, mau: MAU.navy, can: 'center', goc: 'middle', khoa: true });
+      chu(g, ng('Trái Đất', 'Earth'), ex, ey - 270, { co: 30, dam: 700, mau: MAU.navy, can: 'center', goc: 'middle', khoa: true });
     } else {
       // Mức đầy đủ: trong đĩa, ở nửa không có CM; đổi phía với độ trễ 10° quanh lúc tâm Trái Đất ngang CM
       const tren = trongCung(a, 10, 190);   // Trái Đất ở phía trên CM: CM nằm ở nửa dưới đĩa, nhãn đặt ở nửa trên
-      chu(g, 'Trái Đất', ex, tren ? ey - R * 0.4 : ey + R * 0.5, { co: 30, dam: 700, mau: '#FFFFFF', vien: MAU.navy, can: 'center', goc: 'middle' });
+      chu(g, ng('Trái Đất', 'Earth'), ex, tren ? ey - R * 0.4 : ey + R * 0.5, { co: 30, dam: 700, mau: '#FFFFFF', vien: MAU.navy, can: 'center', goc: 'middle' });
     }
   },
 };
