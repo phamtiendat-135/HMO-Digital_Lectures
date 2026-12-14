@@ -553,11 +553,18 @@ function CanhVung({ T }) {
     [t0 + 6.3, 'Việt Nam', HON_DAU],
     [t0 + 7.4, 'Ý nghĩa', S.daXacNhan ? S.eliot : ['Dao động nút chỉ vài xentimét vẫn làm khả năng', 'ngập cực đoan đổi đáng kể (Eliot, 2010).']],
   ];
+  // Mức tối giản (điện thoại): mỗi thẻ 5 dòng 60 px: nguyên nhân, dạng triều, hệ số F, độ lớn triều, chu kỳ lên đỉnh
+  // (chu kỳ cận điểm 8,85 năm làm triều cao dao động khoảng 4,4 năm, theo Haigh và nnk., 2011).
+  const DONG_NUT = ['Do điểm nút xoay', 'Nhật triều', 'F > 3', 'Độ lớn triều ' + S.nguongNhatTrieu, 'Đỉnh mỗi 18,61 năm'];
+  const DONG_CAN_DIEM = ['Do cận điểm xoay', 'Bán nhật triều', 'F < 0,25', 'Độ lớn triều ' + S.nguongBanNhatTrieu, 'Đỉnh mỗi 4,4 năm'];
+  const TheTomTat = ({ x, dong }) => <g>{dong.map((d, j) => (
+    <Tx key={j} x={x} y={410 + j * 80} s={60} w={j === 1 ? 700 : 400} c={j === 1 ? C.ocean : C.ink} op={enter(T, t0 + 2.6 + j * 0.8, 0.7)}>{d}</Tx>
+  ))}</g>;
   const Card = ({ i, x, children }) => {
     const o = the(i);
     if (o <= 0.001) return null;
     return <g opacity={o.toFixed(3)} transform={`translate(0 ${((1 - o) * 20).toFixed(1)})`}>
-      <rect x={x} y="132" width="652" height={tg ? 468 : 420} rx="12" fill={C.white} stroke={C.line} stroke-width="2" />
+      <rect x={x} y="132" width="652" height={tg ? 650 : 450} rx="12" fill={C.white} stroke={C.line} stroke-width="2" />
       {children}
     </g>;
   };
@@ -565,12 +572,9 @@ function CanhVung({ T }) {
     <Card i={0} x={48}>
       {st.muc !== 'tat' && <Tx x={80} y={tg ? 220 : 186} s={tg ? 60 : 30} w={700} c={C.ocean}>{tg ? '18,61 năm' : '18,61 năm: chu kỳ nút'}</Tx>}
       {du && <Lines x={80} y={240} s={36} w={700} dong={tieuDe1} />}
-      <Spark x={80} y={tg ? 340 : 370} f={(u) => Math.cos(TAU * u * 1.5)} k={k1} mau={C.sky} />
-      <Spark x={80} y={tg ? 340 : 370} f={(u) => -Math.cos(TAU * u * 1.5)} k={k1} mau={C.navy} />
-      {tg && <g opacity={enter(T, t0 + 4.2, 0.8).toFixed(3)}>
-        <Tx x={80} y={470} s={60} w={700} c={C.ink}>Nhật triều</Tx>
-        <Tx x={80} y={550} s={60} c={C.ink}>{'độ lớn triều ' + S.nguongNhatTrieu}</Tx>
-      </g>}
+      <Spark x={80} y={tg ? 300 : 370} f={(u) => Math.cos(TAU * u * 1.5)} k={k1} mau={C.sky} />
+      <Spark x={80} y={tg ? 300 : 370} f={(u) => -Math.cos(TAU * u * 1.5)} k={k1} mau={C.navy} />
+      {tg && <TheTomTat x={80} dong={DONG_NUT} />}
       {du && <g>
         <MucChuGiai x={80} y={460} kieu="net" mau={C.sky} nhan="Nhật triều: đỉnh khi N = 0°" op={1} />
         <MucChuGiai x={80} y={510} kieu="net" mau={C.navy} nhan="Bán nhật triều: đỉnh khi N = 180°" op={1} />
@@ -579,14 +583,11 @@ function CanhVung({ T }) {
     <Card i={1} x={740}>
       {st.muc !== 'tat' && <Tx x={772} y={tg ? 220 : 186} s={tg ? 60 : 30} w={700} c={CAM_CHU}>{tg ? '8,85 năm' : '8,85 năm: chu kỳ cận điểm'}</Tx>}
       {du && <Lines x={772} y={240} s={36} w={700} dong={tieuDe2} />}
-      <Spark x={772} y={tg ? 340 : 370} f={(u) => Math.cos(TAU * u * 6.3)} k={k2} mau={C.orange} />
-      {du && <Lines x={772} y={462} s={36} dong={['Mạnh nhất khi cận điểm trùng', 'hướng xuân phân – thu phân.']} />}
-      {tg && <g opacity={enter(T, t0 + 4.2, 0.8).toFixed(3)}>
-        <Tx x={772} y={470} s={60} w={700} c={C.ink}>Bán nhật triều</Tx>
-        <Tx x={772} y={550} s={60} c={C.ink}>{'độ lớn triều ' + S.nguongBanNhatTrieu}</Tx>
-      </g>}
+      <Spark x={772} y={tg ? 300 : 370} f={(u) => Math.cos(TAU * u * 6.3)} k={k2} mau={C.orange} />
+      {du && <Lines x={772} y={462} s={36} dong={['Cứ 4,4 năm cận điểm lại trùng', 'hướng xuân phân – thu phân:', 'bán nhật triều lên đỉnh.']} />}
+      {tg && <TheTomTat x={772} dong={DONG_CAN_DIEM} />}
     </Card>
-    {tg && <Tx x={48} y={720} s={60} w={700} c={C.ocean} op={enter(T, t0 + 6.3, 0.8)}>Hòn Dấu (Hải Phòng): nhật triều</Tx>}
+    {tg && <Tx x={48} y={880} s={60} w={700} c={C.ocean} op={enter(T, t0 + 6.3, 0.8)}>Nhật triều điển hình: Bắc Hải, Hòn Dấu</Tx>}
     {du && rows.map(([at, khoa, dong]) => {
       const o = enter(T, at, 0.8), i = rows.findIndex((r) => r[1] === khoa);
       return <g key={khoa} opacity={o.toFixed(3)}>
