@@ -310,7 +310,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 162703,
+      "dungLuong": 165448,
       "giayThumb": 40,
       "canhThumb": 5,
       "tomTat": {
@@ -328,6 +328,43 @@
           "Giải thích vì sao mũi đất bị xói còn trong vịnh lại có bãi cát.",
           "Xét đến khúc xạ khi chọn vị trí kè, đê chắn sóng hay khu nuôi trồng.",
           "Hiểu dạng bờ mũi đá xen bãi cát thường gặp ở ven biển miền Trung."
+        ]
+      }
+    },
+    {
+      "slug": "khuc-xa-song-en",
+      "ten": "Wave refraction: why headlands take the waves and bays stay calm",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Follow wave crests and rays to explain why waves converge on headlands and diverge in bays. English version.",
+      "tags": [
+        "ocean waves",
+        "wave refraction",
+        "Snell's law",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-14",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 165220,
+      "giayThumb": 40,
+      "canhThumb": 5,
+      "tomTat": {
+        "kienThuc": [
+          "Waves slow down in shallow water, so the crests gradually turn until they run parallel to the shoreline.",
+          "Snell's law: sin θ / c stays constant along a wave ray.",
+          "Wave rays converge on headlands and diverge in bays."
+        ],
+        "kyNang": [
+          "Calculate the angle of a wave ray in shallow water with Snell's law.",
+          "Calculate the refraction coefficient Kr from the spacing between two wave rays.",
+          "Read a depth contour map to predict where waves will converge."
+        ],
+        "ungDung": [
+          "Explain why headlands erode while bays have sandy beaches.",
+          "Take refraction into account when siting revetments, breakwaters or aquaculture areas.",
+          "Understand the rocky headlands and sandy beaches common on the coast of central Vietnam."
         ]
       }
     },
