@@ -1,4 +1,4 @@
-// Khối tóm tắt, khối video mở rộng trong bài, và phần giới thiệu kho trên trang chủ.
+// Khối tóm tắt, khối video hiện tượng thực tế trong bài, và phần giới thiệu kho trên trang chủ.
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,7 +27,7 @@ test('bản tiếng Anh: tiêu đề tóm tắt bằng tiếng Anh', async ({ pa
   await expect(page.locator('#hmo-tom-tat h3')).toHaveText(['Knowledge', 'Skills', 'Applications']);
 });
 
-test('video mở rộng: đọc video-lien-quan.json qua mạng, bỏ link không phải YouTube', async ({ page }) => {
+test('video thực tế: đọc video-lien-quan.json qua mạng, bỏ link không phải YouTube', async ({ page }) => {
   const GOC_WEB = 'https://kho.test/';
   const du = { video: { 'chu-ky-trieu-18-6-nam': [
     { url: 'https://youtu.be/dQw4w9WgXcQ?t=1m35s', tieuDe: 'Video một', ngonNgu: 'en', ghiChu: 'Xem đoạn đầu' },
@@ -44,16 +44,22 @@ test('video mở rộng: đọc video-lien-quan.json qua mạng, bỏ link khôn
   await page.goto(GOC_WEB + 'animations/chu-ky-trieu-18-6-nam-en/index.html'); await cho(page);
   const khoi = page.locator('#hmo-video');
   await expect(khoi).toBeVisible();
-  await expect(khoi.locator('h3')).toHaveText('Related videos');
-  const link = khoi.locator('a');
-  await expect(link).toHaveCount(2);
-  await expect(link.first()).toHaveAttribute('href', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=95s');
-  await expect(link.first()).toHaveAttribute('target', '_blank');
-  await expect(link.first()).toHaveAttribute('rel', /noopener/);
-  await expect(link.first()).toContainText('English');
+  await expect(khoi.locator('h3')).toHaveText('Real-world videos');
+  await expect(page.locator('#hmo-tom-tat + #hmo-video')).toHaveCount(1); // ngay dưới Tóm tắt bài, trên phần giải thích
+  const muc = khoi.locator('.hmo-video-muc');
+  await expect(muc).toHaveCount(2);
+  const link = muc.first().locator('figcaption a');
+  await expect(link).toHaveAttribute('href', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=95s');
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', /noopener/);
+  await expect(muc.first()).toContainText('English');
+  // Bấm ảnh bìa: nhúng trình phát ngay trong bài, đúng giây bắt đầu
+  await muc.first().locator('.hmo-video-phat').click();
+  await expect(muc.first().locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/dQw4w9WgXcQ\?.*start=95/);
+  await expect(muc.nth(1).locator('iframe')).toHaveCount(0);
 });
 
-test('video mở rộng: bài chưa có video thì khối vẫn hiện, ghi chưa có video', async ({ page }) => {
+test('video thực tế: bài chưa có video thì khối vẫn hiện, ghi chưa có video', async ({ page }) => {
   const GOC_WEB = 'https://kho.test/';
   await page.route('**/*', (r) => {
     const u = r.request().url();
@@ -65,25 +71,8 @@ test('video mở rộng: bài chưa có video thì khối vẫn hiện, ghi chư
   await page.goto(GOC_WEB + 'animations/chu-ky-trieu-18-6-nam-en/index.html'); await cho(page);
   const khoi = page.locator('#hmo-video');
   await expect(khoi).toBeVisible();
-  await expect(khoi.locator('.hmo-video-rong')).toHaveText('No related videos for this lesson yet.');
-  await expect(khoi.locator('a')).toHaveCount(0);
-});
-
-test('trang chủ: video theo chủ đề đọc mục chuDe của video-lien-quan.json', async ({ page }) => {
-  const GOC_WEB = 'https://kho.test/';
-  const du = { chuDe: { 'Âm học biển': [{ url: 'https://www.youtube.com/watch?v=abcdefghijk', tieuDe: 'Video SOFAR', ngonNgu: 'vi' }] } };
-  await page.route('**/*', (r) => {
-    const u = r.request().url();
-    if (u === GOC_WEB || u === GOC_WEB + 'index.html') return r.fulfill({ contentType: 'text/html', body: fs.readFileSync(path.join(GOC, 'index.html')) });
-    if (u.startsWith(GOC_WEB + 'video-lien-quan.json')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(du) });
-    if (/^(data|blob|about):/.test(u)) return r.continue();
-    return r.abort();
-  });
-  await page.goto(GOC_WEB + 'index.html');
-  const muc = page.locator('#cds li', { hasText: 'Âm học biển' });
-  await expect(muc.locator('.vds a')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=abcdefghijk');
-  await expect(muc.locator('.vds a')).toContainText('Tiếng Việt');
-  await expect(page.locator('#cds li', { hasText: 'Thủy triều' }).locator('.vd0')).toHaveText('Chưa có video cho chủ đề này.');
+  await expect(khoi.locator('.hmo-video-rong')).toHaveText('No real-world videos for this lesson yet.');
+  await expect(khoi.locator('.hmo-video-muc')).toHaveCount(0);
 });
 
 test('trang chủ: phần Giới thiệu kho học liệu và mục Tóm tắt bài trên thẻ', async ({ page }) => {
@@ -92,9 +81,8 @@ test('trang chủ: phần Giới thiệu kho học liệu và mục Tóm tắt b
   await expect(page.locator('#gioi h2')).toHaveText('Giới thiệu kho học liệu');
   await expect(page.locator('#gioi h2')).toBeInViewport(); // giới thiệu nằm ngay đầu trang, trên danh sách bài
   await expect(page.locator('#hocL li')).toHaveCount(3);
-  await expect(page.locator('#video h2')).toHaveText('Video liên quan theo chủ đề');
   await expect(page.locator('#cds button').first()).toBeVisible();
-  await expect(page.locator('#cds .vd0').first()).toHaveText('Chưa có video cho chủ đề này.'); // file:// không tải danh sách video
+  await expect(page.locator('#video')).toHaveCount(0); // video nằm trong từng bài, không đặt trên trang chủ
   const the = page.locator('.the', { hasText: 'Kênh SOFAR' });
   const hoc = the.locator('details.hoc');
   await hoc.locator('summary').click();

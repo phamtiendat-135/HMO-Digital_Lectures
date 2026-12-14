@@ -16,7 +16,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-30",
       "phienBan": "1.0.0",
-      "dungLuong": 150542,
+      "dungLuong": 151988,
       "giayThumb": 24,
       "canhThumb": 2,
       "tomTat": {
@@ -54,7 +54,7 @@
       "ngayCapNhat": "2026-12-13",
       "ngonNgu": "en",
       "phienBan": "1.0.0",
-      "dungLuong": 150343,
+      "dungLuong": 151789,
       "giayThumb": 24,
       "canhThumb": 2,
       "tomTat": {
@@ -90,7 +90,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 176850,
+      "dungLuong": 178296,
       "giayThumb": 11,
       "canhThumb": 3,
       "tomTat": {
@@ -129,7 +129,7 @@
       "ngayCapNhat": "2026-12-12",
       "ngonNgu": "en",
       "phienBan": "1.0.0",
-      "dungLuong": 175856,
+      "dungLuong": 177302,
       "giayThumb": 11,
       "canhThumb": 3,
       "tomTat": {
@@ -164,7 +164,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-15",
       "phienBan": "1.0.0",
-      "dungLuong": 127035,
+      "dungLuong": 128480,
       "giayThumb": 12,
       "canhThumb": 2,
       "tomTat": {
@@ -201,7 +201,7 @@
       "ngayCapNhat": "2026-12-14",
       "ngonNgu": "en",
       "phienBan": "1.0.0",
-      "dungLuong": 126775,
+      "dungLuong": 128220,
       "giayThumb": 12,
       "canhThumb": 2,
       "tomTat": {
@@ -238,7 +238,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-18",
       "phienBan": "1.0.0",
-      "dungLuong": 145320,
+      "dungLuong": 148785,
       "giayThumb": 15,
       "canhThumb": 4,
       "tomTat": {
@@ -259,6 +259,44 @@
       }
     },
     {
+      "slug": "kenh-sofar-en",
+      "ten": "How does the SOFAR channel form?",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "The sound speed profile of the East Vietnam Sea and how sound rays are trapped around the SOFAR axis by Snell's law. English version.",
+      "tags": [
+        "ocean acoustics",
+        "SOFAR channel",
+        "sound speed",
+        "Snell's law",
+        "East Vietnam Sea",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-14",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 148706,
+      "giayThumb": 15,
+      "canhThumb": 4,
+      "tomTat": {
+        "kienThuc": [
+          "The speed of sound in seawater depends on temperature, pressure and salinity, and is lowest at the SOFAR axis.",
+          "According to the Argo float data used in this lesson, the SOFAR axis in the East Vietnam Sea lies at a depth of about 1,140 m.",
+          "A sound ray always bends toward water with a lower sound speed, so it is trapped around the axis."
+        ],
+        "kyNang": [
+          "Read a sound speed profile and locate the depth of the SOFAR axis.",
+          "Use Snell's law to find the depth at which a sound ray turns back.",
+          "Calculate the critical angle at which a sound ray escapes the channel."
+        ],
+        "ungDung": [
+          "Explain why low-frequency sound can travel thousands of kilometres in the ocean.",
+          "Provide the basis for sonar, underwater communication and acoustic ocean measurements."
+        ]
+      }
+    },
+    {
       "slug": "khuc-xa-song",
       "ten": "Khúc xạ sóng: vì sao mũi đất hứng sóng, vịnh lại êm?",
       "hocPhan": "",
@@ -272,7 +310,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 161257,
+      "dungLuong": 162703,
       "giayThumb": 40,
       "canhThumb": 5,
       "tomTat": {
@@ -310,7 +348,7 @@
       "loai": "3D",
       "ngayCapNhat": "2026-11-15",
       "phienBan": "1.0.0",
-      "dungLuong": 646247,
+      "dungLuong": 647698,
       "giayThumb": 2,
       "canhThumb": 2,
       "tomTat": {
@@ -347,7 +385,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 172312,
+      "dungLuong": 173758,
       "giayThumb": 28,
       "canhThumb": 5,
       "tomTat": {
