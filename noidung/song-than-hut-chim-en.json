@@ -1,0 +1,233 @@
+{
+  "slug": "song-than-hut-chim-en",
+  "ngonNgu": "en",
+  "ten": "Tsunamis from subduction-zone earthquakes",
+  "moTa": "Why earthquakes in subduction zones generate tsunamis, how the waves change speed and grow taller near the coast, and the hazard from the Manila Trench to the coast of Vietnam. English version.",
+  "loai": "2D",
+  "hocPhan": "",
+  "bai": "",
+  "tags": [
+    "tsunami",
+    "subduction zone",
+    "shallow-water waves",
+    "Green's law",
+    "Manila Trench",
+    "East Vietnam Sea",
+    "English"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-14",
+  "canhThumb": 5,
+  "giayThumb": 28,
+  "tomTat": {
+    "kienThuc": [
+      "A tsunami forms when the seabed is suddenly raised or lowered, pushing the whole water column.",
+      "A tsunami is a shallow-water wave: its speed is c = √(g·h).",
+      "Near the coast the wave slows down and grows taller, following Green's law."
+    ],
+    "kyNang": [
+      "Calculate tsunami speed from water depth.",
+      "Estimate wave height near the coast with Green's law.",
+      "Explain why the sea sometimes withdraws far from the shore before the wave arrives."
+    ],
+    "ungDung": [
+      "Recognize the natural warning signs of a tsunami and evacuate to high ground.",
+      "Understand the tsunami hazard from the Manila Trench to the coast of central Vietnam.",
+      "Provide a basis for early tsunami warning systems."
+    ]
+  },
+  "nguon": "Sources: NOAA NCEI and ITIC, poster Tsunami Sources 1610 B.C. to A.D. 2026 (Mar 2026, p. 2; share of causes, data through 2025); Operating procedure for the reservoir system in the Red River basin, attached to Decision 1936/QĐ-TTg of Oct 6, 2026, Article 5 (storage of the Hoa Binh reservoir); Fujiwara et al. (2011), Science (Tōhoku 2011); Nguyen Hong Phuong et al. (2014), Physics of the Earth and Planetary Interiors 236: 95–108 (Manila Trench scenario, COMCOT simulation). The cross-section uses a 1D linear shallow-water solution; the run-up height and inundation distance are illustrative estimates. The map is a simplified schematic, not to scale.",
+  "canh": [
+    {
+      "id": "nguyen-nhan",
+      "ten": "What causes a tsunami?",
+      "giaiThich": "A tsunami forms when a large mass of water is suddenly displaced and gravity then pulls the water surface back to equilibrium. About 79% of cases are caused by undersea earthquakes, plus 7% by landslides that earthquakes trigger; the rest come from volcanoes, landslides and, more rarely, meteorite impacts or changes in air pressure. The table below gives examples. This lesson focuses on the most common cause.",
+      "bang": {
+        "cot": [
+          "Cause",
+          "Share (NOAA NCEI)",
+          "Examples"
+        ],
+        "dong": [
+          [
+            "Undersea earthquake",
+            "79%, plus 7% from landslides triggered by earthquakes",
+            "Sumatra–Andaman, Dec 26, 2004, Mw 9.1; Tōhoku, Mar 11, 2011, Mw 9.0"
+          ],
+          [
+            "Landslide (underwater, or a cliff collapsing into the sea)",
+            "≈ 5%",
+            "Lituya Bay (Alaska), Jul 9, 1958: run-up 524 m"
+          ],
+          [
+            "Volcanic eruption (caldera collapse, or volcanic debris falling into the sea)",
+            "≈ 6%",
+            "Krakatau 1883; Hunga Tonga–Hunga Ha’apai, Jan 15, 2022"
+          ],
+          [
+            "Meteorite impact",
+            "Very rare",
+            "Chicxulub, 66 million years ago; never recorded in human history"
+          ],
+          [
+            "Meteotsunami",
+            "Rare",
+            "A pressure jump of a few hPa moving at wave speed causes resonance; amplitude usually smaller"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "doi-hut-chim",
+      "ten": "Subduction zone: where two plates meet",
+      "giaiThich": "In a subduction zone, the denser oceanic plate sinks beneath the continental plate at about 8 cm per year, twice as fast as fingernails grow. At depths of 10–40 km the contact between the two plates is stuck fast; this is called the locked zone. The plates keep trying to slip but are held back here."
+    },
+    {
+      "id": "don-nen",
+      "ten": "Centuries of building strain",
+      "giaiThich": "Because it is locked, the edge of the continental plate is dragged downward by the oceanic plate, like a plastic ruler slowly bent. Stress builds up year after year. After 300 years the slip \"owed\" reaches 8 cm × 300 = 24 m. The drawing exaggerates the deformation 1,000 times so that it can be seen."
+    },
+    {
+      "id": "dut-gay",
+      "ten": "Rupture: the plate edge springs up",
+      "giaiThich": "When the stress exceeds the strength of the fault, the locked zone breaks within a few minutes and the plate edge springs back. Seismic waves shake the ground but do not create the tsunami. The tsunami forms because the seabed is raised permanently, lifting the whole water column with it. The water has no time to flow away, so the sea surface rises in the same shape as the seabed."
+    },
+    {
+      "id": "tach-song",
+      "ten": "One water mound splits into two waves",
+      "giaiThich": "Gravity pulls the water mound down and it splits into two waves running in opposite directions. The seaward wave has its crest first. The landward wave has its trough first, because the part of the seabed that subsided lies on the landward side. This detail matters: it decides what people on the shore see first."
+    },
+    {
+      "id": "vao-nong",
+      "ten": "Shallower water: slower and higher",
+      "giaiThich": "Tsunami speed depends only on depth: c = √(g·h). At 5,500 m the wave travels at 836 km/h, like a jet airliner; at 10 m it slows to 36 km/h. As the wave slows down, its energy is packed into a shorter distance, so it grows taller according to Green's law. Offshore the wave is only 2–3 m high and spread over tens of km, so ships barely notice it.",
+      "bang": {
+        "cot": [
+          "Depth h (m)",
+          "c = √(g·h) (km/h)",
+          "Comparison"
+        ],
+        "dong": [
+          [
+            "5,500",
+            "836",
+            "jet airliner"
+          ],
+          [
+            "4,000",
+            "713",
+            ""
+          ],
+          [
+            "1,000",
+            "357",
+            "high-speed train"
+          ],
+          [
+            "200",
+            "159",
+            ""
+          ],
+          [
+            "50",
+            "80",
+            "car on a highway"
+          ],
+          [
+            "10",
+            "36",
+            "≈ Usain Bolt running 100 m (37.6 km/h)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nuoc-rut",
+      "ten": "The sea withdraws, then the wave strikes",
+      "giaiThich": "The trough arrives first, so the sea withdraws unusually far and exposes the seabed. This is a natural warning sign of a tsunami: run to high ground at once. About half an hour after the earthquake the crest strikes and runs up the hillside. The linear model is only illustrative, so the run-up height is an estimate; the first wave is not always the largest."
+    },
+    {
+      "id": "bien-dong",
+      "ten": "Is the East Vietnam Sea at risk?",
+      "giaiThich": "The Manila Trench west of Luzon Island is the subduction zone closest to Vietnam. In the worst-case scenario (Mw 9.3), the wave reaches Tuy Hoa after about 2 h 06 min, Nha Trang after 2 h 28 min and Quy Nhon after 2 h 32 min; the maximum height, about 18 m, occurs at Quang Ngai.",
+      "bang": {
+        "cot": [
+          "Location",
+          "Manila Trench scenario, Mw 9.3"
+        ],
+        "dong": [
+          [
+            "Tuy Hoa",
+            "wave arrives after 2 h 06 min"
+          ],
+          [
+            "Nha Trang",
+            "wave arrives after 2 h 28 min"
+          ],
+          [
+            "Quy Nhon",
+            "wave arrives after 2 h 32 min"
+          ],
+          [
+            "Quang Ngai",
+            "maximum wave height ~18 m"
+          ],
+          [
+            "Hai Phong",
+            "3.5 m, after 8 h 35 min"
+          ]
+        ]
+      }
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "song-than-hut-chim-en-q1",
+      "hoi": "In a subduction-zone earthquake, what directly creates the tsunami?",
+      "phuongAn": [
+        "P and S seismic waves push the water up",
+        "Permanent deformation of the seabed raises and lowers the whole water column",
+        "Strong winds that follow the earthquake",
+        "A sudden increase in the Moon's gravitational pull"
+      ],
+      "dapAn": 1,
+      "giaiThich": "The seabed rises faster than the water can flow away, so the water surface rises with it; seismic waves only cause shaking."
+    },
+    {
+      "id": "song-than-hut-chim-en-q2",
+      "hoi": "Why does the sea often withdraw far from a coast near a subduction zone before the tsunami strikes?",
+      "phuongAn": [
+        "Because the tide happens to fall at that moment",
+        "Because the earthquake makes the water evaporate",
+        "Because the subsided part of the seabed lies on the landward side, so the trough arrives first",
+        "Because the wind blows the water out to sea"
+      ],
+      "dapAn": 2,
+      "giaiThich": "The landward wave carries the shape of the initial deformation: the subsided part is on the landward side, so the trough comes before the crest."
+    },
+    {
+      "id": "song-than-hut-chim-en-q3",
+      "hoi": "On a continental shelf 200 m deep, about how fast does a tsunami travel? (g = 9.81 m/s²)",
+      "phuongAn": [
+        "44 km/h",
+        "159 km/h",
+        "357 km/h",
+        "713 km/h"
+      ],
+      "dapAn": 1,
+      "giaiThich": "c = √(9.81 × 200) ≈ 44.3 m/s = 159 km/h; 44 is the value in m/s, not km/h."
+    },
+    {
+      "id": "song-than-hut-chim-en-q4",
+      "hoi": "A tsunami is 1 m high at a depth of 1,600 m. By Green's law A₂ = A₁·(h₁/h₂)^¼, about how high is it at a depth of 100 m?",
+      "phuongAn": [
+        "1.4 m",
+        "2 m",
+        "4 m",
+        "16 m"
+      ],
+      "dapAn": 1,
+      "giaiThich": "h₁/h₂ = 16 and the fourth root of 16 is 2, so A₂ = 1 × 2 = 2 m."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // Cảnh 8: sơ đồ Biển Đông, mặt sóng từ rãnh Manila (kịch bản Nguyễn Hồng Phương và nnk. 2014) và màn tổng kết.
-import { W, TOP, SRC_Y, C, F, ST, coChu, dayDu, clamp, lerp, ep, layout, drawLines, rrect, label } from './chung.js';
+import { W, TOP, SRC_Y, C, F, ST, coChu, dayDu, clamp, lerp, ep, layout, drawLines, rrect, label, ng, LA_EN } from './chung.js';
 import { GR, MAP, MX, MY, STATIONS } from './vatly.js';
 import { LAND, TRENCH, PARACEL, SPRATLY } from './bando-du-lieu.js';
 
@@ -85,29 +85,32 @@ export function drawMap(c, t) {
     c.lineWidth = 6; c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineJoin = 'round';
     // Vị trí cố định theo mức nhãn. Tối giản (64 px, hộp ~376 px): tâm MX(114,4), chân chữ MY(12,4) để hộp nằm giữa
     // các trạm (x ≤ 348) và rãnh Manila (x ≥ 767), dưới Hoàng Sa, trên Trường Sa.
-    const bdX = tg ? MX(114.4) : MX(115.3), bdY = tg ? MY(12.4) : MY(13.6);
-    c.strokeText('BIỂN ĐÔNG', bdX, bdY); c.fillText('BIỂN ĐÔNG', bdX, bdY); c.restore();
+    // Bản tiếng Anh: "EAST VIETNAM SEA" quá dài cho một dòng, nên xếp ba dòng; dòng giữa có chân chữ ở MY(13,6),
+    // dòng trên dưới Hoàng Sa, dòng dưới trên Trường Sa; dòng rộng nhất ("VIETNAM") nằm giữa cột trạm và rãnh Manila.
+    const bdX = tg ? MX(114.4) : MX(115.3), bdY = tg && !LA_EN ? MY(12.4) : MY(13.6);
+    const dongBD = ng(['BIỂN ĐÔNG'], ['EAST', 'VIETNAM', 'SEA']), lhBD = tg ? 66 : 56;
+    dongBD.forEach((s, k) => { const y = bdY + (k - (dongBD.length - 1) / 2) * lhBD; c.strokeText(s, bdX, y); c.fillText(s, bdX, y); }); c.restore();
   }
   const lab = (t1, lo, la, o) => label(c, t1, MX(lo), MY(la), aN, o);
-  lab('VIỆT NAM', 105.0, 15.6, { bg: 'rgba(255,255,255,.75)', wt: 700 });
-  lab('TRUNG QUỐC', 112.0, 23.0, { bg: 'rgba(255,255,255,.75)', wt: 700 });
+  lab(ng('VIỆT NAM', 'VIETNAM'), 105.0, 15.6, { bg: 'rgba(255,255,255,.75)', wt: 700 });
+  lab(ng('TRUNG QUỐC', 'CHINA'), 112.0, 23.0, { bg: 'rgba(255,255,255,.75)', wt: 700 });
   lab('PHILIPPINES', 122.5, 16.9, { bg: 'rgba(255,255,255,.75)', wt: 700 });
   // T-1: nhãn "Rãnh Manila" đặt phía tây rãnh (phía không có răng cưa), mép phải cách rãnh ≥ 20 px, đường dẫn tới rãnh ở 16,4°N
-  label(c, 'Rãnh Manila', MX(118.8), MY(16.0), aN, { align: 'right', color: C.red, border: C.red, lc: C.red, anchor: [MX(119.2) - 6, MY(16.4)] });
+  label(c, ng('Rãnh Manila', 'Manila Trench'), MX(118.8), MY(16.0), aN, { align: 'right', color: C.red, border: C.red, lc: C.red, anchor: [MX(119.2) - 6, MY(16.4)] });
   if (tg) {
     // Mức tối giản: bảng bên phải bị ẩn, hai nhãn quần đảo đặt ở cột phải, cỡ 60 px, đường dẫn cố định tới quần đảo.
-    label(c, 'Quần đảo *Hoàng Sa* (Việt Nam)', 1030, 200, 1, { chinh: true, align: 'left', wTG: 380, anchor: [MX(112.0), MY(16.45)] });
-    label(c, 'Quần đảo *Trường Sa* (Việt Nam)', 1030, 700, 1, { chinh: true, align: 'left', wTG: 380, anchor: [MX(114.3), MY(9.6)] });
+    label(c, ng('Quần đảo *Hoàng Sa* (Việt Nam)', '*Hoang Sa* Archipelago (Vietnam)'), 1030, 200, 1, { chinh: true, align: 'left', wTG: 380, anchor: [MX(112.0), MY(16.45)] });
+    label(c, ng('Quần đảo *Trường Sa* (Việt Nam)', '*Truong Sa* Archipelago (Vietnam)'), 1030, 700, 1, { chinh: true, align: 'left', wTG: 380, anchor: [MX(114.3), MY(9.6)] });
   } else {
-    lab('Quần đảo *Hoàng Sa* (Việt Nam)', 114.6, 19.0, { w: 340, anchor: [MX(112.1), MY(16.7)] });
-    lab('Quần đảo *Trường Sa* (Việt Nam)', 114.2, 7.6, { w: 340, anchor: [MX(114.2), MY(9.3)] });
+    lab(ng('Quần đảo *Hoàng Sa* (Việt Nam)', '*Hoang Sa* Archipelago (Vietnam)'), 114.6, 19.0, { w: 340, anchor: [MX(112.1), MY(16.7)] });
+    lab(ng('Quần đảo *Trường Sa* (Việt Nam)', '*Truong Sa* Archipelago (Vietnam)'), 114.2, 7.6, { w: 340, anchor: [MX(114.2), MY(9.3)] });
   }
   // bảng bên: kịch bản xấu nhất (ẩn ở mức tối giản)
   if (dayDu() && aN > 0.01) {
     const px = 1020, pw = 396; let y = 192;
     c.save(); c.globalAlpha = aN; rrect(c, px, y, pw, 752, 14); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#B9C8DB'; c.lineWidth = 1.5; c.stroke();
-    c.font = F(30, 700); c.fillStyle = C.ink; c.textAlign = 'left'; c.fillText('Kịch bản xấu nhất', px + 20, y + 42);
-    c.fillStyle = C.red; c.fillText('Mw 9,3', px + 20, y + 80); // S-11: dòng riêng, không tràn khung
+    c.font = F(30, 700); c.fillStyle = C.ink; c.textAlign = 'left'; c.fillText(ng('Kịch bản xấu nhất', 'Worst-case scenario'), px + 20, y + 42);
+    c.fillStyle = C.red; c.fillText(ng('Mw 9,3', 'Mw 9.3'), px + 20, y + 80); // S-11: dòng riêng, không tràn khung
     y += 100;
     STATIONS.forEach((s, i) => {
       const hit = T >= s.tSang; const L = layout(c, s.txt, pw - 84, 30, 400); const hh = L.lines.length * 36 + 20;
@@ -117,15 +120,16 @@ export function drawMap(c, t) {
       drawLines(c, L, px + 64, y + 8, 30, 400, hit ? C.ink : '#4A5A70', 36, 'left', hit ? '#B45500' : C.ink); y += hh + 3;
     });
     y += 8; c.strokeStyle = C.red; c.lineWidth = 3.5; c.beginPath(); c.moveTo(px + 20, y + 18); c.lineTo(px + 60, y + 18); c.stroke(); c.strokeStyle = 'rgba(150,60,0,.6)'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(px + 20, y + 30); c.lineTo(px + 60, y + 30); c.stroke();
-    const Lg = layout(c, 'Mặt sóng · đẳng thời 30 phút', pw - 90, 30, 400); drawLines(c, Lg, px + 72, y, 30, 400, C.ink, 36); y += Lg.lines.length * 36 + 14;
-    const Ls = layout(c, 'Mô phỏng COMCOT: Nguyễn Hồng Phương và nnk. (2014), Viện Vật lý Địa cầu.', pw - 40, 22, 400); drawLines(c, Ls, px + 20, y, 22, 400, C.slate, 27);
+    const Lg = layout(c, ng('Mặt sóng · đẳng thời 30 phút', 'Wave front · 30-min isochrones'), pw - 90, 30, 400); drawLines(c, Lg, px + 72, y, 30, 400, C.ink, 36); y += Lg.lines.length * 36 + 14;
+    const Ls = layout(c, ng('Mô phỏng COMCOT: Nguyễn Hồng Phương và nnk. (2014), Viện Vật lý Địa cầu.', 'COMCOT simulation: Nguyen Hong Phuong et al. (2014), Institute of Geophysics.'), pw - 40, 22, 400); drawLines(c, Ls, px + 20, y, 22, 400, C.slate, 27);
     c.restore();
   }
   // tổng kết (chữ dài: chỉ ở mức đầy đủ; nội dung cũng có trong khung Giải thích)
   const sA = ep(t, T8 + 15.3, T8 + 16.1);
   if (sA > 0 && dayDu()) {
     c.save(); c.globalAlpha = sA * 0.82; c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP); c.restore();
-    const items = ['*~79%* sóng thần do động đất đáy biển, chủ yếu ở *đới hút chìm*.', 'Sóng thần do *đáy biển biến dạng vĩnh viễn* nâng cả cột nước, không phải do sóng địa chấn.', '*c = √(g·h)*: ngoài khơi nhanh như máy bay, vào bờ chậm lại, dồn năng lượng thành sóng cao.', '*Rung mạnh* hoặc *nước rút bất thường* → lên chỗ cao ngay, không chờ.'];
+    const items = ng(['*~79%* sóng thần do động đất đáy biển, chủ yếu ở *đới hút chìm*.', 'Sóng thần do *đáy biển biến dạng vĩnh viễn* nâng cả cột nước, không phải do sóng địa chấn.', '*c = √(g·h)*: ngoài khơi nhanh như máy bay, vào bờ chậm lại, dồn năng lượng thành sóng cao.', '*Rung mạnh* hoặc *nước rút bất thường* → lên chỗ cao ngay, không chờ.'],
+      ['*~79%* of tsunamis come from undersea earthquakes, mostly in *subduction zones*.', 'Tsunamis come from *permanent deformation of the seabed* lifting the whole water column, not from seismic waves.', '*c = √(g·h)*: as fast as a jet airliner offshore; near the coast the wave slows and its energy piles up into a high wave.', '*Strong shaking* or *unusual withdrawal of the sea* → go to high ground at once, do not wait.']);
     let yy = 128;
     items.forEach((s, i) => {
       const a = ep(t, T8 + 16 + i * 2, T8 + 16.8 + i * 2); if (a <= 0) { yy += 190; return; } c.save(); c.globalAlpha = a; c.translate(0, (1 - a) * 24);

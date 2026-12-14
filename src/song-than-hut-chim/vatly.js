@@ -1,6 +1,6 @@
 // Vật lý: nghiệm số nước nông tuyến tính 1D (mặt cắt cảnh 2–7) và trường thời gian sóng tới (bản đồ cảnh 8).
 // Mọi thứ tính một lần lúc khởi tạo; hàm vẽ chỉ đọc bảng đã tính, nên ve(t) là hàm thuần.
-import { clamp, lerp } from './chung.js';
+import { clamp, lerp, ng } from './chung.js';
 import { LAND, TRENCH } from './bando-du-lieu.js';
 
 export const G_ = 9.81;
@@ -77,11 +77,11 @@ export const MAP = { x0: 40, y0: 96, w: 960, h: 848, lon0: 102.5, lat1: 23.3, sx
 export const MX = (lon) => MAP.x0 + (lon - MAP.lon0) * MAP.sx, MY = (lat) => MAP.y0 + (MAP.lat1 - lat) * MAP.sy;
 // Số kịch bản rãnh Manila: Nguyễn Hồng Phương và nnk. (2014). t: giây sau động đất (null = lấy từ trường thời gian).
 export const STATIONS = [
-  { name: 'Tuy Hòa', lon: 109.32, lat: 13.08, t: 7560, txt: 'Tuy Hòa: sóng tới sau *2 giờ 06 phút*' },
-  { name: 'Nha Trang', lon: 109.2, lat: 12.25, t: 8880, txt: 'Nha Trang: sóng tới sau *2 giờ 28 phút*' },
-  { name: 'Quy Nhơn', lon: 109.22, lat: 13.77, t: 9120, txt: 'Quy Nhơn: sóng tới sau *2 giờ 32 phút*' },
-  { name: 'Quảng Ngãi', lon: 108.85, lat: 15.15, t: null, txt: 'Quảng Ngãi: độ cao sóng lớn nhất *~18 m*' },
-  { name: 'Hải Phòng', lon: 106.7, lat: 20.86, t: 30900, txt: 'Hải Phòng: *3,5 m*, sau *8 giờ 35 phút*' },
+  { name: 'Tuy Hòa', lon: 109.32, lat: 13.08, t: 7560, txt: ng('Tuy Hòa: sóng tới sau *2 giờ 06 phút*', 'Tuy Hoa: arrives after *2 h 06 min*') },
+  { name: 'Nha Trang', lon: 109.2, lat: 12.25, t: 8880, txt: ng('Nha Trang: sóng tới sau *2 giờ 28 phút*', 'Nha Trang: arrives after *2 h 28 min*') },
+  { name: 'Quy Nhơn', lon: 109.22, lat: 13.77, t: 9120, txt: ng('Quy Nhơn: sóng tới sau *2 giờ 32 phút*', 'Quy Nhon: arrives after *2 h 32 min*') },
+  { name: 'Quảng Ngãi', lon: 108.85, lat: 15.15, t: null, txt: ng('Quảng Ngãi: độ cao sóng lớn nhất *~18 m*', 'Quang Ngai: maximum wave height *~18 m*') },
+  { name: 'Hải Phòng', lon: 106.7, lat: 20.86, t: 30900, txt: ng('Hải Phòng: *3,5 m*, sau *8 giờ 35 phút*', 'Hai Phong: *3.5 m*, after *8 h 35 min*') },
 ];
 
 class Heap {

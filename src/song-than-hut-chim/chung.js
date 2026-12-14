@@ -19,8 +19,11 @@ export const ep = (t, a, b) => ease(prog(t, a, b));
 export const backOut = (u) => { u = clamp(u, 0, 1); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
 export const fadeA = (t, t0, t1, d = 0.4) => (t < t0 || t > t1 ? 0 : Math.min(1, (t - t0) / d, (t1 - t) / d));
 export const gauss = (x, c, s) => Math.exp(-(((x - c) / s) ** 2));
-/** Số kiểu Việt Nam: 1.483,5 */
-export const vn = (x, d = 0) => { const s = x.toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return s.join(','); };
+/** Bản tiếng Anh: nội dung có ngonNgu = 'en'. ng(vi, en) chọn chuỗi theo ngôn ngữ. */
+export const LA_EN = (window.HMO_NOIDUNG || {}).ngonNgu === 'en';
+export const ng = (vi, en) => (LA_EN ? en : vi);
+/** Số kiểu Việt Nam: 1.483,5; bản tiếng Anh: 1,483.5 */
+export const vn = (x, d = 0) => { const s = x.toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, LA_EN ? ',' : '.'); return s.join(LA_EN ? '.' : ','); };
 
 /* ---------- chữ có đoạn *đậm* ---------- */
 function tokens(text) {
