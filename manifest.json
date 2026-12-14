@@ -603,6 +603,88 @@
           "Provide a basis for early tsunami warning systems."
         ]
       }
+    },
+    {
+      "slug": "van-chuyen-ekman",
+      "ten": "Vận chuyển Ekman: gió đẩy nước biển đi về đâu?",
+      "hocPhan": "Hải dương học đại cương",
+      "bai": "",
+      "moTa": "Băng trôi lệch phải gió, xoắn ốc Ekman, vận chuyển vuông góc với gió, nước trồi ven bờ, bơm Ekman và lời giải cho vùng nước lạnh Nam Trung Bộ mùa hè.",
+      "tags": [
+        "vận chuyển Ekman",
+        "xoắn ốc Ekman",
+        "lớp Ekman",
+        "nước trồi",
+        "bơm Ekman",
+        "hoàn lưu do gió",
+        "Coriolis"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-14",
+      "phienBan": "1.0.0",
+      "dungLuong": 163899,
+      "giayThumb": 50,
+      "canhThumb": 2,
+      "tomTat": {
+        "kienThuc": [
+          "Do lực Coriolis, dòng chảy mặt do gió lệch khoảng 45° so với hướng gió: sang phải ở Bắc bán cầu, sang trái ở Nam bán cầu.",
+          "Càng xuống sâu, dòng chảy càng yếu và càng xoay, tạo thành xoắn ốc Ekman; ở đáy lớp Ekman tốc độ chỉ còn khoảng 4 % và ngược chiều dòng mặt.",
+          "Tổng lượng nước trong lớp Ekman bị đẩy đi vuông góc với gió, Q = τ/(ρf).",
+          "Vận chuyển Ekman gây nước trồi, nước chìm ven bờ và bơm Ekman ở giữa đại dương."
+        ],
+        "kyNang": [
+          "Xác định hướng dòng mặt và hướng vận chuyển Ekman từ hướng gió ở mỗi bán cầu.",
+          "Tính ứng suất gió τ, vận chuyển Ekman Q và độ sâu lớp Ekman D_E từ tốc độ gió và vĩ độ.",
+          "Dự đoán nước trồi hay nước chìm từ hướng gió dọc bờ hoặc kiểu gió xoáy."
+        ],
+        "ungDung": [
+          "Giải thích vùng nước lạnh ngoài khơi Nam Trung Bộ trong mùa gió Tây Nam.",
+          "Giải thích vì sao các vùng nước trồi ven bờ giàu dinh dưỡng và có nghề cá phát triển.",
+          "Hiểu nước trồi ở xích đạo và mặt biển dâng cao ở giữa các xoáy nghịch đại dương."
+        ]
+      }
+    },
+    {
+      "slug": "van-chuyen-ekman-en",
+      "ten": "Ekman transport: where does the wind push the ocean?",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Sea ice drifting to the right of the wind, the Ekman spiral, transport at right angles to the wind, coastal upwelling, Ekman pumping, and why the sea off south-central Vietnam turns cold in summer.",
+      "tags": [
+        "Ekman transport",
+        "Ekman spiral",
+        "Ekman layer",
+        "upwelling",
+        "Ekman pumping",
+        "wind-driven circulation",
+        "Coriolis",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-14",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 163206,
+      "giayThumb": 50,
+      "canhThumb": 2,
+      "tomTat": {
+        "kienThuc": [
+          "Because of the Coriolis force, the wind-driven surface current flows about 45° from the wind: to the right in the Northern Hemisphere, to the left in the Southern Hemisphere.",
+          "With depth the current weakens and turns further, tracing the Ekman spiral; at the bottom of the Ekman layer it is only about 4% as fast and flows the opposite way.",
+          "The total water moved in the Ekman layer goes at right angles to the wind, Q = τ/(ρf).",
+          "Ekman transport drives coastal upwelling and downwelling, and Ekman pumping in the open ocean."
+        ],
+        "kyNang": [
+          "Work out the direction of the surface current and of the Ekman transport from the wind in each hemisphere.",
+          "Compute the wind stress τ, the Ekman transport Q and the Ekman depth D_E from wind speed and latitude.",
+          "Predict upwelling or downwelling from an alongshore wind or a rotating wind pattern."
+        ],
+        "ungDung": [
+          "Explain the cold water off south-central Vietnam during the southwest monsoon.",
+          "Explain why coastal upwelling regions are rich in nutrients and support large fisheries.",
+          "Understand equatorial upwelling and the raised sea surface in the middle of ocean gyres."
+        ]
+      }
     }
   ]
 }
