@@ -78,6 +78,12 @@ Create one finished 4:3 landscape thumbnail for a university oceanography lectur
 
 ## hieu-ung-coriolis.webp
 
-**Công cụ tạo** · Vẽ bằng mã (Python/Pillow), tệp `tools/anh-bia/hieu-ung-coriolis.py`. Chạy lại tệp này để tạo đúng ảnh. Bản tiếng Anh dùng chung ảnh.
+**Công cụ tạo** · ImageGen (Codex). Bản tiếng Anh dùng chung ảnh.
 
-**Đối chiếu vật lý** · Trái Đất nhìn từ trên cực Bắc, quay ngược chiều kim đồng hồ. Vật ném từ cực đi thẳng trong hệ quán tính (vệt xanh đứt nét). Trong hệ quay cùng Trái Đất, đường đi là r = v·t, góc giảm đều theo Ω·t, nên cong về bên phải hướng chuyển động (vệt cam), đúng chiều lệch ở Bắc bán cầu. Trái Đất quay 60° trong lúc vật đi từ cực tới mép, phóng đại để dễ thấy.
+**Đối chiếu vật lý** · Trái Đất nhìn từ trên cực Bắc, quay ngược chiều kim đồng hồ. Vật ném từ cực đi thẳng trong hệ quán tính (vệt xanh đứt nét). Trong hệ quay cùng Trái Đất, đường đi xuất phát tiếp tuyến với vệt thẳng rồi cong về bên phải hướng chuyển động (vệt cam), đúng chiều lệch ở Bắc bán cầu. Đã kiểm tra: ảnh cong theo chiều kim đồng hồ.
+
+**Prompt tạo ảnh**
+
+```text
+Create one finished 4:3 landscape thumbnail for a university oceanography lecture collection. Match this series art direction: refined scientific editorial illustration, clean sculptural forms and subtly shaded surfaces, crisp edges, very low texture, generous negative space, beautifully composed, full bleed. HMO palette: deep Ink #0F1E3A and Navy #0A2E5C for the vignetted background, Ocean #1B4E8F and luminous Sky #60C0F0 for primary forms, pale blue highlights, restrained Orange #F07800 only as a focal accent. Make the phenomenon legible at thumbnail size. All content comfortably within the frame. Absolutely no text, digits, labels, glyphs, arrows, icons, symbols, axes with ticks, logos, watermarks, maps, outlines of continents or real coastlines. Use invented geometric landforms only when required. The image depicts a qualitative physical teaching model. View from directly above the North Pole: one large rounded fully ocean-covered blue Earth seen as a softly shaded sphere, the pole exactly at its center marked by a tiny bright white point, with two or three very faint concentric latitude rings. The planet turns counterclockwise, suggested only by a soft faint motion sheen along its rim, never by arrows. From the pole, one faint pale-cyan straight dashed trace runs outward toward the upper right, the straight path seen from space. From the same pole point, one luminous orange trajectory starts tangent to that dashed trace and then bends smoothly CLOCKWISE, to the right of its starting direction, sweeping about sixty degrees and ending in a small glowing amber sphere just inside the lower right rim. The orange curve must bend to the right (clockwise), never to the left. Keep the background quiet and spacious.
+```
