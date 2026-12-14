@@ -90,7 +90,7 @@ function veKhung(c, t, i) {
   // dải đáy (y 952–1080): ghi chú tỉ lệ + dòng nguồn, hiện suốt cảnh, chỉ ở mức đầy đủ
   c.fillStyle = '#fff'; c.fillRect(0, SRC_Y, W, H - SRC_Y); c.fillStyle = '#DCE5EF'; c.fillRect(0, SRC_Y, W, 1);
   if (dayDu()) {
-    const note = i === 0 ? null : i === 7 ? ng('Sơ đồ, không theo tỉ lệ: đường bờ và độ sâu giản lược; đường đẳng thời minh họa', 'Schematic, not to scale: coastline and depth simplified; isochrones illustrative') : ghiChuTiLe(t);
+    const note = i === 0 ? null : i === 7 ? ng('Sơ đồ, không theo tỉ lệ: đường bờ theo Natural Earth, độ sâu giản lược; đường đẳng thời minh họa', 'Schematic, not to scale: coastline from Natural Earth, depth simplified; isochrones illustrative') : ghiChuTiLe(t);
     c.textAlign = 'center'; c.textBaseline = 'alphabetic';
     if (note) { c.font = F(22, 400); c.fillStyle = C.slate; c.fillText(note, W / 2, SRC_Y + 34); }
     c.font = F(22, 400, true); c.fillStyle = C.slate;

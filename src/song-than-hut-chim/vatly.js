@@ -1,7 +1,8 @@
 // Vật lý: nghiệm số nước nông tuyến tính 1D (mặt cắt cảnh 2–7) và trường thời gian sóng tới (bản đồ cảnh 8).
 // Mọi thứ tính một lần lúc khởi tạo; hàm vẽ chỉ đọc bảng đã tính, nên ve(t) là hàm thuần.
 import { clamp, lerp, ng } from './chung.js';
-import { LAND, TRENCH } from './bando-du-lieu.js';
+import { TRENCH } from './bando-du-lieu.js';
+import { matNaDat } from './duong-bo.js';
 
 export const G_ = 9.81;
 /** Độ sâu (m, dương) theo x (km); 0 trên đất liền. */
@@ -96,9 +97,7 @@ class Heap {
 
 export function buildMap() {
   const NX = GR.nx, NY = GR.ny, NN = NX * NY;
-  const pip = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const xi = p[i][0], yi = p[i][1], xj = p[j][0], yj = p[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; };
-  const land = new Uint8Array(NN);
-  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const lon = GR.lon0 + i * GR.d, lat = GR.lat0 + j * GR.d; for (const p of LAND) { if (pip(lon, lat, p)) { land[j * NX + i] = 1; break; } } }
+  const land = matNaDat(GR.lon0, GR.lat0, GR.d, NX, NY);
   const KM = 111.2, NB = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1], [2, 1], [2, -1], [-2, 1], [-2, -1], [1, 2], [1, -2], [-1, 2], [-1, -2]];
   const stepKm = (j, di, dj) => { const lat = GR.lat0 + j * GR.d; return Math.hypot(di * GR.d * KM * Math.cos(lat * Math.PI / 180), dj * GR.d * KM); };
   // Khoảng cách tới bờ → độ sâu giản lược
