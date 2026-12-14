@@ -60,6 +60,7 @@ button,input,select{font:inherit}
 #hmo-video{margin:20px 0 0}
 #hmo-video h3{margin:0 0 4px;font-size:17px;color:var(--navy)}
 .hmo-video-mo-ta{margin:0 0 8px;font-size:13px;color:var(--slate)}
+.hmo-video-rong{font-size:14px;font-style:italic}
 #hmo-video ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 #hmo-video a{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px;border:1.5px solid var(--vien);border-radius:10px;color:var(--ink);text-decoration:none;background:#fff}
 #hmo-video a:hover{border-color:var(--ocean)}

@@ -16,7 +16,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-30",
       "phienBan": "1.0.0",
-      "dungLuong": 150297,
+      "dungLuong": 150542,
       "giayThumb": 24,
       "canhThumb": 2,
       "tomTat": {
@@ -54,7 +54,7 @@
       "ngayCapNhat": "2026-12-13",
       "ngonNgu": "en",
       "phienBan": "1.0.0",
-      "dungLuong": 150098,
+      "dungLuong": 150343,
       "giayThumb": 24,
       "canhThumb": 2,
       "tomTat": {
@@ -90,7 +90,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 176605,
+      "dungLuong": 176850,
       "giayThumb": 11,
       "canhThumb": 3,
       "tomTat": {
@@ -129,7 +129,7 @@
       "ngayCapNhat": "2026-12-12",
       "ngonNgu": "en",
       "phienBan": "1.0.0",
-      "dungLuong": 175611,
+      "dungLuong": 175856,
       "giayThumb": 11,
       "canhThumb": 3,
       "tomTat": {
@@ -164,7 +164,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-15",
       "phienBan": "1.0.0",
-      "dungLuong": 124820,
+      "dungLuong": 127035,
       "giayThumb": 12,
       "canhThumb": 2,
       "tomTat": {
@@ -186,6 +186,43 @@
       }
     },
     {
+      "slug": "hat-nuoc-quay-vong-en",
+      "ten": "Ocean waves: water particles circle, energy travels on",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Why a wave carries energy over long distances while the water particles and a floating buoy only circle almost in place. English version.",
+      "tags": [
+        "waves",
+        "Airy wave theory",
+        "water particle orbits",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-14",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 126775,
+      "giayThumb": 12,
+      "canhThumb": 2,
+      "tomTat": {
+        "kienThuc": [
+          "A wave carries energy over long distances, while each water particle only circles almost in place.",
+          "Orbit radius decreases exponentially as e^(kz); below a depth of L/2 the water is almost unaffected by the wave.",
+          "In shallower water, the seabed squeezes the circular orbits into ellipses that become flatter with decreasing depth."
+        ],
+        "kyNang": [
+          "Calculate the deep-water wavelength and wave speed from the period T.",
+          "Estimate the orbit diameter of a water particle at a given depth.",
+          "Distinguish deep, transitional and shallow water using the ratio h/L."
+        ],
+        "ungDung": [
+          "Explain why a submarine that dives deep enough is not affected by surface waves.",
+          "Explain why waves can stir up sand on the seabed in shallow water.",
+          "Choose the depth at which to place instruments, pipelines or structures so that they avoid wave action."
+        ]
+      }
+    },
+    {
       "slug": "kenh-sofar",
       "ten": "Kênh SOFAR hình thành như thế nào?",
       "hocPhan": "Hải dương học đại cương",
@@ -201,7 +238,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-18",
       "phienBan": "1.0.0",
-      "dungLuong": 145075,
+      "dungLuong": 145320,
       "giayThumb": 15,
       "canhThumb": 4,
       "tomTat": {
@@ -235,7 +272,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 161012,
+      "dungLuong": 161257,
       "giayThumb": 40,
       "canhThumb": 5,
       "tomTat": {
@@ -273,7 +310,7 @@
       "loai": "3D",
       "ngayCapNhat": "2026-11-15",
       "phienBan": "1.0.0",
-      "dungLuong": 646000,
+      "dungLuong": 646247,
       "giayThumb": 2,
       "canhThumb": 2,
       "tomTat": {
@@ -310,7 +347,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-12",
       "phienBan": "1.0.0",
-      "dungLuong": 172067,
+      "dungLuong": 172312,
       "giayThumb": 28,
       "canhThumb": 5,
       "tomTat": {

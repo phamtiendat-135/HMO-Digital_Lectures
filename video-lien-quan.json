@@ -1,5 +1,12 @@
 {
-  "huongDan": "Danh sách video YouTube mở rộng cho từng bài. Thêm một video: dán vào ngoặc [] của bài một dòng {\"url\": \"https://www.youtube.com/watch?v=...\", \"tieuDe\": \"Tên video\", \"ngonNgu\": \"vi\" hoặc \"en\", \"ghiChu\": \"(tuỳ chọn) xem đoạn nào, vì sao\"}. Bản tiếng Anh của bài dùng chung danh sách. Xem docs/HUONG_DAN_VIDEO.md.",
+  "huongDan": "Danh sách video YouTube mở rộng. Mục \"chuDe\": video theo chủ đề, hiện ở khối \"Video liên quan theo chủ đề\" cuối trang chủ. Mục \"video\": video cho từng bài, hiện cuối khung giải thích của bài (bản tiếng Anh dùng chung danh sách với bản tiếng Việt). Thêm một video: dán vào ngoặc [] một dòng {\"url\": \"https://www.youtube.com/watch?v=...\", \"tieuDe\": \"Tên video\", \"ngonNgu\": \"vi\" hoặc \"en\", \"ghiChu\": \"(tuỳ chọn) xem đoạn nào, vì sao\"}. Xem docs/HUONG_DAN_VIDEO.md.",
+  "chuDe": {
+    "Sóng biển": [],
+    "Thủy triều": [],
+    "Sóng thần": [],
+    "Âm học biển": [],
+    "Bão": []
+  },
   "video": {
     "bien-dang-song-vo": [],
     "chu-ky-trieu-18-6-nam": [],
