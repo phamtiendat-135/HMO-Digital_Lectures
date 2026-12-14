@@ -21,6 +21,8 @@ button,input,select{font:inherit}
 #hmo-tua[hidden],.hmo-nut[hidden]{display:none}
 #hmo-tua-ray{position:relative;width:100%;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
 #hmo-tua-day{position:absolute;left:0;top:0;height:100%;border-radius:4px;background:var(--sky)}
+#hmo-chu-y{margin:0;padding:6px 12px;font-size:13px;line-height:1.4;background:#FFF3E2;color:#5C2E00;border-bottom:1px solid #F3D2A4}
+#hmo-chu-y b{color:#7A3E00}
 #hmo-canh-so{font-size:14px;opacity:.9;white-space:nowrap}
 #hmo-noi-dung{padding:14px 16px 28px;font-size:16px;line-height:1.5;max-width:720px;margin:0 auto}
 #hmo-ten-canh{margin:0 0 6px;font-size:20px;line-height:1.3;color:var(--navy)}
@@ -98,6 +100,7 @@ button,input,select{font:inherit}
 #hmo-app[data-che-do="trinh-chieu"] #hmo-dk{position:static;background:rgba(10,46,92,.92)}
 #hmo-app[data-che-do="trinh-chieu"][data-an="1"] #hmo-bang{opacity:0;pointer-events:none}
 #hmo-app[data-che-do="trinh-chieu"][data-an="1"]{cursor:none}
+#hmo-app[data-che-do="trinh-chieu"] #hmo-chu-y{border:0;background:rgba(255,243,226,.95)}
 #hmo-app[data-che-do="trinh-chieu"] #hmo-rieng-tc{padding:4px 10px;background:rgba(255,255,255,.96)}
 #hmo-app[data-che-do="trinh-chieu"] #hmo-rieng{display:flex;flex-wrap:wrap;align-items:end;gap:6px 18px;margin:0}
 #hmo-app[data-che-do="trinh-chieu"] .hmo-dkr input[type=range]{width:200px}

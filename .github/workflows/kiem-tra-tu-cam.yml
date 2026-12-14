@@ -1,0 +1,27 @@
+# Chặn tên gọi nước ngoài của Biển Đông (và "độ mặn") trước khi lên web.
+# Chạy trên mọi PR và mọi lần đẩy lên nhánh trang web và main. Gặp từ cấm thì check báo đỏ.
+# Danh sách từ cấm và cách quét: tools/tu-cam.mjs (không cần cài gói npm).
+name: Kiểm tra từ cấm
+
+on:
+  pull_request:
+  push:
+    branches: [claude/relaxed-meitner-q01202, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tu-cam:
+    name: Quét từ cấm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tệp xuất bản, bài đã build (giải mã chữ có dấu) và noidung/
+        run: node tools/tu-cam.mjs
+      - name: Tên gọi nước ngoài của Biển Đông trong toàn bộ repo
+        run: node tools/tu-cam.mjs --toan-bo

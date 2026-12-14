@@ -28,11 +28,11 @@ Create one finished 4:3 landscape thumbnail for a university oceanography lectur
 
 ## hat-nuoc-quay-vong.webp
 
-**Công cụ tạo** · ImageGen.
+**Công cụ tạo** · Vẽ lại bằng mã (Python/Pillow), tệp `tools/anh-bia/hat-nuoc-quay-vong.py`. Chạy lại tệp này để tạo đúng ảnh.
 
-**Đối chiếu vật lý** · Trong sóng nước sâu, các hạt nước quay gần tại chỗ theo quỹ đạo gần tròn, với bán kính giảm theo độ sâu.
+**Đối chiếu vật lý** · Sóng nước sâu tuyến tính: đường kính quỹ đạo ở mặt nước bằng độ cao sóng H; bán kính giảm theo e^(−kz) với k = 2π/L, gần bằng 0 ở độ sâu nửa bước sóng (e^(−π) ≈ 0,04). Mọi hạt trong cùng một cột thẳng đứng cùng pha. Độ dốc H/L ≈ 0,12, dưới giới hạn vỡ khoảng 1/7.
 
-**Prompt tạo ảnh**
+**Prompt tạo ảnh (bản cũ, đã thay)** · Ảnh tạo theo prompt dưới đây vẽ quỹ đạo ở mặt lớn hơn nhiều so với độ cao sóng nên đã được thay bằng ảnh vẽ bằng mã.
 
 ```text
 Create one finished 4:3 landscape thumbnail for a university oceanography lecture collection. Match this series art direction: refined scientific editorial illustration, clean sculptural forms and subtly shaded surfaces, crisp edges, very low texture, generous negative space, beautifully composed, full bleed. HMO palette: deep Ink #0F1E3A and Navy #0A2E5C for the vignetted background, Ocean #1B4E8F and luminous Sky #60C0F0 for primary forms, pale blue highlights, restrained Orange #F07800 only as a focal accent. Make the phenomenon legible at thumbnail size. All content comfortably within the frame. Absolutely no text, digits, labels, glyphs, arrows, icons, symbols, axes with ticks, logos, watermarks, maps, outlines of continents or real coastlines. Use invented geometric landforms only when required. The image depicts a qualitative physical teaching model. A cutaway side view of a deep-water wave train. Across the upper third show a smooth regular blue sinusoidal water surface, with a slightly warm light on the leading right-hand crest. Under one part of the wave, show five bright amber suspended tracer droplets, each with one smooth nearly circular faint cyan persistent exposure trail centered locally. Arrange the trace centers down a single vertical column as depth increases, with visibly smaller separate circular loops the deeper they lie. The top loop is immediately below the surface. The tracer dots are attached to their own loops. Keep the rest of the open water spacious, and omit a seabed from the frame. No detached circles or bubbly water.
