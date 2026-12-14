@@ -1,12 +1,12 @@
 // Cảnh 7: triều cường và triều kém trong một tuần trăng. Nhìn từ cực Bắc, Mặt Trời ở bên trái.
-import { tt, MAU, TUAN_TRANG, TI_SO_MT, TAU, vn, nen, chu, nhanNgoai, tieuDe, chanTrang, tron, doan, muiTen } from './chung.js';
+import { tt, MAU, TUAN_TRANG, TI_SO_MT, TAU, vn, nen, chu, nhanNgoai, tieuDe, chanTrang, tron, doan, muiTen, ng } from './chung.js';
 
 const LAP = 16;
 const st = { bao: true, thanh: true, duong: true };
 const SX = 120, SY = 460, SR = 58, EX = 830, EY = 460, R = 110, RQ = R * 2.0, RMT = 33;
 const PHA = [
-  { ngay: 0, ten: 'Sóc', trieu: 'Triều cường' }, { ngay: TUAN_TRANG / 4, ten: 'Thượng huyền', trieu: 'Triều kém' },
-  { ngay: TUAN_TRANG / 2, ten: 'Vọng', trieu: 'Triều cường' }, { ngay: TUAN_TRANG * 3 / 4, ten: 'Hạ huyền', trieu: 'Triều kém' },
+  { ngay: 0, ten: ng('Sóc', 'New moon'), trieu: ng('Triều cường', 'Spring tide') }, { ngay: TUAN_TRANG / 4, ten: ng('Thượng huyền', 'First quarter'), trieu: ng('Triều kém', 'Neap tide') },
+  { ngay: TUAN_TRANG / 2, ten: ng('Vọng', 'Full moon'), trieu: ng('Triều cường', 'Spring tide') }, { ngay: TUAN_TRANG * 3 / 4, ten: ng('Hạ huyền', 'Last quarter'), trieu: ng('Triều kém', 'Neap tide') },
 ];
 
 /** Biên độ bán nhật triều tổng hợp (Mặt Trăng = 1) tại ngày d của tuần trăng. */
@@ -16,17 +16,17 @@ export const gocTrang = (d) => Math.PI + TAU * d / TUAN_TRANG;
 
 function tenPha(d) {
   const x = d / TUAN_TRANG * 4, i = Math.round(x) % 4;
-  return Math.abs(x - Math.round(x)) < 0.16 ? PHA[i].ten : 'Giữa hai pha';
+  return Math.abs(x - Math.round(x)) < 0.16 ? PHA[i].ten : ng('Giữa hai pha', 'Between phases');
 }
 
 export default {
   id: 'trieu-cuong-kem', lap: LAP,
-  moTa: 'Nhìn từ cực Bắc: Mặt Trăng quay quanh Trái Đất trong một tuần trăng; bao triều của Mặt Trăng và Mặt Trời cộng nhau lúc sóc, vọng (triều cường) và bù nhau lúc thượng huyền, hạ huyền (triều kém).',
+  moTa: ng('Nhìn từ cực Bắc: Mặt Trăng quay quanh Trái Đất trong một tuần trăng; bao triều của Mặt Trăng và Mặt Trời cộng nhau lúc sóc, vọng (triều cường) và bù nhau lúc thượng huyền, hạ huyền (triều kém).', 'Seen from the North Pole: the Moon orbits the Earth over one lunar month; the lunar and solar tidal envelopes add at new and full moon (spring tides) and partly cancel at first and last quarter (neap tides).'),
   dieuKhien: [
-    { id: 'c7-bao', loai: 'bat-tat', nhan: 'Bao triều thành phần', giaTri: true },
-    { id: 'c7-thanh', loai: 'bat-tat', nhan: 'Biên độ triều tương đối', giaTri: true },
-    { id: 'c7-duong', loai: 'bat-tat', nhan: 'Đường biên độ triều theo ngày', giaTri: true },
-    { id: 'c7-ngay', loai: 'truot', nhan: 'Tua tới ngày trong tuần trăng', min: 0, max: 29.5, buoc: 0.1, giaTri: 0, donVi: 'ngày' },
+    { id: 'c7-bao', loai: 'bat-tat', nhan: ng('Bao triều thành phần', 'Component tidal envelopes'), giaTri: true },
+    { id: 'c7-thanh', loai: 'bat-tat', nhan: ng('Biên độ triều tương đối', 'Relative tidal amplitude'), giaTri: true },
+    { id: 'c7-duong', loai: 'bat-tat', nhan: ng('Đường biên độ triều theo ngày', 'Tidal amplitude by day'), giaTri: true },
+    { id: 'c7-ngay', loai: 'truot', nhan: ng('Tua tới ngày trong tuần trăng', 'Jump to day of the lunar month'), min: 0, max: 29.5, buoc: 0.1, giaTri: 0, donVi: ng('ngày', 'days') },
   ],
   khiDoi(id, v) {
     if (id === 'c7-bao') st.bao = v; else if (id === 'c7-thanh') st.thanh = v; else if (id === 'c7-duong') st.duong = v;
@@ -36,8 +36,8 @@ export default {
     const d = TUAN_TRANG * t / LAP, gm = gocTrang(d), gs = Math.PI, bd = bienDo(d);
     const mx = EX + RQ * Math.cos(gm), my = EY - RQ * Math.sin(gm);
     nen(g);
-    tieuDe(g, 'Triều cường và triều kém', 'Sóc, vọng: hai tác động cộng lại. Thượng huyền, hạ huyền: bù nhau.');
-    chanTrang(g, 'Nhìn từ cực Bắc. Không theo tỉ lệ: khoảng cách, kích thước thu gọn; bao triều phóng đại.');
+    tieuDe(g, ng('Triều cường và triều kém', 'Spring and neap tides'), ng('Sóc, vọng: hai tác động cộng lại. Thượng huyền, hạ huyền: bù nhau.', 'New and full moon: the two effects add. Quarters: they partly cancel.'));
+    chanTrang(g, ng('Nhìn từ cực Bắc. Không theo tỉ lệ: khoảng cách, kích thước thu gọn; bao triều phóng đại.', 'Seen from the North Pole. Not to scale: distances and sizes reduced; tidal envelopes exaggerated.'));
 
     // Mặt Trời
     const gr = g.createRadialGradient(SX, SY, SR * 0.2, SX, SY, SR * 1.9);
@@ -46,7 +46,7 @@ export default {
     tron(g, SX, SY, SR, '#F5C043', '#D89A16', 2);
     // nhãn Mặt Trời ngay trên Mặt Trời (nhãn Mặt Trăng, kể cả cỡ gấp đôi, không vươn tới đây)
     const toiGian = tt.muc === 'toi-gian';
-    chu(g, 'Mặt Trời', SX, SY - SR * 1.9, { co: 30, dam: 700, mau: MAU.navy, can: 'center', goc: 'bottom', khoa: true });
+    chu(g, ng('Mặt Trời', 'Sun'), SX, SY - SR * 1.9, { co: 30, dam: 700, mau: MAU.navy, can: 'center', goc: 'bottom', khoa: true });
 
     doan(g, SX + SR, SY, EX - R * 1.5, EY, MAU.slate, 2, [9, 7]);
     doan(g, EX, EY, mx, my, MAU.slate, 2, [9, 7]);
@@ -80,13 +80,13 @@ export default {
     // Số đọc, xếp ở góc dưới trái (Mặt Trăng và nhãn của nó không bao giờ tới đây).
     // Loại triều chỉ hai trạng thái, theo pha gần hơn: mỗi trạng thái kéo dài nửa chu kỳ (4 s), không nhấp nháy.
     const cuong = Math.cos(2 * TAU * d / TUAN_TRANG) >= 0;
-    const loai = cuong ? 'Kỳ triều cường' : 'Kỳ triều kém';
+    const loai = cuong ? ng('Kỳ triều cường', 'Spring tide period') : ng('Kỳ triều kém', 'Neap tide period');
     // "Ngày": hộp chữ kể cả viền cách đáy đĩa Mặt Trời (y = 518) hơn 4 px
-    chu(g, `Ngày ${vn(d, 1)}`, 48, 553, { co: 30, mau: MAU.slate });
+    chu(g, `${ng('Ngày', 'Day')} ${vn(d, 1)}`, 48, 553, { co: 30, mau: MAU.slate });
     chu(g, loai, 48, toiGian ? 950 : 608, { co: 40, dam: 700, mau: cuong ? MAU.camChu : MAU.ocean, khoa: true });
     if (st.thanh && !toiGian) {
-      const wb = 170, hang = [['Mặt Trăng', 1, MAU.ocean, MAU.ocean], ['Mặt Trời', TI_SO_MT, MAU.ft, MAU.ftChu], ['Tổng', bd, MAU.cam, MAU.camChu]];
-      chu(g, 'Biên độ triều tương đối', 48, 652, { co: 30, mau: MAU.navy, vien: null });
+      const wb = 170, hang = [[ng('Mặt Trăng', 'Moon'), 1, MAU.ocean, MAU.ocean], [ng('Mặt Trời', 'Sun'), TI_SO_MT, MAU.ft, MAU.ftChu], [ng('Tổng', 'Total'), bd, MAU.cam, MAU.camChu]];
+      chu(g, ng('Biên độ triều tương đối', 'Relative tidal amplitude'), 48, 652, { co: 30, mau: MAU.navy, vien: null });
       hang.forEach(([ten, v, mau, mauChu], i) => {
         const y = 692 + i * 40;
         chu(g, `${ten} ${vn(v, 2)}`, 48, y, { co: 30, dam: 700, mau: mauChu, vien: null });
@@ -97,10 +97,10 @@ export default {
     if (st.duong) {
       const x0 = 90, x1 = 1380, yb = 962, hh = 130, xD = (dd) => x0 + (x1 - x0) * dd / TUAN_TRANG, yB = (b) => yb - b / (1 + TI_SO_MT) * hh;
       doan(g, x0, yb, x1, yb, '#C6D4E4', 2);
-      PHA.concat([{ ngay: TUAN_TRANG, ten: 'Sóc', trieu: 'Triều cường' }]).forEach((p, i) => {
+      PHA.concat([{ ngay: TUAN_TRANG, ten: ng('Sóc', 'New moon'), trieu: ng('Triều cường', 'Spring tide') }]).forEach((p, i) => {
         const x = xD(p.ngay), can = i === 0 ? 'left' : i === 4 ? 'right' : 'center';
         doan(g, x, yb, x, yb - hh - 6, 'rgba(84,110,143,0.35)', 1.5);
-        chu(g, p.trieu, x, yb - hh - 12, { co: 30, mau: p.trieu === 'Triều cường' ? MAU.camChu : MAU.slate, can, goc: 'bottom' });
+        chu(g, p.trieu, x, yb - hh - 12, { co: 30, mau: p.trieu === ng('Triều cường', 'Spring tide') ? MAU.camChu : MAU.slate, can, goc: 'bottom' });
         chu(g, p.ten, x, yb + 4, { co: 30, dam: 400, mau: MAU.slate, can, goc: 'top' });
       });
       g.beginPath();
@@ -111,11 +111,11 @@ export default {
     }
 
     // Trái Đất: giữa đĩa. Mặt Trăng: phía ngoài đĩa theo hướng bán kính từ tâm Trái Đất.
-    chu(g, 'Trái Đất', EX, EY, { co: 30, dam: 700, mau: '#FFFFFF', vien: MAU.navy, can: 'center', goc: 'middle', khoa: true });
+    chu(g, ng('Trái Đất', 'Earth'), EX, EY, { co: 30, dam: 700, mau: '#FFFFFF', vien: MAU.navy, can: 'center', goc: 'middle', khoa: true });
     // Mức tối giản (chữ to gấp đôi): khi Mặt Trăng ở phía Mặt Trời, hướng nhãn nghiêng lên/xuống để khỏi chạm nhãn Mặt Trời;
     // chỉ đổi phía một lần mỗi vòng, lúc Mặt Trăng đi qua đường nối Mặt Trời – Trái Đất.
     let hx = (mx - EX) / RQ, hy = (my - EY) / RQ;
     if (toiGian) hy += (hy >= 0 ? 1 : -1) * 1.2 * Math.max(0, -hx);
-    nhanNgoai(g, 'Mặt Trăng', mx, my, RMT, hx, hy, 8, { co: 30, dam: 700, mau: MAU.navy, khoa: true });
+    nhanNgoai(g, ng('Mặt Trăng', 'Moon'), mx, my, RMT, hx, hy, 8, { co: 30, dam: 700, mau: MAU.navy, khoa: true });
   },
 };

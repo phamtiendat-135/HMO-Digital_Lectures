@@ -18,15 +18,18 @@ export const T_TRIEU = 24.84;          // ngày triều = 24 h 50 ph
 export const TUAN_TRANG = 29.53;       // ngày
 export const TI_SO_MT = 0.46;          // tác động tạo triều Mặt Trời / Mặt Trăng
 export const PHONG_DAI_FT = 26;        // lựa chọn hiển thị
-export const NGUON = 'Nguồn: NASA Moon Fact Sheet; Pugh & Woodworth (2014), Sea-Level Science.';
+// Bản tiếng Anh (noidung/luc-tao-trieu-en.json, "ngonNgu": "en") dùng chung mã: chuỗi chọn bằng ng(vi, en), số dùng dấu chấm thập phân.
+export const LA_EN = (window.HMO_NOIDUNG || {}).ngonNgu === 'en';
+export const ng = (vi, en) => (LA_EN ? en : vi);
+export const NGUON = ng('Nguồn: NASA Moon Fact Sheet; Pugh & Woodworth (2014), Sea-Level Science.', 'Sources: NASA Moon Fact Sheet; Pugh & Woodworth (2014), Sea-Level Science.');
 export const D2R = Math.PI / 180, TAU = Math.PI * 2;
 
 /** Trạng thái hiển thị chung: mức nhãn và chế độ giảm chuyển động. */
 export const tt = { muc: 'day-du', giam: false };
 
-export const vn = (x, soLe = 0) => x.toFixed(soLe).replace('.', ',').replace('-', '−');
-export const nghin = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-export const gioPhut = (h) => { const p = Math.round(h * 60); return Math.floor(p / 60) + ' h ' + String(p % 60).padStart(2, '0') + ' ph'; };
+export const vn = (x, soLe = 0) => (LA_EN ? x.toFixed(soLe) : x.toFixed(soLe).replace('.', ',')).replace('-', '−');
+export const nghin = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, LA_EN ? ',' : '.');
+export const gioPhut = (h) => { const p = Math.round(h * 60); return Math.floor(p / 60) + ' h ' + String(p % 60).padStart(2, '0') + (LA_EN ? ' min' : ' ph'); };
 export const kep = (x, a, b) => Math.max(a, Math.min(b, x));
 
 /**

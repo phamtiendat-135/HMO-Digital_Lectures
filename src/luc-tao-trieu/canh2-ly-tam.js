@@ -1,5 +1,5 @@
 // Cảnh 2: vì sao lực ly tâm Fc bằng nhau và song song tại mọi điểm.
-import { tt, MAU, TI_SO_CM, TAU, D2R, CM_KM, nghin, nen, chu, nhanNgoai, tieuDe, chanTrang, tron, doan, matTrang, muiTen } from './chung.js';
+import { tt, MAU, TI_SO_CM, TAU, D2R, CM_KM, nghin, nen, chu, nhanNgoai, tieuDe, chanTrang, tron, doan, matTrang, muiTen, ng } from './chung.js';
 
 const LAP = 9, GOC0 = 35;
 const st = { duong: true, fc: true };
@@ -19,8 +19,8 @@ const L = 88;   // chiều dài mũi tên Fc
 function chuGiai(g) {
   const toiGian = tt.muc === 'toi-gian';
   const muc = [];
-  if (st.fc && !toiGian) muc.push(['fc', 'Fc', 'lực ly tâm']);
-  muc.push(['cm', 'CM', 'khối tâm chung']);
+  if (st.fc && !toiGian) muc.push(['fc', 'Fc', ng('lực ly tâm', 'centrifugal')]);
+  muc.push(['cm', 'CM', ng('khối tâm chung', 'barycenter')]);
   muc.forEach(([k, ten, giai], i) => {
     const x = toiGian ? 48 : 1135, y = toiGian ? 60 : 214 + i * 76;
     if (k === 'fc') muiTen(g, x, y, x + 56, y, MAU.cam, 6, 18);
@@ -34,11 +34,11 @@ function chuGiai(g) {
 
 export default {
   id: 'ly-tam', lap: LAP,
-  moTa: 'Ba điểm A, B, C trên Trái Đất vẽ ba đường tròn bằng nhau; ba mũi tên lực ly tâm Fc luôn song song, bằng nhau và chỉ ra xa Mặt Trăng.',
+  moTa: ng('Ba điểm A, B, C trên Trái Đất vẽ ba đường tròn bằng nhau; ba mũi tên lực ly tâm Fc luôn song song, bằng nhau và chỉ ra xa Mặt Trăng.', 'Points A, B and C on the Earth trace three equal circles; the three centrifugal force arrows Fc are always parallel, equal and point away from the Moon.'),
   dieuKhien: [
-    { id: 'c2-duong-tron', loai: 'bat-tat', nhan: 'Đường tròn và bán kính của A, B, C', giaTri: true },
-    { id: 'c2-fc', loai: 'bat-tat', nhan: 'Vector lực ly tâm Fc', giaTri: true },
-    { id: 'c2-goc', loai: 'truot', nhan: 'Tua tới góc', min: 0, max: 355, buoc: 5, giaTri: GOC0, donVi: '°' },
+    { id: 'c2-duong-tron', loai: 'bat-tat', nhan: ng('Đường tròn và bán kính của A, B, C', 'Circles and radii of A, B, C'), giaTri: true },
+    { id: 'c2-fc', loai: 'bat-tat', nhan: ng('Vector lực ly tâm Fc', 'Centrifugal force vector Fc'), giaTri: true },
+    { id: 'c2-goc', loai: 'truot', nhan: ng('Tua tới góc', 'Jump to angle'), min: 0, max: 355, buoc: 5, giaTri: GOC0, donVi: '°' },
   ],
   khiDoi(id, v) {
     if (id === 'c2-duong-tron') st.duong = v; else if (id === 'c2-fc') st.fc = v;
@@ -51,10 +51,10 @@ export default {
     const nx = -uy, ny = ux;
     const mx = CX - DM * ux, my = CY - DM * uy;      // Mặt Trăng luôn đối diện Trái Đất qua CM
     nen(g);
-    tieuDe(g, 'Vì sao lực ly tâm chỉ có một hướng',
-      'Ba mũi tên Fc luôn song song, bằng nhau và chỉ ra xa Mặt Trăng.',
-      `Fc = ω²·d, với d = ${nghin(CM_KM)} km là bán kính chung của ba đường tròn.`);
-    chanTrang(g, 'Nhìn từ cực Bắc. C là tâm Trái Đất. Không theo tỉ lệ: khoảng cách Trái Đất – Mặt Trăng thu ngắn.');
+    tieuDe(g, ng('Vì sao lực ly tâm chỉ có một hướng', 'Why the centrifugal force has one direction'),
+      ng('Ba mũi tên Fc luôn song song, bằng nhau và chỉ ra xa Mặt Trăng.', 'All Fc arrows are parallel, equal and point away from the Moon.'),
+      ng(`Fc = ω²·d, với d = ${nghin(CM_KM)} km là bán kính chung của ba đường tròn.`, `Fc = ω²·d, with d = ${nghin(CM_KM)} km, the common radius of the three circles.`));
+    chanTrang(g, ng('Nhìn từ cực Bắc. C là tâm Trái Đất. Không theo tỉ lệ: khoảng cách Trái Đất – Mặt Trăng thu ngắn.', "Seen from the North Pole. C is the Earth's center. Not to scale: Earth–Moon distance shortened."));
     chuGiai(g);
 
     doan(g, ex, ey, mx, my, MAU.slate, 2, [9, 7]);
@@ -80,9 +80,9 @@ export default {
     // kia hay CM. Tên Fc và CM ở chú giải cố định. Trái Đất không ghi tên: chân trang ghi C là tâm Trái Đất.
     const oDiem = { co: 32, dam: 700, mau: '#FFFFFF', vien: MAU.navy, khoa: true };
     DIEM.forEach((p, i) => nhanNgoai(g, p.ten, vt[i][0], vt[i][1], 11, -ux + 1.4 * nx, -uy + 1.4 * ny, 5, oDiem));
-    nhanNgoai(g, 'Mặt Trăng', mx, my, RMT, -ux, -uy, 8, { co: 30, dam: 700, mau: MAU.navy, khoa: true });
+    nhanNgoai(g, ng('Mặt Trăng', 'Moon'), mx, my, RMT, -ux, -uy, 8, { co: 30, dam: 700, mau: MAU.navy, khoa: true });
     // Mức tối giản (S-17): tên Trái Đất ngay trên đĩa, độ lệch cố định so với tâm (trên mọi điểm, mũi tên và nhãn của B).
     // Mức đầy đủ giữ như cũ: chân trang ghi C là tâm Trái Đất.
-    if (tt.muc === 'toi-gian') chu(g, 'Trái Đất', ex, ey - R - 50, { co: 30, dam: 700, mau: MAU.navy, can: 'center', goc: 'middle', khoa: true });
+    if (tt.muc === 'toi-gian') chu(g, ng('Trái Đất', 'Earth'), ex, ey - R - 50, { co: 30, dam: 700, mau: MAU.navy, can: 'center', goc: 'middle', khoa: true });
   },
 };

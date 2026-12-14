@@ -6,7 +6,7 @@ import {
   AmbientLight, DirectionalLight, Color, SRGBColorSpace,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { W, H, TI_SO_CM, PHONG_DAI_FT, TAU, tt, kep, baLuc, doDai, tieuDe, chanTrang } from './chung.js';
+import { W, H, TI_SO_CM, PHONG_DAI_FT, TAU, tt, kep, baLuc, doDai, tieuDe, chanTrang, ng } from './chung.js';
 import { LAP3, st3, DIEU_KHIEN_3D, khiDoiChung, soDoc, veBang, veChuGiai, veThienThe, GHI_CHU_3, MO_TA_3 } from './canh3-chung.js';
 
 const D_TRANG = 3.3;      // khoảng cách vẽ Trái Đất – Mặt Trăng (thực tế 60,3 bán kính Trái Đất); thu gọn để quỹ đạo khi bật hoạt hoạ nằm trong khung
@@ -252,7 +252,7 @@ export default {
     // tên ba lực và CM ở bảng số (mức đầy đủ) hoặc hàng chú giải trên cùng (mức tối giản); tên Trái Đất, Mặt Trăng ở hàng
     // chú giải thiên thể cố định, cả hai mức.
     g.clearRect(0, 0, W, H);
-    tieuDe(g, 'Mô hình 3D: ba lực tại một điểm', 'Kéo để xoay · chụm, lăn hoặc nút để phóng · chạm Trái Đất đặt điểm cam.');
+    tieuDe(g, ng('Mô hình 3D: ba lực tại một điểm', '3D model: three forces at one point'), ng('Kéo để xoay · chụm, lăn hoặc nút để phóng · chạm Trái Đất đặt điểm cam.', 'Drag to rotate · pinch, wheel or buttons: zoom · tap Earth: place point.'));
     chanTrang(g, GHI_CHU_3);
     veBang(g, sd);
     veChuGiai(g, 48, 60, true);   // mức tối giản: hàng ngang ở dải trên cùng (không có tiêu đề ở mức này)

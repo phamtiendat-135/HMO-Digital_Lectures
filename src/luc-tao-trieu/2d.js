@@ -1,5 +1,5 @@
 // Bản dự phòng 2D của cảnh 3 khi thiết bị không có WebGL2: lát cắt qua trục Trái Đất – Mặt Trăng, nhìn từ cực Bắc.
-import { W, H, MAU, TI_SO_CM, PHONG_DAI_FT, TAU, tt, baLuc, nen, chu, nhanNgoai, tieuDe, chanTrang, tron, doan, matTrang, muiTen } from './chung.js';
+import { W, H, MAU, TI_SO_CM, PHONG_DAI_FT, TAU, tt, baLuc, nen, chu, nhanNgoai, tieuDe, chanTrang, tron, doan, matTrang, muiTen, ng } from './chung.js';
 import { LAP3, st3, DIEU_KHIEN_2D, khiDoiChung, soDoc, veBang, veChuGiai, veThienThe, GHI_CHU_3, MO_TA_3 } from './canh3-chung.js';
 
 // Hình thu gọn để Mặt Trăng và nhãn của nó không chạm bảng số (góc trên phải) và dải đáy
@@ -30,7 +30,7 @@ function ganCham(sanKhau) {
 }
 
 export default {
-  id: 'mo-hinh-3d', lap: LAP3, giuCham: true, moTa: MO_TA_3 + ' Bản 2D: lát cắt qua trục Trái Đất – Mặt Trăng.', dieuKhien: DIEU_KHIEN_2D,
+  id: 'mo-hinh-3d', lap: LAP3, giuCham: true, moTa: MO_TA_3 + ng(' Bản 2D: lát cắt qua trục Trái Đất – Mặt Trăng.', ' 2D version: a slice through the Earth–Moon axis.'), dieuKhien: DIEU_KHIEN_2D,
   tuBao: false,   // true khi main.js tự chuyển sang bản này vì three.js không tạo được WebGL
   khoiTao(sanKhau) { sk = sanKhau; ganCham(sanKhau); },
   vao() { dangHien = true; if (sk) sk.style.touchAction = 'none'; },
@@ -42,9 +42,9 @@ export default {
     tamX = ex; tamY = ey;
     const gc = gocCam(), p = [Math.cos(gc), Math.sin(gc), 0], sd = soDoc(u, p), f = sd.luc;
     nen(g);
-    tieuDe(g, 'Ba lực tại một điểm (bản 2D)', 'Kéo điểm cam quanh Trái Đất, hoặc chạm lên Trái Đất để đặt điểm.');
-    if (this.tuBao) chu(g, 'Thiết bị không hỗ trợ đồ hoạ 3D – đang hiển thị bản 2D.', 48, 996, { co: 30, dam: 600, mau: MAU.camChu });
-    chanTrang(g, GHI_CHU_3.replace(' Lục địa vẽ giản lược.', ' Lát cắt nhìn từ cực Bắc.'));
+    tieuDe(g, ng('Ba lực tại một điểm (bản 2D)', 'Three forces at one point (2D version)'), ng('Kéo điểm cam quanh Trái Đất, hoặc chạm lên Trái Đất để đặt điểm.', 'Drag the orange point around the Earth, or tap the Earth to place it.'));
+    if (this.tuBao) chu(g, ng('Thiết bị không hỗ trợ đồ hoạ 3D – đang hiển thị bản 2D.', 'This device does not support 3D graphics – showing the 2D version.'), 48, 996, { co: 30, dam: 600, mau: MAU.camChu });
+    chanTrang(g, GHI_CHU_3.replace(ng(' Lục địa vẽ giản lược.', ' Continents simplified.'), ng(' Lát cắt nhìn từ cực Bắc.', ' Slice seen from the North Pole.')));
     veBang(g, sd);
 
     doan(g, ex - u[0] * R * 1.5, ey + u[1] * R * 1.5, mx, my, MAU.slate, 2, [10, 8]);
@@ -84,8 +84,8 @@ export default {
     const oMT = { co: 30, dam: 700, mau: MAU.navy, khoa: true };
     // Mặt Trăng (mức đầy đủ): phía ngoài đĩa theo hướng bán kính từ CM. Mức tối giản dùng mẫu trong hàng chú giải:
     // chữ 60 px không có chỗ cố định quanh đĩa (ở hai đầu quỹ đạo phải đổi phía trên/dưới, tức là nhảy chỗ).
-    if (!toiGian) nhanNgoai(g, 'Mặt Trăng', mx, my, RMT, u[0], -u[1], 8, oMT);
+    if (!toiGian) nhanNgoai(g, ng('Mặt Trăng', 'Moon'), mx, my, RMT, u[0], -u[1], 8, oMT);
     // Trái Đất (mức đầy đủ): ngoài đĩa, phía đối diện điểm cam (các mũi tên tại điểm cam không vươn tới đó)
-    if (!toiGian) nhanNgoai(g, 'Trái Đất', ex, ey, R, -p[0], p[1], 12, { co: 30, dam: 700, mau: MAU.navy });
+    if (!toiGian) nhanNgoai(g, ng('Trái Đất', 'Earth'), ex, ey, R, -p[0], p[1], 12, { co: 30, dam: 700, mau: MAU.navy });
   },
 };

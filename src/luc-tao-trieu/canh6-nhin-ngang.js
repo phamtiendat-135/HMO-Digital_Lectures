@@ -1,5 +1,5 @@
 // Cảnh 6: nhìn ngang mặt phẳng xích đạo, xích vĩ Mặt Trăng thay đổi trong một tháng sao.
-import { W, MAU, D2R, TAU, tt, vn, kep, nen, chu, nhanNgoai, trongCung, tieuDe, chanTrang, tron, doan, matTrang } from './chung.js';
+import { W, MAU, D2R, TAU, tt, vn, kep, nen, chu, nhanNgoai, trongCung, tieuDe, chanTrang, tron, doan, matTrang, ng } from './chung.js';
 
 const LAP = 16.39;               // một tháng sao 655,68 h ở nhịp 1 s = 40 h
 const st = { i: 25, bao: true, vet: true };
@@ -25,19 +25,19 @@ export function baoHinh(psi, i) {
 
 export default {
   id: 'nhin-ngang', lap: LAP,
-  moTa: 'Nhìn ngang mặt phẳng xích đạo: quỹ đạo Mặt Trăng là một ellip nghiêng; Mặt Trăng lên phía bắc rồi xuống phía nam xích đạo, xích vĩ δ dao động trong một tháng.',
+  moTa: ng('Nhìn ngang mặt phẳng xích đạo: quỹ đạo Mặt Trăng là một ellip nghiêng; Mặt Trăng lên phía bắc rồi xuống phía nam xích đạo, xích vĩ δ dao động trong một tháng.', "Side view of the equatorial plane: the Moon's orbit appears as a tilted ellipse; the Moon moves north then south of the equator, so the declination δ oscillates over a month."),
   dieuKhien: [
-    { id: 'c6-i', loai: 'truot', nhan: 'Độ nghiêng quỹ đạo Mặt Trăng so với xích đạo i', min: 18, max: 28, buoc: 1, giaTri: 25, donVi: '°' },
-    { id: 'c6-bao', loai: 'bat-tat', nhan: 'Bao hình triều', giaTri: true },
-    { id: 'c6-vet', loai: 'bat-tat', nhan: 'Vết quỹ đạo', giaTri: true },
+    { id: 'c6-i', loai: 'truot', nhan: ng('Độ nghiêng quỹ đạo Mặt Trăng so với xích đạo i', 'Tilt i of the lunar orbit to the equator'), min: 18, max: 28, buoc: 1, giaTri: 25, donVi: '°' },
+    { id: 'c6-bao', loai: 'bat-tat', nhan: ng('Bao hình triều', 'Tidal envelope'), giaTri: true },
+    { id: 'c6-vet', loai: 'bat-tat', nhan: ng('Vết quỹ đạo', 'Orbit trace'), giaTri: true },
   ],
   khiDoi(id, v) { if (id === 'c6-i') st.i = v; else if (id === 'c6-bao') st.bao = v; else if (id === 'c6-vet') st.vet = v; },
   ve(g, t) {
     const psi = TAU * t / LAP, m = viTri(psi, st.i), xv = xichVi(psi, st.i);
     const mx = CX + m.x * RO, my = CY - m.y * RO, sau = m.z < 0, rm = R * 0.32;
     nen(g);
-    tieuDe(g, 'Xích vĩ thay đổi trong một tháng', 'Mặt Trăng lên phía bắc rồi xuống phía nam xích đạo, mỗi tháng một vòng.');
-    chanTrang(g, 'Nhìn ngang mặt phẳng xích đạo. Không theo tỉ lệ: khoảng cách thu ngắn. Nửa quỹ đạo phía sau Trái Đất vẽ nhạt hơn.');
+    tieuDe(g, ng('Xích vĩ thay đổi trong một tháng', 'Declination changes over a month'), ng('Mặt Trăng lên phía bắc rồi xuống phía nam xích đạo, mỗi tháng một vòng.', 'The Moon moves north, then south of the equator, once a month.'));
+    chanTrang(g, ng('Nhìn ngang mặt phẳng xích đạo. Không theo tỉ lệ: khoảng cách thu ngắn. Nửa quỹ đạo phía sau Trái Đất vẽ nhạt hơn.', 'Side view of the equatorial plane. Not to scale: distance shortened. Orbit half behind the Earth drawn lighter.'));
 
     doan(g, 12, CY, W - 12, CY, MAU.vien, 2, [12, 9]);
 
@@ -79,11 +79,11 @@ export default {
 
     doan(g, CX, CY, mx, my, MAU.cam, 3);
     // chú thích trạng thái đặt cùng hàng tiêu đề đồ thị (Mặt Trăng không bao giờ xuống tới đây)
-    chu(g, sau ? 'Mặt Trăng ở phía sau Trái Đất' : 'Mặt Trăng ở phía trước Trái Đất', 1392, 772, { co: 30, mau: MAU.slate, can: 'right', vien: null });
+    chu(g, sau ? ng('Mặt Trăng ở phía sau Trái Đất', 'Moon behind the Earth') : ng('Mặt Trăng ở phía trước Trái Đất', 'Moon in front of the Earth'), 1392, 772, { co: 30, mau: MAU.slate, can: 'right', vien: null });
 
     // đồ thị δ trong một tháng
     const x0 = 130, x1 = 1392, y0 = 790, y1 = 960, yD = (d) => (y0 + y1) / 2 - d / 30 * ((y1 - y0) / 2);
-    chu(g, 'Xích vĩ δ trong một tháng sao', 48, 772, { co: 30, mau: MAU.navy, vien: null });
+    chu(g, ng('Xích vĩ δ trong một tháng sao', 'Declination δ over one sidereal month'), 48, 772, { co: 30, mau: MAU.navy, vien: null });
     g.fillStyle = '#FFFFFF'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
     doan(g, x0, yD(st.i), x1, yD(st.i), MAU.vien, 1); doan(g, x0, yD(-st.i), x1, yD(-st.i), MAU.vien, 1);
     doan(g, x0, yD(0), x1, yD(0), MAU.slate, 2);
@@ -96,30 +96,30 @@ export default {
     chu(g, `+${st.i}°`, x0 - 10, yD(st.i), { co: 30, mau: MAU.slate, can: 'right', goc: 'middle', vien: null });
     chu(g, '0°', x0 - 10, yD(0), { co: 30, mau: MAU.slate, can: 'right', goc: 'middle', vien: null });
     chu(g, `−${st.i}°`, x0 - 10, yD(-st.i), { co: 30, mau: MAU.slate, can: 'right', goc: 'middle', vien: null });
-    chu(g, 'ngày 0', x0, y1 + 4, { co: 30, mau: MAU.slate, goc: 'top', vien: null });
-    chu(g, `ngày ${vn(27.32 * t / LAP, 1)}`, kep(xp, x0 + 200, x1 - 260), y1 + 4, { co: 30, dam: 700, mau: MAU.navy, can: 'center', goc: 'top' });
-    chu(g, '27,3', x1, y1 + 4, { co: 30, mau: MAU.slate, can: 'right', goc: 'top', vien: null });
+    chu(g, ng('ngày 0', 'day 0'), x0, y1 + 4, { co: 30, mau: MAU.slate, goc: 'top', vien: null });
+    chu(g, `${ng('ngày', 'day')} ${vn(27.32 * t / LAP, 1)}`, kep(xp, x0 + 200, x1 - 260), y1 + 4, { co: 30, dam: 700, mau: MAU.navy, can: 'center', goc: 'top' });
+    chu(g, vn(27.3, 1), x1, y1 + 4, { co: 30, mau: MAU.slate, can: 'right', goc: 'top', vien: null });
 
     // Nhãn đặt theo quy tắc cố định:
     // δ ở góc trên phải (mức tối giản: chữ to, đặt trong khung đồ thị, nằm trên nét phụ)
     const oDelta = { co: 40, dam: 700, mau: MAU.camChu, khoa: true, can: 'right' };
-    const chuDelta = `δ = ${vn(Math.abs(xv), 1)}° ${xv >= 0 ? 'B' : 'N'}`;
+    const chuDelta = `δ = ${vn(Math.abs(xv), 1)}° ${xv >= 0 ? ng('B', 'N') : ng('N', 'S')}`;
     if (tt.muc === 'toi-gian') chu(g, chuDelta, 1380, 945, oDelta); else chu(g, chuDelta, 1392, 200, oDelta);
     // Bắc, Nam trong đĩa Trái Đất, sát hai cực: với mọi độ nghiêng 18°–28°, Mặt Trăng không đè lên trong đĩa
     const oCuc = { co: 30, dam: 700, mau: '#FFFFFF', vien: MAU.navy };
-    chu(g, 'Bắc', CX, CY - R + 13, { ...oCuc, can: 'center', goc: 'top' });
-    chu(g, 'Nam', CX, CY + R - 13, { ...oCuc, can: 'center', goc: 'bottom' });
+    chu(g, ng('Bắc', 'North'), CX, CY - R + 13, { ...oCuc, can: 'center', goc: 'top' });
+    chu(g, ng('Nam', 'South'), CX, CY + R - 13, { ...oCuc, can: 'center', goc: 'bottom' });
     // mặt phẳng xích đạo: ở đầu đường kẻ phía không có Mặt Trăng; sang đầu phải khi Mặt Trăng đi qua đầu trái (ψ 120°–240°)
     const oXD = { co: 30, dam: 400, nghieng: true, mau: MAU.slate, goc: 'bottom' };
-    if (trongCung(psi, 120, 240)) chu(g, 'mặt phẳng xích đạo', W - 16, CY - 10, { ...oXD, can: 'right' });
-    else chu(g, 'mặt phẳng xích đạo', 16, CY - 10, oXD);
+    if (trongCung(psi, 120, 240)) chu(g, ng('mặt phẳng xích đạo', 'equatorial plane'), W - 16, CY - 10, { ...oXD, can: 'right' });
+    else chu(g, ng('mặt phẳng xích đạo', 'equatorial plane'), 16, CY - 10, oXD);
     // Trái Đất: bên phải hoặc bên trái đĩa, phía không có Mặt Trăng; đổi phía khi Mặt Trăng ở đỉnh/đáy (ψ = 90°, 270°)
     const traiTrang = trongCung(psi, 90, 270);   // Mặt Trăng ở nửa trái
-    chu(g, 'Trái Đất', traiTrang ? CX + R + 14 : CX - R - 14, CY, { co: 30, dam: 700, mau: MAU.navy, khoa: true, can: traiTrang ? 'left' : 'right', goc: 'middle' });
+    chu(g, ng('Trái Đất', 'Earth'), traiTrang ? CX + R + 14 : CX - R - 14, CY, { co: 30, dam: 700, mau: MAU.navy, khoa: true, can: traiTrang ? 'left' : 'right', goc: 'middle' });
     // Mặt Trăng: phía ngoài đĩa theo hướng bán kính từ tâm Trái Đất. Mức tối giản (chữ to gấp đôi): ngay trên hoặc dưới
     // đĩa, phía xa xích đạo; đổi phía lúc Mặt Trăng cắt xích đạo ở hai đầu quỹ đạo (ψ = 0°, 180°).
     const oMT = { co: 30, dam: 700, mau: MAU.navy, khoa: true };
-    if (tt.muc === 'toi-gian') nhanNgoai(g, 'Mặt Trăng', mx, my, rm, 0, trongCung(psi, 0, 180) ? -1 : 1, 8, oMT);
-    else nhanNgoai(g, 'Mặt Trăng', mx, my, rm, mx - CX, my - CY, 8, oMT);
+    if (tt.muc === 'toi-gian') nhanNgoai(g, ng('Mặt Trăng', 'Moon'), mx, my, rm, 0, trongCung(psi, 0, 180) ? -1 : 1, 8, oMT);
+    else nhanNgoai(g, ng('Mặt Trăng', 'Moon'), mx, my, rm, mx - CX, my - CY, 8, oMT);
   },
 };
