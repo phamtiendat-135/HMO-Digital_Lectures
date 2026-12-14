@@ -102,7 +102,13 @@ button,input,select{font:inherit}
 #hmo-app[data-che-do="trinh-chieu"] #hmo-xoay,#hmo-app[data-che-do="trinh-chieu"] #hmo-noi-dung{display:none}
 #hmo-app[data-che-do="trinh-chieu"] #hmo-bang{position:absolute;left:0;right:0;bottom:0;border:0;background:transparent;overflow:visible;transition:opacity .3s}
 #hmo-app[data-che-do="trinh-chieu"] #hmo-dk{position:static;background:rgba(10,46,92,.92)}
-#hmo-app[data-che-do="trinh-chieu"][data-an="1"] #hmo-bang{opacity:0;pointer-events:none}
+/* Thanh tự ẩn: chỉ mờ các nút khác, nút "← Kho" vẫn hiện và bấm được ngay lần chạm đầu */
+#hmo-app[data-che-do="trinh-chieu"][data-an="1"] #hmo-bang{pointer-events:none}
+#hmo-app[data-che-do="trinh-chieu"] #hmo-bang>*,#hmo-app[data-che-do="trinh-chieu"] #hmo-dk>*{transition:opacity .3s}
+#hmo-app[data-che-do="trinh-chieu"] #hmo-dk{transition:background-color .3s}
+#hmo-app[data-che-do="trinh-chieu"][data-an="1"] #hmo-bang>:not(#hmo-dk),#hmo-app[data-che-do="trinh-chieu"][data-an="1"] #hmo-dk>:not(#hmo-ve-kho){opacity:0}
+#hmo-app[data-che-do="trinh-chieu"][data-an="1"] #hmo-dk{background:transparent}
+#hmo-app[data-che-do="trinh-chieu"][data-an="1"] #hmo-ve-kho{pointer-events:auto;cursor:pointer;background:rgba(10,46,92,.85)}
 #hmo-app[data-che-do="trinh-chieu"][data-an="1"]{cursor:none}
 #hmo-app[data-che-do="trinh-chieu"] #hmo-chu-y{border:0;background:rgba(255,243,226,.95)}
 #hmo-app[data-che-do="trinh-chieu"] #hmo-rieng-tc{padding:4px 10px;background:rgba(255,255,255,.96)}
@@ -110,6 +116,5 @@ button,input,select{font:inherit}
 #hmo-app[data-che-do="trinh-chieu"] .hmo-dkr input[type=range]{width:200px}
 #hmo-rieng-tc:has(#hmo-rieng:empty){display:none}
 #hmo-app[data-che-do="tu-hoc"] #hmo-rieng-tc{display:none}
-:fullscreen #hmo-ve-kho{display:none}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
