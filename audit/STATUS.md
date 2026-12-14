@@ -18,6 +18,8 @@ Trạng thái: audited → spec-approved → in-progress → in-review → appro
 | `luc-tao-trieu-en` | T2 | approved | bản tiếng Anh 14/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chưa xem trên trình duyệt thật; nghiệm thu 14/12/2026 |
 | `chu-ky-trieu-18-6-nam` | T2 | approved | nghiệm thu 14/12/2026; slug cũ: chu-ky-trieu-mat-trang; tag "nâng cao"; dựng lại 12/12/2026, 153947 byte; Playwright 15 đạt; sửa theo review; S-05 đã đối chiếu PDF; S-14 sửa tiêu chí (6 khai báo font khung); S-19 thêm Hòn Dấu; build lại với bộ khung PR #9 (thanh trình chiếu không che sân khấu) |
 | `chu-ky-trieu-18-6-nam-en` | T2 | approved | bản tiếng Anh (chuỗi dịch trong chuoi-en.js); nghiệm thu 14/12/2026 |
+| `hieu-ung-coriolis` | T2 | approved | dựng 14/12/2026 theo kịch bản và bộ slide của thầy Phạm Tiến Đạt (PR #33); thầy Đạt duyệt nội dung, nghiệm thu 14/12/2026 |
+| `hieu-ung-coriolis-en` | T2 | approved | bản tiếng Anh 14/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); thầy Phạm Tiến Đạt duyệt, nghiệm thu 14/12/2026 |
 | `su-hinh-thanh-bao` | T2 | spec-approved | dựng lại; giao Codex (task 1) |
 
 Không phát hành: `_nguon/Chu ky trieu Mat Trang.html` (bản cũ, đã có bản `-latest`).
