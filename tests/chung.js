@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SO_DIEM_URL = 'https://so-diem.test/exec';
-export const TU_CAM = ['độ mặn', 'South China Sea', 'Biển Nam Trung Hoa'];
+export { TU_CAM } from '../tools/tu-cam.mjs';
 
 /** Danh sách trang cần kiểm: animation mẫu + mọi animation trong manifest.json. */
 export function danhSach() {

@@ -30,7 +30,7 @@ Thành công nghĩa là: sinh viên bấm link trên điện thoại, animation 
 
 **Điều phải tránh (làm được vẫn coi là hỏng)**
 - Danh sách sinh viên, MSSV hay điểm xuất hiện trong repo.
-- "South China Sea", "Biển Nam Trung Hoa", "độ mặn" xuất hiện trong **phần phát hành** (`animations/`, `index.html`, `manifest.json`, `noidung/`, `src/`, `lib/`). Tài liệu quy trình (`docs/`, `specs/`, `audit/`) và `_nguon/` được nhắc tới các từ này vì chính chúng ghi lệnh cấm; CI chỉ quét phần phát hành. (Quyết định của Fable.)
+- "độ mặn" và tên gọi nước ngoài của Biển Đông (danh sách trong `tools/tu-cam.mjs`) xuất hiện trong **phần phát hành** (`animations/`, `index.html`, `manifest.json`, `video-lien-quan.json`, `assets/`, `noidung/`, `src/`, `lib/`). Tài liệu quy trình không viết nguyên các tên gọi này mà trỏ tới `tools/tu-cam.mjs`. `node tools/trang-chu.mjs` và workflow Pages đều chạy bước quét này và dừng khi tìm thấy.
 - Số liệu không có nguồn, hoặc hình chụp từ sách còn nằm trong bản phát hành.
 - Sinh viên bị bắt nhập MSSV mới được xem.
 - Sửa hoặc xoá bất cứ thứ gì trong `_nguon/`.

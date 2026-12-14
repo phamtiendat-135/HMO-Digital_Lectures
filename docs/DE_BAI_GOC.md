@@ -166,7 +166,7 @@ Hình ảnh
 - Hình phóng đại phải ghi rõ, ví dụ: "Không theo tỉ lệ: độ sâu phóng đại 25 lần".
 Ngôn ngữ và quy tắc bắt buộc
 - Tiếng Việt chuẩn thuật ngữ hải dương học: "độ muối" (KHÔNG dùng "độ mặn"), "sóng leo", "đới hút chìm"…
-- Chỉ dùng "Biển Đông" (tiếng Việt) và "East Vietnam Sea" (tiếng Anh). Không bao giờ dùng "South China Sea" hay "Biển Nam Trung Hoa". Mọi bản đồ có Biển Đông phải thể hiện quần đảo Hoàng Sa và quần đảo Trường Sa (Việt Nam).
+- Chỉ dùng "Biển Đông" (tiếng Việt) và "East Vietnam Sea" (tiếng Anh). Không bao giờ dùng tên gọi nước ngoài của Biển Đông (danh sách trong `tools/tu-cam.mjs`). Mọi bản đồ có Biển Đông phải thể hiện quần đảo Hoàng Sa và quần đảo Trường Sa (Việt Nam).
 - Mọi số liệu phải có dòng nguồn. Không bịa số. Nếu thiếu nguồn thì ghi [CẦN NGUỒN] trong spec và hỏi tôi.
 
 =====================================================================
@@ -177,7 +177,7 @@ Viết tests/smoke.spec.js bằng Playwright. Mỗi animation phải qua:
 1. Tải trang: 0 lỗi console, 0 request ra mạng ngoài (chặn mọi host khác localhost và kiểm tra). Ngoại lệ duy nhất: POST tới URL Apps Script khi gửi điểm.
 2. Canvas hoặc SVG không trống ở giây 3 (so sánh với ảnh trắng).
 3. Bấm Space rồi chờ 1 s: khung hình đứng yên (hai ảnh chụp giống nhau). Bấm Space lần nữa: khung hình thay đổi.
-4. Quét văn bản DOM và mã nguồn: số lần xuất hiện "độ mặn", "South China Sea", "Biển Nam Trung Hoa" phải bằng 0.
+4. Quét văn bản DOM và mã nguồn: số lần xuất hiện "độ mặn" và tên gọi nước ngoài của Biển Đông (danh sách trong `tools/tu-cam.mjs`) phải bằng 0.
 5. Dung lượng: 2D ≤ 500 KB, 3D ≤ 1,5 MB (sau build). Ngoại lệ duy nhất: file được duyệt giữ Plotly theo audit/TECH.md.
 6. Chụp thumbnail 1440 × 1080 ở cảnh tiêu biểu (giây do spec chỉ định), nén WebP rộng 480 px, lưu thành thumb.webp.
 Phần fps không đo được tin cậy trong máy headless: reviewer ghi đây là mục kiểm tay, tôi sẽ kiểm trên điện thoại Android tầm trung và laptop.

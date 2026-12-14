@@ -151,7 +151,7 @@ Kết luận: không có hình nào phải xin phép; bản phát hành là bả
 7. Có 5 cảnh (hoặc 6 nếu Q-1 được duyệt); `ve(t)` thuần: dừng 1 s thì hai ảnh chụp giống nhau, phát lại thì khác.
 8. `lang="vi"`; tiêu đề trang "Sự hình thành bão nhiệt đới"; cỡ chữ sân khấu: tiêu đề ≥ 44, chú thích ≥ 36, nhãn ≥ 30, nguồn ≥ 22 px; không có hai chuỗi chữ chồng nhau ở bất kỳ cảnh nào.
 9. Mỗi cảnh có đoạn Giải thích 40–60 từ; 4 câu hỏi `su-hinh-thanh-bao-q1…q4` hiện ở mức Tự luyện.
-10. Số lần xuất hiện "độ mặn", "South China Sea", "Biển Nam Trung Hoa" = 0; có dòng nguồn ở mọi cảnh.
+10. Số lần xuất hiện "độ mặn" và tên gọi nước ngoài của Biển Đông (danh sách trong `tools/tu-cam.mjs`) = 0; có dòng nguồn ở mọi cảnh.
 
 ## 9. Ngoài phạm vi
 

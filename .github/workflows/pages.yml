@@ -35,11 +35,6 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npm test
-      - name: Quét tên gọi bị cấm trong bản phát hành
-        run: |
-          if grep -rIl -i -e "south china sea" -e "biển nam trung hoa" -e "độ mặn" index.html animations; then
-            echo "Có tên gọi bị cấm trong bản phát hành"; exit 1
-          fi
       - name: Gom các tệp được xuất bản
         run: |
           mkdir -p _site/lib
@@ -48,6 +43,8 @@ jobs:
           cp -r lib/fonts _site/lib/
           if [ -d assets ]; then cp -r assets _site/; fi
           touch _site/.nojekyll
+      - name: Quét tên gọi bị cấm trong mọi tệp sẽ xuất bản
+        run: node tools/tu-cam.mjs _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

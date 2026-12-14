@@ -155,7 +155,7 @@ Nguồn số liệu ghi trên hình: "Lý thuyết sóng tuyến tính; tia són
 7. Khung 390×844: tự vào chế độ Tự học; sân khấu không trống; không có hộp chú thích trên sân khấu; mọi nút và thanh trượt cao ≥ 44 px; kéo θ₀ bằng chạm làm bảng đổi số.
 8. Tua tới giây 200 rồi tua về giây 100 rồi lại tới giây 200: hai ảnh chụp ở giây 200 giống nhau (đồng hồ duy nhất, `ve(t)` thuần).
 9. Chạm sân khấu: dừng (hai ảnh cách nhau 1 s giống nhau); chạm lần nữa: chạy.
-10. Quét bản phát hành: 0 lần "độ mặn", "South China Sea", "Biển Nam Trung Hoa"; chú thích ≥ 36 px, nhãn ≥ 30 px. fps trên điện thoại: kiểm tay.
+10. Quét bản phát hành: 0 lần "độ mặn" và tên gọi nước ngoài của Biển Đông (danh sách trong `tools/tu-cam.mjs`); chú thích ≥ 36 px, nhãn ≥ 30 px. fps trên điện thoại: kiểm tay.
 
 ## 9. Ngoài phạm vi
 
