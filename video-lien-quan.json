@@ -1,12 +1,84 @@
 {
   "huongDan": "Video YouTube cho từng bài, mỗi bài 1–2 video quay hiện tượng ngoài thực tế. Video hiện ngay dưới phần Tóm tắt bài và phát ngay trong bài; bản tiếng Anh dùng chung danh sách với bản tiếng Việt. Thêm một video: dán vào ngoặc [] của bài một dòng {\"url\": \"https://www.youtube.com/watch?v=...\", \"tieuDe\": \"Tên video\", \"ngonNgu\": \"vi\" hoặc \"en\", \"ghiChu\": \"(tuỳ chọn) xem đoạn nào, vì sao\"}. Xem docs/HUONG_DAN_VIDEO.md.",
   "video": {
-    "bien-dang-song-vo": [],
-    "chu-ky-trieu-18-6-nam": [],
-    "hat-nuoc-quay-vong": [],
-    "kenh-sofar": [],
-    "khuc-xa-song": [],
-    "luc-tao-trieu": [],
-    "song-than-hut-chim": []
+    "bien-dang-song-vo": [
+      {
+        "url": "https://www.youtube.com/watch?v=C10qD7fKQXI",
+        "tieuDe": "Types of breaking waves... and some dolphins",
+        "ngonNgu": "en"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=9rFSFXr_9DQ",
+        "tieuDe": "Surging",
+        "ngonNgu": "en"
+      }
+    ],
+    "chu-ky-trieu-18-6-nam": [
+      {
+        "url": "https://www.youtube.com/watch?v=_eVzlozhrAY",
+        "tieuDe": "How the moon's \"wobble\" will impact coastal cities",
+        "ngonNgu": "en"
+      }
+    ],
+    "hat-nuoc-quay-vong": [
+      {
+        "url": "https://www.youtube.com/watch?v=NShUBfJQEHk",
+        "tieuDe": "Circular motion in wind generated waves",
+        "ngonNgu": "en"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=DIxqe1FSPbk",
+        "tieuDe": "Wave Tank Experiments, University of Hawaii",
+        "ngonNgu": "en"
+      }
+    ],
+    "kenh-sofar": [
+      {
+        "url": "https://www.youtube.com/watch?v=EKZExGvq0IA",
+        "tieuDe": "Deep Listening: the SOFAR channel and the Sanctuary Sound Program",
+        "ngonNgu": "en"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KaJ2bClrDUc",
+        "tieuDe": "The Ocean's Sound Highway: The SOFAR Channel",
+        "ngonNgu": "en"
+      }
+    ],
+    "khuc-xa-song": [
+      {
+        "url": "https://www.youtube.com/watch?v=ksy1RFCszqY",
+        "tieuDe": "What is Wave Refraction and How Does it Affect Headlands and Bays?",
+        "ngonNgu": "en"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4aDbvbEdR8k",
+        "tieuDe": "Phenomena of refraction of water wave",
+        "ngonNgu": "en"
+      }
+    ],
+    "luc-tao-trieu": [
+      {
+        "url": "https://www.youtube.com/watch?v=Mm5kaArK4FA",
+        "tieuDe": "World's Highest Tides (Time-Lapse), Bay of Fundy",
+        "ngonNgu": "en"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=budXQlGL8Dc",
+        "tieuDe": "Bay of Fundy Tide, Fundy National Park",
+        "ngonNgu": "en"
+      }
+    ],
+    "song-than-hut-chim": [
+      {
+        "url": "https://www.youtube.com/watch?v=3qxiym1xY64",
+        "tieuDe": "NOAA Ocean Today: Tsunami Strike, Japan, Propagation",
+        "ngonNgu": "en"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=oWzdgBNfhQU",
+        "tieuDe": "Rare Video: Japan Tsunami",
+        "ngonNgu": "en"
+      }
+    ]
   }
 }
