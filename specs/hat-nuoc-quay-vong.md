@@ -145,7 +145,7 @@ Mọi hình còn lại (sóng, hạt, phao, đáy cát) vẽ bằng Canvas trong
 7. Ở cảnh 5, kéo H từ 2,0 lên 3,0 m: nhãn đổi thành "H = 3,0 m" và đường kính quỹ đạo mặt đổi thành 3,0 m; mọi điều khiển cao ≥ 44 CSS px ở hai khung điện thoại.
 8. Theo khung 1440 × 1080: tiêu đề cảnh ≥ 44 px, phụ đề và bộ đếm ≥ 36 px, nhãn trên hình ≥ 30 px, dòng nguồn và ghi chú tỉ lệ ≥ 22 px; có ghi "1 giây hoạt hình = 2,5 giây thực" và "biên độ phóng đại 8 lần".
 9. Mọi cặp chữ/nền trên sân khấu đạt tương phản ≥ 4,5:1.
-10. Quét mã và DOM: 0 lần "độ mặn", "South China Sea", "Biển Nam Trung Hoa".
+10. Quét mã và DOM: 0 lần "độ mặn" và tên gọi nước ngoài của Biển Đông (danh sách trong `tools/tu-cam.mjs`).
 
 ## 9. Ngoài phạm vi
 
