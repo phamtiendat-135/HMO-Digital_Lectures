@@ -33,7 +33,7 @@ Không cần biết lập trình. Thầy cô làm việc với Claude bằng ti�
 | [`PHIEU_YEU_CAU_ANIMATION.md`](PHIEU_YEU_CAU_ANIMATION.md) | Bước 1: thầy cô điền 5 mục, có ví dụ điền sẵn từ bài thật |
 | [`MAU_SPEC_ANIMATION_MOI.md`](MAU_SPEC_ANIMATION_MOI.md) | Bước 3: khung 9 mục của bản kịch bản `specs/<slug>.md` (Claude viết, thầy cô không điền) |
 | [`PROMPT_TAO_ANIMATION.md`](PROMPT_TAO_ANIMATION.md) | Lời nhờ dán sẵn cho Claude ở từng bước (dùng khi không cài skill) |
-| [`../skills/tao-animation-bai-giang/`](../skills/tao-animation-bai-giang/) | Skill cho Claude: các bước đã dùng, gồm cả dữ liệu bản đồ, bản tiếng Anh và ảnh bìa Codex |
+| [`../skills/tao-animation-bai-giang/`](../skills/tao-animation-bai-giang/SKILL.md) | Skill cho Claude: các bước đã dùng, gồm cả dữ liệu bản đồ, bản tiếng Anh và ảnh bìa Codex |
 | [`HUONG_DAN_VIDEO.md`](HUONG_DAN_VIDEO.md) | Thêm video YouTube hiện tượng thực tế vào bài |
 
 Chuẩn kỹ thuật bắt buộc nằm ở [`STANDARDS.md`](STANDARDS.md); tài liệu này không chép lại mà chỉ nêu những điểm thầy cô cần biết khi chuẩn bị nội dung.
@@ -245,7 +245,7 @@ Bài học rút ra: chủ bài so bài mới với bài tốt nhất đã có tr
 
 ## 6. Cài skill Claude
 
-Skill là một thư mục hướng dẫn mà Claude tự đọc khi thầy cô nhờ làm animation, để làm đúng các bước trong tài liệu này. Thư mục skill: [`skills/tao-animation-bai-giang/`](../skills/tao-animation-bai-giang/) (file chính `SKILL.md` và 6 file trong `references/`).
+Skill là một thư mục hướng dẫn mà Claude tự đọc khi thầy cô nhờ làm animation, để làm đúng các bước trong tài liệu này. Thư mục skill: [`skills/tao-animation-bai-giang/`](../skills/tao-animation-bai-giang/SKILL.md) (file chính `SKILL.md` và 6 file trong `references/`).
 
 **Trên claude.ai (web hoặc ứng dụng)**
 
