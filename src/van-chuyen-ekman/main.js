@@ -264,7 +264,7 @@ for (let r = 0, lat = 5.6; lat <= 21; r++, lat += 1.9) for (let lon = 104.6 + (r
   if (ok) DIEM_GIO.push([lon, lat]);
 }
 // chỗ đặt chữ trên bản đồ: không vẽ mũi tên gió đè lên
-const VUNG_CHU = [LA_EN ? [550, 395, 830, 530] : [460, 430, 800, 490], [400, 288, 690, 372], [370, 780, 730, 855], [327, 108, 548, 155], [67, 415, 231, 462]];
+const VUNG_CHU = [LA_EN ? [550, 395, 830, 530] : [460, 430, 800, 490], [400, 288, 690, 372], [370, 818, 730, 908], [327, 108, 548, 155], [67, 415, 231, 462]];
 for (let k = DIEM_GIO.length - 1; k >= 0; k--) { const x = MX(DIEM_GIO[k][0]), y = MY(DIEM_GIO[k][1]); if (VUNG_CHU.some(([a, b, c2, d]) => x > a - 34 && x < c2 + 34 && y > b - 28 && y < d + 28)) DIEM_GIO.splice(k, 1); }
 // không để mũi tên đè lên các đảo của quần đảo Hoàng Sa, Trường Sa
 for (let k = DIEM_GIO.length - 1; k >= 0; k--) { const x = MX(DIEM_GIO[k][0]), y = MY(DIEM_GIO[k][1]); if (PARACEL.concat(SPRATLY).some(([lo, la]) => Math.hypot(MX(lo) - x, MY(la) - y) < 42)) DIEM_GIO.splice(k, 1); }
@@ -355,7 +355,7 @@ function veBanDo(c, oLanh, oGio, t, moGio = 1) {
     // hai quần đảo: nhãn nhỏ đặt ngay cạnh các đảo, trong khung bản đồ
     const szQD = tg ? 26 : 21, wQD = 400;
     nhanBD(c, ng('Quần đảo *Hoàng Sa*\n(Việt Nam)', '*Hoang Sa* Archipelago\n(Vietnam)'), MX(110.9), MY(17.25) - (tg ? 82 : 68), { align: 'left', sz: szQD, w: wQD, nen: 'rgba(255,255,255,.86)' });
-    nhanBD(c, ng('Quần đảo *Trường Sa*\n(Việt Nam)', '*Truong Sa* Archipelago\n(Vietnam)'), MX(114.15), MY(7.95), { sz: szQD, w: wQD, nen: 'rgba(255,255,255,.86)' });
+    nhanBD(c, ng('Quần đảo *Trường Sa*\n(Việt Nam)', '*Truong Sa* Archipelago\n(Vietnam)'), MX(114.15), MY(7.1), { sz: szQD, w: wQD, nen: 'rgba(255,255,255,.86)' });
   }
 }
 /** Chú giải bản đồ ở cột phải (mức đầy đủ): thang màu nhiệt độ, đường 27,6°C, gió. */

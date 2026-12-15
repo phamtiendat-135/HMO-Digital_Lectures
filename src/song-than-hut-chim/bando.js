@@ -103,10 +103,10 @@ export function drawMap(c, t) {
   if (tg) {
     // Mức tối giản: bảng bên phải bị ẩn, hai nhãn quần đảo đặt ở cột phải, cỡ 60 px, đường dẫn cố định tới quần đảo.
     label(c, ng('Quần đảo *Hoàng Sa* (Việt Nam)', '*Hoang Sa* Archipelago (Vietnam)'), 1030, 200, 1, { chinh: true, align: 'left', wTG: 380, anchor: [MX(112.0), MY(16.45)] });
-    label(c, ng('Quần đảo *Trường Sa* (Việt Nam)', '*Truong Sa* Archipelago (Vietnam)'), 1030, 700, 1, { chinh: true, align: 'left', wTG: 380, anchor: [MX(114.3), MY(9.6)] });
+    label(c, ng('Quần đảo *Trường Sa* (Việt Nam)', '*Truong Sa* Archipelago (Vietnam)'), 1030, 700, 1, { chinh: true, align: 'left', wTG: 380, anchor: [MX(114.32), MY(9.88)] });
   } else {
     lab(ng('Quần đảo *Hoàng Sa* (Việt Nam)', '*Hoang Sa* Archipelago (Vietnam)'), 114.6, 19.0, { w: 340, anchor: [MX(112.1), MY(16.7)] });
-    lab(ng('Quần đảo *Trường Sa* (Việt Nam)', '*Truong Sa* Archipelago (Vietnam)'), 114.2, 7.6, { w: 340, anchor: [MX(114.2), MY(9.3)] });
+    lab(ng('Quần đảo *Trường Sa* (Việt Nam)', '*Truong Sa* Archipelago (Vietnam)'), 114.2, 7.6, { w: 340, anchor: [MX(114.32), MY(9.88)] });
   }
   // bảng bên: kịch bản xấu nhất (ẩn ở mức tối giản)
   if (dayDu() && aN > 0.01) {
