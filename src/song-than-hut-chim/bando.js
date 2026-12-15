@@ -1,7 +1,8 @@
 // Cảnh 8: sơ đồ Biển Đông, mặt sóng từ rãnh Manila (kịch bản Nguyễn Hồng Phương và nnk. 2014) và màn tổng kết.
 import { W, TOP, SRC_Y, C, F, ST, coChu, dayDu, clamp, lerp, ep, layout, drawLines, rrect, label, ng, LA_EN } from './chung.js';
 import { GR, MAP, MX, MY, STATIONS } from './vatly.js';
-import { LAND, TRENCH, PARACEL, SPRATLY } from './bando-du-lieu.js';
+import { TRENCH, PARACEL, SPRATLY } from './bando-du-lieu.js';
+import { LAND } from './duong-bo.js';
 
 /** Thời gian thực trên bản đồ (s sau động đất): 1 giây hoạt hình = 40 phút. */
 /** Mốc đầu cảnh 8 (giây hoạt hình). */
@@ -57,7 +58,9 @@ export function drawMap(c, t) {
   c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP);
   c.save(); rrect(c, MAP.x0, MAP.y0, MAP.w, MAP.h, 14); c.clip();
   veMatBien(c, T);
-  for (const p of LAND) { c.beginPath(); p.forEach(([lo, la], i) => (i ? c.lineTo(MX(lo), MY(la)) : c.moveTo(MX(lo), MY(la)))); c.closePath(); c.fillStyle = '#EFE5CF'; c.fill(); c.strokeStyle = '#A8987A'; c.lineWidth = 1.5; c.stroke(); }
+  c.beginPath();
+  for (const p of LAND) { p.forEach(([lo, la], i) => (i ? c.lineTo(MX(lo), MY(la)) : c.moveTo(MX(lo), MY(la)))); c.closePath(); }
+  c.fillStyle = '#EFE5CF'; c.fill(); c.strokeStyle = '#A8987A'; c.lineWidth = 1.1; c.lineJoin = 'round'; c.stroke();
   // rãnh Manila
   c.strokeStyle = C.red; c.fillStyle = C.red; c.lineWidth = 4; c.beginPath(); TRENCH.forEach(([lo, la], i) => (i ? c.lineTo(MX(lo), MY(la)) : c.moveTo(MX(lo), MY(la)))); c.stroke();
   for (let s = 0; s < TRENCH.length - 1; s++) { const a = [MX(TRENCH[s][0]), MY(TRENCH[s][1])], b = [MX(TRENCH[s + 1][0]), MY(TRENCH[s + 1][1])]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]); const nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L;
