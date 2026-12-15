@@ -174,6 +174,6 @@ Các ràng buộc này ảnh hưởng tới cách viết kịch bản (chi tiế
 
 - Nhánh `anim/<slug>` tạo từ `claude/relaxed-meitner-q01202`; PR nháp vào `claude/relaxed-meitner-q01202`.
 - Mỗi commit một việc, message tiếng Việt có mã thay đổi của spec, ví dụ `khuc-xa-song: đổi nhãn năng lượng thành Kr² (S-01)`.
-- Chỉ sửa `specs/<slug>.md`, `src/<slug>/`, `noidung/<slug>.json`, `animations/<slug>/`, dòng của slug trong `manifest.json`. Không sửa `_nguon/`, `lib/`, `tools/`, `tests/`, `config.js`, hay file của bài khác; bộ khung thiếu gì thì báo `NEEDS_ESCALATION` để người phụ trách sửa riêng.
+- Chỉ sửa `specs/<slug>.md`, `src/<slug>/`, `noidung/<slug>.json`, `animations/<slug>/`, dòng của slug trong `manifest.json`. Không sửa `lib/`, `tools/`, `tests/`, `config.js`, hay file của bài khác; bộ khung thiếu gì thì báo `NEEDS_ESCALATION` để người phụ trách sửa riêng.
 - Không ghi tên model AI trong commit, PR hay mã.
 - Người dựng không tự gộp; người phụ trách gộp sau Duyệt 2.

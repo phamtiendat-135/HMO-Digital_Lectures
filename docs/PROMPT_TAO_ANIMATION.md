@@ -58,7 +58,7 @@ Yêu cầu:
 - ve(t, idCanh) là hàm thuần; không tự gọi requestAnimationFrame, setInterval; không bắt phím; không vẽ nút phát/dừng, thanh tua, nút toàn màn hình, màn hình chờ trên sân khấu. Điều khiển riêng khai báo trong dieuKhien.
 - Làm đủ datNhan('day-du' | 'toi-gian' | 'tat') theo mục 6 của spec.
 - Số nào spec còn ghi [CẦN NGUỒN]: không hiển thị, ghi vào báo cáo.
-- Chỉ sửa src/<slug>/, noidung/<slug>.json, animations/<slug>/, dòng của <slug> trong manifest.json. Không sửa _nguon/, lib/, tools/, tests/, config.js hay bài khác. Bộ khung thiếu gì thì dừng, báo NEEDS_ESCALATION.
+- Chỉ sửa src/<slug>/, noidung/<slug>.json, animations/<slug>/, dòng của <slug> trong manifest.json. Không sửa lib/, tools/, tests/, config.js hay bài khác. Bộ khung thiếu gì thì dừng, báo NEEDS_ESCALATION.
 - Không để móc gỡ lỗi window.__* trong bản phát hành.
 
 Kiểm tra (cả hai phải đạt):

@@ -27,7 +27,7 @@ npx playwright install chromium
 
 ## 3. Ràng buộc cứng (vi phạm là trượt nghiệm thu)
 
-- Không sửa `_nguon/`, `lib/`, `tools/`, `tests/`, `config.js`, hay file của slug khác. Bộ khung thiếu gì thì báo `NEEDS_ESCALATION`, không tự vá.
+- Không sửa `lib/`, `tools/`, `tests/`, `config.js`, hay file của slug khác. Bộ khung thiếu gì thì báo `NEEDS_ESCALATION`, không tự vá.
 - Một slug một chủ: chỉ sửa slug được giao.
 - Dùng "độ muối"; chỉ dùng "Biển Đông" / "East Vietnam Sea"; bản đồ có Biển Đông phải có quần đảo Hoàng Sa và quần đảo Trường Sa (Việt Nam).
 - Số thập phân dùng dấu phẩy, phân nhóm nghìn dùng dấu chấm (1.483,5 m/s). Mọi số liệu có nguồn; số ghi `[CẦN NGUỒN]` thì không hiển thị. Không bịa số.

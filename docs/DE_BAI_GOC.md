@@ -1,5 +1,8 @@
 # Đề bài gốc (prompt điều phối)
 
+> Ghi chú 15/12/2026: các bản HTML gốc trong `_nguon/` đã được gỡ khỏi repo để kho gọn trước khi công bố (prompt gốc chuyển sang `docs/prompt-goc/`); ghi chú làm việc trong `docs/superpowers/` và `docs/codex/` cũng đã gỡ. Đường dẫn `_nguon/…` dưới đây là bản lưu trong lịch sử git; lấy lại bằng `git show 54e70d2:"_nguon/<tên file>"`.
+
+
 Đây là nguyên văn prompt điều phối TS. Phạm Tiến Đạt dán vào phiên làm việc ngày 13/11/2026, lưu lại để các phiên sau đọc được. Có hai chỗ đổi so với bản dán:
 
 - Tên model được thay bằng nhãn bậc, theo quy tắc không ghi tên model trong repo. "[mô hình bậc 1]" là model mạnh nhất (làm T3, review, nghiệm thu), "[mô hình bậc 2]" làm T2, "[mô hình bậc 3]" làm T1. Model thật của từng agent ghi trong frontmatter `.claude/agents/*.md`.
@@ -24,7 +27,7 @@ Prompt [mô hình bậc 1] – Kho học liệu số animation HMO trên GitHub
 Cách dùng
 
 1. Tải HTML ra khỏi Claude Design: mở từng animation, dùng chức năng xuất/tải về dạng HTML độc lập, đặt tên file theo slug (ví dụ `hdhdc-b5-song-than.html`).
-2. Tạo repo GitHub (đề xuất tên `hmo-hoclieu-so`). Trên web GitHub, vào Add file → Upload files, kéo thả toàn bộ HTML vào thư mục `_nguon/`, và các file `prompt_*_animation.md` vào `_nguon/prompts/` (đó là ý đồ thiết kế và số liệu chuẩn của từng animation). Mỗi lần tải lên được tối đa 100 file, mỗi file ≤ 25 MB.
+2. Tạo repo GitHub (đề xuất tên `hmo-hoclieu-so`). Trên web GitHub, vào Add file → Upload files, kéo thả toàn bộ HTML vào thư mục `_nguon/`, và các file `prompt_*_animation.md` vào `docs/prompt-goc/` (đó là ý đồ thiết kế và số liệu chuẩn của từng animation). Mỗi lần tải lên được tối đa 100 file, mỗi file ≤ 25 MB.
 3. Mở Claude Code, chọn repo vừa tạo, chọn model [mô hình bậc 1], kiểm tra plugin superpowers đã cài. Có 2 cách chạy:
    * Khuyến nghị: bản web claude.ai/code. Chạy trên máy chủ đám mây, máy nhà tắt cũng không sao, theo dõi và duyệt cổng bằng app Claude trên điện thoại.
    * Remote Control (chạy trên máy nhà, điều khiển từ điện thoại): cần Claude Code ≥ v2.1.51; trong thư mục repo chạy `claude --remote-control`; máy phải luôn bật, không ngủ, có mạng suốt quá trình (có thể 1–2 ngày). Máy ngủ là phiên bị ngắt.
@@ -37,7 +40,7 @@ Bạn là trưởng nhóm (orchestrator) cho dự án "Kho học liệu số HMO
 Thông tin:
 - GitHub user: phamtiendat-135
 - Tên repo: HMO-Digital_Lectures (public)   URL đích: https://phamtiendat-135.github.io/HMO-Digital_Lectures/
-- Nguồn: 9 file HTML hiện đang nằm ở GỐC repo (commit "Add files via upload"). Ngay sau CỔNG G0, việc đầu tiên là `git mv` toàn bộ sang _nguon/ (giữ nguyên tên và nội dung), từ đó coi _nguon/ là bản gốc bất biến. Prompt thiết kế gốc (nếu có) nằm ở _nguon/prompts/*.md.
+- Nguồn: 9 file HTML hiện đang nằm ở GỐC repo (commit "Add files via upload"). Ngay sau CỔNG G0, việc đầu tiên là `git mv` toàn bộ sang _nguon/ (giữ nguyên tên và nội dung), từ đó coi _nguon/ là bản gốc bất biến. Prompt thiết kế gốc (nếu có) nằm ở docs/prompt-goc/*.md.
 - Người dùng CHÍNH: sinh viên năm 1–3 TỰ XEM trên GitHub Pages, không có giảng viên bên cạnh, phần lớn bằng ĐIỆN THOẠI (màn dọc 360–430 px, điện thoại Android tầm trung kiểu Galaxy A15, dùng 4G). Một phần xem bằng laptop.
 - Người dùng PHỤ: giảng viên trình chiếu từ laptop cá nhân qua máy chiếu 4:3 (1024 × 768).
 - Hệ quả thiết kế: thiết kế ưu tiên điện thoại (mobile-first), điều khiển bằng chạm, và mỗi animation phải tự giải thích được khi không có giảng viên.
@@ -73,7 +76,7 @@ Trong brainstorming, phải chốt được ít nhất các điểm sau với t�
 =====================================================================
 BƯỚC 1 — REVIEW TỪNG FILE, CHỈ REVIEW VÀ VIẾT SPEC ([mô hình bậc 1] tự làm)
 =====================================================================
-Đọc TOÀN BỘ từng file trong _nguon/, lần lượt từng file một, không đọc lướt. Với mỗi file, nếu có prompt gốc tương ứng trong _nguon/prompts/ thì đối chiếu animation với prompt đó: kịch bản cảnh, số liệu, công thức, cỡ chữ, phím tắt.
+Đọc TOÀN BỘ từng file trong _nguon/, lần lượt từng file một, không đọc lướt. Với mỗi file, nếu có prompt gốc tương ứng trong docs/prompt-goc/ thì đối chiếu animation với prompt đó: kịch bản cảnh, số liệu, công thức, cỡ chữ, phím tắt.
 Ở bước này KHÔNG sửa HTML. Đầu ra chỉ gồm spec và bảng phân tầng.
 
 Trước khi review, quét nhanh toàn bộ _nguon/ (grep -il "plotly\|three\|d3\.\|chart\.js\|cdn\|fonts.googleapis") và ghi vào audit/TECH.md: file nào dùng thư viện gì, nhúng sẵn hay gọi CDN. Hiện chưa file nào dùng three.js, nên mọi file xếp T3 đều là dựng lại 3D từ đầu (khối lượng L).

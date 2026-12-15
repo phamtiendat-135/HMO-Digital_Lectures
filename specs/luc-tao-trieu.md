@@ -1,5 +1,8 @@
 # luc-tao-trieu — Lực tạo triều: vì sao có hai múi triều
 
+> Ghi chú 15/12/2026: các bản HTML gốc trong `_nguon/` đã được gỡ khỏi repo để kho gọn trước khi công bố (prompt gốc chuyển sang `docs/prompt-goc/`). Đường dẫn `_nguon/…` dưới đây là bản lưu trong lịch sử git; lấy lại bằng `git show 54e70d2:"_nguon/<tên file>"`.
+
+
 ## 1. Định danh
 
 | Mục | Giá trị |

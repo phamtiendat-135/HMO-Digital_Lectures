@@ -1,5 +1,8 @@
 # Quét công nghệ `_nguon/` (13/11/2026)
 
+> Ghi chú 15/12/2026: các bản HTML gốc trong `_nguon/` đã được gỡ khỏi repo để kho gọn trước khi công bố (prompt gốc chuyển sang `docs/prompt-goc/`). Đường dẫn `_nguon/…` dưới đây là bản lưu trong lịch sử git; lấy lại bằng `git show 54e70d2:"_nguon/<tên file>"`.
+
+
 Lệnh quét: `grep -il "plotly\|three\|d3\.\|chart\.js\|cdn\|fonts.googleapis" _nguon/*.html` → khớp 5 file (4 bundle Claude Design và file bão). Cột "Host bị chặn" lấy từ `audit/screens/<slug>/log.json`: Playwright mở file bằng `file://`, chặn mọi request ra ngoài và ghi lại URL.
 
 | Slug | File nguồn | KB | Công nghệ | Thư viện (phiên bản) | Nhúng hay CDN | Host bị chặn khi chạy | Offline |

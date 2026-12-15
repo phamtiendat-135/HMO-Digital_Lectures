@@ -4,7 +4,7 @@ Chép phần dưới đường kẻ thành `specs/<slug>.md` rồi điền. Gi�
 
 **Không đặt file mẫu này trong `specs/`**: `tools/trang-chu.mjs` biến mọi file trong `specs/` chưa có bản phát hành thành một thẻ "Sắp có" trên trang chủ.
 
-Khác với spec của 8 bài đầu (viết để sửa một file HTML có sẵn trong `_nguon/`), spec bài mới viết từ phiếu yêu cầu 5 mục, nên mục 2 là "Đối chiếu phiếu" thay cho "Chấm điểm hiện trạng", và mục 6 là kịch bản cảnh đầy đủ cho cả 2D lẫn 3D.
+Khác với spec của 8 bài đầu (viết để sửa một file HTML có sẵn, nay nằm trong lịch sử git), spec bài mới viết từ phiếu yêu cầu 5 mục, nên mục 2 là "Đối chiếu phiếu" thay cho "Chấm điểm hiện trạng", và mục 6 là kịch bản cảnh đầy đủ cho cả 2D lẫn 3D.
 
 Spec là việc của **người dựng**, không phải của chủ bài. Phiếu chỉ có 5 mục; mọi thứ còn lại trong spec (số liệu, nguồn từng số, kịch bản theo giây, câu hỏi, thuật ngữ Việt – Anh, tương tác) người dựng tự soạn rồi ghi "đề xuất, chờ duyệt" để chủ bài duyệt ở Duyệt 1.
 
