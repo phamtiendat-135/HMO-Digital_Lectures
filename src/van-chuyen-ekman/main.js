@@ -1,4 +1,4 @@
-// Vận chuyển Ekman (HDHDC · Hoàn lưu): xoắn ốc Ekman, vận chuyển tổng vuông góc gió, nước trồi, bơm Ekman.
+// Vận chuyển Ekman (HDHDC · Hoàn lưu): xoắn ốc Ekman, vận chuyển tổng vuông góc gió, nước trồi, hút và bơm Ekman.
 // Một canvas 1440 × 1080, ve(t) là hàm thuần của t và trạng thái điều khiển.
 // Bản tiếng Anh dùng chung mã: noidung có ngonNgu = 'en' thì ng(vi, en) chọn chuỗi tiếng Anh.
 import { PARACEL, SPRATLY } from './bando-du-lieu.js';
@@ -60,9 +60,10 @@ const CANH = [
     ] },
   { id: 'ven-bo', lap: 8, ten: ng('Nước trồi và nước chìm ven bờ', 'Coastal upwelling and downwelling'),
     dieuKhien: [{ id: 'chieu-gio', loai: 'chon', nhan: ng('Gió dọc bờ', 'Alongshore wind'), giaTri: 'bac', luaChon: [{ giaTri: 'bac', nhan: ng('Thổi về phía Bắc', 'Blowing north') }, { giaTri: 'nam', nhan: ng('Thổi về phía Nam', 'Blowing south') }] }] },
-  { id: 'bom-ekman', lap: 8, ten: ng('Bơm Ekman giữa đại dương', 'Ekman pumping in the open ocean'),
+  { id: 'hut-ekman', lap: 8, ten: ng('Hút Ekman: nước trồi giữa đại dương', 'Ekman suction: upwelling in the open ocean'),
     dieuKhien: [{ id: 'kieu-gio', loai: 'chon', nhan: ng('Kiểu gió', 'Wind pattern'), giaTri: 'thuan', luaChon: [
-      { giaTri: 'thuan', nhan: ng('Xoáy thuận', 'Cyclonic') }, { giaTri: 'nghich', nhan: ng('Xoáy nghịch', 'Anticyclonic') }, { giaTri: 'xich-dao', nhan: ng('Gió mậu dịch ở xích đạo', 'Trade winds at the equator') }] }] },
+      { giaTri: 'thuan', nhan: ng('Xoáy thuận', 'Cyclonic') }, { giaTri: 'xich-dao', nhan: ng('Gió mậu dịch ở xích đạo', 'Trade winds at the equator') }] }] },
+  { id: 'bom-ekman', lap: 8, ten: ng('Bơm Ekman: nước chìm giữa đại dương', 'Ekman pumping: downwelling in the open ocean') },
   { id: 'tra-loi', batDau: 56, ketThuc: 78, ten: ng('Trả lời: gió Tây Nam và nước trồi Nam Trung Bộ', 'Answer: the southwest monsoon and the upwelling off Vietnam') },
 ];
 const THOI_LUONG = 78;
@@ -78,8 +79,9 @@ const GHI_CHU = {
   'xoan-oc': ng('Lý thuyết Ekman: biển sâu, gió thổi đều, hệ số nhớt rối không đổi theo độ sâu', 'Ekman theory: deep water, steady wind, eddy viscosity constant with depth'),
   'van-chuyen-tong': ng('Mỗi mũi tên là vận tốc của một lớp nước nhân với bề dày lớp', 'Each arrow is the velocity of one layer times its thickness'),
   'ven-bo': ng('Sơ đồ, không theo tỉ lệ: mặt cắt vuông góc với bờ, nhìn về phía Bắc', 'Schematic, not to scale: section at right angles to the coast, looking north'),
-  'bom-ekman': ng('Sơ đồ, không theo tỉ lệ: độ dâng, hạ của mặt biển và nêm nhiệt được phóng đại', 'Schematic, not to scale: sea-surface bulge and thermocline shift exaggerated'),
-  'tra-loi': ng('Gió và nhiệt độ mặt biển: ERA5, trung bình tháng 8 các năm 2012–2021; vận chuyển và bơm Ekman tính từ gió trung bình đó; đường bờ: Natural Earth', 'Wind and sea surface temperature: ERA5, August mean 2012–2021; Ekman transport and pumping computed from that mean wind; coastline: Natural Earth'),
+  'hut-ekman': ng('Sơ đồ, không theo tỉ lệ: độ hạ của mặt biển và độ nâng của nêm nhiệt được phóng đại', 'Schematic, not to scale: sea-surface dip and thermocline rise exaggerated'),
+  'bom-ekman': ng('Sơ đồ, không theo tỉ lệ: độ dâng của mặt biển và độ hạ của nêm nhiệt được phóng đại', 'Schematic, not to scale: sea-surface bulge and thermocline deepening exaggerated'),
+  'tra-loi': ng('Gió và nhiệt độ mặt biển: ERA5, trung bình tháng 8 các năm 2012–2021; vận chuyển và hút Ekman tính từ gió trung bình đó; đường bờ: Natural Earth', 'Wind and sea surface temperature: ERA5, August mean 2012–2021; Ekman transport and suction computed from that mean wind; coastline: Natural Earth'),
 };
 
 let cv, ctx, dpr = 1;
@@ -199,7 +201,7 @@ function gioEra5(lon, lat) {
   const f = (A) => ((1 - b) * ((1 - a) * A[n] + a * A[n + 1]) + b * ((1 - a) * A[n + G.nx] + a * A[n + G.nx + 1])) / 100;
   return [f(G.u), f(G.v)];
 }
-// Bơm Ekman w = curl(τ/ρf) tại một nút lưới gió (m/s), sai phân trung tâm như khi kiểm tra số liệu.
+// Vận tốc thẳng đứng w = curl(τ/ρf) tại một nút lưới gió (m/s), sai phân trung tâm như khi kiểm tra số liệu.
 function bomEra5(lon, lat) {
   const M = (lo, la) => { const [u, v] = gioEra5(lo, la), U = Math.hypot(u, v), f = fCor(la); return [(RHO_A * CD * U * u) / (RHO * f), (RHO_A * CD * U * v) / (RHO * f)]; };
   const dx = 2 * (Math.PI / 180) * 6.371e6 * Math.cos((lat * Math.PI) / 180), dy = 2 * (Math.PI / 180) * 6.371e6;
@@ -809,7 +811,7 @@ function canh6(c, t) {
     : ng('Gió đổi chiều thì vận chuyển Ekman hướng vào bờ: nước mặt ấm dồn lại và chìm xuống, nêm nhiệt bị ép sâu.', 'Reverse the wind and the Ekman transport turns onshore: warm surface water piles up and sinks, pushing the thermocline down.'), 40, 680, 640, 1, { sz: 28 });
 }
 
-/* ---------- Cảnh 7: bơm Ekman ---------- */
+/* ---------- Cảnh 7 và 8: hút Ekman (nước trồi) và bơm Ekman (nước chìm) ---------- */
 /** Đường đi khép kín làm trơn và hàm lấy điểm theo tham số u (0–1). */
 function vongKin(pts) {
   const V = chaikin(pts, 4), D = [0];
@@ -838,9 +840,9 @@ function nhanhXoay(c, cx, cy, goc, vao, chieu, t) {
   }
   if (!ST.giam) for (let j = 0; j < 3; j++) { const u = (t * 0.11 + j / 3) % 1, p = pts[Math.min(pts.length - 1, Math.floor(u * (pts.length - 1)))]; cham(c, p[0], p[1], 5.5, '#fff', C.slate); }
 }
-function canh7(c, t) {
+function canh7(c, t, kieu) {
   c.fillStyle = C.pale; c.fillRect(0, TOP, W, SRC_Y - TOP);
-  const kieu = DK.kieuGio, xd = kieu === 'xich-dao';
+  const xd = kieu === 'xich-dao';
   const len = kieu !== 'nghich'; // phân kỳ: nước trồi
   const T = ST.giam ? 99 : tichLuy('bom-' + kieu, t, 8), k = ep(T, 0.6, 5.5);
   // nhìn từ trên
@@ -923,10 +925,11 @@ function canh7(c, t) {
       if (xd) { chu(c, ng('Nam', 'S'), sx0 + 16, 860, { sz: 26, w: 700, color: C.slate }); chu(c, ng('Bắc', 'N'), sx1 - 16, 860, { sz: 26, w: 700, align: 'right', color: C.slate }); }
       else { chu(c, ng('Tây', 'W'), sx0 + 16, 860, { sz: 26, w: 700, color: C.slate }); chu(c, ng('Đông', 'E'), sx1 - 16, 860, { sz: 26, w: 700, align: 'right', color: C.slate }); }
       chu(c, ng('Nêm nhiệt', 'Thermocline'), sx1 - 12, tcY(sx1) - 12, { sz: 24, w: 600, align: 'right', color: C.navy });
-      chu(c, len ? ng('Phân kỳ: mặt biển hạ, nước sâu dâng lên từ từ', 'Divergence: surface drops, deep water slowly rises') : ng('Hội tụ: mặt biển dâng, nước bị nén xuống', 'Convergence: surface rises, water sinks'), xm, 820, { sz: 24, w: 700, align: 'center', color: len ? C.navy : C.orangeDark });
+      chu(c, len ? ng('Phân kỳ: mặt biển hạ, nước sâu dâng lên từ từ', 'Divergence: surface drops, deep water slowly rises') : ng('Hội tụ: mặt biển dâng, nước mặt chìm xuống từ từ', 'Convergence: surface rises, surface water slowly sinks'), xm, 820, { sz: 24, w: 700, align: 'center', color: len ? C.navy : C.orangeDark });
     } else chu(c, len ? ng('Nước trồi', 'Upwelling') : ng('Nước chìm', 'Downwelling'), 1380, 840, { sz: 60, w: 700, align: 'right', color: len ? C.navy : C.orangeDark });
   }
-  if (dayDu() && !xd) chu(c, ng('w = curl(τ/ρf): 0,1 N/m² trên 100 km ở 12°N → w ≈ 2,8 m/ngày (minh họa)', 'w = curl(τ/ρf): 0.1 N/m² over 100 km at 12°N → w ≈ 2.8 m/day (illustrative)'), 720, 924, { sz: 26, w: 600, align: 'center', color: C.navy });
+  if (dayDu() && !xd) chu(c, len ? ng('Hút Ekman: w = curl(τ/ρf) > 0, ví dụ 0,1 N/m² trên 100 km ở 12°N → w ≈ +2,8 m/ngày (minh họa)', 'Ekman suction: w = curl(τ/ρf) > 0, e.g. 0.1 N/m² over 100 km at 12°N → w ≈ +2.8 m/day (illustrative)')
+    : ng('Bơm Ekman: w = curl(τ/ρf) < 0, cùng ví dụ nhưng xoáy ngược chiều → w ≈ −2,8 m/ngày (minh họa)', 'Ekman pumping: w = curl(τ/ρf) < 0, same example with the opposite curl → w ≈ −2.8 m/day (illustrative)'), 720, 924, { sz: 26, w: 600, align: 'center', color: len ? C.navy : C.orangeDark });
   if (dayDu() && xd) chu(c, ng('Ngay tại xích đạo f = 0, nhưng chỉ lệch vài độ là vận chuyển đã tách về hai phía', 'f = 0 right on the equator, yet a few degrees away the transport already splits both ways'), 720, 924, { sz: 26, w: 600, align: 'center', color: C.navy });
 }
 
@@ -952,12 +955,12 @@ function canh8(c, t) {
     for (const [lo, la] of DIEM_BO) muiTenQ(c, MX(lo) + 16, MY(la), lo + 0.6, la, aQ, t, { w: 7, head: 22, max: 46, nhan: 1.3 });
     c.restore();
   }
-  // vùng bơm Ekman mạnh nhất theo gió ERA5: phía bắc trục dải gió mạnh, ngoài khơi 110–111°E
+  // vùng hút Ekman (w > 0) mạnh nhất theo gió ERA5: phía bắc trục dải gió mạnh, ngoài khơi 110–111°E
   const aP = ep(t, 66, 68);
   if (aP > 0 && !toiGian()) {
     c.save(); c.globalAlpha = aP; c.strokeStyle = C.navy; c.lineWidth = 3; c.setLineDash([8, 7]);
     c.beginPath(); c.ellipse(MX(110.5), MY(12.3), 1.35 * MAP.sx, 0.75 * MAP.sy, -0.6, 0, TAU); c.stroke(); c.restore();
-    if (dayDu()) nhanHop(c, ng('Bơm Ekman', 'Ekman pumping'), MX(112.6), MY(13.4) + 8, { sz: 22, a: aP });
+    if (dayDu()) nhanHop(c, ng('Hút Ekman', 'Ekman suction'), MX(112.6), MY(13.4) + 8, { sz: 22, a: aP });
   }
   if (dayDu()) {
     const bx = 900, y0 = 112, dh = 52;
@@ -971,7 +974,7 @@ function canh8(c, t) {
       ['f (11°N)', khoaHoc(f0, 2) + ' s⁻¹', C.ink, 600],
       ['Q = τ / (ρf)', '≈ ' + so(Q, 1) + ' m²/s', C.orangeDark, 700],
       [ng('100 km bờ', '100 km of coast'), '≈ ' + so((Q * 1e5) / 1e6, 2) + ' Sv', C.orangeDark, 700],
-      [ng('Bơm Ekman (12°N)', 'Ekman pumping (12°N)'), '≈ ' + so(w, 1) + ng(' m/ngày', ' m/day'), C.navy, 700],
+      [ng('Hút Ekman (12°N)', 'Ekman suction (12°N)'), '≈ ' + so(w, 1) + ng(' m/ngày', ' m/day'), C.navy, 700],
       [ng('Nước ven bờ (109,5°E)', 'Coastal water (109.5°E)'), '≈ ' + so(sstEra5(109.5, 11.5), 1) + '°C', C.cold, 700],
       [ng('Ngoài khơi (116°E)', 'Offshore (116°E)'), '≈ ' + so(sstEra5(116, 10), 1) + '°C', C.orangeDark, 600],
     ];
@@ -985,8 +988,8 @@ function canh8(c, t) {
     const [u0, v0] = gioEra5(...DIEM_TINH), U = Math.hypot(u0, v0), Q = (RHO_A * CD * U * U) / (RHO * fCor(DIEM_TINH[1]));
     chu(c, 'Q ≈ ' + (LA_EN ? Q.toFixed(1) : vn(Q, 1)) + ' m²/s', 1390, 560, { sz: 60, w: 700, align: 'right', color: C.orangeDark, a: aQ });
   }
-  chuThich(c, ng('Gió Tây Nam thổi dọc bờ, biển ở bên phải nên nước mặt bị đẩy ra khơi (mũi tên cam) và nước lạnh trồi lên ven bờ. Dải gió mạnh ngoài khơi còn tạo bơm Ekman, kéo lưỡi nước lạnh ra xa.',
-    'The southwest monsoon blows along the coast with the sea on its right, so surface water is pushed offshore (orange arrows) and cold water upwells near the coast. The strong offshore wind jet adds Ekman pumping, stretching the cool tongue seaward.'), 900, 640, 510, fade(t, 68, 99), { sz: 25, vien: C.orange });
+  chuThich(c, ng('Gió Tây Nam thổi dọc bờ, biển ở bên phải nên nước mặt bị đẩy ra khơi (mũi tên cam) và nước lạnh trồi lên ven bờ. Dải gió mạnh ngoài khơi còn tạo hút Ekman, kéo lưỡi nước lạnh ra xa.',
+    'The southwest monsoon blows along the coast with the sea on its right, so surface water is pushed offshore (orange arrows) and cold water upwells near the coast. The strong offshore wind jet adds Ekman suction, stretching the cool tongue seaward.'), 900, 640, 510, fade(t, 68, 99), { sz: 25, vien: C.orange });
 }
 
 /* ---------- khung: tiêu đề, dải đáy ---------- */
@@ -1012,7 +1015,7 @@ function veKhung(c, i) {
   }
 }
 
-const VE_CANH = [canh1, canh2, canh3, canh4, canh5, canh6, canh7, canh8];
+const VE_CANH = [canh1, canh2, canh3, canh4, canh5, canh6, (c, t) => canh7(c, t, DK.kieuGio), (c, t) => canh7(c, t, 'nghich'), canh8];
 function ve(t, idCanh) {
   let i = CANH.findIndex((k) => k.id === idCanh); if (i < 0) i = 0;
   if (DONG_HO.canh !== idCanh) { DONG_HO.canh = idCanh; DONG_HO.khoa = ''; }
@@ -1033,8 +1036,8 @@ HMO.dangKy({
     cv = document.createElement('canvas'); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
     ctx = cv.getContext('2d');
     cv.setAttribute('role', 'img');
-    cv.setAttribute('aria-label', ng('Hoạt hình vận chuyển Ekman: băng trôi lệch phải gió, xoắn ốc Ekman, vận chuyển vuông góc với gió, nước trồi ven bờ, bơm Ekman và nước trồi Nam Trung Bộ',
-      'Animation of Ekman transport: ice drifting to the right of the wind, the Ekman spiral, transport at right angles to the wind, coastal upwelling, Ekman pumping and the upwelling off south-central Vietnam'));
+    cv.setAttribute('aria-label', ng('Hoạt hình vận chuyển Ekman: băng trôi lệch phải gió, xoắn ốc Ekman, vận chuyển vuông góc với gió, nước trồi ven bờ, hút và bơm Ekman giữa đại dương, nước trồi Nam Trung Bộ',
+      'Animation of Ekman transport: ice drifting to the right of the wind, the Ekman spiral, transport at right angles to the wind, coastal upwelling, Ekman suction and pumping in the open ocean, and the upwelling off south-central Vietnam'));
     sanKhau.append(cv);
     if (document.fonts && document.fonts.load) Promise.all([400, 600, 700].map((w) => document.fonts.load(`${w} 36px "Be Vietnam Pro"`, 'Lực ạ'))).then(() => HMO.yeuCauVe(), () => {});
   },

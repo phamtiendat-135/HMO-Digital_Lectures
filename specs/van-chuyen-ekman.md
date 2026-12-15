@@ -23,7 +23,7 @@ Mục tiêu học tập:
 |---|---|---|
 | 1 Học phần, bài, sinh viên năm mấy | Có (thiếu số bài) | HDHDC; bài giảng gốc thuộc học phần có mã OD, chờ thầy xác nhận |
 | 2 Khái niệm một câu; điều sinh viên phải hiểu | Có | mục tiêu 1–4 |
-| 3 Các cảnh mong muốn | Có | 8 cảnh, thứ tự theo bài giảng: câu hỏi mở đầu (bản đồ SST) → Nansen → xoắn ốc → vận chuyển tổng → tính toán → nước trồi ven bờ → bơm Ekman → trả lời |
+| 3 Các cảnh mong muốn | Có | 9 cảnh, thứ tự theo bài giảng: câu hỏi mở đầu (bản đồ SST) → Nansen → xoắn ốc → vận chuyển tổng → tính toán → nước trồi ven bờ → hút Ekman → bơm Ekman → trả lời |
 | 4 Tài liệu gốc | Có | Stewart (2008) mục 9.2; Segar; bài giảng của chủ bài |
 | 5 Hiểu sai thường gặp | Có | (a) nước chảy theo hướng gió; (b) dòng mặt lệch 90°; (c) gió song song bờ thì không ảnh hưởng tới bờ; (d) lớp Ekman sâu tới đáy biển |
 | Thuật ngữ Việt – Anh | đề xuất, chờ duyệt | bảng ở cuối mục 7 |
@@ -77,8 +77,9 @@ T2, canvas 2D 1440 × 1080, 3 mức nhãn (đầy đủ / tối giản / tắt),
 | 4 | van-chuyen-tong | tự do 8 s | Cộng nối đuôi 15 lớp → tổng 90° | Bắc / Nam bán cầu |
 | 5 | tinh-toan | tự do 6 s | τ, f, M, Q, Sv/100 km, D_E, V₀; cảnh báo khi φ < 10° | U₁₀ 2–20 m/s; φ 5–60° |
 | 6 | ven-bo | tự do 8 s | Mặt cắt vuông góc bờ: gió về Bắc → nước trồi; về Nam → nước chìm | chiều gió |
-| 7 | bom-ekman | tự do 8 s | Xoáy thuận (phân kỳ, trồi), xoáy nghịch (hội tụ, chìm), gió mậu dịch ở xích đạo | kiểu gió |
-| 8 | tra-loi | 56–78 s | Bản đồ lại: vận chuyển Ekman ra khơi dọc bờ, vùng lạnh lớn dần, bơm Ekman ngoài khơi; bảng số | |
+| 7 | hut-ekman | tự do 8 s | Hút Ekman: xoáy thuận (phân kỳ, nước trồi), gió mậu dịch ở xích đạo | kiểu gió |
+| 8 | bom-ekman | tự do 8 s | Bơm Ekman: xoáy nghịch (hội tụ, mặt biển dâng, nước chìm) | |
+| 9 | tra-loi | 56–78 s | Bản đồ lại: vận chuyển Ekman ra khơi dọc bờ, vùng lạnh lớn dần, bơm Ekman ngoài khơi; bảng số | |
 
 ## 7. Nội dung tự học và thuật ngữ
 
@@ -92,7 +93,8 @@ Xem noidung/van-chuyen-ekman.json (giải thích từng cảnh, 2 bảng, 4 câu
 | ứng suất gió | wind stress |
 | nước trồi | upwelling |
 | nước chìm | downwelling |
-| bơm Ekman | Ekman pumping |
+| hút Ekman (w > 0) | Ekman suction |
+| bơm Ekman (w < 0) | Ekman pumping |
 
 ## 7b. Nguồn
 

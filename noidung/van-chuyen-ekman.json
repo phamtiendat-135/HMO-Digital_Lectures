@@ -1,13 +1,13 @@
 {
   "slug": "van-chuyen-ekman",
   "ten": "Vận chuyển Ekman: gió đẩy nước biển đi về đâu?",
-  "moTa": "Băng trôi lệch phải gió, xoắn ốc Ekman, vận chuyển vuông góc với gió, nước trồi ven bờ, bơm Ekman và lời giải cho vùng nước lạnh Nam Trung Bộ mùa hè.",
+  "moTa": "Băng trôi lệch phải gió, xoắn ốc Ekman, vận chuyển vuông góc với gió, nước trồi ven bờ, hút và bơm Ekman giữa đại dương, và lời giải cho vùng nước lạnh Nam Trung Bộ mùa hè.",
   "loai": "2D",
   "hocPhan": "Hải dương học đại cương",
   "bai": "",
-  "tags": ["vận chuyển Ekman", "xoắn ốc Ekman", "lớp Ekman", "nước trồi", "bơm Ekman", "hoàn lưu do gió", "Coriolis"],
-  "phienBan": "1.0.0",
-  "ngayCapNhat": "2026-12-14",
+  "tags": ["vận chuyển Ekman", "xoắn ốc Ekman", "lớp Ekman", "nước trồi", "nước chìm", "hút Ekman", "bơm Ekman", "hoàn lưu do gió", "Coriolis", "ERA5"],
+  "phienBan": "1.1.0",
+  "ngayCapNhat": "2026-12-15",
   "canhThumb": 2,
   "giayThumb": 50,
   "tomTat": {
@@ -15,7 +15,7 @@
       "Do lực Coriolis, dòng chảy mặt do gió lệch khoảng 45° so với hướng gió: sang phải ở Bắc bán cầu, sang trái ở Nam bán cầu.",
       "Càng xuống sâu, dòng chảy càng yếu và càng xoay, tạo thành xoắn ốc Ekman; ở đáy lớp Ekman tốc độ chỉ còn khoảng 4 % và ngược chiều dòng mặt.",
       "Tổng lượng nước trong lớp Ekman bị đẩy đi vuông góc với gió, Q = τ/(ρf).",
-      "Vận chuyển Ekman gây nước trồi, nước chìm ven bờ và bơm Ekman ở giữa đại dương."
+      "Vận chuyển Ekman gây nước trồi, nước chìm ven bờ; giữa đại dương, gió xoáy thuận gây hút Ekman (nước trồi), gió xoáy nghịch gây bơm Ekman (nước chìm)."
     ],
     "kyNang": [
       "Xác định hướng dòng mặt và hướng vận chuyển Ekman từ hướng gió ở mỗi bán cầu.",
@@ -28,12 +28,12 @@
       "Hiểu nước trồi ở xích đạo và mặt biển dâng cao ở giữa các xoáy nghịch đại dương."
     ]
   },
-  "nguon": "Nguồn: D_E = 7,6·U₁₀/√sin|φ|, V₀ = 0,0127·U₁₀/√sin|φ| (Stewart 2008, Introduction to Physical Oceanography, mục 9.2; Segar, Introduction to Ocean Sciences); Q = τ/(ρf), τ = ρa·C_D·U₁₀² với ρa = 1 kg/m³, C_D = 2 × 10⁻³ (bài giảng Vận chuyển Ekman, Khoa KTTV&HDH); nước trồi Nam Trung Bộ: Xie và nnk. (2003), J. Geophys. Res. 108; To Duy và nnk. (2022), Ocean Science 18. Ví dụ bơm Ekman là giá trị minh họa.",
+  "nguon": "Nguồn: D_E = 7,6·U₁₀/√sin|φ|, V₀ = 0,0127·U₁₀/√sin|φ| (Stewart 2008, Introduction to Physical Oceanography, mục 9.2; Segar, Introduction to Ocean Sciences); Q = τ/(ρf), τ = ρa·C_D·U₁₀² với ρa = 1 kg/m³, C_D = 2 × 10⁻³ (bài giảng Vận chuyển Ekman, Khoa KTTV&HDH); gió 10 m và nhiệt độ mặt biển: tái phân tích ERA5, trung bình tháng 8 các năm 2012–2021 (Hersbach và nnk., 2020, Q. J. R. Meteorol. Soc. 146); đường bờ: Natural Earth; nước trồi Nam Trung Bộ: Xie và nnk. (2003), J. Geophys. Res. 108; To Duy và nnk. (2022), Ocean Science 18. Ví dụ w ≈ 2,8 m/ngày ở cảnh hút và bơm Ekman là giá trị minh họa.",
   "canh": [
     {
       "id": "cau-hoi",
       "ten": "Vì sao mùa hè nước Nam Trung Bộ lạnh?",
-      "giaiThich": "Tháng 8, hầu hết Biển Đông ấm khoảng 29 °C, nhưng ngoài khơi Nam Trung Bộ lại có một vùng nước dưới 27,6 °C. Lúc này gió mùa Tây Nam thổi gần như song song với bờ chứ không thổi vào bờ. Bài học này trả lời câu hỏi: nước lạnh đó từ đâu ra?"
+      "giaiThich": "Theo tái phân tích ERA5, tháng 8 (trung bình 2012–2021) hầu hết Biển Đông ấm khoảng 29 °C, nhưng sát bờ Nam Trung Bộ nước chỉ khoảng 27,3–28 °C và một lưỡi nước mát kéo ra khơi dọc 12°N. Lúc này gió mùa Tây Nam thổi gần như song song với bờ chứ không thổi vào bờ. Bài học này trả lời câu hỏi: nước lạnh đó từ đâu ra?"
     },
     {
       "id": "nansen",
@@ -78,14 +78,19 @@
       "giaiThich": "Bờ chạy theo hướng Bắc – Nam, biển ở phía Đông. Gió thổi về phía Bắc dọc bờ thì vận chuyển Ekman hướng ra khơi; nước mặt bị kéo đi và nước sâu lạnh, giàu dinh dưỡng từ độ sâu khoảng 100–300 m trồi lên thay chỗ, nêm nhiệt nâng lên sát mặt. Gió đổi chiều về phía Nam thì nước bị dồn vào bờ và chìm xuống. Vì thế nhiều vùng nước trồi ven bờ có nghề cá phát triển và khí hậu ven biển mát hơn."
     },
     {
+      "id": "hut-ekman",
+      "ten": "Hút Ekman: nước trồi giữa đại dương",
+      "giaiThich": "Ở Bắc bán cầu, gió xoáy thuận (quay ngược chiều kim đồng hồ) đẩy vận chuyển Ekman ra xa tâm. Nước phân kỳ nên mặt biển ở tâm hạ xuống, nêm nhiệt nâng lên và nước sâu lạnh bị hút lên từ từ: đó là hút Ekman (Ekman suction), w = curl(τ/ρf) > 0. Ví dụ minh họa: ứng suất gió đổi 0,1 N/m² trên 100 km ở 12°N cho w khoảng +2,8 m mỗi ngày. Ở xích đạo, gió mậu dịch thổi về phía Tây làm vận chuyển Ekman tách về phía Bắc và phía Nam, nên có dải nước trồi xích đạo."
+    },
+    {
       "id": "bom-ekman",
-      "ten": "Bơm Ekman giữa đại dương",
-      "giaiThich": "Ở Bắc bán cầu, gió xoáy thuận đẩy vận chuyển Ekman ra xa tâm, nước phân kỳ nên mặt biển ở tâm hạ xuống và nước dưới sâu bị hút lên (nước trồi). Gió xoáy nghịch dồn nước vào tâm, mặt biển dâng lên và nước bị nén xuống (nước chìm). Tốc độ thẳng đứng w = curl(τ/ρf); ví dụ minh họa: ứng suất gió đổi 0,1 N/m² trên 100 km ở 12°N cho w khoảng 2,8 m mỗi ngày. Ở xích đạo, gió mậu dịch thổi về phía Tây làm vận chuyển Ekman tách về phía Bắc và phía Nam, nên có dải nước trồi xích đạo."
+      "ten": "Bơm Ekman: nước chìm giữa đại dương",
+      "giaiThich": "Gió xoáy nghịch (quay thuận chiều kim đồng hồ ở Bắc bán cầu) đẩy vận chuyển Ekman vào tâm. Nước hội tụ nên mặt biển ở tâm dâng lên, nêm nhiệt bị ép sâu xuống và nước mặt ấm chìm xuống từ từ: đó là bơm Ekman (Ekman pumping), w = curl(τ/ρf) < 0. Với cùng độ lớn xoáy gió như ví dụ trước, w khoảng −2,8 m mỗi ngày. Bơm Ekman giải thích vì sao mặt biển dâng cao và lớp nước ấm dày ở giữa các xoáy nghịch cận nhiệt đới."
     },
     {
       "id": "tra-loi",
       "ten": "Trả lời: gió Tây Nam và nước trồi Nam Trung Bộ",
-      "giaiThich": "Từ tháng 6 đến tháng 9, gió mùa Tây Nam thổi dọc bờ Nam Trung Bộ, biển nằm bên phải hướng gió. Vận chuyển Ekman vì thế hướng ra khơi và nước lạnh trồi lên sát bờ. Với τ ≈ 0,09 N/m² ở khoảng 11°N, f = 2,78 × 10⁻⁵ s⁻¹ nên Q ≈ 3,2 m²/s, khoảng 0,32 Sv cho 100 km bờ. Dải gió mạnh ngoài khơi còn có xoáy gió dương, tạo bơm Ekman và kéo lưỡi nước lạnh ra xa bờ. Nước trồi ven bờ dưới 27,6 °C, ngoài khơi khoảng 29,2 °C."
+      "giaiThich": "Từ tháng 6 đến tháng 9, gió mùa Tây Nam thổi dọc bờ Nam Trung Bộ, biển nằm bên phải hướng gió. Vận chuyển Ekman vì thế hướng ra khơi và nước lạnh trồi lên sát bờ. Theo gió ERA5 trung bình tháng 8 tại 110°E, 11°N: U ≈ 8,7 m/s, τ ≈ 0,15 N/m², f = 2,78 × 10⁻⁵ s⁻¹ nên Q ≈ 5,3 m²/s, khoảng 0,53 Sv cho 100 km bờ. Phía bắc dải gió mạnh ngoài khơi, xoáy gió dương tạo hút Ekman khoảng 2,5 m/ngày ở 12°N, kéo lưỡi nước lạnh ra xa bờ. Nước ven bờ (109,5°E) khoảng 27,9 °C, ngoài khơi (116°E) khoảng 29,1 °C."
     }
   ],
   "cauHoi": [

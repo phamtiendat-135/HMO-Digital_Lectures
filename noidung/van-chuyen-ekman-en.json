@@ -1,14 +1,14 @@
 {
   "slug": "van-chuyen-ekman-en",
   "ten": "Ekman transport: where does the wind push the ocean?",
-  "moTa": "Sea ice drifting to the right of the wind, the Ekman spiral, transport at right angles to the wind, coastal upwelling, Ekman pumping, and why the sea off south-central Vietnam turns cold in summer.",
+  "moTa": "Sea ice drifting to the right of the wind, the Ekman spiral, transport at right angles to the wind, coastal upwelling, Ekman suction and pumping in the open ocean, and why the sea off south-central Vietnam turns cold in summer.",
   "loai": "2D",
   "ngonNgu": "en",
   "hocPhan": "",
   "bai": "",
-  "tags": ["Ekman transport", "Ekman spiral", "Ekman layer", "upwelling", "Ekman pumping", "wind-driven circulation", "Coriolis", "English"],
-  "phienBan": "1.0.0",
-  "ngayCapNhat": "2026-12-14",
+  "tags": ["Ekman transport", "Ekman spiral", "Ekman layer", "upwelling", "downwelling", "Ekman suction", "Ekman pumping", "wind-driven circulation", "Coriolis", "ERA5", "English"],
+  "phienBan": "1.1.0",
+  "ngayCapNhat": "2026-12-15",
   "canhThumb": 2,
   "giayThumb": 50,
   "tomTat": {
@@ -16,7 +16,7 @@
       "Because of the Coriolis force, the wind-driven surface current flows about 45° from the wind: to the right in the Northern Hemisphere, to the left in the Southern Hemisphere.",
       "With depth the current weakens and turns further, tracing the Ekman spiral; at the bottom of the Ekman layer it is only about 4% as fast and flows the opposite way.",
       "The total water moved in the Ekman layer goes at right angles to the wind, Q = τ/(ρf).",
-      "Ekman transport drives coastal upwelling and downwelling, and Ekman pumping in the open ocean."
+      "Ekman transport drives coastal upwelling and downwelling; in the open ocean a cyclonic wind causes Ekman suction (upwelling) and an anticyclonic wind causes Ekman pumping (downwelling)."
     ],
     "kyNang": [
       "Work out the direction of the surface current and of the Ekman transport from the wind in each hemisphere.",
@@ -29,12 +29,12 @@
       "Understand equatorial upwelling and the raised sea surface in the middle of ocean gyres."
     ]
   },
-  "nguon": "Sources: D_E = 7.6·U₁₀/√sin|φ|, V₀ = 0.0127·U₁₀/√sin|φ| (Stewart 2008, Introduction to Physical Oceanography, section 9.2; Segar, Introduction to Ocean Sciences); Q = τ/(ρf), τ = ρa·C_D·U₁₀² with ρa = 1 kg/m³, C_D = 2 × 10⁻³ (HMO lecture on Ekman transport); upwelling off Vietnam: Xie et al. (2003), J. Geophys. Res. 108; To Duy et al. (2022), Ocean Science 18. The Ekman pumping example is illustrative.",
+  "nguon": "Sources: D_E = 7.6·U₁₀/√sin|φ|, V₀ = 0.0127·U₁₀/√sin|φ| (Stewart 2008, Introduction to Physical Oceanography, section 9.2; Segar, Introduction to Ocean Sciences); Q = τ/(ρf), τ = ρa·C_D·U₁₀² with ρa = 1 kg/m³, C_D = 2 × 10⁻³ (HMO lecture on Ekman transport); 10 m wind and sea surface temperature: ERA5 reanalysis, August mean 2012–2021 (Hersbach et al., 2020, Q. J. R. Meteorol. Soc. 146); coastline: Natural Earth; upwelling off Vietnam: Xie et al. (2003), J. Geophys. Res. 108; To Duy et al. (2022), Ocean Science 18. The w ≈ 2.8 m/day example in the suction and pumping scenes is illustrative.",
   "canh": [
     {
       "id": "cau-hoi",
       "ten": "Why is the sea off south-central Vietnam cold in summer?",
-      "giaiThich": "In August most of the East Vietnam Sea is about 29 °C, yet a patch of water below 27.6 °C appears off south-central Vietnam. At that time the southwest monsoon blows almost parallel to the coast, not towards it. This lesson answers the question: where does the cold water come from?"
+      "giaiThich": "In the ERA5 reanalysis (August mean, 2012–2021) most of the East Vietnam Sea is about 29 °C, yet next to the coast of south-central Vietnam the water is only about 27.3–28 °C and a cool tongue stretches offshore along 12°N. At that time the southwest monsoon blows almost parallel to the coast, not towards it. This lesson answers the question: where does the cold water come from?"
     },
     {
       "id": "nansen",
@@ -79,14 +79,19 @@
       "giaiThich": "The coast runs north–south with the sea to the east. A wind blowing north along the coast drives the Ekman transport offshore; surface water is carried away and cold, nutrient-rich water from about 100–300 m rises to replace it, lifting the thermocline towards the surface. Reverse the wind to the south and water piles up against the coast and sinks. This is why many coastal upwelling regions have rich fisheries and a cooler coastal climate."
     },
     {
+      "id": "hut-ekman",
+      "ten": "Ekman suction: upwelling in the open ocean",
+      "giaiThich": "In the Northern Hemisphere a cyclonic wind (turning anticlockwise) drives the Ekman transport away from the centre. The water diverges, so the sea surface at the centre drops, the thermocline rises and cold deep water is slowly drawn up: this is Ekman suction, w = curl(τ/ρf) > 0. As an illustrative example, a change in wind stress of 0.1 N/m² over 100 km at 12°N gives w of about +2.8 m per day. At the equator, westward trade winds split the Ekman transport northward and southward, producing a band of equatorial upwelling."
+    },
+    {
       "id": "bom-ekman",
-      "ten": "Ekman pumping in the open ocean",
-      "giaiThich": "In the Northern Hemisphere a cyclonic wind drives the Ekman transport away from the centre; the water diverges, the sea surface drops and deep water is drawn up (upwelling). An anticyclonic wind gathers water towards the centre, the sea surface rises and water is pushed down (downwelling). The vertical speed is w = curl(τ/ρf); as an illustrative example, a change in wind stress of 0.1 N/m² over 100 km at 12°N gives w of about 2.8 m per day. At the equator, westward trade winds split the Ekman transport northward and southward, producing a band of equatorial upwelling."
+      "ten": "Ekman pumping: downwelling in the open ocean",
+      "giaiThich": "An anticyclonic wind (turning clockwise in the Northern Hemisphere) drives the Ekman transport towards the centre. The water converges, so the sea surface at the centre rises, the thermocline is pushed deeper and warm surface water slowly sinks: this is Ekman pumping, w = curl(τ/ρf) < 0. With the same wind curl as the previous example but reversed, w is about −2.8 m per day. Ekman pumping explains the raised sea surface and thick warm layer in the middle of the subtropical gyres."
     },
     {
       "id": "tra-loi",
       "ten": "Answer: the southwest monsoon and the upwelling off Vietnam",
-      "giaiThich": "From June to September the southwest monsoon blows along the coast of south-central Vietnam with the sea on its right. The Ekman transport therefore points offshore and cold water upwells near the coast. With τ ≈ 0.09 N/m² near 11°N, f = 2.78 × 10⁻⁵ s⁻¹, so Q ≈ 3.2 m²/s, about 0.32 Sv per 100 km of coast. The strong offshore wind jet also has positive wind curl, which adds Ekman pumping and stretches the cold tongue seaward. Upwelled water near the coast is below 27.6 °C, while offshore it is about 29.2 °C."
+      "giaiThich": "From June to September the southwest monsoon blows along the coast of south-central Vietnam with the sea on its right. The Ekman transport therefore points offshore and cold water upwells near the coast. From the ERA5 August mean wind at 110°E, 11°N: U ≈ 8.7 m/s, τ ≈ 0.15 N/m², f = 2.78 × 10⁻⁵ s⁻¹, so Q ≈ 5.3 m²/s, about 0.53 Sv per 100 km of coast. North of the strong offshore wind jet the positive wind curl gives Ekman suction of about 2.5 m/day at 12°N, stretching the cold tongue seaward. Coastal water (109.5°E) is about 27.9 °C, while offshore (116°E) it is about 29.1 °C."
     }
   ],
   "cauHoi": [

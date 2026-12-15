@@ -609,20 +609,23 @@
       "ten": "Vận chuyển Ekman: gió đẩy nước biển đi về đâu?",
       "hocPhan": "Hải dương học đại cương",
       "bai": "",
-      "moTa": "Băng trôi lệch phải gió, xoắn ốc Ekman, vận chuyển vuông góc với gió, nước trồi ven bờ, bơm Ekman và lời giải cho vùng nước lạnh Nam Trung Bộ mùa hè.",
+      "moTa": "Băng trôi lệch phải gió, xoắn ốc Ekman, vận chuyển vuông góc với gió, nước trồi ven bờ, hút và bơm Ekman giữa đại dương, và lời giải cho vùng nước lạnh Nam Trung Bộ mùa hè.",
       "tags": [
         "vận chuyển Ekman",
         "xoắn ốc Ekman",
         "lớp Ekman",
         "nước trồi",
+        "nước chìm",
+        "hút Ekman",
         "bơm Ekman",
         "hoàn lưu do gió",
-        "Coriolis"
+        "Coriolis",
+        "ERA5"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-14",
-      "phienBan": "1.0.0",
-      "dungLuong": 267943,
+      "ngayCapNhat": "2026-12-15",
+      "phienBan": "1.1.0",
+      "dungLuong": 270058,
       "giayThumb": 50,
       "canhThumb": 2,
       "tomTat": {
@@ -630,7 +633,7 @@
           "Do lực Coriolis, dòng chảy mặt do gió lệch khoảng 45° so với hướng gió: sang phải ở Bắc bán cầu, sang trái ở Nam bán cầu.",
           "Càng xuống sâu, dòng chảy càng yếu và càng xoay, tạo thành xoắn ốc Ekman; ở đáy lớp Ekman tốc độ chỉ còn khoảng 4 % và ngược chiều dòng mặt.",
           "Tổng lượng nước trong lớp Ekman bị đẩy đi vuông góc với gió, Q = τ/(ρf).",
-          "Vận chuyển Ekman gây nước trồi, nước chìm ven bờ và bơm Ekman ở giữa đại dương."
+          "Vận chuyển Ekman gây nước trồi, nước chìm ven bờ; giữa đại dương, gió xoáy thuận gây hút Ekman (nước trồi), gió xoáy nghịch gây bơm Ekman (nước chìm)."
         ],
         "kyNang": [
           "Xác định hướng dòng mặt và hướng vận chuyển Ekman từ hướng gió ở mỗi bán cầu.",
@@ -649,22 +652,25 @@
       "ten": "Ekman transport: where does the wind push the ocean?",
       "hocPhan": "",
       "bai": "",
-      "moTa": "Sea ice drifting to the right of the wind, the Ekman spiral, transport at right angles to the wind, coastal upwelling, Ekman pumping, and why the sea off south-central Vietnam turns cold in summer.",
+      "moTa": "Sea ice drifting to the right of the wind, the Ekman spiral, transport at right angles to the wind, coastal upwelling, Ekman suction and pumping in the open ocean, and why the sea off south-central Vietnam turns cold in summer.",
       "tags": [
         "Ekman transport",
         "Ekman spiral",
         "Ekman layer",
         "upwelling",
+        "downwelling",
+        "Ekman suction",
         "Ekman pumping",
         "wind-driven circulation",
         "Coriolis",
+        "ERA5",
         "English"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-14",
+      "ngayCapNhat": "2026-12-15",
       "ngonNgu": "en",
-      "phienBan": "1.0.0",
-      "dungLuong": 267250,
+      "phienBan": "1.1.0",
+      "dungLuong": 269249,
       "giayThumb": 50,
       "canhThumb": 2,
       "tomTat": {
@@ -672,7 +678,7 @@
           "Because of the Coriolis force, the wind-driven surface current flows about 45° from the wind: to the right in the Northern Hemisphere, to the left in the Southern Hemisphere.",
           "With depth the current weakens and turns further, tracing the Ekman spiral; at the bottom of the Ekman layer it is only about 4% as fast and flows the opposite way.",
           "The total water moved in the Ekman layer goes at right angles to the wind, Q = τ/(ρf).",
-          "Ekman transport drives coastal upwelling and downwelling, and Ekman pumping in the open ocean."
+          "Ekman transport drives coastal upwelling and downwelling; in the open ocean a cyclonic wind causes Ekman suction (upwelling) and an anticyclonic wind causes Ekman pumping (downwelling)."
         ],
         "kyNang": [
           "Work out the direction of the surface current and of the Ekman transport from the wind in each hemisphere.",
