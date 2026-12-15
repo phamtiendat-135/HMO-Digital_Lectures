@@ -1,10 +1,13 @@
 # kenh-sofar — Kênh SOFAR hình thành như thế nào?
 
+> Ghi chú 15/12/2026: các bản HTML gốc trong `_nguon/` đã được gỡ khỏi repo để kho gọn trước khi công bố (prompt gốc chuyển sang `docs/prompt-goc/`). Đường dẫn `_nguon/…` dưới đây là bản lưu trong lịch sử git; lấy lại bằng `git show 54e70d2:"_nguon/<tên file>"`.
+
+
 ## 1. Định danh
 
 | Mục | Giá trị |
 |---|---|
-| File gốc | `_nguon/Kenh SOFAR.html` (prompt gốc: `_nguon/prompts/prompt_sofar_animation.md`) |
+| File gốc | `_nguon/Kenh SOFAR.html` (prompt gốc: `docs/prompt-goc/prompt_sofar_animation.md`) |
 | Học phần · Bài | để trống trong manifest (prompt gốc ghi "Bài 4, slide 11"; TS. Đạt sắp xếp sau) |
 | Dung lượng | 1.919.313 byte = 1.874 KB |
 | Công nghệ | Bundle Claude Design. React 18.3.1 + ReactDOM 18.3.1 (UMD, nhúng) · **Babel standalone 7.29.0 dịch JSX trên trình duyệt** (3.137.752 byte chưa nén) · `dc-runtime` (69 KB, bộ nạp `<x-dc>/<x-import>` của Claude Design) · `animations-v3.jsx` (55 KB, khung hoạt hình dùng chung) · `tweaks-panel.jsx` (25 KB, bảng chỉnh của trình soạn) · `sofar-scene.jsx` (32 KB, mã riêng của animation) · hình vẽ bằng SVG + HTML trong `foreignObject` · 27 file woff2 (633 KB) |

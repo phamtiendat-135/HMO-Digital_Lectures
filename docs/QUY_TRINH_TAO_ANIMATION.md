@@ -1,16 +1,40 @@
 # Quy trình tạo một animation bài giảng mới (Kho học liệu số HMO)
 
-Tài liệu này dành cho thầy cô muốn có thêm animation trong kho, và cho người dựng (Claude, Codex hoặc lập trình viên). Quy trình đúc kết từ cách 8 animation hiện có được làm ra: phiếu ngắn 5 mục → bản kịch bản (spec) do Claude viết → thầy cô duyệt → dựng trên bộ khung chung → kiểm thử tự động → nghiệm thu độc lập → gắn vào trang chủ.
+Tài liệu này dành cho thầy cô trong Khoa muốn có thêm animation bài giảng, dù gửi yêu cầu cho kho hay tự làm với Claude. Quy trình đúc kết từ 9 bài hiện có (18 bản Việt và Anh, tính đến 15/12/2026): phiếu ngắn 5 mục → bản kịch bản (spec) do Claude viết → thầy cô duyệt → dựng trên bộ khung chung → kiểm tra tự động và xem ảnh từng cảnh → nghiệm thu độc lập → thầy cô duyệt bản thử → bản tiếng Anh, video thực tế, ảnh bìa → xuất bản lên trang web.
 
-**Phần việc của thầy cô** chỉ có ba lần: điền phiếu 5 mục (khoảng 15 phút), duyệt bản kịch bản, xem bản thử. Tính số liệu, tìm nguồn, viết kịch bản chi tiết, câu hỏi kiểm tra và thuật ngữ là việc của người dựng.
+**Phần việc của thầy cô** chỉ có ba lần: điền phiếu 5 mục (khoảng 15 phút), duyệt bản kịch bản, xem bản thử. Tính số liệu, tìm nguồn, lấy dữ liệu bản đồ, viết kịch bản chi tiết, viết mã, câu hỏi kiểm tra và thuật ngữ là việc của người dựng (Claude).
 
-Ba tài liệu đi kèm:
+## 0. Bắt đầu nhanh
+
+**Cần có gì**
+
+| Công cụ | Để làm gì | Bắt buộc? |
+|---|---|---|
+| Tài khoản Claude (claude.ai) | Soạn kịch bản, dựng animation, kiểm tra | Có |
+| Claude Code (trên web claude.ai/code, ứng dụng máy tính hoặc dòng lệnh) có kết nối GitHub | Làm trong kho: build, chụp cảnh, mở PR | Chỉ khi tự làm trong kho |
+| Tài khoản GitHub | Gửi phiếu bằng Issue, xem và duyệt PR, tự làm trong kho | Nên có |
+| Codex hoặc ChatGPT có tạo ảnh | Tạo ảnh bìa minh họa 4:3 | Không (có thể nhờ người phụ trách) |
+| Trình duyệt Chrome hoặc Edge, một điện thoại | Xem bản thử | Có |
+
+Không cần biết lập trình. Thầy cô làm việc với Claude bằng tiếng Việt; các lệnh trong tài liệu này là để Claude chạy.
+
+**Ba cách tham gia**
+
+| Cách | Phù hợp khi | Làm gì |
+|---|---|---|
+| **A. Gửi phiếu** | Muốn có bài, không muốn tự làm | Điền phiếu (Issue "Yêu cầu animation bài giảng" trên GitHub, hoặc bảng Google Sheet phiếu yêu cầu do người phụ trách kho gửi link), rồi duyệt hai lần khi được gửi lại |
+| **B. Tự làm trong kho** | Muốn chủ động, bài đưa lên trang web chung của Khoa | Cài skill `tao-animation-bai-giang` (mục 6), mở kho trong Claude Code, làm theo các bước dưới đây; người phụ trách kho gộp PR |
+| **C. Tự làm một file HTML** | Chỉ dùng riêng cho lớp mình, không dùng GitHub | Cài skill, nhờ Claude ở "chế độ một file HTML" (`skills/tao-animation-bai-giang/references/06-che-do-khong-repo.md`) |
+
+**Tài liệu đi kèm**
 
 | Tài liệu | Dùng khi nào |
 |---|---|
 | [`PHIEU_YEU_CAU_ANIMATION.md`](PHIEU_YEU_CAU_ANIMATION.md) | Bước 1: thầy cô điền 5 mục, có ví dụ điền sẵn từ bài thật |
 | [`MAU_SPEC_ANIMATION_MOI.md`](MAU_SPEC_ANIMATION_MOI.md) | Bước 3: khung 9 mục của bản kịch bản `specs/<slug>.md` (Claude viết, thầy cô không điền) |
-| [`PROMPT_TAO_ANIMATION.md`](PROMPT_TAO_ANIMATION.md) | Bước 3 và 5: lời nhờ dán sẵn cho Claude hoặc Codex |
+| [`PROMPT_TAO_ANIMATION.md`](PROMPT_TAO_ANIMATION.md) | Lời nhờ dán sẵn cho Claude ở từng bước (dùng khi không cài skill) |
+| [`../skills/tao-animation-bai-giang/`](../skills/tao-animation-bai-giang/) | Skill cho Claude: các bước đã dùng, gồm cả dữ liệu bản đồ, bản tiếng Anh và ảnh bìa Codex |
+| [`HUONG_DAN_VIDEO.md`](HUONG_DAN_VIDEO.md) | Thêm video YouTube hiện tượng thực tế vào bài |
 
 Chuẩn kỹ thuật bắt buộc nằm ở [`STANDARDS.md`](STANDARDS.md); tài liệu này không chép lại mà chỉ nêu những điểm thầy cô cần biết khi chuẩn bị nội dung.
 
@@ -36,12 +60,14 @@ Người dựng **không** tự quyết điều khoa học. Số nào không tì
 | 2 | Tiếp nhận: đặt slug, chọn 2D/3D, kiểm phiếu đủ mục bắt buộc | Người phụ trách | Slug, tầng T2/T3 | |
 | 3 | Soạn bản kịch bản: tính số, tìm nguồn, kịch bản theo giây, nội dung tự học, 4 câu hỏi, thuật ngữ, checklist | Người dựng | `specs/<slug>.md` (PR nháp) | |
 | 4 | **Duyệt 1: duyệt bản kịch bản** | Chủ bài | Kịch bản đã duyệt, các số `[CẦN NGUỒN]` đã được xác nhận hoặc bỏ | **Có** |
-| 5 | Dựng animation trên bộ khung, build, test | Người dựng | `src/<slug>/`, `noidung/<slug>.json`, `animations/<slug>/index.html` | |
+| 5 | Lấy dữ liệu thật (bản đồ, trường gió, tọa độ đảo) nếu có cảnh bản đồ; dựng animation trên bộ khung, build, quét từ cấm, chụp ảnh từng cảnh | Người dựng | `src/<slug>/`, `noidung/<slug>.json`, `animations/<slug>/index.html`, ảnh cảnh | |
 | 6 | Nghiệm thu độc lập | Người nghiệm thu | Biên bản ĐẠT / KHÔNG ĐẠT | |
 | 7 | **Duyệt 2: chủ bài xem bản thử** trên điện thoại và máy chiếu | Chủ bài | Danh sách sửa hoặc "duyệt" | **Có** |
-| 8 | Gắn trang chủ: học phần, bài, chủ đề, ảnh bìa | Người dựng | `manifest.json`, `index.html` | |
-| 9 | Gộp PR, cập nhật trạng thái, xuất bản | Người phụ trách | Bài có trên trang chủ | |
-| 10 | Bản tiếng Anh (nếu cần) | Người dựng + chủ bài | `<slug>-en` | Duyệt như bước 7 |
+| 8 | Gắn trang chủ: học phần, bài, chủ đề | Người dựng | `manifest.json`, `index.html` | |
+| 9 | Gộp PR, cập nhật trạng thái, xuất bản, xem trang thật | Người phụ trách | Bài có trên trang chủ | |
+| 10 | Bản tiếng Anh | Người dựng + chủ bài | `<slug>-en` | Duyệt như bước 7 |
+| 11 | Video hiện tượng thực tế (1–2 video YouTube) | Chủ bài chọn, người dựng thêm | `video-lien-quan.json` | Chủ bài chọn video |
+| 12 | Ảnh bìa minh họa bằng Codex | Người dựng soạn prompt, chủ bài (hoặc người phụ trách) tạo ảnh | `assets/thumb-ai/<slug>.webp` | Kiểm đúng vật lý |
 
 Ngoài hai điểm duyệt, người dựng làm tiếp, không hỏi lặt vặt.
 
@@ -103,15 +129,29 @@ Chủ bài trả lời "duyệt" hoặc gửi danh sách sửa (bình luận tr�
 
 Người dựng dán lời nhờ số 2 trong [`PROMPT_TAO_ANIMATION.md`](PROMPT_TAO_ANIMATION.md). Animation được viết theo hợp đồng của bộ khung (`HMO.dangKy`, xem STANDARDS mục 2), nên mọi bài có chung: nút phát/dừng, tua, tốc độ, đổi cảnh, toàn màn hình, khung Giải thích, 4 câu hỏi, chế độ Trình chiếu và Tự học, sổ điểm theo lớp. Bài mới **không** tự vẽ những thứ này.
 
+**Cảnh có bản đồ hay số liệu không gian dùng dữ liệu thật**, không vẽ tay: đường bờ Natural Earth 1:10 triệu (dùng lại `src/van-chuyen-ekman/duong-bo.js`), trường gió và nhiệt độ mặt biển ERA5 (script mẫu `specs/van-chuyen-ekman-era5.py`), chấm đảo của quần đảo Hoàng Sa và Trường Sa đặt theo tọa độ thật đã đối chiếu hai nguồn (`specs/toa-do-dao.md`). Cách làm từng bước: `skills/tao-animation-bai-giang/references/03-du-lieu-that-ban-do.md`.
+
 Kiểm tra bắt buộc trước khi báo xong:
 
 ```bash
 npm ci
 node tools/build.mjs <slug>          # ra animations/<slug>/index.html, báo dung lượng so với ngưỡng
-npx playwright test -g "<slug>"      # kiểm ở 3 khung: 1024×768, 390×844, 844×390
+node tools/tu-cam.mjs                # quét tên gọi bị cấm trong bản phát hành
+node tools/tu-cam.mjs --toan-bo      # quét toàn bộ repo
+npx playwright test -g "<slug>"      # kiểm ở 3 khung: 1024×768, 390×844, 844×390 (cần trình duyệt)
 ```
 
-Người dựng tự xem ảnh chụp từng cảnh ở ba khung, đối chiếu từng mục checklist của spec, rồi báo cáo theo STANDARDS mục 8 (`DONE` / `DONE_WITH_CONCERNS` / `NEEDS_ESCALATION`).
+Phiên Claude trên đám mây thường không cài được trình duyệt cho Playwright. Khi đó chụp ảnh từng cảnh bằng công cụ không cần trình duyệt:
+
+```bash
+npm i --no-save @napi-rs/canvas
+node tools/xem-canh.mjs <slug>                  # mỗi cảnh một ảnh, và ảnh ghép xem-canh/<slug>/tong-hop.png
+node tools/xem-canh.mjs <slug> --nhan toi-gian  # cách bài hiện trên điện thoại dọc
+```
+
+(Công cụ này chụp được bài vẽ bằng canvas 2D và bản dự phòng 2D của bài 3D; bài vẽ bằng SVG thì mở file HTML trong trình duyệt.)
+
+Người dựng tự xem ảnh chụp từng cảnh, đối chiếu từng mục checklist của spec, **gửi ảnh các cảnh cho chủ bài** cùng báo cáo, rồi báo cáo theo STANDARDS mục 8 (`DONE` / `DONE_WITH_CONCERNS` / `NEEDS_ESCALATION`).
 
 ### Bước 6. Nghiệm thu độc lập
 
@@ -125,29 +165,46 @@ Bản phát hành là **một file HTML tự chứa**: tải `animations/<slug>/
 - Trên **máy chiếu hoặc laptop** (chế độ Trình chiếu): chữ trên hình có đọc được từ cuối lớp không.
 - Đúng khoa học, đúng thuật ngữ, đúng nguồn.
 
-Chủ bài trả lời "duyệt" hoặc gửi danh sách sửa.
+Chủ bài trả lời "duyệt" hoặc gửi danh sách sửa. Thường có vài vòng sửa; ví dụ bài Vận chuyển Ekman ở mục 5 bên dưới.
 
 ### Bước 8. Gắn vào trang chủ
 
 Trang chủ (`index.html`) **không gõ tay**; nó được sinh bằng `node tools/trang-chu.mjs` từ `manifest.json`. Người dựng điền trong `noidung/<slug>.json`:
 
 - `hocPhan` (tên học phần đầy đủ, ví dụ "Hải dương học đại cương") và `bai` (ví dụ "Bài 5"). Bộ lọc học phần tự hiện khi kho có từ 2 học phần trở lên.
-- `tags`: trang chủ suy **chủ đề** từ tags và tên bài theo thứ tự: Sóng thần, Âm học biển, Bão, Thủy triều, Sóng biển; không khớp thì vào "Khác". Bài khí tượng hay thủy văn sẽ rơi vào "Khác" cho tới khi người phụ trách thêm chủ đề mới vào `QUY_TAC` trong `tools/trang-chu.mjs`.
+- `tags`: trang chủ suy **chủ đề** từ tags và tên bài theo thứ tự: Sóng thần, Âm học biển, Hoàn lưu, Bão, Thủy triều, Sóng biển; không khớp thì vào "Khác". Bài khí tượng hay thủy văn sẽ rơi vào "Khác" cho tới khi người phụ trách thêm chủ đề mới vào `QUY_TAC` trong `tools/trang-chu.mjs`.
 - `tomTat`: kiến thức, kỹ năng và ứng dụng (mỗi mục 1–4 câu). Trang chủ hiện ở mục gập "Tóm tắt bài" trên thẻ; trong bài là khối "Mục tiêu bài học" ở đầu khung giải thích.
 - Video YouTube mở rộng: thêm vào `video-lien-quan.json` theo `docs/HUONG_DAN_VIDEO.md`, không cần build lại.
-- `canhThumb` (chỉ số cảnh, đếm từ 0) và `giayThumb` (giây trong cảnh đó) để chụp ảnh bìa; hoặc đặt ảnh `assets/thumb-ai/<slug>.webp`.
+- `canhThumb` (chỉ số cảnh, đếm từ 0) và `giayThumb` (giây trong cảnh đó) để chụp ảnh bìa dự phòng; ảnh bìa chính là `assets/thumb-ai/<slug>.webp` (bước 12).
 
 Rồi chạy `node tools/build.mjs <slug>` (cập nhật `manifest.json`) và `node tools/trang-chu.mjs`.
 
-Bài đã build nhưng chưa có trạng thái `approved` trong `audit/STATUS.md` hiện nhãn **"Bản thử"** trên trang chủ.
+Bài đã build nhưng chưa có trạng thái `approved` trong `audit/STATUS.md` hiện nhãn **"Bản thử"** trên trang chủ. Khi chủ bài đã duyệt (bước 7), người dựng sửa dòng của bài thành `approved` ngay trong PR để bài lên trang không còn nhãn này.
 
 ### Bước 9. Gộp và xuất bản
 
-Người phụ trách gộp PR vào nhánh xuất bản `claude/relaxed-meitner-q01202` (GitHub Pages đang lấy từ nhánh này), cập nhật dòng của slug trong `audit/STATUS.md` thành `approved`. Trạng thái trong `STATUS.md`: `spec-approved` → `in-progress` → `in-review` → `approved` → `published`.
+Người phụ trách gộp PR (kiểu squash) vào nhánh xuất bản `claude/relaxed-meitner-q01202` (GitHub Pages đang lấy từ nhánh này, không phải `main`). Trạng thái trong `STATUS.md`: `spec-approved` → `in-progress` → `in-review` → `approved` → `published`.
 
-### Bước 10. Bản tiếng Anh (nếu cần)
+Sau khi gộp, đợi GitHub Pages chạy xong (1–2 phút), rồi **mở trang thật** `https://phamtiendat-135.github.io/HMO-Digital_Lectures/`: thẻ bài đúng chủ đề, đúng ảnh bìa, không còn "Bản thử"; mở bài chạy hết các cảnh, thử nút VI/EN và nút Video. Chi tiết và các lỗi hay gặp: `skills/tao-animation-bai-giang/references/05-github-xuat-ban.md`.
 
-Làm sau khi bản tiếng Việt đã duyệt, như bài `chu-ky-trieu-18-6-nam-en`: một slug riêng `<slug>-en`, `noidung/<slug>-en.json` có `"ngonNgu": "en"`, chuỗi chữ trên hình tách ra file riêng để dịch, hình dùng chung. Bộ khung tự đổi giao diện sang tiếng Anh; trang chủ tự xếp bài vào nút English.
+### Bước 10. Bản tiếng Anh
+
+Làm sau khi bản tiếng Việt đã duyệt. Bản tiếng Anh là slug riêng `<slug>-en` nhưng **dùng chung mã** với bản tiếng Việt: `src/<slug>-en/main.js` chỉ có một dòng `import '../<slug>/main.js';`, chữ trên hình viết sẵn hai thứ tiếng dạng `ng('tiếng Việt', 'English')`, số tự đổi dấu thập phân. Phần chữ tự học dịch trong `noidung/<slug>-en.json` (có `"ngonNgu": "en"`). Bộ khung tự đổi giao diện sang tiếng Anh; trang chủ tự xếp bài vào nút English. Bản tiếng Anh dùng chung ảnh bìa và video. Mẫu: `hieu-ung-coriolis-en`, `van-chuyen-ekman-en`.
+
+### Bước 11. Video hiện tượng thực tế
+
+Mỗi bài 1–2 video YouTube quay hiện tượng ngoài thực tế, hiện ngay trong bài (khối "Video hiện tượng thực tế" và nút "Video" trên thanh công cụ). Chủ bài gửi link video mình chọn (kể cả video tự quay), hoặc nhờ Claude đề xuất danh sách để chọn. Người dựng thêm vào `video-lien-quan.json` theo [`HUONG_DAN_VIDEO.md`](HUONG_DAN_VIDEO.md); không cần build lại.
+
+### Bước 12. Ảnh bìa minh họa bằng Codex
+
+Ảnh bìa trên thẻ bài ở trang chủ là ảnh minh họa 4:3 theo bảng màu HMO, không chữ, không bản đồ.
+
+1. Claude soạn prompt: chép đoạn phong cách chung trong `assets/thumb-ai/PROMPTS.md`, thêm mô tả riêng của bài, ghi rõ chiều vật lý dễ vẽ sai (ví dụ "xoắn ốc Ekman quay theo chiều kim đồng hồ khi xuống sâu, ở Bắc bán cầu").
+2. Chủ bài (hoặc người phụ trách) dán prompt vào Codex hoặc ChatGPT, tạo vài ảnh, chọn một ảnh, gửi file gốc cho Claude.
+3. Claude **kiểm đúng vật lý** trước khi dùng. Ảnh AI hay sai: ảnh bìa đầu tiên của bài Hạt nước quay vòng vẽ quỹ đạo ở mặt lớn hơn nhiều so với độ cao sóng, nên đã bỏ và vẽ lại bằng mã (`tools/anh-bia/hat-nuoc-quay-vong.py`).
+4. Claude thu ảnh về 800 × 600, lưu `assets/thumb-ai/<slug>.webp`, ghi prompt và kết quả kiểm vật lý vào `PROMPTS.md`, chạy `node tools/trang-chu.mjs`.
+
+Chi tiết lệnh: `skills/tao-animation-bai-giang/references/04-tieng-anh-video-anh-bia.md`.
 
 ---
 
@@ -170,10 +227,55 @@ Các ràng buộc này ảnh hưởng tới cách viết kịch bản (chi tiế
 | Số viết kiểu Việt Nam: 1.483,5 m/s | |
 | Repo công khai | Không đưa MSSV, tên sinh viên, điểm vào repo |
 
-## 5. Quy ước git
+## 5. Ví dụ thật: bài Vận chuyển Ekman (14–15/12/2026)
+
+| Bước | Việc đã làm |
+|---|---|
+| Phiếu | Chủ bài gửi bài giảng "Vận chuyển Ekman" (OD_Week3, 30 trang). Claude soạn phiếu đề xuất, chủ bài duyệt. Ý tưởng xuyên suốt: "Gió đẩy nước, Coriolis bẻ dòng chảy sang phải (Bắc bán cầu); cộng cả lớp nước lại thì nước bị đẩy đi vuông góc với gió, và chính điều đó làm nước lạnh trồi lên ở Nam Trung Bộ." |
+| Kịch bản | 8 cảnh theo thứ tự bài giảng (câu hỏi mở đầu bằng bản đồ nhiệt độ mặt biển → băng trôi của Nansen → xoắn ốc Ekman → vận chuyển tổng → tính toán → nước trồi ven bờ → bơm Ekman → trả lời). Số tính lại bằng mã, ví dụ f ở 21°N = 5,23 × 10⁻⁵ s⁻¹; với ứng suất gió 0,2 N/m², vận chuyển Q = 3,73 m²/s (0,37 Sv trên 100 km bờ). Một số ("độ dày lớp Ekman 100–300 m") chưa có nguồn, đánh dấu `[CẦN NGUỒN]` để chủ bài xác nhận. |
+| Dựng | 2D; file phát hành hiện khoảng 270 KB (dưới ngưỡng 500 KB). |
+| Duyệt 2, vòng 1 | "Bản đồ thô, muốn như bài Sóng thần; cảnh 5 chỉ có số" → vẽ lại bản đồ chi tiết hơn, thêm hình cho cảnh 5. |
+| Vòng 2 | "Đường bờ vẫn thô" → đường bờ Natural Earth tỉ lệ 1:10 triệu, giữ đảo từ khoảng 10 km². Chủ bài nhờ nâng luôn bản đồ bài Sóng thần lên cùng mức. |
+| Vòng 3 | "Muốn gió thật, nhãn Hoàng Sa, Trường Sa trong bản đồ, nước trồi phải thấy chuyển động" → gió và nhiệt độ mặt biển ERA5 trung bình tháng 8 2012–2021, nhãn quần đảo đặt đúng vị trí, mặt biển hạ và nước sâu dâng chậm. |
+| Vòng 4 | "Thiếu nước chìm" → tách thành hai cảnh hút Ekman và bơm Ekman, bài thành 9 cảnh. |
+| Kiểm tọa độ đảo | Chấm đảo thay bằng 13 điểm Hoàng Sa và 20 điểm Trường Sa theo tọa độ thật, đối chiếu hai nguồn (`specs/toa-do-dao.md`); dùng chung cho bài Sóng thần. |
+| Hoàn tất | Bản tiếng Anh, 2 video của chủ bài, ảnh bìa Codex (xoắn ốc đã kiểm đúng chiều kim đồng hồ). |
+
+Bài học rút ra: chủ bài so bài mới với bài tốt nhất đã có trong kho. Cảnh bản đồ làm ngay bằng dữ liệu thật từ đầu sẽ đỡ hai vòng sửa.
+
+## 6. Cài skill Claude
+
+Skill là một thư mục hướng dẫn mà Claude tự đọc khi thầy cô nhờ làm animation, để làm đúng các bước trong tài liệu này. Thư mục skill: [`skills/tao-animation-bai-giang/`](../skills/tao-animation-bai-giang/) (file chính `SKILL.md` và 6 file trong `references/`).
+
+**Trên claude.ai (web hoặc ứng dụng)**
+
+1. Tải file nén sẵn: `https://phamtiendat-135.github.io/HMO-Digital_Lectures/skills/tao-animation-bai-giang.zip` (trong file có thư mục `tao-animation-bai-giang` chứa `SKILL.md`).
+2. Trên claude.ai vào **Settings → Capabilities → Skills**, bấm tải skill lên, chọn file ZIP vừa tải, bật skill. (Tên mục trong Settings có thể khác đôi chút theo phiên bản ứng dụng.)
+3. Mở cuộc trò chuyện mới, viết: "Dùng skill tao-animation-bai-giang. Tôi muốn làm animation về …".
+
+**Trong Claude Code**
+
+- Khi mở chính kho này, chép thư mục vào `.claude/skills/` của kho hoặc vào thư mục skill cá nhân `~/.claude/skills/`:
+
+```bash
+mkdir -p ~/.claude/skills && cp -r skills/tao-animation-bai-giang ~/.claude/skills/
+```
+
+- Khởi động lại Claude Code; skill tự được dùng khi thầy cô nhờ tạo, sửa, dịch hay xuất bản animation bài giảng.
+
+Người sửa skill: sau khi sửa các file trong `skills/tao-animation-bai-giang/`, nén lại file ZIP để bản tải về luôn khớp:
+
+```bash
+cd skills && rm -f tao-animation-bai-giang.zip && zip -r -X tao-animation-bai-giang.zip tao-animation-bai-giang && cd ..
+```
+
+Không cài skill vẫn làm được: dán các lời nhờ trong [`PROMPT_TAO_ANIMATION.md`](PROMPT_TAO_ANIMATION.md).
+
+## 7. Quy ước git
 
 - Nhánh `anim/<slug>` tạo từ `claude/relaxed-meitner-q01202`; PR nháp vào `claude/relaxed-meitner-q01202`.
 - Mỗi commit một việc, message tiếng Việt có mã thay đổi của spec, ví dụ `khuc-xa-song: đổi nhãn năng lượng thành Kr² (S-01)`.
-- Chỉ sửa `specs/<slug>.md`, `src/<slug>/`, `noidung/<slug>.json`, `animations/<slug>/`, dòng của slug trong `manifest.json`. Không sửa `_nguon/`, `lib/`, `tools/`, `tests/`, `config.js`, hay file của bài khác; bộ khung thiếu gì thì báo `NEEDS_ESCALATION` để người phụ trách sửa riêng.
+- Chỉ sửa `specs/<slug>.md`, `src/<slug>/`, `noidung/<slug>.json`, `animations/<slug>/`, dòng của slug trong `manifest.json`. Không sửa `lib/`, `tools/`, `tests/`, `config.js`, hay file của bài khác; bộ khung thiếu gì thì báo `NEEDS_ESCALATION` để người phụ trách sửa riêng.
 - Không ghi tên model AI trong commit, PR hay mã.
 - Người dựng không tự gộp; người phụ trách gộp sau Duyệt 2.
+- Không ép đẩy (force-push) nhánh đã gộp; cần sửa tiếp thì mở nhánh mới.

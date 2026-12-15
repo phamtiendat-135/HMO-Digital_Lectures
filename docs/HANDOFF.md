@@ -1,5 +1,8 @@
 # HANDOFF: Kho học liệu số HMO (chuyển sang phiên mới)
 
+> Ghi chú 15/12/2026: các bản HTML gốc trong `_nguon/` đã được gỡ khỏi repo để kho gọn trước khi công bố (prompt gốc chuyển sang `docs/prompt-goc/`); ghi chú làm việc trong `docs/superpowers/` và `docs/codex/` cũng đã gỡ. Đường dẫn `_nguon/…` dưới đây là bản lưu trong lịch sử git; lấy lại bằng `git show 54e70d2:"_nguon/<tên file>"`.
+
+
 Cập nhật: 30/11/2026. **G2 ĐÃ DUYỆT (19/11). Đang ở chặng 4 (làm lại từ đầu ngày 30/11).** Người phụ trách: TS. Phạm Tiến Đạt (Phó Chủ nhiệm Khoa KTTV&HDH, HUS-VNU).
 
 Phiên mới đọc file này trước tiên, rồi làm tiếp từ mục 6. **Không hỏi lại những gì đã chốt ở mục 3.**

@@ -1,5 +1,8 @@
 # hat-nuoc-quay-vong — Sóng biển: hạt nước quay vòng, năng lượng truyền đi
 
+> Ghi chú 15/12/2026: các bản HTML gốc trong `_nguon/` đã được gỡ khỏi repo để kho gọn trước khi công bố (prompt gốc chuyển sang `docs/prompt-goc/`). Đường dẫn `_nguon/…` dưới đây là bản lưu trong lịch sử git; lấy lại bằng `git show 54e70d2:"_nguon/<tên file>"`.
+
+
 Số dòng trong spec này là số dòng của `_nguon/Bai5_song_bien_hat_nuoc_quay_vong.html`. Ảnh bằng chứng nằm ở `audit/screens/hat-nuoc-quay-vong/`.
 
 ## 1. Định danh

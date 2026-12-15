@@ -1,12 +1,15 @@
 # song-than-hut-chim — Sóng thần do động đất tại đới hút chìm
 
+> Ghi chú 15/12/2026: các bản HTML gốc trong `_nguon/` đã được gỡ khỏi repo để kho gọn trước khi công bố (prompt gốc chuyển sang `docs/prompt-goc/`). Đường dẫn `_nguon/…` dưới đây là bản lưu trong lịch sử git; lấy lại bằng `git show 54e70d2:"_nguon/<tên file>"`.
+
+
 ## 1. Định danh
 
 | File gốc | Học phần | Bài | Dung lượng | Công nghệ | Chạy offline |
 |---|---|---|---|---|---|
 | `_nguon/song_than_hut_chim_1.html` (837 dòng) | (để trống, TS. Đạt xếp sau; màn chờ ghi "Hải dương học đại cương · Chương Sóng biển") | (để trống) | 73,5 KB (75.269 byte) | Vanilla JS + Canvas 2D (một canvas 1440 × 1008) + thanh điều khiển HTML; không thư viện | Có. Chặn mạng: 0 request, 0 lỗi console ở cả 3 khung (`audit/screens/song-than-hut-chim/log.json`) |
 
-Prompt gốc: `_nguon/prompts/prompt_tsunami_animation.md`.
+Prompt gốc: `docs/prompt-goc/prompt_tsunami_animation.md`.
 
 **Mục tiêu học tập**
 1. Giải thích vì sao sóng thần sinh ra do đáy biển biến dạng vĩnh viễn chứ không do sóng địa chấn.

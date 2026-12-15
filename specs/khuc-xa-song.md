@@ -1,11 +1,14 @@
 # khuc-xa-song — Khúc xạ sóng: vì sao mũi đất hứng sóng, vịnh lại êm?
 
+> Ghi chú 15/12/2026: các bản HTML gốc trong `_nguon/` đã được gỡ khỏi repo để kho gọn trước khi công bố (prompt gốc chuyển sang `docs/prompt-goc/`). Đường dẫn `_nguon/…` dưới đây là bản lưu trong lịch sử git; lấy lại bằng `git show 54e70d2:"_nguon/<tên file>"`.
+
+
 ## 1. Định danh
 
 | Mục | Giá trị |
 |---|---|
 | File gốc | `_nguon/khuc_xa_song_HMO.html` (1.477 dòng) |
-| Prompt gốc | `_nguon/prompts/prompt_khuc_xa_song_animation.md` |
+| Prompt gốc | `docs/prompt-goc/prompt_khuc_xa_song_animation.md` |
 | Học phần · Bài | để trống (TS. Đạt xếp sau); tiêu đề gốc ghi chương Sóng biển, HDHDC |
 | Dung lượng | 407 KB (416.727 byte). Trong đó **316.770 byte (76%) là logo HMO dạng SVG base64 nhúng HAI lần** (dòng 88: 158.404 ký tự; dòng 107: 158.366 ký tự). Mã + CSS + chữ chỉ ≈ 100 KB |
 | Công nghệ | Vanilla JS; Canvas 2D (nền độ sâu, đỉnh sóng, tia sóng) + SVG phủ (nhãn, chú thích); không thư viện; font khai báo Calibri/Segoe UI/Arial, không nhúng |

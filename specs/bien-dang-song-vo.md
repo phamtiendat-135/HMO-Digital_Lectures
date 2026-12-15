@@ -1,5 +1,8 @@
 # bien-dang-song-vo — Sóng vào bờ: biến dạng và sóng vỡ
 
+> Ghi chú 15/12/2026: các bản HTML gốc trong `_nguon/` đã được gỡ khỏi repo để kho gọn trước khi công bố (prompt gốc chuyển sang `docs/prompt-goc/`). Đường dẫn `_nguon/…` dưới đây là bản lưu trong lịch sử git; lấy lại bằng `git show 54e70d2:"_nguon/<tên file>"`.
+
+
 Review ngày 13/11/2026. Bằng chứng: số dòng của `_nguon/bien_dang_song_vo.html`; ảnh `audit/screens/bien-dang-song-vo/`; phép tính lại độc lập bằng Python (lý thuyết sóng tuyến tính, g = 9,81 m/s²).
 
 ## 1. Định danh
@@ -7,7 +10,7 @@ Review ngày 13/11/2026. Bằng chứng: số dòng của `_nguon/bien_dang_song
 | Mục | Giá trị |
 |---|---|
 | File gốc | `_nguon/bien_dang_song_vo.html` (637 dòng) |
-| Prompt gốc | `_nguon/prompts/prompt_bien_dang_song_animation.md` |
+| Prompt gốc | `docs/prompt-goc/prompt_bien_dang_song_animation.md` |
 | Học phần · Bài | để trống (TS. Đạt xếp sau); màn hình chờ đang ghi "Hải dương học đại cương · Chương Sóng biển" (dòng 80) |
 | Dung lượng | 58 KB (59.438 byte) |
 | Công nghệ | Vanilla JS + Canvas 2D (một canvas 1440 × 1008), thanh điều khiển HTML; không thư viện |

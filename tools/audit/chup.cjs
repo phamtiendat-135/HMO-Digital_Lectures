@@ -1,5 +1,6 @@
 // Chụp bằng chứng hiện trạng: mỗi animation ở 3 khung, giây 0/5/15, có chặn mạng.
 // Dùng: node tools/audit/chup.cjs [slug…]
+// Từ 15/12/2026 thư mục _nguon/ không còn trong repo; muốn chạy lại thì lấy về trước: git checkout 54e70d2 -- _nguon (đừng commit).
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');

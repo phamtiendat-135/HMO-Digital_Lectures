@@ -1,5 +1,8 @@
 # chu-ky-trieu-18-6-nam — Hai chu kỳ nhiều năm của Mặt Trăng chi phối triều cao (18,61 năm và 8,85 năm)
 
+> Ghi chú 15/12/2026: các bản HTML gốc trong `_nguon/` đã được gỡ khỏi repo để kho gọn trước khi công bố (prompt gốc chuyển sang `docs/prompt-goc/`). Đường dẫn `_nguon/…` dưới đây là bản lưu trong lịch sử git; lấy lại bằng `git show 54e70d2:"_nguon/<tên file>"`.
+
+
 > Số dòng trong spec này trỏ vào mã riêng của animation sau khi tách bundle: `nodal-piece-vi-standalone.jsx` (uuid `6c8933c7…`, 744 dòng), lấy lại bằng `node tools/audit/tach-bundle.cjs "_nguon/Chu ky trieu Mat Trang-latest.html" <thư mục>`. "tpl" = `template.html` của bundle; "v3" = `animations-v3.jsx` (uuid `caff81db…`).
 >
 > **Lưu ý về tên:** tên file gợi ý "chu kỳ triều theo Mặt Trăng" (ngày triều 24 h 50 phút), nhưng nội dung thật là **biến điệu nhiều năm** của triều cao theo Haigh, Eliot & Pattiaratchi (2011): chu kỳ nút 18,61 năm và chu kỳ cận điểm 8,85 năm. Không có cảnh nào nói về ngày Mặt Trăng, tháng giao hội hay triều cường – triều kém nửa tháng. Slug giữ nguyên; tên hiển thị dùng tiêu đề ở trên.

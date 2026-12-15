@@ -1,6 +1,6 @@
 # Chuẩn chung cho mọi animation trong Kho học liệu số HMO
 
-Worker nhận ba thứ: file này, `specs/<slug>.md`, và file nguồn trong `_nguon/`. Mọi điều dưới đây là bắt buộc trừ khi spec ghi khác.
+Người dựng nhận hai thứ: file này và `specs/<slug>.md` (bài sửa từ bản HTML cũ thì nhận thêm file đó). Mọi điều dưới đây là bắt buộc trừ khi spec ghi khác.
 
 ## 1. Sản phẩm của một animation
 
@@ -11,7 +11,7 @@ Worker nhận ba thứ: file này, `specs/<slug>.md`, và file nguồn trong `_n
 | `noidung/<slug>.json` | Tên, mô tả, các cảnh (tên + đoạn Giải thích), 4 câu hỏi, dòng nguồn. |
 | `animations/<slug>/index.html` | Bản phát hành, sinh bằng `node tools/build.mjs <slug>`. Không sửa tay. |
 
-Không sửa `lib/`, `tools/`, `tests/`, `config.js`, `_nguon/`, hay file của animation khác. Nếu bộ khung thiếu thứ bạn cần, dừng lại và báo `NEEDS_ESCALATION` kèm mô tả, không tự vá.
+Không sửa `lib/`, `tools/`, `tests/`, `config.js`, hay file của animation khác. Nếu bộ khung thiếu thứ bạn cần, dừng lại và báo `NEEDS_ESCALATION` kèm mô tả, không tự vá.
 
 **Dùng Preact + JSX (`main.jsx`)**: được phép (`preact` đã có trong `package.json`, build biên dịch JSX sẵn). Preact **không** đổi tên thuộc tính SVG dạng camelCase như React: `strokeWidth`, `textAnchor`, `fontSize`, `dominantBaseline` sẽ bị bỏ qua lặng lẽ. Trong JSX luôn viết đúng tên thuộc tính SVG dạng kebab-case: `stroke-width`, `text-anchor`, `font-size`, `font-weight`, `stroke-dasharray`, `fill-opacity`, `dominant-baseline`. Ngoại lệ là các tên vốn camelCase trong SVG: `viewBox`, `preserveAspectRatio`, `gradientUnits`. Riêng `class` viết là `class`.
 
