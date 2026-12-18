@@ -107,7 +107,8 @@ def doc_glorys(tep_ds):
         lo = next((ten[n] for n in ('longitude', 'lon', 'nav_lon') if n in ten), None)
         la = next((ten[n] for n in ('latitude', 'lat', 'nav_lat') if n in ten), None)
         tg = next((ten[n] for n in ('time', 'time_counter') if n in ten), None)
-        if not (lo and la and tg):
+        khi_hau = ds[ten['uo']].dimensions[0].lower() == 'month'   # tệp khí hậu tháng 1, tháng 7 đã tính sẵn
+        if not (lo and la and (tg or khi_hau)):
             dung(f'{tep} thiếu toạ độ kinh độ, vĩ độ hoặc thời gian')
         x = np.array(ds[lo][:], float); y = np.array(ds[la][:], float)
         x = np.where(x > 180, x - 360, x)
@@ -122,9 +123,20 @@ def doc_glorys(tep_ds):
             U = np.take(U, int(np.argmin(sau)), axis=k); V = np.take(V, int(np.argmin(sau)), axis=k)
             print(f'{os.path.basename(tep)}: lấy tầng {sau.min():.3f} m')
             chieu.pop(k)
-        if chieu[0] not in ('time', 'time_counter') or len(chieu) != 3:
-            dung(f'{tep}: chiều của uo là {u.dimensions}, cần (time, [depth,] lat, lon)')
-        ngay = netCDF4.num2date(ds[tg][:], ds[tg].units, getattr(ds[tg], 'calendar', 'standard'))
+        if chieu[0] not in ('time', 'time_counter', 'month') or len(chieu) != 3:
+            dung(f'{tep}: chiều của uo là {u.dimensions}, cần (time hoặc month, [depth,] lat, lon)')
+        if khi_hau:
+            # tệp khí hậu: chiều month mang giá trị 1 và 7 (hoặc chỉ số 0, 1 theo thứ tự tháng 1, tháng 7)
+            th_tep = [int(m) for m in ds[ten['month']][:]] if 'month' in ten else list(range(U.shape[0]))
+            if sorted(th_tep) == [0, 1]:
+                th_tep = [1, 7]
+                print(f'{os.path.basename(tep)}: chiều month là chỉ số 0, 1; coi là tháng 1, tháng 7')
+            if sorted(th_tep) != [1, 7]:
+                dung(f'{tep}: chiều month có {th_tep}, cần tháng 1 và tháng 7')
+            mo_ta = {a: getattr(ds, a) for a in ds.ncattrs()}
+            print(f'{os.path.basename(tep)}: tệp khí hậu tháng {th_tep}; thuộc tính: {mo_ta or "không có"}')
+        else:
+            ngay = netCDF4.num2date(ds[tg][:], ds[tg].units, getattr(ds[tg], 'calendar', 'standard'))
         if not np.all(np.diff(y) > 0):
             o = np.argsort(y); y = y[o]; U = U[:, o]; V = V[:, o]
         o = np.argsort(x); x = x[o]; U = U[:, :, o]; V = V[:, :, o]
@@ -132,20 +144,30 @@ def doc_glorys(tep_ds):
             lon, lat = x, y
         elif len(x) != len(lon) or len(y) != len(lat) or np.abs(x - lon).max() > 1e-6 or np.abs(y - lat).max() > 1e-6:
             dung('các tệp GLORYS có lưới khác nhau')
-        for n, nd in enumerate(ngay):
-            for k, th in THANG.items():
-                if nd.month == th and nd.year in NAM:
-                    gop[k].append((nd.year, U[n], V[n]))
+        if khi_hau:
+            for n, th_n in enumerate(th_tep):
+                for k, th in THANG.items():
+                    if th_n == th:
+                        gop[k].append(('khí hậu', U[n], V[n]))
+        else:
+            for n, nd in enumerate(ngay):
+                for k, th in THANG.items():
+                    if nd.month == th and nd.year in NAM:
+                        gop[k].append((nd.year, U[n], V[n]))
         ds.close()
-    if lon.min() > LON0 + 0.05 or lon.max() < LON1 - 0.05 or lat.min() > LAT0 + 0.05 or lat.max() < LAT1 - 0.05:
+    # cho lệch tối đa một ô lưới 1/12° ở mép (tệp CMEMS dừng ở 124,917°Đ)
+    if lon.min() > LON0 + 0.1 or lon.max() < LON1 - 0.1 or lat.min() > LAT0 + 0.1 or lat.max() < LAT1 - 0.1:
         dung(f'vùng tệp {lon.min():.2f}–{lon.max():.2f}°Đ, {lat.min():.2f}–{lat.max():.2f}°B không phủ {LON0:g}–{LON1:g}°Đ, {LAT0:g}–{LAT1:g}°B')
     ra = {'lon': lon, 'lat': lat}
     for k, ds_ in gop.items():
-        nam = sorted({a for a, _, _ in ds_})
         if not ds_:
             dung(f'không có số liệu {k} trong 2012–2021')
-        print(f'dòng {k}: gộp {len(ds_)} trường, các năm {nam[0]}–{nam[-1]} ({len(nam)} năm)')
-        if len(nam) < len(NAM):
+        nam = sorted({a for a, _, _ in ds_ if a != 'khí hậu'})
+        if not nam:
+            print(f'dòng {k}: lấy từ tệp khí hậu (trung bình 2012–2021 do người gửi tính sẵn)')
+        else:
+            print(f'dòng {k}: gộp {len(ds_)} trường, các năm {nam[0]}–{nam[-1]} ({len(nam)} năm)')
+        if nam and len(nam) < len(NAM):
             print(f'  LƯU Ý: thiếu năm {sorted(set(NAM) - set(nam))}')
         ra[k + '-u'] = np.nanmean([a for _, a, _ in ds_], 0)
         ra[k + '-v'] = np.nanmean([b for _, _, b in ds_], 0)
