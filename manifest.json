@@ -151,6 +151,46 @@
       }
     },
     {
+      "slug": "hai-luu-mat",
+      "ten": "Hải lưu mặt",
+      "hocPhan": "Hải dương học đại cương",
+      "bai": "Bài 7",
+      "moTa": "Gió đẩy lớp nước mặt thành các vòng hoàn lưu, dồn về bờ tây, và ở Biển Đông đổi chiều theo gió mùa.",
+      "tags": [
+        "hải lưu mặt",
+        "hoàn lưu do gió",
+        "vòng hoàn lưu cận nhiệt",
+        "dòng biên tây",
+        "Stommel",
+        "dòng vòng cực Nam Cực",
+        "Biển Đông",
+        "gió mùa",
+        "ERA5",
+        "GLORYS12"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-18",
+      "phienBan": "0.1.0",
+      "dungLuong": 293221,
+      "giayThumb": 6,
+      "canhThumb": 4,
+      "tomTat": {
+        "kienThuc": [
+          "Hải lưu mặt do gió gây ra, nằm trong lớp 100–200 m trên cùng.",
+          "Lục địa chắn dòng và Trái Đất quay làm dòng khép thành vòng hoàn lưu cận nhiệt.",
+          "Dòng biên tây hẹp, nhanh, ấm; dòng biên đông rộng, chậm, lạnh."
+        ],
+        "kyNang": [
+          "Đổi tốc độ dòng chảy sang km/ngày.",
+          "Xác định chiều quay của vòng hoàn lưu ở hai bán cầu.",
+          "So sánh lưu lượng bằng Sverdrup."
+        ],
+        "ungDung": [
+          "Dự đoán hướng trôi của vật nổi, dầu tràn, rác thải ở Biển Đông theo mùa gió."
+        ]
+      }
+    },
+    {
       "slug": "hat-nuoc-quay-vong",
       "ten": "Sóng biển: hạt nước quay vòng, năng lượng truyền đi",
       "hocPhan": "Hải dương học đại cương",

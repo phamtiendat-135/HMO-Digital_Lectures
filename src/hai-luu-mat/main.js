@@ -6,6 +6,8 @@ import { PARACEL, SPRATLY } from '../van-chuyen-ekman/bando-du-lieu.js';
 import { LAND } from '../van-chuyen-ekman/duong-bo.js';
 import { BON, vanToc, duongDong } from './stommel.js';
 import { THE_GIOI } from './the-gioi.js';
+import { GIO, DONG, CHAI } from './du-lieu.js';
+import { taoHat, viTriHat, tuoiHat, noiSuy } from './hat-troi.js';
 
 const W = 1440, H = 1080, TOP = 86, SRC_Y = 952;
 const C = { navy: '#0A2E5C', ocean: '#1B4E8F', sky: '#60C0F0', orange: '#F07800', orangeDark: '#9A4A00', ink: '#0F1E3A', slate: '#546E8F', line: '#B9C8DB', pale: '#EAF4FB', sea: '#D9ECF8', green: '#1E7B4A', red: '#B3261E', cold: '#2F7FD0', warm: '#F6C68E', land: '#EFE5CF', landLine: '#A8987A' };
@@ -252,8 +254,7 @@ function canh1(c, t) {
     chu(c, s, bx + 110, by + 140, { sz: 34, w: 700, align: 'center', color: col, halo: false });
     c.restore();
   });
-  chuLon(c, ng('Chai nhựa trôi về đâu?', 'Where will the bottle drift?'), 1150, 200, { align: 'center', a: ep(t, 1, 2) });
-  chuThich(c, ng('Tháng 1 và tháng 7 có giống nhau không?', 'Is it the same in January and in July?'), 1150, 250, 470, fade(t, 3, 99), { center: true });
+  if (coChu()) for (const [k, s] of [ng(['Tháng 1 và tháng 7', 'có giống nhau không?'], ['January and July:', 'the same path?'])].flat().entries()) chuLon(c, s, 1150, 230 + k * 52, { align: 'center', a: ep(t, 2.5, 3.5) });
   chuThich(c, ng('Chai không tự bơi: nó trôi theo lớp nước mặt. Ai đẩy lớp nước ấy?', 'A bottle cannot swim: it rides the surface water. What pushes that water?'), 1150, 730, 470, fade(t, 9, 99), { center: true, vien: C.orange });
 }
 
@@ -317,7 +318,7 @@ function canh2(c, t) {
   // bộ đếm quãng đường theo ngày
   const aSo = ep(tt, 8, 9.5);
   if (aSo > 0 && coChu()) {
-    const bx = 860, by = 112, bw = 540, bh = toiGian() ? 190 : 200;
+    const bx = 830, by = 112, bw = 580, bh = toiGian() ? 190 : 200;
     c.save(); c.globalAlpha = aSo;
     rrect(c, bx, by, bw, bh, 16); c.fillStyle = 'rgba(255,255,255,.96)'; c.fill(); c.strokeStyle = C.orange; c.lineWidth = 3; c.stroke();
     chu(c, ng('Gió 10 m/s → nước 0,2–0,3 m/s', 'Wind 10 m/s → water 0.2–0.3 m/s'), bx + 24, by + 58, { sz: toiGian() ? 34 : 30, w: 700, halo: false });
@@ -325,7 +326,7 @@ function canh2(c, t) {
     const ngay = ST.giam ? 1 : ep(tt, 10, 15);
     chu(c, (LA_EN ? 'Day ' : 'Ngày ') + vn(ngay, 1).replace(/[,.]0$/, ''), bx + 24, by + 120, { sz: 28, w: 400, color: C.slate, halo: false });
     chu(c, vn(17.28 * ngay, 0) + '–' + vn(25.92 * ngay, 0) + ' km', bx + bw - 24, by + 124, { sz: toiGian() ? 52 : 46, w: 700, align: 'right', color: C.orangeDark, halo: false });
-    if (dayDu()) chu(c, ng('0,2 × 86.400 s ≈ 17 km;  0,3 × 86.400 s ≈ 26 km', '0.2 × 86,400 s ≈ 17 km;  0.3 × 86,400 s ≈ 26 km'), bx + 24, by + 176, { sz: 22, color: C.slate, halo: false });
+    if (dayDu()) chu(c, ng('0,2 × 86.400 s ≈ 17 km;  0,3 × 86.400 s ≈ 26 km', '0.2 × 86,400 s ≈ 17 km;  0.3 × 86,400 s ≈ 26 km'), bx + 24, by + 176, { sz: 21, color: C.slate, halo: false });
     c.restore();
   }
   chuThich(c, ng('Gió chỉ kéo được nước mặt chạy bằng 2–3% tốc độ gió, vì nước đặc hơn không khí hơn 800 lần.', 'The wind moves surface water at only 2–3% of its own speed: water is over 800 times denser than air.'), 860, 360, 540, fade(tt, 11, 99), { sz: 26 });
@@ -336,7 +337,7 @@ function canh2(c, t) {
 const P3 = { x0: 70, y0: 120, w: 1300, h: 640, lat0: 60 };
 const Y3 = (lat) => P3.y0 + ((P3.lat0 - lat) / (2 * P3.lat0)) * P3.h;
 /** Dòng mặt (tương đối) theo vĩ độ trên Trái Đất toàn nước: về tây ở 0–30°, về đông ở 30–60°. */
-const dongVD = (lat) => -Math.cos((Math.PI * Math.abs(lat)) / 30) * (Math.abs(lat) < 30 ? 1 : 0.8);
+const dongVD = (lat) => { const a = Math.abs(lat); return a <= 30 ? -Math.sin((Math.PI * (a + 10)) / 40) : 0.8 * Math.sin((Math.PI * (a - 30)) / 30); };
 function veDaiNen(c) {
   c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP);
   rrect(c, P3.x0, P3.y0, P3.w, P3.h, 14); c.fillStyle = C.sea; c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke();
@@ -368,7 +369,7 @@ function canh3(c, t) {
   const aGio = ep(tt, 0.5, 2.5) * (1 - 0.55 * ep(tt, 7, 9));
   for (const la of [-48, -15, 15, 48]) for (let i = 0; i < 6; i++) {
     const s = Math.sign(la), tay = Math.abs(la) < 30, x = P3.x0 + 110 + i * 215, y = Y3(la);
-    const dx = (tay ? -1 : 1) * 70, dy = (tay ? 1 : -1) * s * -20;
+    const dx = (tay ? -1 : 1) * 70, dy = (tay ? 1 : -1) * s * 20; // mậu dịch: về tây và về xích đạo; gió tây: về đông và về cực
     muiTenVien(c, x - dx / 2, y - dy / 2, x + dx / 2, y + dy / 2, { color: 'rgba(84,110,143,.9)', w: 5, head: 18, a: aGio });
   }
   c.restore();
@@ -452,7 +453,7 @@ function chieuQuay(c, x, y, r, cungChieuKim, a = 1, mau = C.navy) {
 }
 
 /* ---------- Cảnh 4: lục địa chắn, dòng khép thành vòng ---------- */
-const B4 = { x: 380, w: 680, h: 340, yB: 120, yN: 530 };
+const B4 = { x: 200, w: 700, h: 340, yB: 120, yN: 530 };
 function canh4(c, t) {
   const tt = t - 52;
   chuanBiMoHinh();
@@ -463,7 +464,7 @@ function canh4(c, t) {
   for (const k of khung) { rrect(c, B4.x - 300 * (1 - vao), k.y, B4.w + 600 * (1 - vao), B4.h, 12); c.fillStyle = C.sea; c.fill(); }
   // xích đạo
   const yXD = (B4.yB + B4.h + B4.yN) / 2;
-  c.strokeStyle = 'rgba(10,46,92,.5)'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(40, yXD); c.lineTo(1100, yXD); c.stroke();
+  c.strokeStyle = 'rgba(10,46,92,.5)'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(40, yXD); c.lineTo(1000, yXD); c.stroke();
   if (coChu()) chu(c, ng('Xích đạo', 'Equator'), 50, yXD - 10, { sz: toiGian() ? 30 : 24, w: 600, color: C.navy });
   // dải dòng thẳng (như cảnh 3) mờ dần, vòng hiện dần
   const aDai = 1 - ep(tt, 4, 7), aVong = ep(tt, 4.5, 8);
@@ -497,11 +498,11 @@ function canh4(c, t) {
   }
   const aQ = ep(tt, 8, 9.5);
   if (coChu() && aQ > 0) {
-    nhanHop(c, ng('↻ theo chiều kim đồng hồ', '↻ clockwise'), B4.x + B4.w / 2, B4.yB + B4.h / 2 + 76, { align: 'center', a: aQ, color: C.orangeDark });
-    nhanHop(c, ng('↺ ngược chiều kim đồng hồ', '↺ anticlockwise'), B4.x + B4.w / 2, B4.yN + B4.h / 2 + 76, { align: 'center', a: aQ, color: C.cold });
+    nhanHop(c, ng('Theo chiều kim đồng hồ', 'Clockwise'), B4.x + B4.w / 2, B4.yB + B4.h / 2 + 76, { align: 'center', a: aQ, color: C.orangeDark });
+    nhanHop(c, ng('Ngược chiều kim đồng hồ', 'Anticlockwise'), B4.x + B4.w / 2, B4.yN + B4.h / 2 + 76, { align: 'center', a: aQ, color: C.cold });
   }
-  chuThich(c, ng('Lục địa chắn → dòng quay thành vòng', 'Continents block → the flow turns into a gyre'), 1180, 150, 240, fade(tt, 5, 99), { vien: C.orange, sz: 26 });
-  chuThich(c, ng('Bắc bán cầu: theo chiều kim đồng hồ. Vì sao lệch phải: xem bài Hiệu ứng Coriolis.', 'Northern Hemisphere: clockwise. Why the flow turns right: see The Coriolis effect.'), 1180, 520, 240, fade(tt, 10, 99), { sz: 24 });
+  chuThich(c, ng('Lục địa chắn → dòng quay thành vòng', 'Continents block → the flow turns into a gyre'), 1040, 150, 370, fade(tt, 5, 99), { vien: C.orange, sz: 28 });
+  chuThich(c, ng('Bắc bán cầu: theo chiều kim đồng hồ; Nam bán cầu: ngược lại. Vì sao lệch phải: xem bài Hiệu ứng Coriolis.', 'Northern Hemisphere: clockwise; Southern: the other way. Why the flow turns right: see The Coriolis effect.'), 1040, 530, 370, fade(tt, 10, 99), { sz: 26 });
 }
 
 /* ---------- Cảnh 5: dòng biên tây (tự do, lap 10) ---------- */
@@ -572,17 +573,17 @@ P6.k = P6.w / 360; P6.h = (P6.lat1 - P6.lat0) * P6.k;
 const X6 = (lon) => P6.x0 + ((((lon - P6.lon0) % 360) + 360) % 360) * P6.k, Y6 = (lat) => P6.y0 + (P6.lat1 - lat) * P6.k;
 // vòng sơ đồ: tâm (kinh độ 0–360 tính từ Greenwich), nửa trục, chiều (1 thuận kim đồng hồ), lệch tâm về tây cho dòng biên tây hẹp
 const VONG = [
-  { ten: ng('Bắc Thái Bình Dương', 'North Pacific'), lon: 185, lat: 28, rx: 50, ry: 13, cw: 1, ma: [ng('Kuroshio', 'Kuroshio'), ng('California', 'California')] },
-  { ten: ng('Nam Thái Bình Dương', 'South Pacific'), lon: 225, lat: -28, rx: 52, ry: 13, cw: -1, ma: [ng('Đông Úc', 'East Australian'), ng('Peru', 'Peru')] },
-  { ten: ng('Bắc Đại Tây Dương', 'North Atlantic'), lon: 320, lat: 30, rx: 30, ry: 12, cw: 1, ma: ['Gulf Stream', ng('Canary', 'Canary')] },
-  { ten: ng('Nam Đại Tây Dương', 'South Atlantic'), lon: 345, lat: -25, rx: 22, ry: 11, cw: -1, ma: [ng('Brazil', 'Brazil'), ng('Benguela', 'Benguela')] },
-  { ten: ng('Ấn Độ Dương', 'Indian Ocean'), lon: 80, lat: -28, rx: 28, ry: 11, cw: -1, ma: [ng('Agulhas', 'Agulhas'), ng('Tây Úc', 'West Australian')] },
+  { ten: ng('Bắc Thái Bình Dương', 'North Pacific'), lon: 180, lat: 28, rx: 55, ry: 13, cw: 1, ma: [ng('Kuroshio', 'Kuroshio'), ng('California', 'California')] },
+  { ten: ng('Nam Thái Bình Dương', 'South Pacific'), lon: 210, lat: -28, rx: 66, ry: 13, cw: -1, ma: [ng('Đông Úc', 'East Australian'), ng('Peru', 'Peru')] },
+  { ten: ng('Bắc Đại Tây Dương', 'North Atlantic'), lon: 318, lat: 30, rx: 32, ry: 12, cw: 1, ma: ['Gulf Stream', ng('Canary', 'Canary')] },
+  { ten: ng('Nam Đại Tây Dương', 'South Atlantic'), lon: 338, lat: -26, rx: 24, ry: 11, cw: -1, ma: [ng('Brazil', 'Brazil'), ng('Benguela', 'Benguela')] },
+  { ten: ng('Ấn Độ Dương', 'Indian Ocean'), lon: 75, lat: -28, rx: 38, ry: 11, cw: -1, ma: [ng('Agulhas', 'Agulhas'), ng('Tây Úc', 'West Australian')] },
 ];
 /** Điểm trên vòng sơ đồ: u ∈ [0, 1), đi theo chiều dòng; phía tây bị ép hẹp. */
 function diemVong(v, u) {
   const g = (v.cw > 0 ? -1 : 1) * u * TAU;
   let cx = Math.cos(g); const sy = Math.sin(g);
-  cx = cx < 0 ? cx * 0.55 : cx; // nửa tây hẹp lại
+  cx = cx < 0 ? cx * 0.7 : cx; // nửa tây hẹp lại
   return [v.lon + cx * v.rx, v.lat + sy * v.ry];
 }
 function veTheGioi(c) {
@@ -636,23 +637,22 @@ function canh6(c, t) {
   if (aRac > 0) {
     const v = VONG[0], gom = ST.giam ? 1 : ep(tt, 14, 22);
     for (let i = 0; i < 46; i++) {
-      const g0 = i * 2.399, r0 = 0.25 + 0.7 * ((i * 0.618) % 1);
+      const g0 = i * 2.399, r0 = 0.15 + 0.6 * ((i * 0.618) % 1);
       const r = r0 * (1 - 0.82 * gom), g = g0 - (ST.giam ? 0 : tt * 0.25);
-      cham(c, X6(v.lon + Math.cos(g) * r * v.rx * 0.8), Y6(v.lat + Math.sin(g) * r * v.ry * 0.9), 3.5, `rgba(84,110,143,${0.8 * aRac})`);
+      cham(c, X6(v.lon + Math.cos(g) * r * v.rx * 0.8), Y6(v.lat + Math.sin(g) * r * v.ry * 0.75), 3.5, `rgba(84,110,143,${0.8 * aRac})`);
     }
   }
   c.restore();
   // Biển Đông và hai quần đảo trên bản đồ thế giới
   if (coChu()) {
-    nhanBD(c, ng('Biển Đông', 'East Vietnam Sea'), X6(100), Y6(-6), { sz: toiGian() ? 26 : 20, w: 400, neo: [X6(114), Y6(13)] });
-    if (!toiGian()) nhanBD(c, ng('Q.đ. *Hoàng Sa*, *Trường Sa* (Việt Nam)', '*Hoang Sa*, *Truong Sa* Archipelagos (Vietnam)'), X6(70), Y6(44), { sz: 18, w: 400, align: 'left', neo: [X6(112), Y6(14)] });
+    nhanBD(c, ng('Biển Đông; quần đảo\n*Hoàng Sa*, *Trường Sa* (Việt Nam)', 'East Vietnam Sea;\n*Hoang Sa*, *Truong Sa* (Vietnam)'), X6(75), Y6(-2), { sz: toiGian() ? 24 : 19, w: 400, align: 'left', neo: [X6(113), Y6(13)] });
   }
   // tên vòng (giữ ở tối giản)
   VONG.forEach((v, k) => {
     const a = ep(tt, 1.5 + k * 1.3, 2.8 + k * 1.3); if (a <= 0) return;
-    nhanHop(c, v.ten, X6(v.lon), Y6(v.lat) + 10, { align: 'center', sz: toiGian() ? 26 : 20, a });
+    nhanHop(c, v.ten, X6(v.lon + v.rx * 0.2), Y6(v.lat + (v.cw > 0 ? v.ry + 2 : -v.ry - 2)) + (v.cw > 0 ? -2 : 26), { align: 'center', sz: toiGian() ? 26 : 20, a });
     if (dayDu()) {
-      const [loT, laT] = [v.lon - v.rx * 0.55, v.lat], [loD, laD] = [v.lon + v.rx, v.lat];
+      const [loT, laT] = [v.lon - v.rx * 0.7, v.lat], [loD, laD] = [v.lon + v.rx, v.lat];
       chu(c, v.ma[0], X6(loT) - 8, Y6(laT) + (v.cw > 0 ? -12 : 26), { sz: 18, w: 600, color: C.orangeDark, align: 'right', a });
       chu(c, v.ma[1], X6(loD) + 8, Y6(laD) + 6, { sz: 18, w: 600, color: C.cold, a });
     }
@@ -673,23 +673,169 @@ function canh6(c, t) {
   chuThich(c, ng('Rác nổi tụ ở tâm vòng: mảng rác Bắc Thái Bình Dương rộng khoảng 1,6 triệu km².', 'Floating debris gathers at gyre centres: the North Pacific garbage patch covers about 1.6 million km².'), 1400, yCG + 34, 640, fade(tt, 15, 99), { sz: 24, right: true });
 }
 
-/* ---------- Cảnh 7–8: Biển Đông theo dữ liệu (chờ file dòng chảy GLORYS12V1, Việc 4 và 9) ---------- */
-function choDuLieu(c, a) {
-  if (!coChu()) return;
-  chuThich(c, ng('Đang chờ dữ liệu dòng chảy GLORYS12V1: cảnh này sẽ vẽ dòng thật khi có số liệu.', 'Waiting for GLORYS12V1 current data: this scene will show the real flow once it arrives.'), 1150, 420, 470, a, { center: true, color: C.slate });
+/* ---------- Cảnh 7–8: Biển Đông theo dữ liệu (gió ERA5, dòng chảy GLORYS12V1, du-lieu.js) ---------- */
+const BD = { hat: {}, gio: {}, chaiDuong: {}, km: {} };
+const CHU_KY_HAT = 12;   // 48 điểm × 6 giờ = 12 ngày dòng chảy chạy hết trong 12 giây: 1 giây ≈ 1 ngày
+function chuanBiBienDong() {
+  for (const k of ['thang-1', 'thang-7']) {
+    BD.hat[k] = taoHat(DONG, k, 1100, k === 'thang-1' ? 11 : 17);
+    // mũi tên gió mỗi 2°, chỉ trên biển (nơi có dòng chảy)
+    const ds = [];
+    for (let lo = 104; lo <= 120; lo += 2) for (let la = 6; la <= 22; la += 2) {
+      if (!noiSuy(DONG, k, lo, la)) continue;
+      const g = noiSuy(GIO, k, lo, la); if (g) ds.push([lo, la, g[0], g[1]]);
+    }
+    BD.gio[k] = ds;
+    BD.chaiDuong[k] = CHAI[k].map(([lo, la]) => [MX(lo), MY(la)]);
+    BD.km[k] = CHAI.km[k];
+  }
 }
+const mauThang = (k) => (k === 'thang-1' ? C.cold : C.orange);
+const kmTron = (k) => vn(Math.round(BD.km[k] / 10) * 10);
+function veGio(c, k, a) {
+  for (const [lo, la, u, v] of BD.gio[k]) {
+    const x = MX(lo), y = MY(la), L = 6.5; // 6,5 px cho 1 m/s
+    muiTen(c, x - (u * L) / 2, y + (v * L) / 2, x + (u * L) / 2, y - (v * L) / 2, { color: 'rgba(84,110,143,.4)', w: 2.5, head: 10, a });
+  }
+}
+function veHatBD(c, k, t, a) {
+  const hat = BD.hat[k], tp = ST.giam ? 0 : t, soVet = 10, dtVet = ST.giam ? 0.3 : 0.22;
+  c.save(); rrect(c, MAP.x0, MAP.y0, MAP.w, MAP.h, 14); c.clip();
+  c.lineCap = 'round'; c.lineWidth = 2.6;
+  for (let i = 0; i < hat.duong.length; i++) {
+    const p = viTriHat(hat, i, tp, CHU_KY_HAT); if (!p) continue;
+    const tu = tuoiHat(hat, i, tp, CHU_KY_HAT);
+    c.globalAlpha = a * Math.min(1, tu * 10, (1 - tu) * 10) * 0.85;
+    c.strokeStyle = C.navy; c.beginPath(); c.moveTo(MX(p[0]), MY(p[1]));
+    for (let j = 1; j <= soVet; j++) {
+      const tj = tp - j * dtVet; if (tuoiHat(hat, i, tj, CHU_KY_HAT) > tu) break;   // không nối qua lúc hạt sinh lại
+      const q = viTriHat(hat, i, tj, CHU_KY_HAT); if (!q) break;
+      c.lineTo(MX(q[0]), MY(q[1]));
+    }
+    c.stroke();
+    c.fillStyle = C.navy; c.fillRect(MX(p[0]) - 1.6, MY(p[1]) - 1.6, 3.2, 3.2);
+  }
+  c.restore();
+}
+/** Mũi tên cong lớn đánh dấu một dòng (đi qua các điểm kinh vĩ), có viền trắng. */
+function muiTenDong(c, diem, mau, a) {
+  if (a <= 0.001) return;
+  const P = diem.map(([lo, la]) => [MX(lo), MY(la)]);
+  c.save(); c.globalAlpha *= a; c.lineCap = 'round'; c.lineJoin = 'round';
+  for (const [w, col] of [[15, 'rgba(255,255,255,.85)'], [9, mau]]) {
+    c.strokeStyle = col; c.lineWidth = w; c.beginPath(); P.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke();
+  }
+  c.restore();
+  const [x1, y1] = P[P.length - 2], [x2, y2] = P[P.length - 1];
+  muiTenVien(c, x1, y1, x2, y2, { color: mau, w: 9, head: 30, a });
+}
+const DONG_NOI_BAT = {
+  'thang-1': [
+    { diem: [[109.75, 15.6], [109.45, 13.2], [109.0, 11.2], [107.9, 9.6]], nhan: ng('Dòng dọc bờ\nvề tây nam', 'Coastal current\nto the southwest'), x: 107.2, y: 14.3, align: 'right' },
+    { diem: [[121.1, 20.7], [120.0, 20.75], [118.6, 20.3]], nhan: ng('Nước Thái Bình Dương\nvào qua eo Luzon', 'Pacific water enters\nthrough Luzon Strait'), x: 120.9, y: 22.3, align: 'right' },
+  ],
+  'thang-7': [
+    { diem: [[109.3, 12.3], [109.55, 14.2], [109.9, 16.2]], nhan: ng('Dòng dọc bờ\nvề bắc', 'Coastal current\nto the north'), x: 107.3, y: 14.3, align: 'right' },
+    { diem: [[109.4, 11.25], [111.0, 11.7], [113.6, 11.2]], nhan: ng('Dòng tách bờ\nra phía đông', 'Offshore jet\nto the east'), x: 111.6, y: 10.45, align: 'left' },
+  ],
+};
 function canh7(c, t) {
+  const k = DK.thang;
   veBienDong(c);
+  veGio(c, k, 1);
+  veHatBD(c, k, t, 1);
+  for (const d of DONG_NOI_BAT[k]) muiTenDong(c, d.diem, mauThang(k), 0.75);
   nhanBienDong(c);
-  chuLon(c, DK.thang === 'thang-1' ? ng('Tháng 1: gió Đông Bắc', 'January: northeast monsoon') : ng('Tháng 7: gió Tây Nam', 'July: southwest monsoon'), 1150, 200, { align: 'center', color: DK.thang === 'thang-1' ? C.cold : C.orangeDark });
-  choDuLieu(c, 1);
+  if (coChu()) for (const d of (toiGian() ? DONG_NOI_BAT[k].slice(0, k === 'thang-1' ? 1 : 2) : DONG_NOI_BAT[k])) nhanBD(c, d.nhan, MX(d.x), MY(d.y), { align: d.align, sz: toiGian() ? 30 : 24, w: 420, nen: 'rgba(255,255,255,.92)' });
+  const thang1 = k === 'thang-1';
+  chuLon(c, thang1 ? ng('Tháng 1: gió Đông Bắc', 'January: northeast monsoon') : ng('Tháng 7: gió Tây Nam', 'July: southwest monsoon'), 1150, 180, { align: 'center', color: thang1 ? C.cold : C.orangeDark });
+  // chú giải: mũi tên gió và hạt dòng chảy
+  if (coChu()) {
+    const x = 920, y = 236, tg = toiGian(), sz = tg ? 26 : 24;
+    c.save(); rrect(c, x, y, 480, 132, 14); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke(); c.restore();
+    muiTen(c, x + 26, y + 44, x + 26 + 5 * 6.5, y + 44, { color: 'rgba(84,110,143,.6)', w: 2.5, head: 10 });
+    chu(c, ng('gió 10 m (mũi tên mẫu: 5 m/s)', '10 m wind (this arrow: 5 m/s)'), x + 76, y + 52, { sz, halo: false });
+    c.strokeStyle = C.navy; c.lineWidth = 2.6; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + 26, y + 96); c.lineTo(x + 58, y + 92); c.stroke();
+    c.fillStyle = C.navy; c.fillRect(x + 56, y + 90, 4, 4);
+    chu(c, ng('dòng chảy mặt; 1 giây ≈ 1 ngày', 'surface current; 1 s ≈ 1 day'), x + 76, y + 102, { sz, halo: false });
+  }
+  chuThich(c, thang1
+    ? ng('Gió Đông Bắc làm hoàn lưu cả Biển Đông quay xoáy thuận (ngược chiều kim đồng hồ). Dòng dọc bờ Việt Nam chảy về tây nam.', 'The northeast monsoon turns the whole basin cyclonic (anticlockwise). The current along Vietnam flows southwest.')
+    : ng('Gió Tây Nam đảo hoàn lưu thành xoáy nghịch. Ngoài khơi Nam Trung Bộ, dòng dọc bờ tách khỏi bờ và chảy ra phía đông.', 'The southwest monsoon reverses the circulation to anticyclonic. Off south-central Vietnam the coastal current leaves the coast and flows east.'),
+    920, 430, 470, 1, { vien: thang1 ? C.cold : C.orange });
+  chuThich(c, ng('Đổi tháng ở nút phía dưới để so sánh hai mùa.', 'Switch the month below to compare the two seasons.'), 920, 690, 470, 1, { color: C.slate, sz: 24 });
+}
+
+/** Vị trí chai trên đường trôi ở tỉ lệ u (0–1 của 30 ngày): [x, y, góc]. */
+function viTriChai(k, u) {
+  const P = BD.chaiDuong[k], s = clamp(u, 0, 1) * (P.length - 1), i = Math.min(Math.floor(s), P.length - 2), f = s - i;
+  const [x1, y1] = P[i], [x2, y2] = P[i + 1];
+  return [lerp(x1, x2, f), lerp(y1, y2, f), Math.atan2(y2 - y1, x2 - x1)];
+}
+function veDuongChai(c, k, u, a) {
+  if (a <= 0.001 || u <= 0) return;
+  const P = BD.chaiDuong[k], s = clamp(u, 0, 1) * (P.length - 1), n = Math.floor(s), [xe, ye] = viTriChai(k, u);
+  c.save(); c.globalAlpha *= a; c.lineCap = 'round'; c.lineJoin = 'round';
+  for (const [w, col] of [[11, 'rgba(255,255,255,.9)'], [6, mauThang(k)]]) {
+    c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(P[0][0], P[0][1]);
+    for (let i = 1; i <= n; i++) c.lineTo(P[i][0], P[i][1]);
+    c.lineTo(xe, ye); c.stroke();
+  }
+  // chấm mỗi 5 ngày (10 điểm 12 giờ)
+  c.fillStyle = '#fff'; c.strokeStyle = mauThang(k); c.lineWidth = 2.5;
+  for (let i = 10; i <= n; i += 10) { c.beginPath(); c.arc(P[i][0], P[i][1], 5.5, 0, TAU); c.fill(); c.stroke(); }
+  c.restore();
+}
+function theTraLoi(c, k, x, y, a) {
+  if (a <= 0.001 || !coChu()) return;
+  const thang1 = k === 'thang-1', col = thang1 ? C.cold : C.orangeDark, P = BD.chaiDuong[k];
+  const [x0, y0] = P[0], [x1, y1] = P[P.length - 1], g = Math.atan2(y1 - y0, x1 - x0);   // hướng thật từ điểm thả tới điểm cuối
+  c.save(); c.globalAlpha = a;
+  rrect(c, x, y, 220, 200, 18); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 3; c.strokeStyle = col; c.stroke();
+  c.strokeStyle = C.line; c.lineWidth = 2; c.beginPath(); c.arc(x + 110, y + 62, 36, 0, TAU); c.stroke();
+  muiTen(c, x + 110 - Math.cos(g) * 26, y + 62 - Math.sin(g) * 26, x + 110 + Math.cos(g) * 30, y + 62 + Math.sin(g) * 30, { color: col, w: 5, head: 16 });
+  chu(c, thang1 ? ng('Tháng 1', 'January') : ng('Tháng 7', 'July'), x + 110, y + 140, { sz: 34, w: 700, align: 'center', color: col, halo: false });
+  chu(c, '≈ ' + kmTron(k) + ' km', x + 110, y + 182, { sz: 28, w: 600, align: 'center', color: C.ink, halo: false });
+  c.restore();
 }
 function canh8(c, t) {
   const tt = t - 96;
+  const PHA = { 'thang-1': [1.5, 8.5], 'thang-7': [9.5, 16.5] };
   veBienDong(c);
-  veChai(c, MX(DIEM_THA[0]), MY(DIEM_THA[1]), -0.25, 1.4);
+  const [xt, yt] = [MX(DIEM_THA[0]), MY(DIEM_THA[1])];
+  cham(c, xt, yt, 7, '#fff', C.ink);
+  for (const k of ['thang-1', 'thang-7']) {
+    const u = ST.giam ? (tt >= PHA[k][0] ? 1 : 0) : prog(tt, ...PHA[k]);
+    const mo = k === 'thang-1' && tt > PHA['thang-7'][0] && tt < 17 ? 0.55 : 1;   // đường tháng 1 nhạt đi khi vẽ tháng 7
+    veDuongChai(c, k, u, mo);
+  }
+  // chai: ở điểm thả, rồi chạy theo đường đang vẽ
+  const kDang = tt < PHA['thang-7'][0] ? 'thang-1' : 'thang-7';
+  const uDang = ST.giam ? 1 : prog(tt, ...PHA[kDang]);
+  if (tt < 17) {
+    const [x, y, g] = tt < PHA['thang-1'][0] ? [xt, yt, -0.25] : viTriChai(kDang, uDang);
+    veChai(c, x, y, g, 1.3);
+  }
   nhanBienDong(c);
-  choDuLieu(c, ep(tt, 0, 1));
+  // nhãn quãng đường ở cuối mỗi đường
+  if (coChu()) for (const k of ['thang-1', 'thang-7']) {
+    const a = ep(tt, PHA[k][1], PHA[k][1] + 0.6); if (a <= 0) continue;
+    const P = BD.chaiDuong[k], [x, y] = P[P.length - 1], thang1 = k === 'thang-1';
+    nhanHop(c, (thang1 ? ng('Tháng 1: ', 'January: ') : ng('Tháng 7: ', 'July: ')) + '≈ ' + kmTron(k) + ' km', thang1 ? x + 4 : x + 18, thang1 ? y + 58 : y + 12,
+      { sz: toiGian() ? 32 : 26, color: thang1 ? C.cold : C.orangeDark, vien: thang1 ? C.cold : C.orange, a });
+  }
+  // đếm ngày ở cột phải
+  const dangVe = tt >= PHA['thang-1'][0] && tt < 17;
+  if (coChu() && dangVe) {
+    const ngay = Math.round(uDang * 30);
+    chuLon(c, (kDang === 'thang-1' ? ng('Thả tháng 1', 'Released in January') : ng('Thả tháng 7', 'Released in July')), 1150, 200, { align: 'center', color: kDang === 'thang-1' ? C.cold : C.orangeDark });
+    chu(c, ng('Ngày ', 'Day ') + ngay + ' / 30', 1150, 262, { sz: toiGian() ? 40 : 34, w: 600, align: 'center', color: C.ink });
+  }
+  if (tt >= 17) for (const [k, s] of [ng(['Cùng một chỗ thả,', 'hai mùa, hai hướng'], ['One release point,', 'two seasons, two paths'])].flat().entries()) chuLon(c, s, 1150, 200 + k * 52, { align: 'center', a: ep(tt, 17, 18) });
+  theTraLoi(c, 'thang-1', 920, 330, ep(tt, PHA['thang-1'][1], PHA['thang-1'][1] + 0.8));
+  theTraLoi(c, 'thang-7', 1170, 330, ep(tt, PHA['thang-7'][1], PHA['thang-7'][1] + 0.8));
+  chuThich(c, ng('Gió mùa đổi chiều thì hoàn lưu Biển Đông đổi chiều, nên chai thả cùng một chỗ trôi theo hai hướng ngược nhau.', 'The monsoon reverses, so the East Vietnam Sea circulation reverses, and bottles released at the same spot drift in opposite directions.'),
+    920, 570, 470, ep(tt, 17.5, 18.5), { vien: C.orange });
 }
 
 /* ---------- khung: tiêu đề, dải đáy ---------- */
@@ -739,6 +885,7 @@ HMO.dangKy({
       'Animation of surface currents: wind drags the surface layer, currents follow the wind belts, continents close them into gyres, western boundary currents, the five subtropical gyres and the seasonal reversal of the East Vietnam Sea circulation'));
     sanKhau.append(cv);
     chuanBiMoHinh();
+    chuanBiBienDong();
     if (document.fonts && document.fonts.load) Promise.all([400, 600, 700].map((w) => document.fonts.load(`${w} 36px "Be Vietnam Pro"`, 'Lực ạ'))).then(() => HMO.yeuCauVe(), () => {});
   },
   ve,

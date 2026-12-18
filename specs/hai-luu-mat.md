@@ -150,7 +150,7 @@ Bảng `bang`: cột Đặc điểm | Dòng biên tây | Dòng biên đông; dò
 
 **Cảnh 7 — Biển Đông theo mùa.** Biển Đông có gió mùa đổi chiều. Tháng 1 gió Đông Bắc thổi, hoàn lưu toàn bồn quay xoáy thuận, dòng dọc bờ Việt Nam đi về phía tây nam; nước Kuroshio lấn vào qua eo Luzon. Tháng 7 gió Tây Nam thổi, hoàn lưu đảo lại thành xoáy nghịch, và ngoài khơi Nam Trung Bộ dòng tách bờ chảy ra phía đông.
 
-**Cảnh 8 — Trả lời.** Thả vào tháng 1, chai trôi xuống tây nam dọc bờ, về phía vùng biển Nam Bộ. Thả vào tháng 7, chai bị dòng tách bờ kéo ra khơi về phía đông bắc. Cùng một chỗ thả, hai mùa cho hai hướng ngược nhau, vì gió mùa đổi chiều làm hoàn lưu Biển Đông đổi chiều. (Số km sau 30 ngày điền khi có dữ liệu.)
+**Cảnh 8 — Trả lời.** Thả vào tháng 1, chai trôi về tây nam, song song bờ Nam Bộ, đi khoảng 850 km trong 30 ngày. Thả vào tháng 7, dòng tách bờ kéo chai ra khơi về phía đông, khoảng 620 km. Cùng một chỗ thả, hai mùa cho hai hướng ngược nhau, vì gió mùa đổi chiều làm hoàn lưu Biển Đông đổi chiều. (Số km và hướng lấy từ đường trôi tính bằng GLORYS12V1; bản trước ghi "đông bắc", dữ liệu cho hướng đông.)
 
 ### Câu hỏi tự kiểm tra (đề xuất, chờ duyệt)
 
