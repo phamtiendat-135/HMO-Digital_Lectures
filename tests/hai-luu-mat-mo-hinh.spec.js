@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GOC } from './chung.js';
 import { BON, psi, vanToc, duongDong } from '../src/hai-luu-mat/stommel.js';
+import { THE_GIOI } from '../src/hai-luu-mat/the-gioi.js';
 
 test.beforeEach(({}, info) => { test.skip(info.project.name !== 'laptop', 'test thuần: chạy một lần'); });
 
@@ -58,5 +59,16 @@ test.describe('hai-luu-mat: mô hình Stommel', () => {
         expect(Math.hypot(l[0][0] - l.at(-1)[0], l[0][1] - l.at(-1)[1])).toBeLessThan(1);
       }
     }
+  });
+});
+
+test.describe('hai-luu-mat: đường bờ thế giới', () => {
+  test('có đa giác, mọi điểm trong khung, tệp ≤ 40 KB', () => {
+    expect(THE_GIOI.length).toBeGreaterThan(20);
+    for (const p of THE_GIOI) for (const [x, y] of p) {
+      expect(x).toBeGreaterThanOrEqual(-180); expect(x).toBeLessThanOrEqual(180);
+      expect(y).toBeGreaterThanOrEqual(-70); expect(y).toBeLessThanOrEqual(75);
+    }
+    expect(fs.statSync(path.join(GOC, 'src/hai-luu-mat/the-gioi.js')).size).toBeLessThanOrEqual(40 * 1024);
   });
 });
