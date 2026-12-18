@@ -6,6 +6,7 @@ import path from 'node:path';
 import { GOC } from './chung.js';
 import { BON, psi, vanToc, duongDong } from '../src/hai-luu-mat/stommel.js';
 import { THE_GIOI } from '../src/hai-luu-mat/the-gioi.js';
+import { giaiMa, noiSuy, taoHat, viTriHat, THIEU, SO_DIEM } from '../src/hai-luu-mat/hat-troi.js';
 
 test.beforeEach(({}, info) => { test.skip(info.project.name !== 'laptop', 'test thuần: chạy một lần'); });
 
@@ -70,5 +71,32 @@ test.describe('hai-luu-mat: đường bờ thế giới', () => {
       expect(y).toBeGreaterThanOrEqual(-70); expect(y).toBeLessThanOrEqual(75);
     }
     expect(fs.statSync(path.join(GOC, 'src/hai-luu-mat/the-gioi.js')).size).toBeLessThanOrEqual(40 * 1024);
+  });
+});
+
+test.describe('hai-luu-mat: hạt trôi', () => {
+  // trường giả 11 × 11, ô 1°, dòng đều 0,5 m/s về đông, một nút đất ở giữa
+  const nx = 11, ny = 11, u = new Int16Array(nx * ny).fill(50), v = new Int16Array(nx * ny).fill(0);
+  u[5 * nx + 5] = THIEU; v[5 * nx + 5] = THIEU;
+  const b64 = (a) => Buffer.from(a.buffer).toString('base64');
+  const T = { lon0: 100, lat0: 0, d: 1, nx, ny, 'thang-1': { u: b64(u), v: b64(v) } };
+
+  test('giải mã và nội suy: null ở đất và ngoài lưới', () => {
+    expect(giaiMa(b64(u)).length).toBe(nx * ny);
+    expect(noiSuy(T, 'thang-1', 105.5, 5.5)).toBeNull();
+    expect(noiSuy(T, 'thang-1', 99, 5)).toBeNull();
+    expect(noiSuy(T, 'thang-1', 111, 5)).toBeNull();
+    expect(noiSuy(T, 'thang-1', 102.3, 2.7)).toEqual([0.5, 0]);
+  });
+
+  test('đường hạt: cùng hạt giống cùng kết quả, không NaN, không vào ô đất', () => {
+    const a = taoHat(T, 'thang-1', 300, 7), b = taoHat(T, 'thang-1', 300, 7);
+    a.duong.forEach((p, i) => expect(Array.from(p)).toEqual(Array.from(b.duong[i])));
+    for (const p of a.duong) for (let k = 0; k < p.length; k += 2) {
+      expect(Number.isFinite(p[k]) && Number.isFinite(p[k + 1])).toBe(true);
+      expect(p[k] > 104 && p[k] < 106 && p[k + 1] > 4 && p[k + 1] < 6).toBe(false);
+    }
+    expect(a.duong.some((p) => p.length === 2 * SO_DIEM)).toBe(true);
+    expect(viTriHat(a, 3, 12.34, 10)).toEqual(viTriHat(a, 3, 12.34, 10));
   });
 });
