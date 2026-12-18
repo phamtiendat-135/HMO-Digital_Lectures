@@ -1,0 +1,166 @@
+{
+  "slug": "hai-luu-mat",
+  "ten": "Hải lưu mặt",
+  "moTa": "Gió đẩy lớp nước mặt thành các vòng hoàn lưu, dồn về bờ tây, và ở Biển Đông đổi chiều theo gió mùa.",
+  "loai": "2D",
+  "hocPhan": "Hải dương học đại cương",
+  "bai": "Bài 7",
+  "tags": [
+    "hải lưu mặt",
+    "hoàn lưu do gió",
+    "vòng hoàn lưu cận nhiệt",
+    "dòng biên tây",
+    "Stommel",
+    "dòng vòng cực Nam Cực",
+    "Biển Đông",
+    "gió mùa",
+    "ERA5",
+    "GLORYS12"
+  ],
+  "phienBan": "0.1.0",
+  "ngayCapNhat": "2026-12-18",
+  "canhThumb": 4,
+  "giayThumb": 6,
+  "tomTat": {
+    "kienThuc": [
+      "Hải lưu mặt do gió gây ra, nằm trong lớp 100–200 m trên cùng.",
+      "Lục địa chắn dòng và Trái Đất quay làm dòng khép thành vòng hoàn lưu cận nhiệt.",
+      "Dòng biên tây hẹp, nhanh, ấm; dòng biên đông rộng, chậm, lạnh."
+    ],
+    "kyNang": [
+      "Đổi tốc độ dòng chảy sang km/ngày.",
+      "Xác định chiều quay của vòng hoàn lưu ở hai bán cầu.",
+      "So sánh lưu lượng bằng Sverdrup."
+    ],
+    "ungDung": [
+      "Dự đoán hướng trôi của vật nổi, dầu tràn, rác thải ở Biển Đông theo mùa gió."
+    ]
+  },
+  "nguon": "Nguồn: bài giảng HDHDC Bài 7 (Phạm Tiến Đạt); Stommel (1948); Donohue và nnk. (2016); Lebreton và nnk. (2018); gió ERA5 (ECMWF) và dòng chảy GLORYS12V1 (Copernicus Marine) trung bình tháng 1, tháng 7, 2012–2021; đường bờ Natural Earth.",
+  "canh": [
+    {
+      "id": "cau-hoi",
+      "ten": "Chai nhựa trôi về đâu?",
+      "giaiThich": "Một chai nhựa rơi xuống biển ngoài khơi Nam Trung Bộ. Nó không tự bơi: chai trôi theo lớp nước mặt. Vậy nếu thả vào tháng 1 và tháng 7, chai sẽ đi về đâu? Để trả lời, ta cần biết ai đẩy lớp nước mặt, vì sao dòng chảy quay thành vòng, và vì sao ở Biển Đông vòng ấy đổi chiều theo mùa."
+    },
+    {
+      "id": "gio-keo-nuoc",
+      "ten": "Gió kéo lớp nước mặt",
+      "giaiThich": "Gió 10 m/s thổi trên mặt biển chỉ kéo được nước mặt chạy khoảng 0,2–0,3 m/s, tức 2–3% tốc độ gió, vì nước đặc hơn không khí hơn 800 lần. Mỗi ngày nước đi được 17–26 km. Gió chỉ khuấy được lớp 100–200 m trên cùng; bên dưới là lớp nêm mật độ. Hướng chảy thật lệch khỏi hướng gió: xem bài Vận chuyển Ekman."
+    },
+    {
+      "id": "dai-gio",
+      "ten": "Trái Đất toàn nước: dòng chạy theo đai gió",
+      "giaiThich": "Giả sử Trái Đất toàn nước. Gió mậu dịch ở vĩ độ 0–30° thổi về phía tây, gió tây ở 30–60° thổi về phía đông. Không có gì chắn lại, nước mặt chạy thành các dải dọc theo vĩ độ, cùng chiều với gió: dải đi về tây gần xích đạo, dải đi về đông ở vĩ độ trung bình."
+    },
+    {
+      "id": "luc-dia-chan",
+      "ten": "Lục địa chắn dòng, dòng khép thành vòng",
+      "giaiThich": "Khi có lục địa ở hai bên, các dải nước không đi thẳng mãi được. Gặp bờ, dòng bị chặn và rẽ theo bờ, nối hai dải ngược chiều thành một vòng khép kín. Ở Bắc bán cầu, Trái Đất quay làm dòng lệch phải, nên vòng hoàn lưu cận nhiệt quay theo chiều kim đồng hồ; ở Nam bán cầu thì ngược lại."
+    },
+    {
+      "id": "dong-bien-tay",
+      "ten": "Vì sao dòng dồn về bờ tây",
+      "giaiThich": "Bật \"Coriolis đổi theo vĩ độ\": lực Coriolis yếu ở gần xích đạo và mạnh dần lên phía bắc. Vì vậy dòng chảy về phía bắc chỉ tồn tại được trong một dải hẹp sát bờ tây, và phải chảy rất nhanh để mang đủ nước. Bên bờ đông, dòng trả nước về nam trải rộng và chậm.",
+      "bang": {
+        "cot": [
+          "Đặc điểm",
+          "Dòng biên tây",
+          "Dòng biên đông"
+        ],
+        "dong": [
+          [
+            "Bề rộng",
+            "Hẹp",
+            "Rộng"
+          ],
+          [
+            "Tốc độ",
+            "Nhanh",
+            "Chậm"
+          ],
+          [
+            "Độ sâu",
+            "Sâu",
+            "Nông"
+          ],
+          [
+            "Nhiệt độ",
+            "Ấm",
+            "Lạnh"
+          ],
+          [
+            "Ví dụ",
+            "Gulf Stream, Kuroshio",
+            "California, Canary"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nam-vong",
+      "ten": "Năm vòng hoàn lưu cận nhiệt",
+      "giaiThich": "Trên đại dương thật có năm vòng hoàn lưu cận nhiệt: hai ở Thái Bình Dương, hai ở Đại Tây Dương, một ở Ấn Độ Dương. Dòng biên tây mang nước ấm lên vĩ độ cao, dòng biên đông mang nước lạnh về. Quanh Nam Cực không có lục địa chắn nên dòng vòng cực chảy khép kín. Vật nổi bị gom về tâm các vòng."
+    },
+    {
+      "id": "bien-dong",
+      "ten": "Biển Đông đổi chiều theo gió mùa",
+      "giaiThich": "Biển Đông có gió mùa đổi chiều. Tháng 1 gió Đông Bắc thổi, hoàn lưu toàn bồn quay xoáy thuận, dòng dọc bờ Việt Nam đi về phía tây nam; nước Kuroshio lấn vào qua eo Luzon. Tháng 7 gió Tây Nam thổi, hoàn lưu đảo lại thành xoáy nghịch, và ngoài khơi Nam Trung Bộ dòng tách bờ chảy ra phía đông."
+    },
+    {
+      "id": "tra-loi",
+      "ten": "Trả lời: hai mùa, hai hướng",
+      "giaiThich": "Thả vào tháng 1, chai trôi xuống tây nam dọc bờ, về phía vùng biển Nam Bộ. Thả vào tháng 7, chai bị dòng tách bờ kéo ra khơi về phía đông bắc. Cùng một chỗ thả, hai mùa cho hai hướng ngược nhau, vì gió mùa đổi chiều làm hoàn lưu Biển Đông đổi chiều."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "hai-luu-mat-q1",
+      "hoi": "Ở Bắc bán cầu, vòng hoàn lưu cận nhiệt quay theo chiều nào?",
+      "phuongAn": [
+        "Theo chiều kim đồng hồ",
+        "Ngược chiều kim đồng hồ",
+        "Đổi chiều theo mùa",
+        "Không quay, chảy thẳng về tây"
+      ],
+      "dapAn": 0,
+      "giaiThich": "Trái Đất quay làm dòng lệch phải ở Bắc bán cầu, nên vòng quay theo chiều kim đồng hồ."
+    },
+    {
+      "id": "hai-luu-mat-q2",
+      "hoi": "Vì sao dòng biên tây hẹp và nhanh hơn dòng biên đông?",
+      "phuongAn": [
+        "Bờ tây các đại dương sâu hơn",
+        "Lực Coriolis mạnh dần lên phía bắc, dồn dòng về phía tây của bồn",
+        "Gió ở bờ tây mạnh hơn",
+        "Nước ở bờ tây ấm nên nhẹ hơn"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Coriolis đổi theo vĩ độ khiến dòng về phía bắc chỉ tồn tại trong dải hẹp sát bờ tây."
+    },
+    {
+      "id": "hai-luu-mat-q3",
+      "hoi": "Gió 15 m/s kéo dòng mặt với tốc độ bằng 2% tốc độ gió. Mỗi ngày nước đi được khoảng bao nhiêu?",
+      "phuongAn": [
+        "2,6 km",
+        "15 km",
+        "25,9 km",
+        "30 km"
+      ],
+      "dapAn": 2,
+      "giaiThich": "0,02 × 15 = 0,3 m/s; 0,3 × 86.400 = 25.920 m ≈ 25,9 km."
+    },
+    {
+      "id": "hai-luu-mat-q4",
+      "hoi": "Gulf Stream chảy 1,8 m/s. Một vật nổi đi 1.000 km theo dòng mất khoảng bao lâu?",
+      "phuongAn": [
+        "0,6 ngày",
+        "6,4 ngày",
+        "64 ngày",
+        "154 ngày"
+      ],
+      "dapAn": 1,
+      "giaiThich": "1.000.000 m ÷ 1,8 m/s = 555.556 s ≈ 6,4 ngày."
+    }
+  ]
+}
