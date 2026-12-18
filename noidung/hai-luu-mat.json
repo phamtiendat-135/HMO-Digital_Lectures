@@ -36,7 +36,7 @@
       "Dự đoán hướng trôi của vật nổi, dầu tràn, rác thải ở Biển Đông theo mùa gió."
     ]
   },
-  "nguon": "Nguồn: bài giảng HDHDC Bài 7 (Phạm Tiến Đạt); Stommel (1948); Donohue và nnk. (2016); Lebreton và nnk. (2018); gió ERA5 (ECMWF) và dòng chảy GLORYS12V1 (Copernicus Marine) trung bình tháng 1, tháng 7, 2012–2021; đường bờ Natural Earth.",
+  "nguon": "Nguồn: bài giảng HDHDC Bài 7 (Phạm Tiến Đạt); Stommel (1948), Trans. AGU 29, doi:10.1029/TR029i002p00202; Donohue và nnk. (2016), GRL 43, doi:10.1002/2016GL070319; Lebreton và nnk. (2018), Sci. Rep. 8, doi:10.1038/s41598-018-22939-w; Xie và nnk. (2003), J. Geophys. Res. 108, doi:10.1029/2003JC001867; gió ERA5 (ECMWF) và dòng chảy GLORYS12V1 (Copernicus Marine, doi:10.48670/moi-00021), trung bình tháng 1, tháng 7, 2012–2021; đường bờ Natural Earth. Giới hạn: cảnh 4–5 là mô hình Stommel tuyến tính, một lớp, ma sát giả định; đường trôi của chai tính theo dòng mặt trung bình tháng, không cộng tác động trực tiếp của gió lên chai.",
   "canh": [
     {
       "id": "cau-hoi",
