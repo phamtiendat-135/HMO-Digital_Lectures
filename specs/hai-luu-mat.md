@@ -1,6 +1,6 @@
 # hai-luu-mat — Hải lưu mặt: gió đẩy nước biển thành vòng hoàn lưu
 
-> Bản kịch bản chờ **Duyệt 1**, soạn ngày 18/12/2026. Mọi mục ghi "đề xuất, chờ duyệt" là người dựng tự đề xuất. Số ghi `[CẦN NGUỒN]` không được hiển thị cho tới khi chủ bài xác nhận. Tài liệu thiết kế đi kèm: `docs/superpowers/specs/2026-12-18-hai-luu-mat-design.md`.
+> Bản kịch bản chờ **Duyệt 1**, soạn ngày 18/12/2026. Mọi mục ghi "đề xuất, chờ duyệt" là người dựng tự đề xuất. Số ghi `[CẦN NGUỒN]` không được hiển thị cho tới khi chủ bài xác nhận. Cập nhật 18/12: chủ bài xác nhận các số lấy từ bài giảng (slide 7, 8, 12, 14, 29, 30); S-12 bỏ ở bản này. Tài liệu thiết kế đi kèm: `docs/superpowers/specs/2026-12-18-hai-luu-mat-design.md`.
 
 ## 1. Định danh
 
@@ -39,17 +39,17 @@ Tính lại bằng Python (`/tmp`, sẽ đưa vào `specs/hai-luu-mat-so-lieu.py
 
 | Đại lượng | Bài giảng ghi | Tính lại | Lệch | Nguồn |
 |---|---|---|---|---|
-| Dòng mặt do gió 10 m/s | 0,2–0,3 m/s (2–3%) | 2–3% × 10 = 0,2–0,3 | 0 | slide 8 `[CẦN NGUỒN]` cho tỉ lệ 2–3% |
+| Dòng mặt do gió 10 m/s | 0,2–0,3 m/s (2–3%) | 2–3% × 10 = 0,2–0,3 | 0 | bài giảng Bài 7, slide 8 (chủ bài xác nhận 18/12) |
 | Quãng đường mỗi ngày | 17,3 / 25,9 km | 0,2 × 86.400 = 17,28 km; 0,3 × 86.400 = 25,92 km | 0 | tính |
 | ρ nước / ρ không khí | "hơn 800 lần" | 1.025 / 1,2 = 854 | 0 | slide 8 |
-| Độ dày lớp do gió | 100–200 m | | | slide 7–8 `[CẦN NGUỒN]` |
-| Gulf Stream | 1,8 m/s ≈ 154 km/ngày | 1,8 × 86.400 = **155,5 km/ngày** | +1,5 km/ngày | slide 12, 29 `[CẦN NGUỒN]`; **đề nghị sửa slide thành ≈ 155 km/ngày** |
-| Kuroshio | 21,5 Sv | | | slide 14 `[CẦN NGUỒN]` |
-| Sông Mê Công | 15.052 m³/s = 0,015 Sv | 15.052 / 10⁶ = 0,015 Sv | 0 | slide 14 `[CẦN NGUỒN]` |
+| Độ dày lớp do gió | 100–200 m | | | bài giảng Bài 7, slide 7–8 (chủ bài xác nhận 18/12) |
+| Gulf Stream | 1,8 m/s ≈ 154 km/ngày | 1,8 × 86.400 = **155,5 km/ngày** | +1,5 km/ngày | bài giảng Bài 7, slide 12, 29, 30 (chủ bài xác nhận 18/12); **đề nghị sửa slide thành ≈ 155 km/ngày** |
+| Kuroshio | 21,5 Sv | | | bài giảng Bài 7, slide 14 (chủ bài xác nhận 18/12); không hiện trên màn |
+| Sông Mê Công | 15.052 m³/s = 0,015 Sv | 15.052 / 10⁶ = 0,015 Sv | 0 | bài giảng Bài 7, slide 14 (chủ bài xác nhận 18/12); không hiện trên màn |
 | Kuroshio / Mê Công | ≈ 1.428 | 21,5 × 10⁶ / 15.052 = 1.428,4 | 0 | tính |
 | Dòng vòng cực Nam Cực | 173,3 Sv | | | Donohue và nnk. (2016), GRL 43, 11.760–11.767, doi:10.1002/2016GL070319 (đã xác minh) |
 | ACC / Kuroshio | ≈ 8 lần | 173,3 / 21,5 = 8,06 | 0 | tính |
-| Mảng rác Bắc Thái Bình Dương | 1,6 triệu km² ≈ 4,8 × Việt Nam | 1.600.000 / 331.212 = 4,83 | 0 | Lebreton và nnk. (2018), Sci. Rep. 8, 4666, doi:10.1038/s41598-018-22939-w; diện tích Việt Nam `[CẦN NGUỒN]` |
+| Mảng rác Bắc Thái Bình Dương | 1,6 triệu km² ≈ 4,8 × Việt Nam | 1.600.000 / 331.212 = 4,83 | 0 | Lebreton và nnk. (2018), Sci. Rep. 8, 4666, doi:10.1038/s41598-018-22939-w; diện tích Việt Nam `[CẦN NGUỒN]`, nên con số ≈ 4,8 × Việt Nam không hiện trên màn |
 | f ở 10°, 20°, 30°, 40°N | | 2,53; 4,99; 7,29; 9,37 × 10⁻⁵ s⁻¹ | | f = 2Ω sin φ |
 | β ở 30°N | | 1,98 × 10⁻¹¹ m⁻¹ s⁻¹ | | β = 2Ω cos φ / R |
 
@@ -95,7 +95,7 @@ Kiểm tra định tính bắt buộc trước khi dùng dữ liệu: tháng 1 h
 | S-09 | Dữ liệu | `specs/hai-luu-mat-du-lieu.py` | Script tải ERA5, đọc file dòng chảy, tính đường trôi, ghi `src/hai-luu-mat/du-lieu.js` | chạy lại cho cùng kết quả; file ≤ 120 KB |
 | S-10 | Mức nhãn | Mọi cảnh | `toi-gian`: giữ tên vòng, chiều quay, số chính; ẩn chú thích phụ; `tat`: không chữ | ảnh 390×844 |
 | S-11 | Nội dung tự học | `noidung/hai-luu-mat.json` | Giải thích, bảng so sánh, 4 câu hỏi, dòng nguồn theo mục 7 | ≤ 67 tiếng mỗi đoạn; đúng 4 câu |
-| S-12 | Liên kết | Cảnh 2, 4 | Nút dẫn sang `van-chuyen-ekman` và `hieu-ung-coriolis` | link mở đúng bài |
+| S-12 | Liên kết | Cảnh 2, 4 | **Bỏ ở bản này** (khung `lib/khung.js` chưa có loại nút liên kết). Thay bằng dòng chữ "xem bài Vận chuyển Ekman" (cảnh 2) và "xem bài Hiệu ứng Coriolis" (cảnh 4); có thể thêm nút khi khung hỗ trợ | dòng chữ hiện đúng cảnh |
 | S-13 | Trang chủ | `noidung/hai-luu-mat.json` | `hocPhan` "Hải dương học đại cương", `bai` "Bài 7", tags "hoàn lưu do gió", `canhThumb` 4, `giayThumb` 6 | bài nằm cạnh bài Ekman trên trang chủ |
 
 ## 5. Phân tầng: **T2** · khối lượng **L**
@@ -166,7 +166,7 @@ A. Bờ tây các đại dương sâu hơn B. Lực Coriolis mạnh dần lên p
 A. 2,6 km B. 15 km C. 25,9 km D. 30 km  
 Đáp án: **C**. 0,02 × 15 = 0,3 m/s; 0,3 × 86.400 = 25.920 m ≈ 25,9 km.
 
-**hai-luu-mat-q4** (vận dụng). Gulf Stream chảy 1,8 m/s `[CẦN NGUỒN]`. Một vật nổi đi 1.000 km theo dòng mất khoảng bao lâu?  
+**hai-luu-mat-q4** (vận dụng). Gulf Stream chảy 1,8 m/s (bài giảng Bài 7, slide 12). Một vật nổi đi 1.000 km theo dòng mất khoảng bao lâu?  
 A. 0,6 ngày B. 6,4 ngày C. 64 ngày D. 154 ngày  
 Đáp án: **B**. 1.000.000 m ÷ 1,8 m/s = 555.556 s ≈ 6,4 ngày.
 
@@ -190,7 +190,7 @@ A. 0,6 ngày B. 6,4 ngày C. 64 ngày D. 154 ngày
 
 | Nội dung | Nguồn | Xử lý |
 |---|---|---|
-| Mạch bài, số trên slide | Bài giảng HDHDC Bài 7, Phạm Tiến Đạt (2026) | số `[CẦN NGUỒN]` chờ chủ bài |
+| Mạch bài, số trên slide | Bài giảng HDHDC Bài 7, Phạm Tiến Đạt (2026) | số trên slide 7, 8, 12, 14, 29, 30; chủ bài xác nhận 18/12/2026 |
 | Tăng cường phía tây | Stommel, H. (1948), Trans. AGU 29, doi:10.1029/TR029i002p00202 (đã xác minh) | ghi trên cảnh 5 |
 | ACC 173,3 Sv | Donohue và nnk. (2016), doi:10.1002/2016GL070319 (đã xác minh) | |
 | Mảng rác | Lebreton và nnk. (2018), doi:10.1038/s41598-018-22939-w | |

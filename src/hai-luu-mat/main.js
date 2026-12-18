@@ -55,7 +55,7 @@ const NGUON_2 = ng('Gió ERA5 (ECMWF) và dòng chảy GLORYS12V1 (Copernicus Ma
   'Wind: ERA5 (ECMWF); currents: GLORYS12V1 (Copernicus Marine); January and July means, 2012–2021; coastline: Natural Earth');
 const GHI_CHU = {
   'cau-hoi': ng('Điểm thả chai: 11,0°B, 110,0°Đ, ngoài khơi Nam Trung Bộ; đường bờ: Natural Earth', 'Release point: 11.0°N, 110.0°E, off south-central Vietnam; coastline: Natural Earth'),
-  'gio-keo-nuoc': ng('Sơ đồ, không theo tỉ lệ ngang; tỉ lệ 2–3% tốc độ gió và lớp 100–200 m theo bài giảng; hướng chảy thật lệch khỏi hướng gió (xem bài Vận chuyển Ekman)', 'Schematic, horizontal not to scale; 2–3% of wind speed and the 100–200 m layer from the lecture; the real flow is deflected from the wind (see Ekman transport)'),
+  'gio-keo-nuoc': ng('Sơ đồ, không theo tỉ lệ ngang; số 2–3% và 100–200 m: bài giảng Bài 7, slide 7–8; hướng chảy thật: xem bài Vận chuyển Ekman', 'Schematic, horizontal not to scale; 2–3% of wind speed and the 100–200 m layer: Lecture 7, slides 7–8; the real flow is deflected from the wind (see Ekman transport)'),
   'dai-gio': ng('Sơ đồ: Trái Đất giả định toàn nước, gió trung bình theo vĩ độ', 'Schematic: a hypothetical all-water Earth, latitude-averaged winds'),
   'luc-dia-chan': ng('Mô hình bồn lý tưởng, Coriolis không đổi (nghiệm Stommel với β = 0); chiều lệch phải: xem bài Hiệu ứng Coriolis', 'Idealised basin, constant Coriolis (Stommel solution with β = 0); why flow turns right: see The Coriolis effect'),
   'dong-bien-tay': ng('Bổ sung ngoài bài giảng. Mô hình Stommel (1948): bồn 6.000 × 3.000 km, sâu 200 m, ứng suất gió 0,1 N/m², ma sát r = 3 × 10⁻⁶ s⁻¹', 'Beyond the lecture. Stommel (1948) model: basin 6,000 × 3,000 km, 200 m deep, wind stress 0.1 N/m², friction r = 3 × 10⁻⁶ s⁻¹'),
