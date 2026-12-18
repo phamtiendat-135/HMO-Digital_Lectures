@@ -230,7 +230,7 @@ function nhanBienDong(c) {
   // hai quần đảo: giữ ở mọi mức có chữ (bản đồ phải ghi Hoàng Sa, Trường Sa thuộc Việt Nam)
   const oQD = { sz: 30, chinh: true, w: tg ? 420 : 400, nen: 'rgba(255,255,255,.86)' };
   if (tg) {
-    nhanBD(c, ng('*Hoàng Sa*\n(Việt Nam)', '*Hoang Sa*\n(Vietnam)'), MX(111.9), MY(17.0) - 170, { ...oQD, align: 'left' });
+    nhanBD(c, ng('*Hoàng Sa*\n(Việt Nam)', '*Hoang Sa*\n(Vietnam)'), MX(111.9) + 40, MY(17.0) - 134, { ...oQD, align: 'left' });
     nhanBD(c, ng('*Trường Sa*\n(Việt Nam)', '*Truong Sa*\n(Vietnam)'), 880, 770, { ...oQD, align: 'left', neo: [MX(114.9), MY(9.4)] });
   } else {
     nhanBD(c, ng('Quần đảo *Hoàng Sa*\n(Việt Nam)', '*Hoang Sa* Archipelago\n(Vietnam)'), MX(110.9), MY(17.25) - 82, { ...oQD, align: 'left' });
@@ -249,7 +249,7 @@ function canh1(c, t) {
     c.save(); c.globalAlpha = 0.5 * (1 - u); c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.ellipse(x, y + 4, 20 + 40 * u, 8 + 16 * u, 0, 0, TAU); c.stroke(); c.restore();
   }
   veChai(c, x, y + nhip * 4, -0.25 + nhip * 0.12, 1.4, ep(t, 0.5, 1.5));
-  if (dayDu()) nhanHop(c, ng('11,0°B · 110,0°Đ', '11.0°N · 110.0°E'), x + 40, y + 62, { sz: 30, w: 400, a: ep(t, 1.5, 2.5) });
+  if (dayDu()) nhanHop(c, ng('11,0°B · 110,0°Đ', '11.0°N · 110.0°E'), x - 30, y + 62, { sz: 30, w: 400, align: 'right', a: ep(t, 1.5, 2.5) });
   nhanBienDong(c);
   // hai câu hỏi theo tháng
   const thang = [[ng('Tháng 1?', 'January?'), C.cold, 4], [ng('Tháng 7?', 'July?'), C.orangeDark, 6.5]];
@@ -594,7 +594,7 @@ P6.k = P6.w / 360; P6.h = (P6.lat1 - P6.lat0) * P6.k;
 const X6 = (lon) => P6.x0 + ((((lon - P6.lon0) % 360) + 360) % 360) * P6.k, Y6 = (lat) => P6.y0 + (P6.lat1 - lat) * P6.k;
 // vòng sơ đồ: tâm (kinh độ 0–360 tính từ Greenwich), nửa trục, chiều (1 thuận kim đồng hồ), lệch tâm về tây cho dòng biên tây hẹp
 const VONG = [
-  { ten: ng('Bắc Thái Bình Dương', 'North Pacific'), dyT: -36, lon: 180, lat: 28, rx: 55, ry: 13, cw: 1, ma: [ng('Kuroshio', 'Kuroshio'), ng('California', 'California')] },
+  { ten: ng('Bắc Thái Bình Dương', 'North Pacific'), dyT: -100, lon: 180, lat: 28, rx: 55, ry: 13, cw: 1, ma: [ng('Kuroshio', 'Kuroshio'), ng('California', 'California')] },
   { ten: ng('Nam Thái Bình Dương', 'South Pacific'), dyT: 56, dyD: -50, lon: 210, lat: -28, rx: 66, ry: 13, cw: -1, ma: [ng('Đông Úc', 'East Australian'), ng('Peru', 'Peru')] },
   { ten: ng('Bắc Đại Tây Dương', 'North Atlantic'), lon: 318, lat: 30, rx: 32, ry: 12, cw: 1, ma: ['Gulf Stream', ng('Canary', 'Canary')] },
   { ten: ng('Nam Đại Tây Dương', 'South Atlantic'), dyT: -30, xD: 1395, dyD: -50, lon: 338, lat: -26, rx: 24, ry: 11, cw: -1, ma: [ng('Brazil', 'Brazil'), ng('Benguela', 'Benguela')] },
@@ -673,9 +673,9 @@ function canh6(c, t) {
     nhanBD(c, nHS, 430, 760, { chinh: true, w: 960, align: 'left', neo: neoHS });
     nhanBD(c, nTS, 430, 850, { chinh: true, w: 960, align: 'left', neo: neoTS });
   } else {
-    nhanBD(c, ng('Biển Đông', 'East Vietnam Sea'), 52, 172, { sz: 30, w: 400, align: 'left', neo: [X6(112), Y6(14)] });
-    nhanBD(c, nHS, 52, 226, { sz: 30, w: 400, align: 'left', neo: neoHS });
-    nhanBD(c, nTS, 52, 280, { sz: 30, w: 400, align: 'left', neo: neoTS });
+    nhanBD(c, ng('Biển Đông', 'East Vietnam Sea'), 52, 140, { sz: 30, w: 400, align: 'left', neo: [X6(112), Y6(14)] });
+    nhanBD(c, nHS, 52, 192, { sz: 30, w: 400, align: 'left', neo: neoHS });
+    nhanBD(c, nTS, 52, 244, { sz: 30, w: 400, align: 'left', neo: neoTS });
   }
   // tên vòng (giữ ở tối giản)
   VONG.forEach((v, k) => {
@@ -689,7 +689,7 @@ function canh6(c, t) {
     else chu(c, v.ma[1], X6(loD) + 8, Y6(laD) + 10 + (v.dyD || 0), { sz: 30, w: 600, color: C.cold, a });
   });
   if (aACC > 0) nhanHop(c, ng('Dòng vòng cực Nam Cực', 'Antarctic Circumpolar Current') + (dayDu() ? ng(' ≈ 173 Sv', ' ≈ 173 Sv') : ''), X6(200), Y6(-62) + 14, { align: 'center', sz: 30, a: aACC, color: C.cold });
-  if (aECC > 0 && dayDu()) nhanHop(c, ng('Dòng ngược xích đạo', 'Equatorial Countercurrent'), X6(200), Y6(6) - 14, { align: 'center', sz: 30, a: aECC });
+  if (aECC > 0 && dayDu()) nhanHop(c, ng('Dòng ngược xích đạo', 'Equatorial Countercurrent'), X6(200), Y6(6) + 48, { align: 'center', sz: 30, a: aECC });
   // chú giải màu và hai chú thích
   const yCG = P6.y0 + P6.h + 26;
   if (dayDu()) {
@@ -701,7 +701,7 @@ function canh6(c, t) {
     c.restore();
   }
   chuThich(c, ng('Bờ tây mang nước ấm lên cực, bờ đông mang nước lạnh về.', 'Western sides carry warm water poleward; eastern sides bring cold water back.'), 40, yCG + 36, 670, fade(tt, 8, 99), { vien: C.orange });
-  chuThich(c, ng('Rác nổi tụ ở tâm vòng: mảng rác Bắc Thái Bình Dương ≈ 1,6 triệu km².', 'Debris gathers at gyre centres: the North Pacific patch ≈ 1.6 million km².'), 1400, yCG + 36, 670, fade(tt, 15, 99), { right: true });
+  chuThich(c, ng('Rác tụ ở tâm vòng: mảng Bắc Thái Bình Dương ≈ 1,6 triệu km².', 'Debris gathers at gyre centres: North Pacific patch ≈ 1.6 million km².'), 1400, yCG + 36, 670, fade(tt, 15, 99), { right: true });
 }
 
 /* ---------- Cảnh 7–8: Biển Đông theo dữ liệu (gió ERA5, dòng chảy GLORYS12V1, du-lieu.js) ---------- */
@@ -763,11 +763,11 @@ function muiTenDong(c, diem, mau, a) {
 const DONG_NOI_BAT = {
   'thang-1': [
     { diem: [[109.75, 15.6], [109.45, 13.2], [109.0, 11.2], [107.9, 9.6]], nhan: ng('Dòng dọc bờ\nvề tây nam', 'Coastal current\nto the southwest'), x: 107.2, y: 14.3, align: 'right' },
-    { diem: [[121.1, 20.7], [120.0, 20.75], [118.6, 20.3]], nhan: ng('Nước Thái Bình Dương\nvào qua eo Luzon', 'Pacific water enters\nthrough Luzon Strait'), x: 120.9, y: 22.3, align: 'right' },
+    { diem: [[121.1, 20.7], [120.0, 20.75], [118.6, 20.3]], nhan: ng('Nước vào qua eo Luzon', 'Inflow via Luzon Strait'), x: 121.2, y: 22.05, align: 'right' },
   ],
   'thang-7': [
     { diem: [[109.3, 12.3], [109.55, 14.2], [109.9, 16.2]], nhan: ng('Dòng dọc bờ\nvề bắc', 'Coastal current\nto the north'), x: 107.3, y: 14.3, align: 'right' },
-    { diem: [[109.4, 11.25], [111.0, 11.7], [113.6, 11.2]], nhan: ng('Dòng tách bờ\nra phía đông', 'Offshore jet\nto the east'), x: 111.6, y: 10.45, align: 'left' },
+    { diem: [[109.4, 11.25], [111.0, 11.7], [113.6, 11.2]], nhan: ng('Dòng tách bờ\nra phía đông', 'Offshore jet\nto the east'), x: 111.3, y: 13.7, align: 'left' },
   ],
 };
 function canh7(c, t) {
@@ -800,7 +800,7 @@ function canh7(c, t) {
   }
   chuThich(c, thang1
     ? ng('Dòng dọc bờ Việt Nam chảy về tây nam.', 'The current along Vietnam flows southwest.')
-    : ng('Ngoài khơi Nam Trung Bộ, dòng tách bờ ra phía đông.', 'Off south-central Vietnam, the current turns offshore to the east.'),
+    : ng('Dòng tách bờ Nam Trung Bộ, chảy ra phía đông.', 'Off south-central Vietnam the current turns east.'),
     910, 430, 510, 1, { vien: thang1 ? C.cold : C.orange });
   chuThich(c, ng('Đổi tháng ở nút phía dưới để so sánh.', 'Switch the month below to compare.'), 910, 700, 510, 1, { color: C.slate });
 }
