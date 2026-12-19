@@ -227,3 +227,10 @@ A. 0,6 ngày B. 6,4 ngày C. 64 ngày D. 154 ngày
 3. Nguồn cho Gulf Stream 1,8 m/s, Kuroshio 21,5 Sv, Mê Công 15.052 m³/s, tỉ lệ 2–3% và lớp 100–200 m? — *Đề xuất:* anh cho nguồn; số nào chưa có thì không hiển thị (câu q4 đổi sang số khác).
 4. Slide 12 và 29 ghi 154 km/ngày; 1,8 × 86.400 = 155,5 km/ngày. — *Đề xuất:* animation dùng ≈ 155 km/ngày và anh sửa slide.
 5. Bốn câu hỏi, đoạn Giải thích và bảng thuật ngữ ở mục 7 có cần sửa gì không?
+
+## Góp ý Duyệt 2 (19/12/2026) và cách đã sửa
+
+- Cảnh 3: thêm đường xích đạo đậm có tên, vạch vĩ độ 60°B, 30°B, 0°, 30°N, 60°N ở lề trái (mọi mức có chữ), tô nhẹ từng đới gió; mức đầy đủ ghi vĩ độ đới (0–30°, 30–60°).
+- Cảnh 1, 7, 8: nhãn hai quần đảo nhỏ lại (22 px đầy đủ, 32 px tối giản) theo yêu cầu chủ bài, đặt sát cụm đảo. Đây là ngoại lệ có chủ đích so với mức tối thiểu 30/60 px của STANDARDS.
+- Cảnh 6: bỏ nhãn kéo dài; chấm hai quần đảo phóng to quanh tâm mỗi cụm (sơ đồ, không theo tỉ lệ), nhãn nhỏ (20 px đầy đủ, 26 px tối giản) ngay bên trái chấm.
+- Giữ bản đồ thế giới lấy Thái Bình Dương làm giữa: nếu dời tâm sang Đại Tây Dương, hai vòng Thái Bình Dương bị cắt ở mép bản đồ.

@@ -73,8 +73,9 @@ function rrect(c, x, y, w, h, r) {
 /** Cỡ chữ theo mức nhãn (STANDARDS §3–4): đầy đủ ≥ 30 px; tối giản chỉ nhãn then chốt (chinh), ≥ 60 px. null = không vẽ. */
 function coNhan(o, macDinh = 30) {
   if (!coChu()) return null;
-  if (toiGian()) return o.chinh ? Math.max(60, o.szTG || 60) : null;
-  return Math.max(30, o.sz || macDinh);
+  // o.nho: nhãn quần đảo, chủ bài yêu cầu nhỏ lại (góp ý Duyệt 2, 19/12): dùng đúng cỡ ghi, không nâng lên mức tối thiểu
+  if (toiGian()) return o.chinh ? (o.nho ? o.szTG : Math.max(60, o.szTG || 60)) : null;
+  return o.nho ? o.sz : Math.max(30, o.sz || macDinh);
 }
 function chu(c, s, x, y, o = {}) {
   const sz = coNhan(o); if (sz == null) return;
@@ -228,14 +229,11 @@ function nhanBienDong(c) {
   nhanBD(c, ng('VIỆT NAM', 'VIETNAM'), MX(105.0), MY(16.2), { wt: 700, nen: 'rgba(255,255,255,.78)' });
   nhanBD(c, ng('TRUNG QUỐC', 'CHINA'), MX(111.6), MY(23.05), { wt: 700, nen: 'rgba(255,255,255,.78)' });
   // hai quần đảo: giữ ở mọi mức có chữ (bản đồ phải ghi Hoàng Sa, Trường Sa thuộc Việt Nam)
-  const oQD = { sz: 30, chinh: true, w: tg ? 420 : 400, nen: 'rgba(255,255,255,.86)' };
-  if (tg) {
-    nhanBD(c, ng('*Hoàng Sa*\n(Việt Nam)', '*Hoang Sa*\n(Vietnam)'), MX(111.9) + 40, MY(17.0) - 134, { ...oQD, align: 'left' });
-    nhanBD(c, ng('*Trường Sa*\n(Việt Nam)', '*Truong Sa*\n(Vietnam)'), 880, 770, { ...oQD, align: 'left', neo: [MX(114.9), MY(9.4)] });
-  } else {
-    nhanBD(c, ng('Quần đảo *Hoàng Sa*\n(Việt Nam)', '*Hoang Sa* Archipelago\n(Vietnam)'), MX(110.9), MY(17.25) - 82, { ...oQD, align: 'left' });
-    nhanBD(c, ng('Quần đảo *Trường Sa*\n(Việt Nam)', '*Truong Sa* Archipelago\n(Vietnam)'), MX(114.15), MY(7.1), oQD);
-  }
+  const oQD = { nho: true, sz: 22, szTG: 32, chinh: true, w: 400, nen: 'rgba(255,255,255,.8)' };
+  const tHS = ng('Quần đảo *Hoàng Sa*\n(Việt Nam)', '*Hoang Sa* Archipelago\n(Vietnam)'), tTS = ng('Quần đảo *Trường Sa*\n(Việt Nam)', '*Truong Sa* Archipelago\n(Vietnam)');
+  // đặt sát chấm đảo: Hoàng Sa phía trên-phải cụm đảo, Trường Sa phía dưới cụm đảo
+  nhanBD(c, tHS, MX(112.9), MY(17.6) - (tg ? 78 : 56), { ...oQD, align: 'left' });
+  nhanBD(c, tTS, MX(114.0) + (tg ? 34 : 0), MY(7.3), oQD);
 }
 
 /* ---------- Cảnh 1: câu hỏi mở đầu ---------- */
@@ -348,19 +346,28 @@ function canh2(c, t) {
 }
 
 /* ---------- Cảnh 3: Trái Đất toàn nước, dòng theo đai gió ---------- */
-const P3 = { x0: 70, y0: 120, w: 1300, h: 640, lat0: 60 };
+const P3 = { x0: 190, y0: 120, w: 1220, h: 640, lat0: 60 };
 const Y3 = (lat) => P3.y0 + ((P3.lat0 - lat) / (2 * P3.lat0)) * P3.h;
 /** Dòng mặt (tương đối) theo vĩ độ trên Trái Đất toàn nước: về tây ở 0–30°, về đông ở 30–60°. */
 const dongVD = (lat) => { const a = Math.abs(lat); return a <= 30 ? -Math.sin((Math.PI * (a + 10)) / 40) : 0.8 * Math.sin((Math.PI * (a - 30)) / 30); };
 function veDaiNen(c) {
   c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP);
   rrect(c, P3.x0, P3.y0, P3.w, P3.h, 14); c.fillStyle = C.sea; c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke();
-  for (const la of [60, 30, 0, -30, -60]) {
-    const y = Y3(la);
-    c.strokeStyle = la === 0 ? 'rgba(10,46,92,.55)' : 'rgba(10,46,92,.25)'; c.lineWidth = la === 0 ? 2.5 : 1.5; c.setLineDash(la === 0 ? [] : [8, 8]);
-    c.beginPath(); c.moveTo(P3.x0, y); c.lineTo(P3.x0 + P3.w, y); c.stroke(); c.setLineDash([]);
-    if (coChu()) chu(c, la === 0 ? ng('0° (xích đạo)', '0° (equator)') : Math.abs(la) + '°' + (la > 0 ? ng('B', 'N') : ng('N', 'S')), P3.x0 + 12, y - 8, { sz: 30, w: 600, color: C.navy });
+  // tô nhẹ từng đới gió để thấy đới nào nằm giữa vĩ độ nào (góp ý Duyệt 2)
+  c.save(); rrect(c, P3.x0, P3.y0, P3.w, P3.h, 14); c.clip();
+  for (const [a, b, mau] of [[0, 30, 'rgba(232,119,34,.10)'], [-30, 0, 'rgba(232,119,34,.10)'], [30, 60, 'rgba(46,111,183,.10)'], [-60, -30, 'rgba(46,111,183,.10)']]) {
+    c.fillStyle = mau; c.fillRect(P3.x0, Y3(b), P3.w, Y3(a) - Y3(b));
   }
+  c.restore();
+  for (const la of [60, 30, 0, -30, -60]) {
+    const y = Y3(la), xd = la === 0;
+    c.strokeStyle = xd ? C.navy : 'rgba(10,46,92,.35)'; c.lineWidth = xd ? 4 : 2; c.setLineDash(xd ? [] : [10, 8]);
+    c.beginPath(); c.moveTo(P3.x0 - 10, y); c.lineTo(P3.x0 + P3.w, y); c.stroke(); c.setLineDash([]);
+    // vạch vĩ độ ở lề trái, ngoài vùng nước: giữ ở mọi mức có chữ
+    chu(c, xd ? '0°' : Math.abs(la) + '°' + (la > 0 ? ng('B', 'N') : ng('N', 'S')), P3.x0 - 18, y + (toiGian() ? 16 : 11), { nho: true, sz: 32, szTG: 46, chinh: true, w: 700, align: 'right', color: C.navy });
+  }
+  // tên đường xích đạo, ngay trên đường
+  chu(c, ng('Xích đạo', 'Equator'), P3.x0 + 16, Y3(0) - 12, { sz: 32, szTG: 60, chinh: true, w: 700, color: C.navy });
 }
 function canh3(c, t) {
   const tt = t - 34;
@@ -389,7 +396,9 @@ function canh3(c, t) {
   c.restore();
   // nhãn đai gió (giữ ở tối giản)
   const aN = ep(tt, 2, 3.5);
-  for (const [la, s] of [[15, ng('Gió mậu dịch', 'Trade winds')], [-15, ng('Gió mậu dịch', 'Trade winds')], [45, ng('Gió tây', 'Westerlies')], [-45, ng('Gió tây', 'Westerlies')]]) nhanHop(c, s, P3.x0 + P3.w - 12, Y3(la) + (toiGian() ? 22 : 12), { align: 'right', sz: 32, chinh: true, a: aN });
+  const tg3 = toiGian();
+  for (const [la, s, vd] of [[15, ng('Gió mậu dịch', 'Trade winds'), '0–30°'], [-15, ng('Gió mậu dịch', 'Trade winds'), '0–30°'], [45, ng('Gió tây', 'Westerlies'), '30–60°'], [-45, ng('Gió tây', 'Westerlies'), '30–60°']])
+    nhanHop(c, tg3 ? s : s + ' (' + vd + ')', P3.x0 + P3.w - 12, Y3(la) + (tg3 ? 22 : 12), { align: 'right', sz: 32, chinh: true, a: aN, color: Math.abs(la) < 30 ? C.orangeDark : C.cold });
   chuThich(c, ng('Gió mậu dịch → dòng về tây', 'Trade winds → westward current'), P3.x0, 790, 620, fade(tt, 8, 99), { vien: C.orange });
   chuThich(c, ng('Gió tây → dòng về đông', 'Westerlies → eastward current'), P3.x0 + P3.w, 790, 620, fade(tt, 10, 99), { right: true, vien: C.orange });
 }
@@ -594,7 +603,7 @@ P6.k = P6.w / 360; P6.h = (P6.lat1 - P6.lat0) * P6.k;
 const X6 = (lon) => P6.x0 + ((((lon - P6.lon0) % 360) + 360) % 360) * P6.k, Y6 = (lat) => P6.y0 + (P6.lat1 - lat) * P6.k;
 // vòng sơ đồ: tâm (kinh độ 0–360 tính từ Greenwich), nửa trục, chiều (1 thuận kim đồng hồ), lệch tâm về tây cho dòng biên tây hẹp
 const VONG = [
-  { ten: ng('Bắc Thái Bình Dương', 'North Pacific'), dyT: -100, lon: 180, lat: 28, rx: 55, ry: 13, cw: 1, ma: [ng('Kuroshio', 'Kuroshio'), ng('California', 'California')] },
+  { ten: ng('Bắc Thái Bình Dương', 'North Pacific'), lon: 180, lat: 28, rx: 55, ry: 13, cw: 1, ma: [ng('Kuroshio', 'Kuroshio'), ng('California', 'California')] },
   { ten: ng('Nam Thái Bình Dương', 'South Pacific'), dyT: 56, dyD: -50, lon: 210, lat: -28, rx: 66, ry: 13, cw: -1, ma: [ng('Đông Úc', 'East Australian'), ng('Peru', 'Peru')] },
   { ten: ng('Bắc Đại Tây Dương', 'North Atlantic'), lon: 318, lat: 30, rx: 32, ry: 12, cw: 1, ma: ['Gulf Stream', ng('Canary', 'Canary')] },
   { ten: ng('Nam Đại Tây Dương', 'South Atlantic'), dyT: -30, xD: 1395, dyD: -50, lon: 338, lat: -26, rx: 24, ry: 11, cw: -1, ma: [ng('Brazil', 'Brazil'), ng('Benguela', 'Benguela')] },
@@ -663,20 +672,18 @@ function canh6(c, t) {
       cham(c, X6(v.lon + Math.cos(g) * r * v.rx * 0.8), Y6(v.lat + Math.sin(g) * r * v.ry * 0.75), 3.5, `rgba(84,110,143,${0.8 * aRac})`);
     }
   }
-  // hai quần đảo của Việt Nam: chấm ở tọa độ thật
-  for (const [lo, la] of PARACEL.concat(SPRATLY)) cham(c, X6(lo), Y6(la), 2.2, '#7A6A4E');
+  // hai quần đảo của Việt Nam: chấm phóng to quanh tâm mỗi quần đảo (sơ đồ, không theo tỉ lệ; góp ý Duyệt 2)
+  for (const cum of [PARACEL, SPRATLY]) {
+    const tx = cum.reduce((a, p) => a + p[0], 0) / cum.length, ty = cum.reduce((a, p) => a + p[1], 0) / cum.length;
+    for (const [lo, la] of cum) cham(c, X6(tx + (lo - tx) * 2.2), Y6(ty + (la - ty) * 2.2), 2.6, '#7A6A4E');
+  }
   c.restore();
   // nhãn Biển Đông và hai quần đảo: mức đầy đủ đặt trên đất liền châu Á; mức tối giản đặt dưới bản đồ (chỗ trống)
-  const nHS = ng('*Hoàng Sa* (Việt Nam)', '*Hoang Sa* (Vietnam)'), nTS = ng('*Trường Sa* (Việt Nam)', '*Truong Sa* (Vietnam)');
-  const neoHS = [X6(112), Y6(16.5)], neoTS = [X6(114.3), Y6(9.5)];
-  if (toiGian()) {
-    nhanBD(c, nHS, 430, 760, { chinh: true, w: 960, align: 'left', neo: neoHS });
-    nhanBD(c, nTS, 430, 850, { chinh: true, w: 960, align: 'left', neo: neoTS });
-  } else {
-    nhanBD(c, ng('Biển Đông', 'East Vietnam Sea'), 52, 140, { sz: 30, w: 400, align: 'left', neo: [X6(112), Y6(14)] });
-    nhanBD(c, nHS, 52, 192, { sz: 30, w: 400, align: 'left', neo: neoHS });
-    nhanBD(c, nTS, 52, 244, { sz: 30, w: 400, align: 'left', neo: neoTS });
-  }
+  // nhãn nhỏ đặt ngay bên trái chấm (trên bán đảo Đông Dương và vịnh Bengal), không kéo đường dẫn dài
+  const oQ = { nho: true, sz: 20, szTG: 26, chinh: true, w: 500, align: 'right', nen: 'rgba(255,255,255,.82)' }, tg6 = toiGian();
+  nhanBD(c, ng('*Hoàng Sa* (Việt Nam)', '*Hoang Sa* (Vietnam)'), X6(109.5), Y6(16.4) - (tg6 ? 34 : 28), oQ);
+  nhanBD(c, ng('*Trường Sa* (Việt Nam)', '*Truong Sa* (Vietnam)'), X6(109.5), Y6(9.6) - (tg6 ? 2 : 0), oQ);
+  if (dayDu()) nhanBD(c, ng('Biển Đông', 'East Vietnam Sea'), X6(109.5), Y6(16.4) - 62, { ...oQ, chinh: false, sz: 20, wt: 700 });
   // tên vòng (giữ ở tối giản)
   VONG.forEach((v, k) => {
     const a = ep(tt, 1.5 + k * 1.3, 2.8 + k * 1.3); if (a <= 0) return;
