@@ -42,12 +42,13 @@ const CANH = [
   { id: 'dong-bien-tay', lap: 10, ten: ng('Vì sao dòng dồn về bờ tây', 'Why currents crowd to the west'),
     dieuKhien: [{ id: 'coriolis-doi', loai: 'chon', nhan: ng('Coriolis đổi theo vĩ độ', 'Coriolis varies with latitude'), giaTri: 'tat', luaChon: [{ giaTri: 'tat', nhan: ng('Tắt', 'Off') }, { giaTri: 'bat', nhan: ng('Bật', 'On') }] }] },
   { id: 'nam-vong', batDau: 72, ketThuc: 96, ten: ng('Năm vòng hoàn lưu cận nhiệt', 'Five subtropical gyres') },
-  { id: 'bien-dong', lap: 12, ten: ng('Biển Đông đổi chiều theo gió mùa', 'The East Vietnam Sea turns with the monsoon'),
-    dieuKhien: [{ id: 'thang', loai: 'chon', nhan: ng('Tháng', 'Month'), giaTri: 'thang-1', luaChon: [{ giaTri: 'thang-1', nhan: ng('Tháng 1', 'January') }, { giaTri: 'thang-7', nhan: ng('Tháng 7', 'July') }] }] },
+  // lap 24: mặc định tự đổi, 12 giây tháng 1 rồi 12 giây tháng 7 (góp ý Duyệt 2: người xem phải thấy được bản đồ tháng 7 mà không cần tìm nút)
+  { id: 'bien-dong', lap: 24, ten: ng('Biển Đông đổi chiều theo gió mùa', 'The East Vietnam Sea turns with the monsoon'),
+    dieuKhien: [{ id: 'thang', loai: 'chon', nhan: ng('Tháng', 'Month'), giaTri: 'tu-dong', luaChon: [{ giaTri: 'tu-dong', nhan: ng('Tự đổi', 'Alternate') }, { giaTri: 'thang-1', nhan: ng('Tháng 1', 'January') }, { giaTri: 'thang-7', nhan: ng('Tháng 7', 'July') }] }] },
   { id: 'tra-loi', batDau: 96, ketThuc: 118, ten: ng('Trả lời: hai mùa, hai hướng', 'Answer: two seasons, two directions') },
 ];
 const THOI_LUONG = 118;
-const DK = { coriolisDoi: false, thang: 'thang-1' };
+const DK = { coriolisDoi: false, thang: 'tu-dong' };
 
 const NGUON_1 = ng('Nguồn: bài giảng HDHDC Bài 7 Hải lưu (Phạm Tiến Đạt, Khoa KTTV&HDH); Stommel (1948), Trans. AGU 29; Donohue và nnk. (2016), GRL 43; Lebreton và nnk. (2018), Sci. Rep. 8',
   'Sources: HDHDC lecture 7, Ocean currents (Pham Tien Dat, Faculty of Hydro-Meteorology and Oceanography); Stommel (1948), Trans. AGU 29; Donohue et al. (2016), GRL 43; Lebreton et al. (2018), Sci. Rep. 8');
@@ -687,7 +688,7 @@ function canh6(c, t) {
   // tên vòng (giữ ở tối giản)
   VONG.forEach((v, k) => {
     const a = ep(tt, 1.5 + k * 1.3, 2.8 + k * 1.3); if (a <= 0) return;
-    // tối giản không ghi tên vòng: bản đồ nhỏ, chữ 60 px sẽ che vòng; chiều quay đã thấy qua mũi tên
+    // tối giản: tên đại dương ghi một lần mỗi đại dương (bên dưới), không ghi tên từng vòng
     if (!dayDu()) return;
     nhanHop(c, v.ten, X6(v.lon + v.rx * 0.2), Y6(v.lat + (v.cw > 0 ? v.ry + 2 : -v.ry - 2)) + (v.cw > 0 ? -4 : 32), { align: 'center', sz: 30, a });
     const [loT, laT] = [v.lon - v.rx * 0.7, v.lat], [loD, laD] = [v.lon + v.rx, v.lat];
@@ -695,6 +696,12 @@ function canh6(c, t) {
     if (v.xD) chu(c, v.ma[1], v.xD, Y6(laD) + v.dyD, { sz: 30, w: 600, color: C.cold, align: 'right', a });
     else chu(c, v.ma[1], X6(loD) + 8, Y6(laD) + 10 + (v.dyD || 0), { sz: 30, w: 600, color: C.cold, a });
   });
+  // tối giản: tên ba đại dương ở khoảng trống giữa các vòng (góp ý Duyệt 2: sinh viên phải nhận ra đại dương)
+  if (toiGian()) {
+    const aTen = ep(tt, 1.5, 3);
+    for (const [s, lo, la] of [[ng('Thái Bình Dương', 'Pacific Ocean'), 205, 2], [ng('Đại Tây Dương', 'Atlantic Ocean'), 330, 2], [ng('Ấn Độ Dương', 'Indian Ocean'), 70, -8]])
+      nhanHop(c, s, X6(lo), Y6(la) + 18, { align: 'center', chinh: true, nho: true, szTG: 40, w: 700, color: C.navy, a: aTen, nen: 'rgba(255,255,255,.8)' });
+  }
   if (aACC > 0) nhanHop(c, ng('Dòng vòng cực Nam Cực', 'Antarctic Circumpolar Current') + (dayDu() ? ng(' ≈ 173 Sv', ' ≈ 173 Sv') : ''), X6(200), Y6(-62) + 14, { align: 'center', sz: 30, a: aACC, color: C.cold });
   if (aECC > 0 && dayDu()) nhanHop(c, ng('Dòng ngược xích đạo', 'Equatorial Countercurrent'), X6(200), Y6(6) + 48, { align: 'center', sz: 30, a: aECC });
   // chú giải màu và hai chú thích
@@ -778,10 +785,10 @@ const DONG_NOI_BAT = {
   ],
 };
 function canh7(c, t) {
-  const k = DK.thang;
+  const tuDong = DK.thang === 'tu-dong', k = tuDong ? (t < 12 ? 'thang-1' : 'thang-7') : DK.thang;
   veBienDong(c);
   veGio(c, k, 1);
-  veHatBD(c, k, t, 1);
+  veHatBD(c, k, t % CHU_KY_HAT, 1);
   for (const d of DONG_NOI_BAT[k]) muiTenDong(c, d.diem, mauThang(k), 0.75);
   nhanBienDong(c);
   if (dayDu()) for (const d of DONG_NOI_BAT[k]) nhanBD(c, d.nhan, MX(d.x), MY(d.y), { align: d.align, sz: 30, w: 420, nen: 'rgba(255,255,255,.92)' });
@@ -809,7 +816,15 @@ function canh7(c, t) {
     ? ng('Dòng dọc bờ Việt Nam chảy về tây nam.', 'The current along Vietnam flows southwest.')
     : ng('Dòng tách bờ Nam Trung Bộ, chảy ra phía đông.', 'Off south-central Vietnam the current turns east.'),
     910, 430, 510, 1, { vien: thang1 ? C.cold : C.orange });
-  chuThich(c, ng('Đổi tháng ở nút phía dưới để so sánh.', 'Switch the month below to compare.'), 910, 700, 510, 1, { color: C.slate });
+  chuThich(c, tuDong ? ng('Tháng 1 và tháng 7 tự đổi nhau mỗi 12 giây.', 'January and July alternate every 12 seconds.') : ng('Đổi tháng ở nút phía dưới để so sánh.', 'Switch the month below to compare.'), 910, 700, 510, 1, { color: C.slate });
+  if (tuDong) {
+    // thanh tiến trình nhỏ: đang ở tháng nào trong vòng 24 giây
+    const x = 910, y = 650, w = 510;
+    c.save(); c.globalAlpha = 0.9;
+    rrect(c, x, y, w / 2 - 4, 12, 6); c.fillStyle = k === 'thang-1' ? C.cold : 'rgba(46,111,183,.25)'; c.fill();
+    rrect(c, x + w / 2 + 4, y, w / 2 - 4, 12, 6); c.fillStyle = k === 'thang-7' ? C.orange : 'rgba(232,119,34,.25)'; c.fill();
+    c.restore();
+  }
 }
 
 /** Vị trí chai trên đường trôi ở tỉ lệ u (0–1 của 30 ngày): [x, y, góc]. */

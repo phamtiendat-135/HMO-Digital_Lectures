@@ -90,7 +90,7 @@ Kiểm tra định tính bắt buộc trước khi dùng dữ liệu: tháng 1 h
 | S-04 | Dựng cảnh | Cảnh 4 `luc-dia-chan` | Thêm hai bờ, dòng khép thành vòng (mô hình β = 0); hai bán cầu | Bắc bán cầu thuận chiều kim đồng hồ, Nam bán cầu ngược |
 | S-05 | Điều khiển | Cảnh 5 `dong-bien-tay` | Công tắc "Coriolis đổi theo vĩ độ" (tắt/bật); mũi tên f dài dần lên phía bắc; chữ "Bổ sung ngoài bài giảng: Stommel (1948)" | tắt: vòng đối xứng; bật: dải dòng bờ tây rộng ≈ 1/40 bồn |
 | S-06 | Dựng cảnh | Cảnh 6 `nam-vong` | Bản đồ thế giới, 5 vòng cận nhiệt (sơ đồ), dòng ấm cam, lạnh xanh; dòng vòng cực; dòng ngược xích đạo; hạt vật nổi gom về tâm vòng | 5 vòng đúng chiều; có Hoàng Sa, Trường Sa; ghi "sơ đồ minh họa" |
-| S-07 | Điều khiển | Cảnh 7 `bien-dong` | Chọn Tháng 1 / Tháng 7: gió ERA5 và hạt trôi theo dòng thật | tháng 1 dòng dọc bờ về tây nam; tháng 7 có dòng tách bờ về đông |
+| S-07 | Điều khiển | Cảnh 7 `bien-dong` | Chọn Tự đổi / Tháng 1 / Tháng 7 (mặc định Tự đổi): gió ERA5 và hạt trôi theo dòng thật | tháng 1 dòng dọc bờ về tây nam; tháng 7 có dòng tách bờ về đông |
 | S-08 | Dựng cảnh | Cảnh 8 `tra-loi` | Hai đường trôi 30 ngày của chai, ghi quãng đường | hai đường tính từ dữ liệu, không vẽ tay |
 | S-09 | Dữ liệu | `specs/hai-luu-mat-du-lieu.py` | Script tải ERA5, đọc file dòng chảy, tính đường trôi, ghi `src/hai-luu-mat/du-lieu.js` | chạy lại cho cùng kết quả; file ≤ 120 KB |
 | S-10 | Mức nhãn | Mọi cảnh | `toi-gian`: giữ tên vòng, chiều quay, số chính; ẩn chú thích phụ; `tat`: không chữ | ảnh 390×844 |
@@ -115,7 +115,7 @@ Thời gian theo tốc độ 1×. Mỗi cảnh ≤ 2 chú thích, mỗi chú th�
 | 4 | `luc-dia-chan` | có giờ | 52–72 | Hai khối lục địa trượt vào hai bên; dải dòng rẽ theo bờ, khép thành vòng; hạt chạy vòng tròn; nửa dưới là Nam bán cầu quay ngược | "Lục địa chắn → dòng quay thành vòng"; "Bắc bán cầu: theo chiều kim đồng hồ" | mũi tên chiều quay | nút "Vì sao lệch phải: bài Coriolis" |
 | 5 | `dong-bien-tay` | tự do, `lap: 10` | | Bồn Bắc bán cầu; hạt trôi theo nghiệm Stommel; khi bật công tắc, mũi tên f bên lề dài dần từ nam lên bắc, vòng biến dạng dần về bờ tây trong 3 s; bảng nhỏ bờ tây / bờ đông | "Coriolis mạnh dần lên phía bắc"; "Bổ sung ngoài bài giảng: Stommel (1948)" | công tắc, dòng chữ bổ sung | công tắc tắt/bật (mặc định tắt) |
 | 6 | `nam-vong` | có giờ | 72–96 | Bản đồ thế giới; 5 vòng hiện lần lượt (cam ấm, xanh lạnh); dòng vòng cực chạy quanh Nam Cực; hạt nổi gom dần về tâm vòng Bắc Thái Bình Dương | "5 vòng hoàn lưu cận nhiệt"; "Rác nổi tụ ở tâm vòng" | tên 5 vòng | |
-| 7 | `bien-dong` | tự do, `lap: 12` | | Bản đồ Biển Đông; mũi tên gió ERA5 thưa; hạt trôi theo dòng thật; nhãn xoáy thuận / xoáy nghịch, Kuroshio qua eo Luzon | "Tháng 1: gió Đông Bắc, xoáy thuận"; "Tháng 7: gió Tây Nam, xoáy nghịch" | tháng đang chọn, chiều xoáy | Tháng 1 / Tháng 7 |
+| 7 | `bien-dong` | tự do, `lap: 24` (mặc định tự đổi: 12 s tháng 1, 12 s tháng 7) | | Bản đồ Biển Đông; mũi tên gió ERA5 thưa; hạt trôi theo dòng thật; nhãn xoáy thuận / xoáy nghịch, Kuroshio qua eo Luzon | "Tháng 1: gió Đông Bắc, xoáy thuận"; "Tháng 7: gió Tây Nam, xoáy nghịch" | tháng đang chọn, chiều xoáy | Tháng 1 / Tháng 7 |
 | 8 | `tra-loi` | có giờ | 96–118 | Quay lại bản đồ cảnh 1; chai trôi theo đường tháng 1 (xanh) rồi tháng 7 (cam), vệt đường để lại; số km sau 30 ngày | "Tháng 1: về tây nam dọc bờ"; "Tháng 7: ra khơi về đông bắc" (kiểm lại theo dữ liệu) | hai nhãn hướng | |
 
 Tổng thời lượng cảnh có giờ (`thoiLuong`): 118 s.
@@ -234,3 +234,5 @@ A. 0,6 ngày B. 6,4 ngày C. 64 ngày D. 154 ngày
 - Cảnh 1, 7, 8: nhãn hai quần đảo nhỏ lại (22 px đầy đủ, 32 px tối giản) theo yêu cầu chủ bài, đặt sát cụm đảo. Đây là ngoại lệ có chủ đích so với mức tối thiểu 30/60 px của STANDARDS.
 - Cảnh 6: bỏ nhãn kéo dài; chấm hai quần đảo phóng to quanh tâm mỗi cụm (sơ đồ, không theo tỉ lệ), nhãn nhỏ (20 px đầy đủ, 26 px tối giản) ngay bên trái chấm.
 - Giữ bản đồ thế giới lấy Thái Bình Dương làm giữa: nếu dời tâm sang Đại Tây Dương, hai vòng Thái Bình Dương bị cắt ở mép bản đồ.
+- Cảnh 7: mặc định tự đổi tháng 1 và tháng 7 mỗi 12 giây (trước đây chỉ thấy tháng 7 khi bấm nút), có thanh nhỏ cho biết đang ở tháng nào; vẫn chọn cố định một tháng được.
+- Cảnh 6 mức tối giản: ghi tên ba đại dương (Thái Bình Dương, Đại Tây Dương, Ấn Độ Dương), 40 px, ở khoảng trống giữa các vòng.
