@@ -22,6 +22,8 @@ Trạng thái: audited → spec-approved → in-progress → in-review → appro
 | `hieu-ung-coriolis-en` | T2 | approved | bản tiếng Anh 14/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); thầy Phạm Tiến Đạt duyệt, nghiệm thu 14/12/2026 |
 | `van-chuyen-ekman` | T2 | approved | dựng 14/12/2026 theo phiếu đã duyệt và bài giảng Vận chuyển Ekman của thầy Phạm Tiến Đạt; thầy Đạt duyệt nội dung khi gộp PR |
 | `van-chuyen-ekman-en` | T2 | approved | bản tiếng Anh 14/12/2026, dùng chung mã sân khấu với bản tiếng Việt; thầy Phạm Tiến Đạt duyệt khi gộp PR |
+| `hai-luu-mat` | T2 | approved | dựng 18–19/12/2026 theo bài giảng HDHDC Bài 7 của thầy Phạm Tiến Đạt, dữ liệu ERA5 và GLORYS12V1; nghiệm thu độc lập 2 lần; thầy Đạt duyệt (Duyệt 2) 19/12/2026; chưa xem trên trình duyệt thật |
+| `hai-luu-mat-en` | T2 | in-review | bản tiếng Anh 19/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chờ thầy Phạm Tiến Đạt duyệt |
 | `su-hinh-thanh-bao` | T2 | spec-approved | dựng lại; giao Codex (task 1) |
 
 Không phát hành: `_nguon/Chu ky trieu Mat Trang.html` (bản cũ, đã có bản `-latest`).

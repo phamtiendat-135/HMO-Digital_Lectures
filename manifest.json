@@ -171,7 +171,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-18",
       "phienBan": "0.1.0",
-      "dungLuong": 294769,
+      "dungLuong": 294794,
       "giayThumb": 6,
       "canhThumb": 4,
       "tomTat": {
@@ -187,6 +187,49 @@
         ],
         "ungDung": [
           "Dự đoán hướng trôi của vật nổi, dầu tràn, rác thải ở Biển Đông theo mùa gió."
+        ]
+      }
+    },
+    {
+      "slug": "hai-luu-mat-en",
+      "ten": "Surface ocean currents",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "The wind drags the surface layer into ocean gyres that crowd against the western boundary, and in the East Vietnam Sea the circulation reverses with the monsoon.",
+      "tags": [
+        "surface currents",
+        "wind-driven circulation",
+        "subtropical gyre",
+        "western boundary current",
+        "western intensification",
+        "Stommel",
+        "Antarctic Circumpolar Current",
+        "East Vietnam Sea",
+        "monsoon",
+        "ERA5",
+        "GLORYS12",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-19",
+      "ngonNgu": "en",
+      "phienBan": "0.1.0",
+      "dungLuong": 294650,
+      "giayThumb": 6,
+      "canhThumb": 4,
+      "tomTat": {
+        "kienThuc": [
+          "Surface currents are driven by the wind and occupy the top 100–200 m of the ocean.",
+          "Continents that block the flow, together with Earth's rotation, close the currents into subtropical gyres.",
+          "Western boundary currents are narrow, fast and warm; eastern boundary currents are broad, slow and cold."
+        ],
+        "kyNang": [
+          "Convert a current speed into kilometres per day.",
+          "Work out the sense of rotation of a gyre in each hemisphere.",
+          "Compare volume transports in sverdrups."
+        ],
+        "ungDung": [
+          "Predict, season by season, where floating objects, oil spills and plastic litter drift in the East Vietnam Sea."
         ]
       }
     },
