@@ -625,12 +625,19 @@ function canh6(c, t) {
   THEM.forEach((th, i) => {
     const xc = 300 + i * 420, aG = matBien(U, th.id).bo;
     const hG = aG * k * ramp, hP = aP * k * ramp;
-    c.fillStyle = C.orange; c.fillRect(xc - bw / 2, yB - hG, bw, hG);
-    c.fillStyle = C.sky; c.fillRect(xc - bw / 2, yB - hG - hP, bw, hP);
-    c.strokeStyle = C.navy; c.lineWidth = 2; c.strokeRect(xc - bw / 2, yB - hG - hP, bw, hG + hP);
+    const cao = hG + hP, top = yB - cao;
+    if (cao > 0) {
+      c.save();
+      rrect(c, xc - bw / 2, top, bw, cao, Math.min(16, cao / 2));
+      c.shadowColor = '#0a2e5c35'; c.shadowBlur = 14; c.shadowOffsetY = 5;
+      c.fillStyle = '#fff'; c.fill(); c.shadowColor = 'transparent'; c.clip();
+      c.fillStyle = sac(c, yB - hG, yB, '#ffad44', C.orange); c.fillRect(xc - bw / 2, yB - hG, bw, hG);
+      c.fillStyle = sac(c, top, yB - hG, '#a8eaff', C.sky); c.fillRect(xc - bw / 2, top, bw, hP);
+      c.strokeStyle = '#0a2e5c55'; c.lineWidth = 3; c.stroke(); c.restore();
+    }
     chu(c, toiGian() ? th.ngan : th.ten, xc, yB + (toiGian() ? 66 : 46), { sz: 34, szTG: 60, chinh: true, w: 700, align: 'center', color: C.navy });
     if (dayDu()) {
-      if (hG > 34) chu(c, vn(aG, 2), xc, yB - hG / 2 + 12, { sz: 32, w: 700, align: 'center', color: '#fff', halo: false });
+      if (hG > 34) chu(c, vn(aG, 2), xc, yB - hG / 2 + 12, { sz: 32, w: 700, align: 'center', color: C.ink, halo: false });
       if (hP > 34) chu(c, vn(aP, 2), xc, yB - hG - hP / 2 + 12, { sz: 32, w: 700, align: 'center', color: C.navy, halo: false });
     }
     const tong = aG + aP, pct = tong > 0 ? Math.round((aG / tong) * 100) : 0;
@@ -638,8 +645,8 @@ function canh6(c, t) {
     if (dayDu() && tong > 0) chu(c, ng('gió ', 'wind ') + pct + '%', xc, yB + 90, { sz: 30, align: 'center', color: C.orangeDark });
   });
   if (coChu()) {
-    nhanHop(c, ng('■ do gió', '■ wind'), 60, 140, { sz: 34, szTG: 56, chinh: true, color: C.orangeDark });
-    nhanHop(c, ng('■ do áp suất', '■ pressure'), 60, toiGian() ? 220 : 196, { sz: 34, szTG: 56, chinh: true, color: C.blue });
+    nhanHop(c, ng('■ do gió', '■ wind'), 60, toiGian() ? 155 : 140, { sz: 34, szTG: 56, chinh: true, color: C.orangeDark });
+    nhanHop(c, ng('■ do áp suất', '■ pressure'), toiGian() ? 510 : 400, toiGian() ? 155 : 140, { sz: 34, szTG: 56, chinh: true, color: C.blue });
   }
   haiChuThich(c, t, 8, ng('Thềm nông: gió chiếm phần lớn nước dâng.', 'Shallow shelf: the wind makes most of the surge.'),
     ng('Biển sâu: áp suất là chính.', 'Deep ocean: pressure dominates.'), 760, 104, 600, { vien: C.orange, right: false });
@@ -757,21 +764,26 @@ function canh8(c, t) {
     for (let hh = 0; hh <= 48; hh += 12) chu(c, hh === 48 ? vn(hh) + ng(' giờ', ' h') : vn(hh), hh === 48 ? X(hh) + 20 : X(hh), y + h + 44, { sz: 30, align: hh === 48 ? 'right' : 'center', color: C.slate });
   }
   // đỉnh đê
-  c.fillStyle = 'rgba(125,116,97,.18)'; c.fillRect(x, Y(4.5), w, Y(DINH_DE) - Y(4.5));
+  c.fillStyle = sac(c, Y(4.5), Y(DINH_DE), '#fffaf2', '#efe3d0'); c.fillRect(x, Y(4.5), w, Y(DINH_DE) - Y(4.5));
   c.strokeStyle = '#7D7461'; c.lineWidth = 4; c.beginPath(); c.moveTo(x, Y(DINH_DE)); c.lineTo(x + w, Y(DINH_DE)); c.stroke();
   if (coChu()) chu(c, ng('đỉnh đê 3 m', 'dike crest 3 m'), x + 12, Y(DINH_DE) - 14, { sz: 30, szTG: 52, chinh: true, w: 700, color: '#5E5646' });
   const tong = (hh) => trieu(hh) + nuocDang(hh, hDinh);
-  const duong = (fn, col, bd) => { c.strokeStyle = col; c.lineWidth = bd; c.beginPath(); for (let hh = 0; hh <= 48; hh += 0.2) { const p = [X(hh), Y(fn(hh))]; hh ? c.lineTo(...p) : c.moveTo(...p); } c.stroke(); };
-  // phần tràn đê
+  const duong = (fn, col, bd) => {
+    c.strokeStyle = col; c.lineWidth = bd; c.lineCap = 'round';
+    cong(c, x, w, 240, u => Y(fn(48 * u))); c.stroke();
+  };
+  // Cắt chính đường tổng theo cao trình đỉnh đê.
   c.save(); c.beginPath(); c.rect(x, Y(4.5), w, Y(DINH_DE) - Y(4.5)); c.clip();
-  c.beginPath(); c.moveTo(X(0), Y(DINH_DE)); for (let hh = 0; hh <= 48; hh += 0.2) c.lineTo(X(hh), Y(Math.max(DINH_DE, tong(hh)))); c.lineTo(X(48), Y(DINH_DE)); c.closePath(); c.fillStyle = 'rgba(198,40,40,.35)'; c.fill();
+  cong(c, x, w, 240, u => Y(tong(48 * u)));
+  c.lineTo(x + w, Y(DINH_DE)); c.lineTo(x, Y(DINH_DE)); c.closePath();
+  c.fillStyle = sac(c, Y(3.5), Y(DINH_DE), '#d93533ec', '#ffac66aa'); c.fill();
   c.restore();
   duong(trieu, C.ocean, 4);
   duong((hh) => nuocDang(hh, hDinh), C.orange, 4);
   duong(tong, C.red, 6);
   // con trỏ giờ chạy
   const hc = (t / 12) * 48; c.strokeStyle = 'rgba(15,30,58,.35)'; c.lineWidth = 2; c.beginPath(); c.moveTo(X(hc), y); c.lineTo(X(hc), y + h); c.stroke();
-  c.fillStyle = C.red; c.beginPath(); c.arc(X(hc), Y(tong(hc)), 9, 0, TAU); c.fill();
+  c.strokeStyle = '#fff'; c.lineWidth = 4; c.fillStyle = C.red; c.beginPath(); c.arc(X(hc), Y(tong(hc)), 10, 0, TAU); c.fill(); c.stroke();
   let maxT = -9; for (let hh = 0; hh <= 48; hh += 0.1) maxT = Math.max(maxT, tong(hh));
   const tran = maxT > DINH_DE, lucDinh = tong(hDinh);
   if (coChu()) {
