@@ -45,7 +45,7 @@
     {
       "id": "hai-khai-niem",
       "ten": "Storm surge và storm tide",
-      "giaiThich": "Nước dâng do bão (storm surge) là hiệu giữa mực nước đo và triều dự báo. Mực nước tổng cộng khi bão (storm tide) là triều thiên văn cộng nước dâng; đây mới là mực nước đe dọa đê và nhà cửa. Sóng là dao động ngắn vài giây chồng lên trên, không tính vào nước dâng."
+      "giaiThich": "Triều dự báo (xanh) và mực nước đo (đỏ) gần như trùng nhau cho tới khi bão vào. Phần mực nước đo vượt lên là nước dâng do bão (storm surge), ở đây khoảng 2 m. Storm tide là mực nước đo tính từ mực nước trung bình, bằng triều cộng nước dâng, khoảng 3,3 m. Sóng vài giây không tính vào nước dâng."
     },
     {
       "id": "gio-don-nuoc",

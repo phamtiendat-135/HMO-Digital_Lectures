@@ -139,7 +139,7 @@ Tổng thời lượng các cảnh có giờ (`thoiLuong`): 74 s (cảnh 1, 2, 9
 
 **Cảnh 1 — Mở đầu.** Bình thường mực nước ven bờ lên xuống theo thủy triều và ta dự báo được trước. Khi bão tới gần bờ, mực nước đo được cao hơn hẳn triều dự báo; phần cao hơn đó là nước dâng do bão. Có hai nguyên nhân chính: gió bão đẩy nước dồn vào bờ, và áp suất thấp ở tâm bão làm mặt biển nhô lên.
 
-**Cảnh 2 — Storm surge và storm tide.** Nước dâng do bão (storm surge) là hiệu giữa mực nước đo và triều dự báo. Mực nước tổng cộng khi bão (storm tide) là triều thiên văn cộng nước dâng; đây mới là mực nước đe dọa đê và nhà cửa. Sóng là dao động ngắn vài giây chồng lên trên, không tính vào nước dâng.
+**Cảnh 2 — Storm surge và storm tide.** Triều dự báo (xanh) và mực nước đo (đỏ) gần như trùng nhau cho tới khi bão vào. Phần mực nước đo vượt lên là nước dâng do bão (storm surge), ở đây khoảng 2 m. Storm tide là mực nước đo tính từ mực nước trung bình, bằng triều cộng nước dâng, khoảng 3,3 m. Sóng vài giây không tính vào nước dâng. (Sửa theo góp ý Duyệt 2 ngày 20/12: hai đường triều dự báo và mực nước đo khác màu, trùng nhau cho tới khi bão vào.)
 
 **Cảnh 3 — Gió dồn nước.** Gió kéo mặt biển bằng ứng suất gió τ = ρ_kk·C_D·U². Nước dồn vào bờ cho tới khi mặt biển nghiêng đủ để cân bằng lực kéo; lớp nước đáy chảy ngược ra khơi. Ứng suất tỉ lệ với bình phương tốc độ gió: gió 20 lên 40 m/s thì τ gấp 4, nước dâng trên thềm nông tăng từ 1,0 m lên 3,7 m.
 
