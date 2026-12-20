@@ -76,7 +76,7 @@ Phân bố khí áp theo Holland (1980), *Mon. Wea. Rev.* 108: 1212–1218 (chư
 
 ### Bão thật ở Biển Đông (cảnh 9)
 
-Chờ chủ bài chọn cơn bão (theo ví dụ trong bài giảng) và nguồn số liệu (câu hỏi 2). Đề xuất: chuỗi mực nước đo giờ ở một trạm ven bờ; tách triều bằng phân tích điều hòa trên chuỗi trước bão (hoặc dùng triều dự báo của trạm nếu có); nước dâng = đo − triều. Đường đi bão: IBTrACS (Knapp và nnk., 2010, *Bull. Amer. Meteor. Soc.* 91: 363–376, chưa xác minh) hoặc số liệu chủ bài gửi. Gió 10 m và khí áp mặt biển: ERA5 (bộ ARCO-ERA5 công khai, kiểm năm có trong bộ). Đường bờ Natural Earth 1:10 triệu (`src/van-chuyen-ekman/duong-bo.js`), Hoàng Sa, Trường Sa theo `specs/toa-do-dao.md`, nhãn nhỏ cạnh đảo. Mọi số trên cảnh này lấy từ số liệu, không vẽ tay.
+Chủ bài chọn (20/12/2026): dùng kết quả một bài báo mới nhất dùng mô hình SCHISM hoặc số liệu vệ tinh SWOT; chủ bài sẽ gửi. Cảnh vẽ lại bằng mã từ số liệu (không nhúng hình của bài báo trừ khi giấy phép cho phép), ghi nguồn bài báo (tác giả, năm, tạp chí, DOI) trên dòng nguồn. Nội dung dự kiến: đường đi bão, bản đồ nước dâng lớn nhất dọc bờ (SCHISM) hoặc dải mặt biển dâng dọc vệt quét của vệ tinh (SWOT), và một chuỗi mực nước ở trạm nếu bài báo có. Đường bờ Natural Earth 1:10 triệu (`src/van-chuyen-ekman/duong-bo.js`), Hoàng Sa, Trường Sa theo `specs/toa-do-dao.md`, nhãn nhỏ cạnh đảo. Mọi số trên cảnh này lấy từ số liệu, không vẽ tay.
 
 ## 4. Danh sách việc
 
@@ -90,7 +90,7 @@ Chờ chủ bài chọn cơn bão (theo ví dụ trong bài giảng) và nguồn
 | S-06 | Điều khiển | Cảnh 6 `gio-va-ap` | Thanh trượt gió, khí áp, chọn thềm; cột chồng phần gió (cam), phần áp (xanh) | U 40, 950 hPa, thềm rộng → 3,69 + 0,60 m |
 | S-07 | Dựng cảnh | Cảnh 7 `ben-phai-bao` | Nhìn từ trên: bờ thẳng, bão đi về phía bờ, gió quay ngược chiều kim đồng hồ; cột nước dâng dọc bờ (đỏ lên, xanh xuống) | cực đại ở bên phải đường đi; bên trái nước rút |
 | S-08 | Điều khiển | Cảnh 8 `thoi-diem-trieu` | Thanh trượt giờ bão vào bờ (0–24 h); đường triều, nước dâng, tổng; vạch đỉnh đê | trùng triều cường → 3,5 m, tràn đê; trùng triều thấp → 0,5 m |
-| S-09 | Dựng cảnh | Cảnh 9 `bao-that` | Bản đồ Biển Đông (đường bờ thật, Hoàng Sa, Trường Sa nhãn nhỏ cạnh đảo); đường đi bão chạy theo giờ; gió và khí áp ERA5; biểu đồ mực nước đo, triều, nước dâng ở trạm | mọi số từ số liệu; đỉnh nước dâng trùng giờ đo được |
+| S-09 | Dựng cảnh | Cảnh 9 `bao-that` | Bản đồ Biển Đông (đường bờ thật, Hoàng Sa, Trường Sa nhãn nhỏ cạnh đảo); đường đi bão chạy theo giờ; nước dâng lớn nhất dọc bờ (SCHISM) hoặc dải SWOT, theo bài báo chủ bài gửi | mọi số từ số liệu của bài báo; dòng nguồn có DOI |
 | S-10 | Dữ liệu | `specs/nuoc-dang-do-bao-so-lieu.py`, `specs/nuoc-dang-do-bao-du-lieu.py` | Script tính số cảnh 3–8 và xử lý số liệu bão thật, ghi `src/nuoc-dang-do-bao/so-lieu.js`, `du-lieu.js` | chạy lại cho cùng kết quả; dữ liệu ≤ 120 KB |
 | S-11 | Mức nhãn | Mọi cảnh | `toi-gian`: giữ số chính, tên ba đường (triều, nước dâng, tổng), nhãn ① ②; ẩn chú thích phụ; `tat`: không chữ | ảnh 390×844 |
 | S-12 | Nội dung tự học | `noidung/nuoc-dang-do-bao.json` | Giải thích, 4 câu hỏi, dòng nguồn theo mục 7 | ≤ 67 tiếng mỗi đoạn; đúng 4 câu |
@@ -115,7 +115,7 @@ Thời gian theo tốc độ 1×. Mỗi cảnh ≤ 2 chú thích, mỗi chú th�
 | 6 | `gio-va-ap` | tự do, `lap: 8` | | Cột chồng: phần gió (cam), phần áp (xanh), tổng; ba ô chọn thềm | "Thềm nông: gió chiếm phần lớn"; "Biển sâu: áp suất là chính" | hai số, tổng | U, p_c, chọn thềm |
 | 7 | `ben-phai-bao` | có giờ | 46–72 | Nhìn từ trên: bờ thẳng hướng bắc–nam, bão đi về phía tây vào bờ, gió xoáy ngược chiều kim đồng hồ; cột màu dọc bờ lớn dần, đỏ phía bắc tâm, xanh phía nam | "Bắc bán cầu: nước dâng cao nhất bên phải đường đi bão"; "Bên trái gió thổi ra khơi, nước rút" | nhãn "phải", "trái" | |
 | 8 | `thoi-diem-trieu` | tự do, `lap: 12` | | Biểu đồ 48 giờ: triều, nước dâng dịch theo thanh trượt, đường tổng; vạch đỉnh đê; nước tràn khi vượt | "Cùng nước dâng 2 m: vào lúc triều cường thì tràn đê"; "Vào lúc triều thấp thì mực nước chỉ 0,5 m" | tổng, đỉnh đê | thanh trượt giờ bão vào 0–24 h |
-| 9 | `bao-that` | có giờ | 72–100 | Bản đồ Biển Đông; đường đi bão vẽ dần theo giờ, vòng gió và khí áp ERA5 quanh tâm; chấm trạm đo nhấp nháy; biểu đồ bên phải: mực nước đo, triều, nước dâng chạy cùng đồng hồ | "<Tên bão, năm>: nước dâng <x> m tại <trạm>" (chờ số liệu); "Trạm nằm bên phải đường đi bão" (kiểm theo số liệu) | tên bão, số đỉnh | |
+| 9 | `bao-that` | có giờ | 72–100 | Bản đồ Biển Đông; đường đi bão vẽ dần theo giờ; dải màu nước dâng dọc bờ lớn dần theo kết quả SCHISM (hoặc vệt SWOT hiện khi vệ tinh bay qua); nếu bài báo có trạm, biểu đồ nhỏ mực nước | "<Tên bão, năm>: nước dâng lớn nhất <x> m" (chờ số liệu); "Nước dâng cao nhất bên phải đường đi bão" (kiểm theo số liệu) | tên bão, số đỉnh | |
 
 Tổng thời lượng các cảnh có giờ (`thoiLuong`): 100 s (cảnh 1, 2, 7, 9; các cảnh tự do xem theo ý người dạy).
 
@@ -205,7 +205,7 @@ A. 2 lần. B. 4 lần. C. 8 lần. D. 16 lần.
 7. Khung 390×844: chế độ Tự học; sân khấu không trống; nút, thanh trượt cao ≥ 44 px.
 8. Tua tới giây X, tua đi nơi khác, quay lại X: hai ảnh giống nhau (`ve(t)` thuần).
 9. Quét bản phát hành: không có tên gọi bị cấm; chú thích ≥ 36 px, nhãn ≥ 30 px; Giải thích ≤ 67 tiếng; chú thích ≤ 2 dòng.
-10. Cảnh 9: Hoàng Sa, Trường Sa có chấm đúng tọa độ và nhãn nhỏ; đỉnh nước dâng trên biểu đồ khớp số liệu trạm; nước dâng = đo − triều tại mọi giờ.
+10. Cảnh 9: Hoàng Sa, Trường Sa có chấm đúng tọa độ và nhãn nhỏ; số trên màn khớp số liệu bài báo; dòng nguồn có tác giả, năm, DOI.
 
 ## 9. Ngoài phạm vi
 
@@ -216,7 +216,7 @@ A. 2 lần. B. 4 lần. C. 8 lần. D. 16 lần.
 ## Câu hỏi cho chủ bài
 
 1. Bài giảng nước dâng là bài số mấy, và anh gửi file để em đối chiếu định nghĩa, tên gọi và số liệu? — *Đề xuất:* giữ số tính lại ở mục 3 cho tới khi có bài giảng.
-2. Cảnh 9 (chủ bài chọn thêm 20/12): cơn bão nào, và số liệu từ trạm đo, mô hình của anh hay cả hai? — *Đề xuất:* cơn bão ví dụ trong bài giảng, chuỗi mực nước giờ ở một trạm do anh gửi.
+2. Cảnh 9: chủ bài gửi kết quả bài báo mới nhất dùng SCHISM hoặc SWOT (20/12). Anh gửi file số liệu hay chỉ hình của bài báo? — *Đề xuất:* file số liệu để vẽ lại; nếu chỉ có hình thì em đọc số từ hình, vẽ lại bằng mã và ghi nguồn.
 3. Tên tiếng Việt cho storm tide và inverse barometer effect anh dùng trong bài giảng? — *Đề xuất:* "mực nước tổng cộng khi bão", "hiệu ứng khí áp nghịch".
 4. Khí áp môi trường 1.010 hPa và C_D = 2,5 × 10⁻³ giữ không đổi có được không? — *Đề xuất:* dùng hai giá trị này; ghi trong dòng nguồn.
 5. Sóng có tính vào storm surge theo định nghĩa của anh không? — *Đề xuất:* không (cảnh 2 ghi "sóng: không tính vào nước dâng").
