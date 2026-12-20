@@ -59,7 +59,7 @@ Cảnh 9 vẽ lại bằng mã từ số liệu, ghi DOI; không nhúng hình b�
 | **2** | **Mô hình một chiều tính sẵn: cân bằng ứng suất gió với độ nghiêng mặt biển trên thềm minh họa, cộng 0,99 cm/hPa** | **số trên màn có thật, thanh trượt đổi ngay, file nhẹ; bỏ qua Coriolis, ma sát đáy, chuyển động bão** |
 | 3 | Mô hình nước nông hai chiều tính sẵn | thấy nước dâng lan dọc bờ; dựng lâu, file nặng, ít giá trị thanh trượt |
 
-Cảnh 7 (bên phải bão) dùng cùng mô hình: tại mỗi điểm bờ lấy thành phần gió vuông góc bờ của trường gió Holland (1980), tính độ dâng theo thềm rộng, cộng phần áp suất.
+**Kết hợp cách 2 và cách 3 (chủ bài, 20/12):** cách 2 cho cảnh 3–6 (thanh trượt, số đổi ngay); cách 3 chỉ cho cảnh 7 về nước dâng bên phải bão, nhìn từ trên xuống. Chạy thử mô hình nước nông tuyến tính hai chiều (Δx 10 km, f ở 18°B, ma sát đáy, gió và áp Holland, bão 950 hPa đi về phía tây 5 m/s): lúc đổ bộ +3,6 m ở 35 km bên phải, −1,5 m ở 55 km bên trái. Lưu mỗi 2 giờ trên lưới 20 km (khoảng 30 KB), Nam bán cầu vẽ bằng ảnh đối xứng. Không vướng dung lượng.
 
 ## 5. Thiết kế
 
@@ -73,13 +73,13 @@ Cảnh 7 (bên phải bão) dùng cùng mô hình: tại mỗi điểm bờ lấ
 | 4 | `do-sau-them` | Thềm càng nông dâng càng cao | tự do, chọn thềm |
 | 5 | `ap-suat` | 1 hPa ≈ 1 cm | tự do, thanh trượt p_c |
 | 6 | `gio-va-ap` | Thềm nông: gió là chính; biển sâu: áp suất là chính | tự do |
-| 7 | `ben-phai-bao` | Dâng cao nhất bên phải đường đi bão | có giờ |
+| 7 | `ben-phai-bao` | Dâng cao nhất bên phải đường đi bão (mô hình hai chiều) | tự do, nút Bắc/Nam bán cầu |
 | 8 | `thoi-diem-trieu` | Cùng nước dâng, triều cường thì tràn đê | tự do, thanh trượt giờ |
 | 9 | `bao-that` | Bão thật ở Biển Đông theo bài báo của chủ bài | có giờ |
 
 ### 5.2 Mô hình và số liệu
 
-`specs/nuoc-dang-do-bao-so-lieu.py` tính mọi số của cảnh 3–8 và ghi bảng tra cho `src/nuoc-dang-do-bao/so-lieu.js`; `ve(t)` chỉ nội suy trong bảng, không tích lũy trạng thái. Kết quả chính: gió 30 m/s → 2,20 m (thềm rộng, nông), 0,30 m (thềm hẹp, dốc), 0,05 m (biển sâu); tâm 950 hPa → 0,60 m. Script cảnh 9 (`specs/nuoc-dang-do-bao-du-lieu.py`) viết khi có số liệu bài báo.
+`specs/nuoc-dang-do-bao-so-lieu.py` tính mọi số của cảnh 3–8 và ghi bảng tra cho `src/nuoc-dang-do-bao/so-lieu.js`; `ve(t)` chỉ nội suy trong bảng, không tích lũy trạng thái. Kết quả chính: gió 30 m/s → 2,20 m (thềm rộng, nông), 0,30 m (thềm hẹp, dốc), 0,05 m (biển sâu); tâm 950 hPa → 0,60 m. Cảnh 7: `specs/nuoc-dang-do-bao-mo-hinh-2d.py`. Script cảnh 9 (`specs/nuoc-dang-do-bao-du-lieu.py`) viết khi có số liệu bài báo.
 
 ### 5.3 Dùng lại
 

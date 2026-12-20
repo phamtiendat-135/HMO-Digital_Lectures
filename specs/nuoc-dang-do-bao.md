@@ -1,6 +1,6 @@
 # nuoc-dang-do-bao — Nước dâng do bão: vì sao bão làm nước biển dâng?
 
-> Bản kịch bản **nháp, chờ Duyệt 1**, soạn ngày 20/12/2026. Chủ bài chưa gửi bài giảng; mọi số dưới đây tính từ công thức vật lý chuẩn và **phải đối chiếu với bài giảng** khi chủ bài gửi. Mục ghi "đề xuất, chờ duyệt" là người dựng tự đề xuất. Số ghi `[CẦN NGUỒN]` không hiển thị cho tới khi chủ bài xác nhận. Quyết định của chủ bài (20/12): thêm cảnh 9 bão thật theo bài báo SCHISM/SWOT; cảnh 3–7 dựng bằng mô hình một chiều tính sẵn (cách 2). Tài liệu thiết kế: `docs/superpowers/specs/2026-12-20-nuoc-dang-do-bao-design.md`.
+> Bản kịch bản **nháp, chờ Duyệt 1**, soạn ngày 20/12/2026. Chủ bài chưa gửi bài giảng; mọi số dưới đây tính từ công thức vật lý chuẩn và **phải đối chiếu với bài giảng** khi chủ bài gửi. Mục ghi "đề xuất, chờ duyệt" là người dựng tự đề xuất. Số ghi `[CẦN NGUỒN]` không hiển thị cho tới khi chủ bài xác nhận. Quyết định của chủ bài (20/12): thêm cảnh 9 bão thật theo bài báo SCHISM/SWOT; cảnh 3–6 dựng bằng mô hình một chiều tính sẵn (cách 2); cảnh 7 (nước dâng bên phải bão) dùng mô hình nước nông hai chiều tính sẵn (cách 3), chủ bài muốn kết hợp hai cách. Tài liệu thiết kế: `docs/superpowers/specs/2026-12-20-nuoc-dang-do-bao-design.md`.
 
 ## 1. Định danh
 
@@ -68,7 +68,11 @@ Mô hình tuyến tính hóa, trạng thái dừng, gió đều trên 200 km, b�
 
 ### Trường gió và áp của bão (cảnh 1, 7)
 
-Phân bố khí áp theo Holland (1980), *Mon. Wea. Rev.* 108: 1212–1218 (chưa xác minh): p(r) = p_c + Δp·exp(−(R_max/r)^B), R_max = 40 km, B = 1,5 (đề xuất). Gió quay ngược chiều kim đồng hồ (Bắc bán cầu), góc thổi vào tâm 20°, cộng tốc độ di chuyển của bão 5 m/s. Nước dâng dọc bờ ở cảnh 7 tính sẵn từ thành phần gió vuông góc bờ theo công thức thềm rộng, cộng phần áp suất; vẽ dạng giải tích theo thời gian để `ve(t)` thuần.
+Phân bố khí áp theo Holland (1980), *Mon. Wea. Rev.* 108: 1212–1218 (chưa xác minh): p(r) = p_c + Δp·exp(−(R_max/r)^B), R_max = 40 km, B = 1,5 (đề xuất). Gió quay ngược chiều kim đồng hồ (Bắc bán cầu), góc thổi vào tâm 20°, cộng tốc độ di chuyển của bão 5 m/s. ### Mô hình nước nông hai chiều (cảnh 7)
+
+Phương trình nước nông tuyến tính tích phân theo độ sâu, lưới C, Δx = 10 km, miền 600 km (vuông góc bờ) × 800 km (dọc bờ), bờ thẳng bắc–nam ở phía tây, thềm rộng nông như cảnh 4 rồi dốc xuống 1.000 m. Có lực Coriolis (f ở 18°B), ma sát đáy bậc hai (hệ số 2,5 × 10⁻³), ứng suất gió và gradient khí áp theo Holland ở trên; bão đi thẳng về phía tây với 5 m/s, tâm 950 hPa; biên mở giữ mực nước bằng phần áp suất. Bước thời gian 50 s, chạy 48 giờ (`specs/nuoc-dang-do-bao-mo-hinh-2d.py`, chạy thử 20/12).
+
+Kết quả chạy thử lúc bão vào bờ (giờ 30): mực nước sát bờ cao nhất **3,6 m ở 35 km phía bắc** điểm đổ bộ (bên phải đường đi); **hạ 1,5 m ở 55 km phía nam** (bên trái); cách 150 km về phía nam chỉ khoảng 0,3 m. Lưu trường mực nước mỗi 2 giờ trên lưới thưa 20 km (khoảng 30 KB), `ve(t)` nội suy giữa hai khung. Nam bán cầu vẽ bằng ảnh đối xứng (f đổi dấu, gió quay thuận chiều kim đồng hồ), không cần chạy thêm. Đây là mô hình minh họa, không phải bão thật.
 
 ### Thủy triều (cảnh 1, 2, 8)
 
@@ -88,7 +92,7 @@ Chủ bài chọn (20/12/2026): dùng kết quả một bài báo mới nhất d
 | S-04 | Điều khiển | Cảnh 4 `do-sau-them` | Chọn Thềm rộng, nông / Thềm hẹp, dốc / Biển sâu; cùng gió 30 m/s | 2,20 m / 0,30 m / 0,05 m |
 | S-05 | Điều khiển | Cảnh 5 `ap-suat` | Thanh trượt khí áp tâm 900–1.010 hPa (mặc định 950); vòm nước dưới tâm, khí áp kế | 950 → "0,60 m"; 1.010 → mặt phẳng |
 | S-06 | Điều khiển | Cảnh 6 `gio-va-ap` | Thanh trượt gió, khí áp, chọn thềm; cột chồng phần gió (cam), phần áp (xanh) | U 40, 950 hPa, thềm rộng → 3,69 + 0,60 m |
-| S-07 | Dựng cảnh | Cảnh 7 `ben-phai-bao` | Nhìn từ trên: bờ thẳng, bão đi về phía bờ, gió quay ngược chiều kim đồng hồ; cột nước dâng dọc bờ (đỏ lên, xanh xuống) | cực đại ở bên phải đường đi; bên trái nước rút |
+| S-07 | Dựng cảnh, Điều khiển | Cảnh 7 `ben-phai-bao` | Nhìn từ trên: trường mực nước từ mô hình hai chiều tính sẵn (đỏ dâng, xanh rút) chạy theo giờ; bão đi về phía bờ, gió quay ngược chiều kim đồng hồ; cột nước dâng dọc bờ; nút Bắc bán cầu / Nam bán cầu (đề xuất, chờ duyệt) | lúc đổ bộ: +3,6 m ở 35 km bên phải, −1,5 m ở 55 km bên trái; Nam bán cầu cực đại đổi sang bên trái |
 | S-08 | Điều khiển | Cảnh 8 `thoi-diem-trieu` | Thanh trượt giờ bão vào bờ (0–24 h); đường triều, nước dâng, tổng; vạch đỉnh đê | trùng triều cường → 3,5 m, tràn đê; trùng triều thấp → 0,5 m |
 | S-09 | Dựng cảnh | Cảnh 9 `bao-that` | Bản đồ Biển Đông (đường bờ thật, Hoàng Sa, Trường Sa nhãn nhỏ cạnh đảo); đường đi bão chạy theo giờ; nước dâng lớn nhất dọc bờ (SCHISM) hoặc dải SWOT, theo bài báo chủ bài gửi | mọi số từ số liệu của bài báo; dòng nguồn có DOI |
 | S-10 | Dữ liệu | `specs/nuoc-dang-do-bao-so-lieu.py`, `specs/nuoc-dang-do-bao-du-lieu.py` | Script tính số cảnh 3–8 và xử lý số liệu bão thật, ghi `src/nuoc-dang-do-bao/so-lieu.js`, `du-lieu.js` | chạy lại cho cùng kết quả; dữ liệu ≤ 120 KB |
@@ -99,7 +103,7 @@ Chủ bài chọn (20/12/2026): dùng kết quả một bài báo mới nhất d
 ## 5. Phân tầng: **T2** · khối lượng **L**
 
 - 2D đủ: ý chính nằm ở mặt cắt (mặt biển nghiêng, vòm nước), biểu đồ theo thời gian và một hình nhìn từ trên; 3D không thêm ý mới.
-- Khối lượng L: 9 cảnh, 5 cảnh có điều khiển, mô hình số đơn giản tính sẵn, một cảnh dữ liệu thật.
+- Khối lượng L: 9 cảnh, 6 cảnh có điều khiển, mô hình một chiều và một mô hình hai chiều tính sẵn, một cảnh dữ liệu thật.
 
 ## 6. Kịch bản cảnh
 
@@ -113,11 +117,11 @@ Thời gian theo tốc độ 1×. Mỗi cảnh ≤ 2 chú thích, mỗi chú th�
 | 4 | `do-sau-them` | tự do, `lap: 12` | | Cùng gió 30 m/s, ba địa hình đáy; mặt nước nghiêng theo kết quả mục 3 | "Cùng gió 30 m/s: thềm nông dâng 2,2 m, thềm dốc 0,3 m"; "Nước càng nông, gió càng dồn được nhiều" | độ dâng | chọn 3 địa hình |
 | 5 | `ap-suat` | tự do, `lap: 10` | | Mặt cắt qua tâm bão: vòm nước theo phân bố Holland; khí áp kế ở tâm; thước đo vòm | "Áp suất giảm 1 hPa, mặt biển dâng khoảng 1 cm"; "Tâm bão 950 hPa: dâng khoảng 0,6 m" | p_c, độ dâng | thanh trượt p_c 900–1.010 hPa |
 | 6 | `gio-va-ap` | tự do, `lap: 8` | | Cột chồng: phần gió (cam), phần áp (xanh), tổng; ba ô chọn thềm | "Thềm nông: gió chiếm phần lớn"; "Biển sâu: áp suất là chính" | hai số, tổng | U, p_c, chọn thềm |
-| 7 | `ben-phai-bao` | có giờ | 46–72 | Nhìn từ trên: bờ thẳng hướng bắc–nam, bão đi về phía tây vào bờ, gió xoáy ngược chiều kim đồng hồ; cột màu dọc bờ lớn dần, đỏ phía bắc tâm, xanh phía nam | "Bắc bán cầu: nước dâng cao nhất bên phải đường đi bão"; "Bên trái gió thổi ra khơi, nước rút" | nhãn "phải", "trái" | |
+| 7 | `ben-phai-bao` | tự do, `lap: 20` (48 giờ mô hình) | | Nhìn từ trên: bờ thẳng hướng bắc–nam, bão đi về phía tây vào bờ, gió xoáy ngược chiều kim đồng hồ; mặt biển tô màu theo mô hình hai chiều (đỏ dâng, xanh rút); cột dọc bờ; đồng hồ giờ | "Bắc bán cầu: nước dâng cao nhất bên phải đường đi bão"; "Bên trái gió thổi ra khơi, nước rút" | nhãn "phải", "trái", số đỉnh | Bắc bán cầu / Nam bán cầu |
 | 8 | `thoi-diem-trieu` | tự do, `lap: 12` | | Biểu đồ 48 giờ: triều, nước dâng dịch theo thanh trượt, đường tổng; vạch đỉnh đê; nước tràn khi vượt | "Cùng nước dâng 2 m: vào lúc triều cường thì tràn đê"; "Vào lúc triều thấp thì mực nước chỉ 0,5 m" | tổng, đỉnh đê | thanh trượt giờ bão vào 0–24 h |
-| 9 | `bao-that` | có giờ | 72–100 | Bản đồ Biển Đông; đường đi bão vẽ dần theo giờ; dải màu nước dâng dọc bờ lớn dần theo kết quả SCHISM (hoặc vệt SWOT hiện khi vệ tinh bay qua); nếu bài báo có trạm, biểu đồ nhỏ mực nước | "<Tên bão, năm>: nước dâng lớn nhất <x> m" (chờ số liệu); "Nước dâng cao nhất bên phải đường đi bão" (kiểm theo số liệu) | tên bão, số đỉnh | |
+| 9 | `bao-that` | có giờ | 46–74 | Bản đồ Biển Đông; đường đi bão vẽ dần theo giờ; dải màu nước dâng dọc bờ lớn dần theo kết quả SCHISM (hoặc vệt SWOT hiện khi vệ tinh bay qua); nếu bài báo có trạm, biểu đồ nhỏ mực nước | "<Tên bão, năm>: nước dâng lớn nhất <x> m" (chờ số liệu); "Nước dâng cao nhất bên phải đường đi bão" (kiểm theo số liệu) | tên bão, số đỉnh | |
 
-Tổng thời lượng các cảnh có giờ (`thoiLuong`): 100 s (cảnh 1, 2, 7, 9; các cảnh tự do xem theo ý người dạy).
+Tổng thời lượng các cảnh có giờ (`thoiLuong`): 74 s (cảnh 1, 2, 9; các cảnh tự do xem theo ý người dạy).
 
 ## 7. Nội dung tự học
 
@@ -145,7 +149,7 @@ Tổng thời lượng các cảnh có giờ (`thoiLuong`): 100 s (cảnh 1, 2, 
 
 **Cảnh 6 — Gió hay áp suất quan trọng hơn.** Với bão gió 40 m/s, tâm 950 hPa: trên thềm rộng nông, gió dồn 3,7 m còn áp suất chỉ 0,6 m. Ở biển sâu, gió chỉ dồn khoảng 0,1 m nên áp suất là chính. Vì vậy nước dâng lớn nhất ở vùng bờ có thềm rộng, nông.
 
-**Cảnh 7 — Bên phải đường đi bão.** Ở Bắc bán cầu gió bão xoáy ngược chiều kim đồng hồ. Bên phải đường đi, gió thổi vào bờ và cộng thêm tốc độ di chuyển của bão, nên nước dâng cao nhất. Bên trái, gió thổi từ bờ ra khơi nên mực nước có thể hạ xuống.
+**Cảnh 7 — Bên phải đường đi bão.** Ở Bắc bán cầu gió bão xoáy ngược chiều kim đồng hồ. Bên phải đường đi, gió thổi vào bờ nên nước dâng cao nhất: trong mô hình là 3,6 m, cách điểm đổ bộ 35 km. Bên trái, gió thổi từ bờ ra khơi nên mực nước hạ khoảng 1,5 m. Ở Nam bán cầu thì ngược lại.
 
 **Cảnh 8 — Thời điểm triều.** Cùng một đợt nước dâng 2 m, nếu bão vào lúc triều cường thì mực nước tổng cộng lên 3,5 m và tràn qua đê cao 3 m. Nếu bão vào lúc triều thấp thì mực nước chỉ khoảng 0,5 m. Vì vậy cảnh báo nước dâng luôn đi kèm lịch thủy triều.
 
@@ -200,7 +204,7 @@ A. 2 lần. B. 4 lần. C. 8 lần. D. 16 lần.
 2. Cảnh 3: U = 30 → "2,70 N/m²" và "2,20 m"; U = 40 → "4,80 N/m²" và "3,69 m".
 3. Cảnh 4: 2,20 m / 0,30 m / 0,05 m. Cảnh 5: p_c = 950 → "0,60 m"; 920 → "0,90 m".
 4. Cảnh 6: U 40, 950 hPa, thềm rộng → cột 3,69 + 0,60 m; biển sâu → 0,10 + 0,60 m.
-5. Cảnh 7: gió quay ngược chiều kim đồng hồ; cực đại nước dâng ở bên phải đường đi bão; bên trái có nước rút.
+5. Cảnh 7: gió quay ngược chiều kim đồng hồ; lúc đổ bộ cực đại ≈ 3,6 m bên phải, nước rút ≈ 1,5 m bên trái; nút Nam bán cầu đổi bên; trường mực nước lấy từ kết quả mô hình, không vẽ tay.
 6. Cảnh 8: trùng triều cường → 3,5 m, vượt vạch đê 3,0 m; trùng triều thấp → 0,5 m. Đường tổng = triều + nước dâng tại mọi giờ.
 7. Khung 390×844: chế độ Tự học; sân khấu không trống; nút, thanh trượt cao ≥ 44 px.
 8. Tua tới giây X, tua đi nơi khác, quay lại X: hai ảnh giống nhau (`ve(t)` thuần).
