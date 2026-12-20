@@ -846,7 +846,7 @@ function canh8(c, t) {
   // đỉnh đê
   c.fillStyle = sac(c, Y(4.5), Y(DINH_DE), '#fffaf2', '#efe3d0'); c.fillRect(x, Y(4.5), w, Y(DINH_DE) - Y(4.5));
   c.strokeStyle = '#7D7461'; c.lineWidth = 4; c.beginPath(); c.moveTo(x, Y(DINH_DE)); c.lineTo(x + w, Y(DINH_DE)); c.stroke();
-  if (coChu()) chu(c, ng('đỉnh đê 3 m', 'dike crest 3 m'), x + w / 2, Y(DINH_DE) - 14, { sz: 30, szTG: 52, chinh: true, w: 700, align: 'center', color: '#5E5646' });
+  if (coChu()) chu(c, ng('đỉnh đê 3 m', 'dike crest 3 m'), x + w - 20, Y(DINH_DE) - 14, { sz: 30, szTG: 52, chinh: true, w: 700, align: 'right', color: '#5E5646' });
   const tong = (hh) => trieu(hh) + nuocDang(hh, hDinh);
   const duong = (fn, col, bd) => {
     c.strokeStyle = col; c.lineWidth = bd; c.lineCap = 'round';
@@ -858,17 +858,27 @@ function canh8(c, t) {
   c.lineTo(x + w, Y(DINH_DE)); c.lineTo(x, Y(DINH_DE)); c.closePath();
   c.fillStyle = sac(c, Y(3.5), Y(DINH_DE), '#d93533ec', '#ffac66aa'); c.fill();
   c.restore();
-  duong(trieu, C.ocean, 4);
-  duong((hh) => nuocDang(hh, hDinh), C.orange, 4);
-  duong(tong, C.red, 6);
+  // Góp ý Duyệt 2 (20/12): vẽ như cảnh 2, hai đường triều dự báo và mực nước tổng, phần nước dâng tô ở giữa
+  c.beginPath(); for (let hh = 0; hh <= 48; hh += 0.2) c.lineTo(X(hh), Y(tong(hh))); for (let hh = 48; hh >= 0; hh -= 0.2) c.lineTo(X(hh), Y(trieu(hh)));
+  c.closePath(); c.fillStyle = 'rgba(240,120,0,.35)'; c.fill();
+  c.strokeStyle = C.slate; c.lineWidth = 2; c.beginPath(); c.moveTo(x, Y(0)); c.lineTo(x + w, Y(0)); c.stroke();
+  duong(trieu, C.ocean, 8);
+  duong(tong, C.red, 4);
+  const yT8 = Y(trieu(hDinh)), yO8 = Y(tong(hDinh)), y08 = Y(0), lucDinh8 = () => tong(hDinh);
+  const muiDoi = (xx, ya, yb, col) => { if (Math.abs(ya - yb) < 8) return; muiTen(c, xx, ya, xx, yb + 2, { w: 5, head: 18, color: col }); muiTen(c, xx, yb, xx, ya - 2, { w: 5, head: 18, color: col }); };
+  muiDoi(X(hDinh) - 9, yT8, yO8, C.orangeDark);
+  muiDoi(X(hDinh) + 9, y08, yO8, C.red);
   // con trỏ giờ chạy
   const hc = (t / 12) * 48; c.strokeStyle = 'rgba(15,30,58,.35)'; c.lineWidth = 2; c.beginPath(); c.moveTo(X(hc), y); c.lineTo(X(hc), y + h); c.stroke();
   c.strokeStyle = '#fff'; c.lineWidth = 4; c.fillStyle = C.red; c.beginPath(); c.arc(X(hc), Y(tong(hc)), 10, 0, TAU); c.fill(); c.stroke();
   let maxT = -9; for (let hh = 0; hh <= 48; hh += 0.1) maxT = Math.max(maxT, tong(hh));
   const tran = maxT > DINH_DE, lucDinh = tong(hDinh);
   if (coChu()) {
-    nhanHop(c, ng('triều', 'tide'), X(2), Y(1.9), { sz: 30, color: C.ocean, vien: C.ocean });
-    nhanHop(c, ng('nước dâng', 'surge'), X(hDinh) - 18, Y(-.65), { sz: 30, color: C.orangeDark, vien: C.orange });
+    const tg = toiGian();
+    if (!tg) nhanHop(c, ng('triều dự báo', 'predicted tide'), X(36), Y(trieu(36)) + 56, { sz: 30, color: C.ocean, vien: C.ocean, align: 'center' });
+    const trai = X(hDinh) - (tg ? 330 : 340) > x; // còn chỗ bên trái mũi tên thì đặt nhãn nước dâng bên trái
+    nhanHop(c, tg ? ng('nước dâng', 'surge') : ng('nước dâng ≈ 2,0 m', 'surge ≈ 2.0 m'), trai ? X(hDinh) - 26 : X(hDinh) + 26, trai ? (yT8 + yO8) / 2 + 14 : yO8 + 40, { sz: 30, szTG: 52, chinh: true, color: C.orangeDark, vien: C.orange, align: trai ? 'right' : 'left' });
+    nhanHop(c, tg ? 'storm tide' : 'storm tide ≈ ' + vn(lucDinh8(), 1) + ' m', X(hDinh) + 26, Math.max(Math.min(y08, yO8) + Math.abs(y08 - yO8) / 2 + 30, trai ? 0 : yO8 + (tg ? 120 : 100)), { sz: 30, szTG: 52, chinh: true, color: C.red, vien: C.red, align: 'left' });
   }
   chuLon(c, (toiGian() ? '' : ng('Lúc đỉnh nước dâng: ', 'At the surge peak: ')) + vn(lucDinh, 1) + ' m' + (tran ? ng(' – tràn đê', ' – over the dike') : ''), 120, 150, { sz: 38, color: tran ? C.red : C.navy });
   haiChuThich(c, t, 12, ng('Cùng nước dâng 2 m: vào đúng lúc nước lớn thì mực nước 3,5 m, tràn đê.', 'The same 2 m surge at high water: 3.5 m, over the dike.'),
