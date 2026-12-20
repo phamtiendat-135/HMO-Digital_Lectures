@@ -1,0 +1,137 @@
+{
+  "slug": "nuoc-dang-do-bao-en",
+  "ngonNgu": "en",
+  "ten": "Storm surge: why do storms raise the sea?",
+  "moTa": "Wind piling water against the coast and low pressure at the storm centre raise the sea level; a wide, shallow shelf and a high tide make the surge more dangerous. English version.",
+  "loai": "2D",
+  "hocPhan": "",
+  "bai": "",
+  "tags": [
+    "storm surge",
+    "storm tide",
+    "tropical cyclone",
+    "sea level",
+    "wind stress",
+    "inverse barometer effect",
+    "tides",
+    "English"
+  ],
+  "phienBan": "0.1.0",
+  "ngayCapNhat": "2026-12-20",
+  "canhThumb": 2,
+  "giayThumb": 8,
+  "tomTat": {
+    "kienThuc": [
+      "Storm surge is the part of the sea level that rises above the predicted tide during a storm.",
+      "The total water level during a storm (storm tide) is the astronomical tide plus the storm surge.",
+      "Wind piling water against the coast and low pressure at the storm centre are the two main causes."
+    ],
+    "kyNang": [
+      "Calculate the pressure-driven part of the surge from the central pressure of a storm.",
+      "Calculate the wind stress and compare the wind-driven part with the pressure-driven part.",
+      "Find the stretch of coast with the highest surge from the storm's track."
+    ],
+    "ungDung": [
+      "Assess flood risk when a storm makes landfall on a coast with a shallow shelf.",
+      "Follow the landfall time together with the tide table to warn of dike overtopping."
+    ]
+  },
+  "nguon": "Source: General Oceanography lecture (Pham Tien Dat, Faculty of Meteorology, Hydrology and Oceanography); Pugh & Woodworth (2014), Sea-Level Science, Cambridge University Press; Holland (1980), Mon. Wea. Rev. 108. Limitations: scenes 3–6 use a one-dimensional, steady-state model with uniform wind over 200 km and illustrative bathymetry; C_D = 2.5 × 10⁻³ and an ambient pressure of 1,010 hPa are assumed; scene 7 is an illustrative two-dimensional linear shallow-water model; the numbers are for comparison, not for forecasting.",
+  "canh": [
+    {
+      "id": "mo-dau",
+      "ten": "A storm arrives, the sea rises",
+      "giaiThich": "Normally the coastal sea level rises and falls with the tide, which we can predict in advance. When a storm approaches the coast, the measured water level climbs well above the predicted tide; that extra height is the storm surge. There are two main causes: the storm's wind pushes water towards the coast, and low pressure at the storm centre lets the sea surface bulge up."
+    },
+    {
+      "id": "hai-khai-niem",
+      "ten": "Storm surge and storm tide",
+      "giaiThich": "The predicted tide (blue) and the measured water level (red) almost coincide until the storm arrives. The part of the measured level that rises above the tide is the storm surge, here about 2 m. The storm tide is the measured level relative to mean sea level, the tide plus the surge, about 3.3 m. Waves lasting a few seconds are not counted in the surge."
+    },
+    {
+      "id": "gio-don-nuoc",
+      "ten": "Wind piles water against the coast",
+      "giaiThich": "The wind drags the sea surface with a wind stress τ = ρ_air·C_D·U². Water piles up against the coast until the tilted sea surface balances the drag, while bottom water flows back offshore. Stress grows with the square of wind speed: from 20 to 40 m/s, τ increases 4 times and the surge on a shallow shelf grows from 1.0 m to 3.7 m."
+    },
+    {
+      "id": "do-sau-them",
+      "ten": "Shelf depth",
+      "giaiThich": "The tilt of the sea surface is inversely proportional to depth: under the same drag, a thin water column must tilt more to stay in balance. With a 30 m/s wind, a wide, shallow shelf rises about 2.2 m, a narrow, steep shelf only 0.3 m, and the deep open ocean hardly rises at all."
+    },
+    {
+      "id": "ap-suat",
+      "ten": "Low pressure",
+      "giaiThich": "For every 1 hPa drop in air pressure the sea surface rises about 1 cm, because 100 Pa balances a 0.99 cm column of water. A storm centre at 950 hPa is 60 hPa lower than its surroundings, so the sea under the centre rises about 0.6 m. This part hardly depends on water depth."
+    },
+    {
+      "id": "gio-va-ap",
+      "ten": "Which matters more, wind or pressure?",
+      "giaiThich": "For a storm with 40 m/s winds and a 950 hPa centre: on a wide, shallow shelf the wind piles up 3.7 m while the pressure adds only 0.6 m. In deep water the wind piles up only about 0.1 m, so pressure dominates. That is why the largest surges occur on coasts with a wide, shallow shelf."
+    },
+    {
+      "id": "ben-phai-bao",
+      "ten": "The right side of the storm track",
+      "giaiThich": "In the Northern Hemisphere storm winds turn counterclockwise. On the right of the track the wind blows onshore, so the surge is highest: 3.6 m in the model, 35 km from the landfall point. On the left the wind blows offshore and the sea level drops by about 1.5 m. In the Southern Hemisphere it is the other way round."
+    },
+    {
+      "id": "thoi-diem-trieu",
+      "ten": "Tide timing",
+      "giaiThich": "With the same 2 m surge, a storm that makes landfall at high water lifts the total water level to 3.5 m and overtops a 3 m dike. If it arrives at low water, the level reaches only about 0.5 m. That is why storm surge warnings always come with the tide table, especially on spring tide days."
+    },
+    {
+      "id": "bao-that",
+      "ten": "A real storm in the East Vietnam Sea",
+      "giaiThich": "This scene will be built from the results of a paper that uses the SCHISM model or the SWOT satellite for a real storm in the East Vietnam Sea: the storm track, where the surge was highest, and a comparison with the right side of the track, shelf depth and tide timing from the earlier scenes."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "nuoc-dang-do-bao-q1",
+      "hoi": "What is the total water level during a storm (storm tide)?",
+      "phuongAn": [
+        "The highest wave height when the storm reaches the coast.",
+        "The astronomical tide plus the storm surge.",
+        "The measured water level minus the predicted tide.",
+        "The rise caused by low pressure at the storm centre."
+      ],
+      "dapAn": 1,
+      "giaiThich": "The measured water level minus the predicted tide is the storm surge, not the storm tide."
+    },
+    {
+      "id": "nuoc-dang-do-bao-q2",
+      "hoi": "For the same storm, why does a coast with a wide, shallow shelf get a higher surge than a coast with a narrow, steep shelf?",
+      "phuongAn": [
+        "Because the pressure over shallow water is lower.",
+        "Because shallow water is warmer and expands.",
+        "Because a thin water column must tilt more to balance the drag of the wind.",
+        "Because waves are higher in shallow water."
+      ],
+      "dapAn": 2,
+      "giaiThich": "The wind-driven tilt of the sea surface is inversely proportional to depth."
+    },
+    {
+      "id": "nuoc-dang-do-bao-q3",
+      "hoi": "The ambient pressure is 1,010 hPa and the storm centre is 960 hPa. About how large is the pressure-driven part of the surge?",
+      "phuongAn": [
+        "0.5 m",
+        "0.05 m",
+        "1.0 m",
+        "5.0 m"
+      ],
+      "dapAn": 0,
+      "giaiThich": "Δp = 50 hPa and each hPa gives about 1 cm, so about 0.5 m."
+    },
+    {
+      "id": "nuoc-dang-do-bao-q4",
+      "hoi": "The storm wind increases from 20 m/s to 40 m/s. How many times larger does the wind stress become?",
+      "phuongAn": [
+        "2 times",
+        "8 times",
+        "4 times",
+        "16 times"
+      ],
+      "dapAn": 2,
+      "giaiThich": "Wind stress is proportional to the square of wind speed: (40/20)² = 4."
+    }
+  ]
+}

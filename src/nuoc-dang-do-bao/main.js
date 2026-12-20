@@ -587,7 +587,7 @@ function canh4(c, t) {
     const kq = veMatCat(c, box, U, th.id, ramp, t);
     c.restore();
     thuocBo(c, box.x + box.w - 24, y0, kq.bo, box.kEta, { nhan: false });
-    if (toiGian()) chu(c, th.ngan, 60, y0 + 20, { szTG: 60, chinh: true, w: 700, color: C.navy });
+    if (toiGian()) chu(c, th.ngan, LA_EN ? 40 : 60, y0 + 20, { szTG: LA_EN ? 52 : 60, chinh: true, w: 700, color: C.navy });
     else { const [d1, d2] = th.ten.split(', '); chu(c, d1 + (d2 ? ',' : ''), 60, y0 - 6, { sz: 34, w: 700, color: C.navy }); if (d2) chu(c, d2, 60, y0 + 36, { sz: 34, w: 700, color: C.navy }); }
     chuLon(c, '+' + vn(matBien(U, th.id).bo, 2) + ' m', 1360, y0 + 8, { align: 'right', color: C.red, sz: 44 });
   });

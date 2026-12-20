@@ -545,7 +545,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-20",
       "phienBan": "0.1.0",
-      "dungLuong": 262503,
+      "dungLuong": 262515,
       "giayThumb": 8,
       "canhThumb": 2,
       "tomTat": {
@@ -562,6 +562,46 @@
         "ungDung": [
           "Đánh giá nguy cơ ngập khi bão đổ bộ vào vùng bờ có thềm nông.",
           "Theo dõi giờ bão vào bờ cùng với lịch thủy triều để cảnh báo tràn đê."
+        ]
+      }
+    },
+    {
+      "slug": "nuoc-dang-do-bao-en",
+      "ten": "Storm surge: why do storms raise the sea?",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Wind piling water against the coast and low pressure at the storm centre raise the sea level; a wide, shallow shelf and a high tide make the surge more dangerous. English version.",
+      "tags": [
+        "storm surge",
+        "storm tide",
+        "tropical cyclone",
+        "sea level",
+        "wind stress",
+        "inverse barometer effect",
+        "tides",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-20",
+      "ngonNgu": "en",
+      "phienBan": "0.1.0",
+      "dungLuong": 262291,
+      "giayThumb": 8,
+      "canhThumb": 2,
+      "tomTat": {
+        "kienThuc": [
+          "Storm surge is the part of the sea level that rises above the predicted tide during a storm.",
+          "The total water level during a storm (storm tide) is the astronomical tide plus the storm surge.",
+          "Wind piling water against the coast and low pressure at the storm centre are the two main causes."
+        ],
+        "kyNang": [
+          "Calculate the pressure-driven part of the surge from the central pressure of a storm.",
+          "Calculate the wind stress and compare the wind-driven part with the pressure-driven part.",
+          "Find the stretch of coast with the highest surge from the storm's track."
+        ],
+        "ungDung": [
+          "Assess flood risk when a storm makes landfall on a coast with a shallow shelf.",
+          "Follow the landfall time together with the tide table to warn of dike overtopping."
         ]
       }
     },
