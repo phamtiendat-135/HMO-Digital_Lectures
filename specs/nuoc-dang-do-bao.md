@@ -1,6 +1,6 @@
 # nuoc-dang-do-bao — Nước dâng do bão: vì sao bão làm nước biển dâng?
 
-> Bản kịch bản **nháp, chờ Duyệt 1**, soạn ngày 20/12/2026. Chủ bài chưa gửi bài giảng; mọi số dưới đây tính từ công thức vật lý chuẩn và **phải đối chiếu với bài giảng** khi chủ bài gửi. Mục ghi "đề xuất, chờ duyệt" là người dựng tự đề xuất. Số ghi `[CẦN NGUỒN]` không hiển thị cho tới khi chủ bài xác nhận.
+> Bản kịch bản **nháp, chờ Duyệt 1**, soạn ngày 20/12/2026. Chủ bài chưa gửi bài giảng; mọi số dưới đây tính từ công thức vật lý chuẩn và **phải đối chiếu với bài giảng** khi chủ bài gửi. Mục ghi "đề xuất, chờ duyệt" là người dựng tự đề xuất. Số ghi `[CẦN NGUỒN]` không hiển thị cho tới khi chủ bài xác nhận. Quyết định của chủ bài (20/12): thêm cảnh 9 bão thật theo bài báo SCHISM/SWOT; cảnh 3–7 dựng bằng mô hình một chiều tính sẵn (cách 2). Tài liệu thiết kế: `docs/superpowers/specs/2026-12-20-nuoc-dang-do-bao-design.md`.
 
 ## 1. Định danh
 
