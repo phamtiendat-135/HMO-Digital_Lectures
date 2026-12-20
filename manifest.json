@@ -527,6 +527,45 @@
       }
     },
     {
+      "slug": "nuoc-dang-do-bao",
+      "ten": "Nước dâng do bão: vì sao bão làm nước biển dâng?",
+      "hocPhan": "Hải dương học đại cương",
+      "bai": "",
+      "moTa": "Gió dồn nước vào bờ và áp suất thấp ở tâm bão làm mực nước dâng cao; thềm nông và triều cường làm nước dâng nguy hiểm hơn.",
+      "tags": [
+        "nước dâng do bão",
+        "storm surge",
+        "storm tide",
+        "bão",
+        "mực nước",
+        "ứng suất gió",
+        "hiệu ứng khí áp nghịch",
+        "thủy triều"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-20",
+      "phienBan": "0.1.0",
+      "dungLuong": 255995,
+      "giayThumb": 8,
+      "canhThumb": 2,
+      "tomTat": {
+        "kienThuc": [
+          "Nước dâng do bão là phần mực nước cao hơn triều dự báo khi có bão.",
+          "Mực nước tổng cộng khi bão (storm tide) bằng triều thiên văn cộng nước dâng.",
+          "Gió dồn nước vào bờ và áp suất thấp ở tâm bão là hai nguyên nhân chính."
+        ],
+        "kyNang": [
+          "Tính phần nước dâng do áp suất từ khí áp tâm bão.",
+          "Tính ứng suất gió và so sánh phần do gió với phần do áp suất.",
+          "Xác định đoạn bờ có nước dâng lớn nhất từ đường đi của bão."
+        ],
+        "ungDung": [
+          "Đánh giá nguy cơ ngập khi bão đổ bộ vào vùng bờ có thềm nông.",
+          "Theo dõi giờ bão vào bờ cùng với lịch thủy triều để cảnh báo tràn đê."
+        ]
+      }
+    },
+    {
       "slug": "song-than-hut-chim",
       "ten": "Sóng thần do động đất tại đới hút chìm",
       "hocPhan": "Hải dương học đại cương",
