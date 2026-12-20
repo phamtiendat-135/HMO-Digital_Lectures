@@ -396,19 +396,18 @@ function canh1(c, t) {
   c.setLineDash([10, 8]); c.strokeStyle = C.ocean; c.lineWidth = 3; c.beginPath(); c.moveTo(xc - 120, yTd); c.lineTo(xc + 30, yTd); c.stroke(); c.setLineDash([]);
   if (dayDu()) chu(c, ng('triều dự báo', 'predicted tide'), xc - 126, yTd + 34, { sz: 30, color: C.ocean, align: 'right', a: ep(tt, 1, 2) });
   // ① gió, ② áp suất
-  if (aGio > 0) for (let k = 0; k < 4; k++) {
-    const x0 = 80 + k * 150, y0 = 360 + (k % 2) * 40, d = ST.giam ? 0 : ((t * 60 + k * 37) % 40);
-    muiTenVien(c, x0 + d, y0, x0 + d + 110, y0, { w: 6, head: 24, color: C.orange, a: aGio });
+  if (aGio > 0) {
+    c.save(); c.globalAlpha = aGio; luongGio(c, t, 40, 12, 507, 292, 47); c.restore();
   }
   if (aAp > 0) {
-    const xa = 330, ya = 240;
+    const xa = 330, ya = 154;
     if (coChu()) { c.save(); c.globalAlpha = aAp; c.font = F(64, 700); c.fillStyle = C.red; c.textAlign = 'center'; c.strokeStyle = '#fff'; c.lineWidth = 7; c.strokeText(ng('T', 'L'), xa, ya + 22); c.fillText(ng('T', 'L'), xa, ya + 22); c.restore(); }
     const yv = yNuoc(xa);
     muiTen(c, xa, yv + 60, xa, yv - 12, { w: 5, head: 20, color: C.blue, a: aAp });
   }
   if (coChu()) {
-    if (aGio > 0) chu(c, ng('① Gió dồn nước', '① Wind piles water'), 120, 330, { sz: 36, szTG: 60, chinh: true, w: 700, color: C.orangeDark, a: aGio });
-    if (aAp > 0) chu(c, ng('② Áp suất thấp', '② Low pressure'), 410, 200, { sz: 36, szTG: 60, chinh: true, w: 700, color: C.red, a: aAp });
+    if (aGio > 0) chu(c, ng('① Gió dồn nước', '① Wind piles water'), 12, 282, { sz: 36, szTG: 60, chinh: true, w: 700, color: C.orangeDark, a: aGio });
+    if (aAp > 0) chu(c, ng('② Áp suất thấp', '② Low pressure'), 410, 159, { sz: 36, szTG: 60, chinh: true, w: 700, color: C.red, a: aAp });
   }
   // đồ thị nhỏ và đồng hồ giờ
   c.fillStyle = '#F4F8FC'; c.fillRect(900, TOP, W - 900, SRC_Y - TOP);
@@ -477,6 +476,10 @@ function veMatCat(c, box, U, loai, ramp, t, o = {}) {
   const day = y + box.dayMax + 40, dat = xBo + box.dat, cao = y - box.datCao;
   c.save(); c.beginPath(); c.rect(x, TOP, dat - x, day - TOP); c.clip();
   bien(c, x, w, yMat, day, t, o.song ? 2.5 : .6);
+  // Kè chắn ở mép thềm, giữ mốc đo sát bờ.
+  c.fillStyle = sac(c, yMat(1), y + 20, '#758da0', '#425a6d');
+  c.fillRect(xBo, yMat(1) - 4, 12, y - yMat(1) + 40);
+  c.fillStyle = '#bdcdd5'; c.fillRect(xBo - 2, yMat(1) - 7, 16, 6);
   cong(c, x - 70, w + 70, 100, u => yDay(Math.max(0, (u * (w + 70) - 70) / w)));
   c.quadraticCurveTo(xBo + 14, y + 16, xBo, y);
   c.bezierCurveTo(xBo + 42, y - 12, dat - 106, cao, dat - 65, cao);
@@ -498,6 +501,36 @@ function thuocBo(c, x, y0, eta, k, o = {}) {
   if (o.nhan !== false) nhanHop(c, '+' + vn(eta, 2) + ' m', x + 20, Math.min(y1, y0 - 10) + 6, { sz: o.sz || 36, szTG: 60, chinh: true, w: 700, color: C.red, vien: C.red });
 }
 
+// Một vệt chạy dọc đường dòng. Đầu mũi tên tiếp tuyến cho cả khung hình tĩnh.
+function vet(c, diem, mau, day, dau, alpha) {
+  const [x, y] = diem(0), [x1, y1] = diem(1);
+  const g = c.createLinearGradient(x, y, x1, y1);
+  g.addColorStop(0, mau + '00'); g.addColorStop(.65, mau); g.addColorStop(1, mau + '70');
+  c.save(); c.globalAlpha *= alpha; c.strokeStyle = g; c.lineWidth = day; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(x, y);
+  for (let i = 1; i <= 16; i++) c.lineTo(...diem(i / 16));
+  c.stroke();
+  if (dau) {
+    const [a, b] = diem(.97);
+    c.translate(x1, y1); c.rotate(Math.atan2(y1 - b, x1 - a)); c.strokeStyle = mau;
+    c.beginPath(); c.moveTo(-dau, -dau / 2); c.lineTo(0, 0); c.lineTo(-dau, dau / 2); c.stroke();
+  }
+  c.restore();
+}
+
+function luongGio(c, t, U, x, w, y, h) {
+  if (!U) return;
+  const n = 4 + Math.floor(U / 5);
+  for (let i = 0; i < n; i++) {
+    const q = (i * .618 + (ST.giam ? 0 : t * (1 + U / 36) / 12)) % 1;
+    const dai = w * (.15 + .08 * Math.sin(13 * i) + U / 500);
+    vet(c, u => {
+      const xx = q * (w - dai) + u * dai;
+      return [x + xx, y + h * ((i * .37) % 1) + 9 * Math.sin(i + xx / 58)];
+    }, C.orange, 2.4 + U / 32, i % 3 ? 0 : 13, Math.sin(Math.PI * q) ** .6);
+  }
+}
+
 /* ---------- Cảnh 3: gió dồn nước ---------- */
 function canh3(c, t) {
   const U = DK.gio3, ramp = ep(t, 0.2, 3.2);
@@ -505,34 +538,23 @@ function canh3(c, t) {
   const box = { x: 60, y: 420, w: 1080, kEta: 40, sau: (h) => 24 + h * 5.4, dayMax: 360, dat: 240, datCao: 150 };
   const kq = veMatCat(c, box, U, 'rong', ramp, t, { song: true });
   // gió
-  const dai = 30 + U * 3.2;
-  if (U > 0) for (let k = 0; k < 6; k++) {
-    const x0 = 80 + k * 175, y0 = 270 + (k % 2) * 46, d = ST.giam ? 0 : ((t * (40 + U * 2) + k * 53) % 60);
-    muiTenVien(c, x0 + d, y0, x0 + d + dai, y0, { w: 6, head: 24, color: C.orange });
-  }
-  // hạt nước: lớp mặt chạy vào bờ, lớp đáy chạy ra khơi (dòng quẩn)
-  if (U > 0 && !ST.giam) {
-    const v = 10 + U * 2.2;
-    c.fillStyle = 'rgba(255,255,255,.95)';
-    for (let k = 0; k < 14; k++) {
-      const u = ((k / 14 + (t * v) / 1080) % 1);
-      const xx = box.x + 30 + u * (box.w - 80); const uu = (xx - box.x) / box.w;
-      c.beginPath(); c.arc(xx, kq.yMat(uu) + 22, 6, 0, TAU); c.fill();
-    }
-    c.fillStyle = 'rgba(15,40,80,.55)';
-    for (let k = 0; k < 10; k++) {
-      const u = 1 - ((k / 10 + (t * v * 0.7) / 1080) % 1);
-      const xx = box.x + 30 + u * (box.w - 160); const uu = (xx - box.x) / box.w;
-      c.beginPath(); c.arc(xx, kq.yDay(uu) - 16, 6, 0, TAU); c.fill();
-    }
+  luongGio(c, t, U, 70, 950, 237, 92);
+  // Trao đổi theo vòng kín, lớp mặt hướng vào bờ và lớp đáy hướng ra khơi.
+  if (U) for (let i = 0; i < 16; i++) {
+    const a = TAU * (i / 16 + (ST.giam ? 0 : t * U / 840));
+    vet(c, u => {
+      const g = a + u * .31, f = .5 - .46 * Math.cos(g);
+      const v = .5 - (i % 2 ? .32 : .41) * Math.tanh(4 * Math.sin(g));
+      return [box.x + box.w * f, lerp(kq.yMat(f), kq.yDay(f), v)];
+    }, '#ffffff', i % 2 ? 2 : 4, i % 4 === 2 ? 11 : 0, i % 2 ? .52 : .92);
   }
   if (dayDu()) {
-    muiTen(c, 420, box.y + 70, 640, box.y + 70, { w: 4, head: 18, color: '#fff' });
-    chu(c, ng('lớp mặt chạy vào bờ', 'surface layer moves shoreward'), 660, box.y + 82, { sz: 30, color: C.ink });
-    muiTen(c, 640, box.y + 250, 420, box.y + 250, { w: 4, head: 18, color: C.navy });
-    chu(c, ng('lớp đáy chảy ra khơi', 'bottom layer returns offshore'), 660, box.y + 262, { sz: 30, color: '#fff', haloColor: 'rgba(15,40,80,.7)' });
+    muiTen(c, 110, box.y + 70, 290, box.y + 70, { w: 4, head: 18, color: '#fff' });
+    chu(c, ng('lớp mặt chạy vào bờ', 'surface layer moves shoreward'), 314, box.y + 82, { sz: 30, color: C.ink });
+    muiTen(c, 600, box.y + 128, 420, box.y + 128, { w: 4, head: 18, color: C.navy });
+    chu(c, ng('lớp đáy chảy ra khơi', 'bottom layer returns offshore'), 88, box.y + 140, { sz: 30, color: '#fff', haloColor: 'rgba(15,40,80,.7)' });
     chu(c, ng('mực nước khi lặng gió', 'calm-weather level'), box.x + 10, box.y - 14, { sz: 30, color: C.slate });
-    chu(c, ng('BỜ', 'COAST'), box.x + box.w + 70, box.y - 90, { sz: 30, w: 700, color: C.orangeDark });
+    chu(c, ng('BỜ', 'COAST'), box.x + box.w + 110, 166, { sz: 30, w: 700, color: C.orangeDark });
   }
   thuocBo(c, box.x + box.w - 30, box.y, kq.bo, box.kEta);
   // số
