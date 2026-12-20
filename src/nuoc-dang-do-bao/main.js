@@ -217,13 +217,44 @@ function veDe(c, x, yNen, cao, rong = 70) {
   c.fillStyle = '#e4ebee'; rrect(c, -a - 6, 0, 2 * a + 12, 10, 3); c.fill(); c.stroke();
   c.restore();
 }
-function veNha(c, x, y, k = 1) {
-  c.save(); c.translate(x, y); c.scale(k, k);
-  c.fillStyle = '#F7F1E3'; c.fillRect(-26, -40, 52, 40); c.strokeStyle = '#7D7461'; c.lineWidth = 2; c.strokeRect(-26, -40, 52, 40);
-  c.beginPath(); c.moveTo(-34, -38); c.lineTo(0, -66); c.lineTo(34, -38); c.closePath(); c.fillStyle = '#C0583A'; c.fill();
-  c.fillStyle = '#6E8FB5'; c.fillRect(-8, -24, 16, 24);
+function lang(c, x, y) {
+  c.save(); c.translate(x, y);
+  for (const [xx, h] of [[14, 63], [62, 87], [96, 72]]) {
+    c.fillStyle = '#674933'; c.fillRect(xx - 2, -h, 4, h);
+    for (const d of [-1, 1, 0]) {
+      c.beginPath(); c.ellipse(xx + d * 8, -h + Math.abs(d) * 9, 11, 21, d * .32, 0, TAU);
+      c.fillStyle = sac(c, -h - 20, -h + 16, '#92ba73', '#216558'); c.fill();
+    }
+  }
+  for (const [xx, yy, k] of [[29, -13, .72], [84, -9, .8], [52, 0, 1]]) {
+    c.save(); c.translate(xx, yy); c.scale(k, k);
+    c.fillStyle = '#fff2ce'; c.fillRect(-20, -31, 44, 31);
+    c.fillStyle = '#c09771'; c.fillRect(9, -31, 15, 31);
+    c.beginPath(); c.moveTo(-25, -30); c.lineTo(-6, -48); c.lineTo(14, -30); c.fillStyle = '#a24431'; c.fill();
+    c.beginPath(); c.moveTo(-6, -48); c.lineTo(13, -48); c.lineTo(30, -30); c.lineTo(13, -30); c.fillStyle = '#e67945'; c.fill();
+    c.fillStyle = C.navy; c.fillRect(-14, -18, 9, 18); c.fillRect(-1, -21, 7, 9); c.fillRect(14, -20, 6, 9);
+    c.restore();
+  }
   c.restore();
 }
+
+// Cụm mây nhìn ngang, các lớp xa sáng hơn chân mây.
+function mayNgang(c, x, y, w, h, t) {
+  c.save(); c.translate(x, y); c.scale(w, h);
+  for (let k = 0; k < 3; k++) {
+    const g = c.createLinearGradient(0, -.6 + k * .17, 0, .23 + k * .1);
+    g.addColorStop(0, ['#f2fbff', '#adc6db', '#7592ad'][k]); g.addColorStop(1, ['#91acc6', '#557692', '#263f60'][k]);
+    c.fillStyle = g; c.beginPath();
+    for (let i = -6; i <= 6; i++) {
+      const f = 1 - Math.abs(i) / 8, d = .05 * Math.sin(i * 19 + k * 6 + t);
+      const xx = i * .071 + d * .3, yy = .1 + k * .09 - f * (.35 - .15 * k) + d;
+      c.moveTo(xx + .12, yy); c.ellipse(xx, yy, .116, (.44 + d * 2 - k * .08) * f, 0, 0, TAU);
+    }
+    c.fill();
+  }
+  c.restore();
+}
+
 function sac(c, y, den, ...mau) {
   const g = c.createLinearGradient(0, y, 0, den);
   mau.forEach((m, i) => g.addColorStop(i / (mau.length - 1), m));
@@ -321,10 +352,20 @@ function canh1(c, t) {
   const aGio = ep(tt, 13.5, 15), aAp = ep(tt, 16.5, 18);
   const nghieng = 0.9 * aGio; // mặt biển nghiêng thêm về phía bờ khi giải thích ①
   // trời
-  const toi = ep(tt, 3, 9) * 0.55;
-  const gr = c.createLinearGradient(0, TOP, 0, S1.y0); gr.addColorStop(0, `rgba(${lerp(222, 120, toi)},${lerp(236, 135, toi)},${lerp(248, 160, toi)},1)`); gr.addColorStop(1, '#F4F8FC');
-  c.fillStyle = gr; c.fillRect(0, TOP, 900, SRC_Y - TOP);
-  veMayBao(c, lerp(-120, 330, ep(tt, 2, 11)), 210, 210, ST.giam ? 0 : -tt * 0.9, ep(tt, 2, 5));
+  const bao = ep(tt, 3, 9), tg = ST.giam ? 0 : t;
+  c.fillStyle = sac(c, TOP, 550, '#87caf2', '#fff4da'); c.fillRect(0, TOP, 900, SRC_Y - TOP);
+  c.save(); c.globalAlpha = bao;
+  c.fillStyle = sac(c, TOP, 540, '#30496c', '#7898b2', '#e6eae2'); c.fillRect(0, TOP, 900, 520);
+  const tam = lerp(-120, 330, ep(tt, 2, 11));
+  c.save(); c.translate(tam, 0);
+  c.strokeStyle = sac(c, 212, 480, '#d2edf200', '#e7f8ff99', '#d2edf200'); c.lineWidth = 2; c.beginPath();
+  for (let i = 0; i < 85; i++) {
+    const yy = (tg * 340 + i * 73) % 300, xx = i * 7.4 - 330 + yy * .34;
+    c.moveTo(xx, yy + 176); c.lineTo(xx + 12, yy + 211);
+  }
+  c.stroke(); c.restore();
+  mayNgang(c, tam, 191, 820, 178, tg * .5);
+  c.restore();
   // nước biển: mặt nước tại cọc đo = muc; nghiêng lên phía bờ khi giải thích ①
   const yNuoc = x => S1.y0 - (muc + nghieng * ((x - 40) / (S1.xDe - 40) - .5)) * S1.k
     - 18 * aAp * Math.exp(-(((x - 330) / 84) ** 2));
@@ -336,15 +377,19 @@ function canh1(c, t) {
   c.lineTo(960, yNen); c.lineTo(960, SRC_Y + 70); c.lineTo(-60, SRC_Y + 70); c.closePath();
   diaTang(c, yNen, SRC_Y);
   co(c, 785, yNen, 115);
-  veNha(c, 840, yNen - 4, .9);
+  lang(c, 790, yNen - 4);
   veDe(c, S1.xDe, yNen + 4, DINH_DE * S1.k - .6 * S1.k + 4);
   // tràn đê: lớp nước mỏng phía sau đê khi mực nước vượt đỉnh đê
   const vuot = muc + nghieng * 0.5 - DINH_DE;
   if (vuot > 0) { c.fillStyle = 'rgba(63,134,196,.75)'; c.fillRect(S1.xDe + 30, yNen - Math.min(26, vuot * 60) - 2, 900 - S1.xDe - 30, Math.min(26, vuot * 60) + 4); }
   // cọc đo
-  const xc = 560; c.fillStyle = '#5B6B80'; c.fillRect(xc - 5, S1.y0 - 4.6 * S1.k, 10, 5.6 * S1.k + 120);
-  c.fillStyle = '#fff'; c.strokeStyle = C.slate; c.lineWidth = 1.5;
-  for (let m = -1; m <= 4; m++) { c.fillRect(xc + 5, S1.y0 - m * S1.k - 2, m === 0 ? 26 : 16, 4); }
+  const xc = 560;
+  c.fillStyle = C.navy; rrect(c, xc - 12, 301, 30, 548, 5); c.fill();
+  c.fillStyle = '#fff'; c.fillRect(xc - 8, 308, 22, 502);
+  for (let i = -24; i <= 36; i++) {
+    c.fillStyle = i % 8 === 0 ? C.red : C.navy;
+    c.fillRect(xc - 8, S1.y0 - i * S1.k / 8 - 1, i % 8 === 0 ? 22 : i % 4 === 0 ? 16 : 9, i % 8 === 0 ? 4 : 2);
+  }
   if (dayDu()) for (let m = 0; m <= 4; m += 2) chu(c, vn(m) + ' m', xc + 36, S1.y0 - m * S1.k + 10, { sz: 30, color: C.ink });
   // mực triều dự báo trên cọc
   const yTd = S1.y0 - trieu(gio) * S1.k;
@@ -357,7 +402,7 @@ function canh1(c, t) {
   }
   if (aAp > 0) {
     const xa = 330, ya = 240;
-    c.save(); c.globalAlpha = aAp; c.font = F(64, 700); c.fillStyle = C.red; c.textAlign = 'center'; c.strokeStyle = '#fff'; c.lineWidth = 7; c.strokeText(ng('T', 'L'), xa, ya + 22); c.fillText(ng('T', 'L'), xa, ya + 22); c.restore();
+    if (coChu()) { c.save(); c.globalAlpha = aAp; c.font = F(64, 700); c.fillStyle = C.red; c.textAlign = 'center'; c.strokeStyle = '#fff'; c.lineWidth = 7; c.strokeText(ng('T', 'L'), xa, ya + 22); c.fillText(ng('T', 'L'), xa, ya + 22); c.restore(); }
     const yv = yNuoc(xa);
     muiTen(c, xa, yv + 60, xa, yv - 12, { w: 5, head: 20, color: C.blue, a: aAp });
   }
@@ -369,8 +414,8 @@ function canh1(c, t) {
   c.fillStyle = '#F4F8FC'; c.fillRect(900, TOP, W - 900, SRC_Y - TOP);
   veDoThiNho(c, 960, 210, 420, 280, gio, { nhanDang: ep(tt, 9, 10) });
   if (dayDu()) chu(c, ng('Giờ ', 'Hour ') + Math.floor(gio), 1380, 160, { sz: 30, w: 600, align: 'right', color: C.slate });
-  chuThich(c, ng('Bão tới: nước cao hơn hẳn triều dự báo. Phần cao hơn là nước dâng do bão.', 'The storm arrives: the water rises well above the predicted tide. The extra height is the storm surge.'), 950, 640, 440, fade(tt, 7, 13.3, 0.6), { vien: C.orange });
-  chuThich(c, ng('Vì sao? ① Gió dồn nước vào bờ. ② Áp suất thấp hút mặt biển lên.', 'Why? ① Wind piles water against the coast. ② Low pressure lifts the sea surface.'), 950, 640, 440, ep(tt, 13.6, 14.6), { vien: C.orange });
+  chuThich(c, ng('Bão tới: nước cao hơn hẳn triều dự báo. Phần cao hơn là nước dâng do bão.', 'The storm arrives: the water rises well above the predicted tide. The extra height is the storm surge.'), 160, 814, 1230, fade(tt, 7, 13.3, 0.6), { vien: C.orange });
+  chuThich(c, ng('Vì sao? ① Gió dồn nước vào bờ. ② Áp suất thấp hút mặt biển lên.', 'Why? ① Wind piles water against the coast. ② Low pressure lifts the sea surface.'), 160, 814, 1230, ep(tt, 13.6, 14.6), { vien: C.orange });
 }
 
 /* ---------- Cảnh 2: storm surge và storm tide ---------- */
@@ -495,7 +540,7 @@ function canh3(c, t) {
   if (coChu()) chu(c, 'τ = ' + vn(tau(U), 2) + ' N/m²', 80, toiGian() ? 222 : 198, { sz: 36, szTG: 60, chinh: true, w: 600, color: C.orangeDark });
   if (dayDu()) chu(c, ng('Nước dâng ở bờ: ', 'Surge at the coast: ') + vn(matBien(U, 'rong').bo, 2) + ' m', 560, 150, { sz: 36, w: 700, color: C.red });
   haiChuThich(c, t, 12, ng('Gió đẩy lớp mặt vào bờ, nước dồn lên và mặt biển nghiêng.', 'Wind pushes the surface layer to the coast; water piles up and the sea surface tilts.'),
-    ng('Gió gấp đôi: ứng suất gió gấp 4, nước dâng gần gấp 4.', 'Double the wind: four times the stress, nearly four times the surge.'), 60, 800, 860, { vien: C.orange });
+    ng('Gió gấp đôi: ứng suất gió gấp 4, nước dâng gần gấp 4.', 'Double the wind: four times the stress, nearly four times the surge.'), 60, 800, 1220, { vien: C.orange });
 }
 
 /* ---------- Cảnh 4: độ sâu của thềm ---------- */
@@ -523,20 +568,20 @@ function canh4(c, t) {
 function canh5(c, t) {
   const pc = DK.ap5, ramp = ep(t, 0.2, 3);
   c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP);
-  const x0 = 60, x1 = 1380, xm = (x0 + x1) / 2, kmPx = (x1 - x0) / 600, yN = 660, kEta = 150;
-  const X = (r) => xm + r * kmPx;
+  const x0 = 60, x1 = 1380, xm = (x0 + x1) / 2, yN = 660, kEta = 150;
+
   // đường khí áp
   const yP = (p) => 250 + ((P_INF - p) / 110) * 250;
   c.strokeStyle = '#E3EAF2'; c.lineWidth = 1; c.beginPath(); for (const p of [900, 950, 1010]) { c.moveTo(x0, yP(p)); c.lineTo(x1, yP(p)); } c.stroke();
-  veMayBao(c, xm, 330, 220, ST.giam ? 0 : -t * 0.6, 0.22);
+  mayNgang(c, xm, 207, 508, 74, ST.giam ? 0 : t * TAU / 10);
   c.strokeStyle = C.navy; c.lineWidth = 5; c.beginPath();
-  for (let r = -300; r <= 300; r += 2) { const p = khiAp(r, lerp(P_INF, pc, ramp)); r > -300 ? c.lineTo(X(r), yP(p)) : c.moveTo(X(r), yP(p)); }
+  cong(c, x0, x1 - x0, 150, u => yP(khiAp(600 * u - 300, lerp(P_INF, pc, ramp))));
   c.stroke();
   if (dayDu()) {
     chu(c, ng('khí áp', 'air pressure'), x0 + 6, yP(P_INF) - 14, { sz: 30, w: 600, color: C.navy });
     chu(c, vn(P_INF) + ' hPa ' + ng('(giả định)', '(assumed)'), x1, yP(P_INF) - 14, { sz: 30, align: 'right', color: C.slate });
   }
-  if (coChu()) nhanHop(c, vn(lerp(P_INF, pc, ramp)) + ' hPa', xm + 24, yP(lerp(P_INF, pc, ramp)) + 46, { sz: 36, szTG: 60, chinh: true, w: 700, color: C.navy, vien: C.navy });
+  if (coChu()) nhanHop(c, vn(lerp(P_INF, pc, ramp)) + ' hPa', xm - 70, yP(lerp(P_INF, pc, ramp)) + 76, { align: 'right', sz: 36, szTG: 60, chinh: true, w: 700, color: C.navy, vien: C.navy });
   // mặt biển: vòm nước dưới tâm
   const eta = (r) => ib(P_INF - khiAp(r, lerp(P_INF, pc, ramp)));
   bien(c, x0, x1 - x0, u => yN - eta(600 * u - 300) * kEta, SRC_Y, t, 1.3);
@@ -545,7 +590,7 @@ function canh5(c, t) {
   thuocBo(c, xm, yN, eta(0), kEta);
   chuLon(c, (toiGian() ? '' : ng('Thấp hơn ', 'Lower by ')) + vn(P_INF - pc) + ' hPa → +' + vn(ib(P_INF - pc), 2) + ' m', 70, toiGian() ? 160 : 145, { sz: 40 });
   haiChuThich(c, t, 10, ng('Áp suất giảm 1 hPa, mặt biển dâng khoảng 1 cm.', 'A 1 hPa drop raises the sea surface by about 1 cm.'),
-    ng('Tâm bão 950 hPa: mặt biển dưới tâm dâng khoảng 0,6 m.', 'A 950 hPa centre: the sea under it rises by about 0.6 m.'), 60, 800, 820, { vien: C.blue });
+    ng('Tâm bão 950 hPa: mặt biển dưới tâm dâng khoảng 0,6 m.', 'A 950 hPa centre: the sea under it rises by about 0.6 m.'), 60, 800, 1220, { vien: C.blue });
 }
 
 /* ---------- Cảnh 6: gió hay áp suất ---------- */
