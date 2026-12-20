@@ -1,0 +1,136 @@
+{
+  "slug": "nuoc-dang-do-bao",
+  "ten": "Nước dâng do bão: vì sao bão làm nước biển dâng?",
+  "moTa": "Gió dồn nước vào bờ và áp suất thấp ở tâm bão làm mực nước dâng cao; thềm nông và triều cường làm nước dâng nguy hiểm hơn.",
+  "loai": "2D",
+  "hocPhan": "Hải dương học đại cương",
+  "bai": "",
+  "tags": [
+    "nước dâng do bão",
+    "storm surge",
+    "storm tide",
+    "bão",
+    "mực nước",
+    "ứng suất gió",
+    "hiệu ứng khí áp nghịch",
+    "thủy triều"
+  ],
+  "phienBan": "0.1.0",
+  "ngayCapNhat": "2026-12-20",
+  "canhThumb": 2,
+  "giayThumb": 8,
+  "tomTat": {
+    "kienThuc": [
+      "Nước dâng do bão là phần mực nước cao hơn triều dự báo khi có bão.",
+      "Mực nước tổng cộng khi bão (storm tide) bằng triều thiên văn cộng nước dâng.",
+      "Gió dồn nước vào bờ và áp suất thấp ở tâm bão là hai nguyên nhân chính."
+    ],
+    "kyNang": [
+      "Tính phần nước dâng do áp suất từ khí áp tâm bão.",
+      "Tính ứng suất gió và so sánh phần do gió với phần do áp suất.",
+      "Xác định đoạn bờ có nước dâng lớn nhất từ đường đi của bão."
+    ],
+    "ungDung": [
+      "Đánh giá nguy cơ ngập khi bão đổ bộ vào vùng bờ có thềm nông.",
+      "Theo dõi giờ bão vào bờ cùng với lịch thủy triều để cảnh báo tràn đê."
+    ]
+  },
+  "nguon": "Nguồn: bài giảng Hải dương học đại cương (Phạm Tiến Đạt, Khoa KTTV&HDH); Pugh & Woodworth (2014), Sea-Level Science, Cambridge University Press; Holland (1980), Mon. Wea. Rev. 108. Giới hạn: cảnh 3–6 là mô hình một chiều, trạng thái dừng, gió đều trên 200 km, địa hình minh họa, C_D = 2,5 × 10⁻³ và khí áp môi trường 1.010 hPa là giả định; cảnh 7 là mô hình nước nông tuyến tính hai chiều minh họa; số dùng để so sánh, không dùng để dự báo.",
+  "canh": [
+    {
+      "id": "mo-dau",
+      "ten": "Bão tới, nước biển dâng",
+      "giaiThich": "Bình thường mực nước ven bờ lên xuống theo thủy triều và ta dự báo được trước. Khi bão tới gần bờ, mực nước đo được cao hơn hẳn triều dự báo; phần cao hơn đó là nước dâng do bão. Có hai nguyên nhân chính: gió bão đẩy nước dồn vào bờ, và áp suất thấp ở tâm bão làm mặt biển nhô lên."
+    },
+    {
+      "id": "hai-khai-niem",
+      "ten": "Storm surge và storm tide",
+      "giaiThich": "Nước dâng do bão (storm surge) là hiệu giữa mực nước đo và triều dự báo. Mực nước tổng cộng khi bão (storm tide) là triều thiên văn cộng nước dâng; đây mới là mực nước đe dọa đê và nhà cửa. Sóng là dao động ngắn vài giây chồng lên trên, không tính vào nước dâng."
+    },
+    {
+      "id": "gio-don-nuoc",
+      "ten": "Gió dồn nước vào bờ",
+      "giaiThich": "Gió kéo mặt biển bằng ứng suất gió τ = ρ_kk·C_D·U². Nước dồn vào bờ cho tới khi mặt biển nghiêng đủ để cân bằng lực kéo; lớp nước đáy chảy ngược ra khơi. Ứng suất tỉ lệ với bình phương tốc độ gió: gió 20 lên 40 m/s thì τ gấp 4, nước dâng trên thềm nông tăng từ 1,0 m lên 3,7 m."
+    },
+    {
+      "id": "do-sau-them",
+      "ten": "Độ sâu của thềm",
+      "giaiThich": "Độ nghiêng mặt biển tỉ lệ nghịch với độ sâu: cùng một lực kéo, cột nước mỏng phải nghiêng nhiều hơn mới cân bằng. Với gió 30 m/s, thềm rộng và nông dâng khoảng 2,2 m, thềm hẹp và dốc chỉ 0,3 m, giữa đại dương sâu gần như không dâng."
+    },
+    {
+      "id": "ap-suat",
+      "ten": "Áp suất thấp",
+      "giaiThich": "Khí áp giảm 1 hPa thì mặt biển dâng khoảng 1 cm, vì 100 Pa cân bằng với cột nước 0,99 cm. Tâm bão 950 hPa thấp hơn xung quanh 60 hPa nên mặt biển dưới tâm dâng khoảng 0,6 m. Phần này hầu như không phụ thuộc độ sâu nước."
+    },
+    {
+      "id": "gio-va-ap",
+      "ten": "Gió hay áp suất quan trọng hơn",
+      "giaiThich": "Với bão gió 40 m/s, tâm 950 hPa: trên thềm rộng nông, gió dồn 3,7 m còn áp suất chỉ 0,6 m. Ở biển sâu, gió chỉ dồn khoảng 0,1 m nên áp suất là chính. Vì vậy nước dâng lớn nhất ở vùng bờ có thềm rộng, nông."
+    },
+    {
+      "id": "ben-phai-bao",
+      "ten": "Bên phải đường đi bão",
+      "giaiThich": "Ở Bắc bán cầu gió bão xoáy ngược chiều kim đồng hồ. Bên phải đường đi, gió thổi vào bờ nên nước dâng cao nhất: trong mô hình là 3,6 m, cách điểm đổ bộ 35 km. Bên trái, gió thổi từ bờ ra khơi nên mực nước hạ khoảng 1,5 m. Ở Nam bán cầu thì ngược lại."
+    },
+    {
+      "id": "thoi-diem-trieu",
+      "ten": "Thời điểm triều",
+      "giaiThich": "Cùng một đợt nước dâng 2 m, nếu bão vào bờ đúng lúc nước lớn thì mực nước tổng cộng lên 3,5 m và tràn qua đê cao 3 m. Nếu bão vào lúc nước ròng thì mực nước chỉ khoảng 0,5 m. Vì vậy cảnh báo nước dâng luôn đi kèm lịch thủy triều, nhất là những ngày triều cường."
+    },
+    {
+      "id": "bao-that",
+      "ten": "Một cơn bão thật ở Biển Đông",
+      "giaiThich": "Cảnh này sẽ dựng từ kết quả một bài báo dùng mô hình SCHISM hoặc vệ tinh SWOT cho một cơn bão thật ở Biển Đông: đường đi bão, nơi nước dâng cao nhất, và so sánh với bên phải đường đi, độ sâu thềm và giờ triều đã học ở các cảnh trước."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "nuoc-dang-do-bao-q1",
+      "hoi": "Mực nước tổng cộng khi bão (storm tide) là gì?",
+      "phuongAn": [
+        "Độ cao sóng lớn nhất khi bão vào bờ.",
+        "Triều thiên văn cộng nước dâng do bão.",
+        "Mực nước đo trừ triều dự báo.",
+        "Phần dâng do áp suất thấp ở tâm bão."
+      ],
+      "dapAn": 1,
+      "giaiThich": "Mực nước đo trừ triều dự báo là nước dâng do bão (storm surge), không phải storm tide."
+    },
+    {
+      "id": "nuoc-dang-do-bao-q2",
+      "hoi": "Cùng một cơn bão, vì sao vùng bờ có thềm rộng và nông bị nước dâng cao hơn vùng thềm hẹp và dốc?",
+      "phuongAn": [
+        "Vì áp suất ở vùng nước nông thấp hơn.",
+        "Vì nước nông ấm hơn nên nở ra.",
+        "Vì cột nước mỏng phải nghiêng nhiều hơn mới cân bằng được lực kéo của gió.",
+        "Vì sóng ở vùng nước nông cao hơn."
+      ],
+      "dapAn": 2,
+      "giaiThich": "Độ nghiêng mặt biển do gió tỉ lệ nghịch với độ sâu."
+    },
+    {
+      "id": "nuoc-dang-do-bao-q3",
+      "hoi": "Khí áp môi trường 1.010 hPa, tâm bão 960 hPa. Phần nước dâng do áp suất khoảng bao nhiêu?",
+      "phuongAn": [
+        "0,5 m",
+        "0,05 m",
+        "1,0 m",
+        "5,0 m"
+      ],
+      "dapAn": 0,
+      "giaiThich": "Δp = 50 hPa, mỗi hPa khoảng 1 cm, nên khoảng 0,5 m."
+    },
+    {
+      "id": "nuoc-dang-do-bao-q4",
+      "hoi": "Gió bão tăng từ 20 m/s lên 40 m/s. Ứng suất gió tăng bao nhiêu lần?",
+      "phuongAn": [
+        "2 lần",
+        "8 lần",
+        "4 lần",
+        "16 lần"
+      ],
+      "dapAn": 2,
+      "giaiThich": "Ứng suất gió tỉ lệ với bình phương tốc độ gió: (40/20)² = 4."
+    }
+  ]
+}
