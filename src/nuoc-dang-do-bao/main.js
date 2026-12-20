@@ -202,8 +202,20 @@ function veMayBao(c, x, y, r, quay, a = 1) {
   c.restore();
 }
 function veDe(c, x, yNen, cao, rong = 70) {
-  c.beginPath(); c.moveTo(x - rong / 2 - 30, yNen); c.lineTo(x - rong / 2 + 8, yNen - cao); c.lineTo(x + rong / 2 - 8, yNen - cao); c.lineTo(x + rong / 2 + 30, yNen); c.closePath();
-  c.fillStyle = '#B9B1A0'; c.fill(); c.strokeStyle = '#7D7461'; c.lineWidth = 2; c.stroke();
+  const a = rong / 2 - 10;
+  c.save(); c.translate(x, yNen - cao);
+  c.beginPath(); c.moveTo(-a - 45, cao); c.quadraticCurveTo(-a - 33, cao - 12, -a, 0);
+  c.lineTo(a, 0); c.quadraticCurveTo(a + 24, cao - 16, a + 42, cao); c.closePath();
+  c.fillStyle = sac(c, 0, cao, '#bfc9cc', '#788898', '#4d5e70'); c.fill();
+  c.strokeStyle = '#435668'; c.lineWidth = 3; c.stroke();
+  c.save(); c.clip();
+  for (let i = 0; i < cao; i += 17) {
+    c.fillStyle = c.strokeStyle = '#394b5fb0'; c.lineWidth = 2; c.strokeRect(-80, i, 160, 17);
+    for (let j = -75 + i % 2 * 16; j < 75; j += 32) c.fillRect(j, i, 2, 17);
+  }
+  c.restore();
+  c.fillStyle = '#e4ebee'; rrect(c, -a - 6, 0, 2 * a + 12, 10, 3); c.fill(); c.stroke();
+  c.restore();
 }
 function veNha(c, x, y, k = 1) {
   c.save(); c.translate(x, y); c.scale(k, k);
@@ -212,8 +224,64 @@ function veNha(c, x, y, k = 1) {
   c.fillStyle = '#6E8FB5'; c.fillRect(-8, -24, 16, 24);
   c.restore();
 }
-/** Sóng nhỏ trên mặt nước (trang trí, tắt khi giảm chuyển động). */
-function gonSong(t, x) { return ST.giam ? 0 : Math.sin(x * 0.045 + t * 3.2) * 3 + Math.sin(x * 0.11 - t * 2.1) * 1.5; }
+function sac(c, y, den, ...mau) {
+  const g = c.createLinearGradient(0, y, 0, den);
+  mau.forEach((m, i) => g.addColorStop(i / (mau.length - 1), m));
+  return g;
+}
+
+// Nội suy Bézier theo tiếp tuyến hai bên mỗi mẫu, giữ nguyên các điểm đo.
+function cong(c, x, w, n, fn) {
+  const dx = w / n, a = Array.from({ length: n + 1 }, (_, i) => fn(i / n));
+  const doc = i => (a[Math.min(n, i + 1)] - a[Math.max(0, i - 1)]) / (i && i < n ? 6 : 3);
+  c.beginPath(); c.moveTo(x, a[0]);
+  for (let i = 0; i < n; i++) {
+    const xx = x + i * dx;
+    c.bezierCurveTo(xx + dx / 3, a[i] + doc(i), xx + 2 * dx / 3, a[i + 1] - doc(i + 1), xx + dx, a[i + 1]);
+  }
+}
+
+function bien(c, x, w, mat, day, t, bienDo = 3) {
+  const pha = ST.giam ? 0 : t * TAU;
+  const gon = (u, k) => bienDo * (Math.sin(u * w / 32 - pha / 3 + k)
+    + .42 * Math.sin(u * w / 14 - pha / 2 + 2 * k)) * Math.sin(Math.PI * u);
+  const y = u => mat(u) + gon(u, 0);
+  c.save();
+  cong(c, x, w, 100, y);
+  c.lineTo(x + w, day); c.lineTo(x, day); c.closePath();
+  c.fillStyle = sac(c, Math.min(mat(0), mat(.5), mat(1)), day, '#67d8ed', '#258fc5', C.ocean, C.navy);
+  c.fill(); c.clip();
+  // Tán sáng sát mặt biển, ôm theo cả vòm áp thấp và mặt nghiêng.
+  for (const [d, mau] of [[70, '#81efff36'], [32, '#9cfaff42'], [13, '#e0ffff66'], [4, '#ffffff']]) {
+    cong(c, x, w, 100, y); c.strokeStyle = mau; c.lineWidth = d; c.stroke();
+  }
+  for (let k = 1; k <= 3; k++) {
+    cong(c, x, w, 100, u => mat(u) + k * 8 + gon(u, k));
+    c.strokeStyle = 'rgba(255,255,255,' + .58 / k + ')'; c.lineWidth = 2;
+    c.setLineDash([42, 13, 8, 32, 70, 17]); c.lineDashOffset = -pha * 182 / TAU / 6; c.stroke();
+  }
+  c.restore();
+}
+
+// Đường bao địa tầng đã dựng từ đáy đo được và phần bãi trang trí.
+function diaTang(c, tren, day) {
+  c.save(); c.fillStyle = sac(c, tren, day, '#fee5ab', '#c59968', '#966646'); c.fill(); c.clip();
+  c.lineJoin = 'round';
+  for (const [d, mau] of [[126, '#f0c98c55'], [62, '#b58355'], [51, '#e7b979'], [22, '#ffdfa1'], [6, '#fff0ca']]) {
+    c.lineWidth = d; c.strokeStyle = mau; c.stroke();
+  }
+  c.restore();
+}
+
+function co(c, x, y, w) {
+  c.save(); c.translate(x, y);
+  c.fillStyle = sac(c, -4, 10, '#559366', '#bcd67e'); c.fillRect(0, -4, w, 12);
+  c.beginPath();
+  for (let i = 3; i < w - 4; i += 4) {
+    c.moveTo(i - 3, 0); c.quadraticCurveTo(i, -5, i + 5, -9 - 6 * Math.sin(i)); c.lineTo(i + 2, 0);
+  }
+  c.fill(); c.restore();
+}
 
 /* ---------- Cảnh 1: mở đầu ---------- */
 const S1 = { y0: 600, k: 64, xDe: 760, xBo: 700, gioHet: 12 };
@@ -258,21 +326,18 @@ function canh1(c, t) {
   c.fillStyle = gr; c.fillRect(0, TOP, 900, SRC_Y - TOP);
   veMayBao(c, lerp(-120, 330, ep(tt, 2, 11)), 210, 210, ST.giam ? 0 : -tt * 0.9, ep(tt, 2, 5));
   // nước biển: mặt nước tại cọc đo = muc; nghiêng lên phía bờ khi giải thích ①
-  const yNuoc = (x) => S1.y0 - (muc + nghieng * ((x - 40) / (S1.xDe - 40) - 0.5)) * S1.k + gonSong(t, x);
-  c.beginPath(); c.moveTo(0, yNuoc(0));
-  for (let x = 0; x <= S1.xDe; x += 8) c.lineTo(x, yNuoc(x));
-  c.lineTo(S1.xDe, SRC_Y); c.lineTo(0, SRC_Y); c.closePath();
-  const gw = c.createLinearGradient(0, S1.y0 - 200, 0, SRC_Y); gw.addColorStop(0, C.water); gw.addColorStop(1, C.waterDeep);
-  c.fillStyle = gw; c.fill();
-  // đất, đê, làng
-  const yNen = S1.y0 - 0.6 * S1.k;
-  c.beginPath(); c.moveTo(S1.xBo - 160, S1.y0 + 260); c.lineTo(S1.xBo, yNen + 10); c.lineTo(900, yNen); c.lineTo(900, SRC_Y); c.lineTo(S1.xBo - 160, SRC_Y); c.closePath();
-  c.fillStyle = C.sand; c.fill();
-  c.fillStyle = C.grass; c.fillRect(S1.xDe + 40, yNen - 6, 900 - S1.xDe - 40, 8);
-  veNha(c, 840, yNen - 4, 0.9);
-  // đáy biển
-  c.beginPath(); c.moveTo(0, S1.y0 + 300); c.lineTo(S1.xBo - 160, S1.y0 + 260); c.lineTo(S1.xBo, yNen + 10); c.lineTo(S1.xBo, SRC_Y); c.lineTo(0, SRC_Y); c.closePath(); c.fillStyle = C.sand; c.fill();
-  veDe(c, S1.xDe, yNen + 4, DINH_DE * S1.k - 0.6 * S1.k + 4);
+  const yNuoc = x => S1.y0 - (muc + nghieng * ((x - 40) / (S1.xDe - 40) - .5)) * S1.k
+    - 18 * aAp * Math.exp(-(((x - 330) / 84) ** 2));
+  bien(c, 0, S1.xDe, u => yNuoc(u * S1.xDe), SRC_Y, t);
+  const yNen = S1.y0 - .6 * S1.k;
+  c.beginPath(); c.moveTo(-60, 895);
+  c.bezierCurveTo(150, 934, 250, 845, 420, 856);
+  c.bezierCurveTo(630, 869, 611, yNen, S1.xBo, yNen);
+  c.lineTo(960, yNen); c.lineTo(960, SRC_Y + 70); c.lineTo(-60, SRC_Y + 70); c.closePath();
+  diaTang(c, yNen, SRC_Y);
+  co(c, 785, yNen, 115);
+  veNha(c, 840, yNen - 4, .9);
+  veDe(c, S1.xDe, yNen + 4, DINH_DE * S1.k - .6 * S1.k + 4);
   // tràn đê: lớp nước mỏng phía sau đê khi mực nước vượt đỉnh đê
   const vuot = muc + nghieng * 0.5 - DINH_DE;
   if (vuot > 0) { c.fillStyle = 'rgba(63,134,196,.75)'; c.fillRect(S1.xDe + 30, yNen - Math.min(26, vuot * 60) - 2, 900 - S1.xDe - 30, Math.min(26, vuot * 60) + 4); }
@@ -294,7 +359,6 @@ function canh1(c, t) {
     const xa = 330, ya = 240;
     c.save(); c.globalAlpha = aAp; c.font = F(64, 700); c.fillStyle = C.red; c.textAlign = 'center'; c.strokeStyle = '#fff'; c.lineWidth = 7; c.strokeText(ng('T', 'L'), xa, ya + 22); c.fillText(ng('T', 'L'), xa, ya + 22); c.restore();
     const yv = yNuoc(xa);
-    c.save(); c.globalAlpha = aAp; c.beginPath(); c.ellipse(xa, yv + 4, 120, 22, 0, Math.PI, TAU); c.fillStyle = 'rgba(140,199,234,.95)'; c.fill(); c.restore();
     muiTen(c, xa, yv + 60, xa, yv - 12, { w: 5, head: 20, color: C.blue, a: aAp });
   }
   if (coChu()) {
@@ -364,18 +428,17 @@ function veMatCat(c, box, U, loai, ramp, t, o = {}) {
   const kq = matBien(U, loai);
   const etaAt = (u) => { const f = u * 100, i = Math.min(99, Math.floor(f)); return lerp(kq.mat[i], kq.mat[i + 1], f - i) * ramp; }; // u: 0 khơi → 1 bờ
   const yDay = (u) => y + box.sau(doSau(loai, 200 * (1 - u)));
-  const yMat = (u) => y - etaAt(u) * kEta + (o.song ? gonSong(t, x + u * w) * 0.7 : 0);
-  // nước
-  c.beginPath(); c.moveTo(x, yMat(0));
-  for (let i = 1; i <= 100; i++) c.lineTo(x + (i / 100) * w, yMat(i / 100));
-  for (let i = 100; i >= 0; i--) c.lineTo(x + (i / 100) * w, yDay(i / 100));
-  c.closePath();
-  const gw = c.createLinearGradient(0, y - 120, 0, y + (box.dayMax || 380)); gw.addColorStop(0, C.water); gw.addColorStop(1, C.waterDeep);
-  c.fillStyle = gw; c.fill();
-  // đáy và đất liền
-  c.beginPath(); c.moveTo(x, yDay(0)); for (let i = 1; i <= 100; i++) c.lineTo(x + (i / 100) * w, yDay(i / 100));
-  c.lineTo(xBo, y - 8); c.lineTo(xBo + (box.dat || 200), y - (box.datCao || 110)); c.lineTo(xBo + (box.dat || 200), y + (box.dayMax || 380) + 40); c.lineTo(x, y + (box.dayMax || 380) + 40); c.closePath();
-  c.fillStyle = C.sand; c.fill(); c.strokeStyle = '#B9A67A'; c.lineWidth = 2; c.stroke();
+  const yMat = u => y - etaAt(u) * kEta;
+  const day = y + box.dayMax + 40, dat = xBo + box.dat, cao = y - box.datCao;
+  c.save(); c.beginPath(); c.rect(x, TOP, dat - x, day - TOP); c.clip();
+  bien(c, x, w, yMat, day, t, o.song ? 2.5 : .6);
+  cong(c, x - 70, w + 70, 100, u => yDay(Math.max(0, (u * (w + 70) - 70) / w)));
+  c.quadraticCurveTo(xBo + 14, y + 16, xBo, y);
+  c.bezierCurveTo(xBo + 42, y - 12, dat - 106, cao, dat - 65, cao);
+  c.lineTo(dat + 70, cao); c.lineTo(dat + 70, day + 70); c.lineTo(x - 70, day + 70); c.closePath();
+  diaTang(c, cao, day);
+  co(c, dat - 65, cao, 65);
+  c.restore();
   // mực nước lúc lặng gió (0)
   c.setLineDash([10, 8]); c.strokeStyle = 'rgba(15,30,58,.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.lineTo(xBo, y); c.stroke(); c.setLineDash([]);
   return { bo: kq.bo * ramp, yMat, yDay };
@@ -383,8 +446,10 @@ function veMatCat(c, box, U, loai, ramp, t, o = {}) {
 /** Thước đo độ dâng ở bờ */
 function thuocBo(c, x, y0, eta, k, o = {}) {
   const y1 = y0 - eta * k;
-  c.strokeStyle = C.red; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke();
-  c.beginPath(); c.moveTo(x - 12, y0); c.lineTo(x + 12, y0); c.moveTo(x - 12, y1); c.lineTo(x + 12, y1); c.stroke();
+  c.save(); c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1);
+  for (const yy of [y0, y1]) { c.moveTo(x - 10, yy); c.lineTo(x + 10, yy); }
+  c.strokeStyle = '#fff'; c.lineWidth = 8; c.stroke();
+  c.strokeStyle = C.red; c.lineWidth = 4; c.stroke(); c.restore();
   if (o.nhan !== false) nhanHop(c, '+' + vn(eta, 2) + ' m', x + 20, Math.min(y1, y0 - 10) + 6, { sz: o.sz || 36, szTG: 60, chinh: true, w: 700, color: C.red, vien: C.red });
 }
 
@@ -440,7 +505,7 @@ function canh4(c, t) {
   const sau = (h) => 14 + 118 * Math.sqrt(h / 1000);
   THEM.forEach((th, k) => {
     const y0 = 225 + k * 222;
-    const box = { x: 360, y: y0, w: 800, kEta: 30, sau, dayMax: 140, dat: 150, datCao: 80 };
+    const box = { x: 360, y: y0, w: 730, kEta: 14, sau, dayMax: 140, dat: 150, datCao: 80 };
     c.save(); c.beginPath(); c.rect(0, y0 - 86, W, 222); c.clip();
     const kq = veMatCat(c, box, U, th.id, ramp, t);
     c.restore();
@@ -451,7 +516,7 @@ function canh4(c, t) {
   });
   if (dayDu()) chu(c, ng('Gió ', 'Wind ') + vn(U) + ng(' m/s thổi vào bờ', ' m/s blowing onshore'), 60, 128, { sz: 30, w: 600, color: C.orangeDark });
   haiChuThich(c, t, 12, ng('Cùng gió 30 m/s: thềm nông dâng 2,2 m, thềm dốc chỉ 0,3 m.', 'Same 30 m/s wind: 2.2 m on the shallow shelf, only 0.3 m on the steep one.'),
-    ng('Nước càng nông, gió càng dồn được nhiều.', 'The shallower the water, the more the wind can pile it up.'), 60, 838, 900, { vien: C.orange });
+    ng('Nước càng nông, gió càng dồn được nhiều.', 'The shallower the water, the more the wind can pile it up.'), 60, 818, 1220, { vien: C.orange });
 }
 
 /* ---------- Cảnh 5: áp suất thấp ---------- */
@@ -474,10 +539,7 @@ function canh5(c, t) {
   if (coChu()) nhanHop(c, vn(lerp(P_INF, pc, ramp)) + ' hPa', xm + 24, yP(lerp(P_INF, pc, ramp)) + 46, { sz: 36, szTG: 60, chinh: true, w: 700, color: C.navy, vien: C.navy });
   // mặt biển: vòm nước dưới tâm
   const eta = (r) => ib(P_INF - khiAp(r, lerp(P_INF, pc, ramp)));
-  c.beginPath(); c.moveTo(x0, yN - eta(-300) * kEta);
-  for (let r = -300; r <= 300; r += 2) c.lineTo(X(r), yN - eta(r) * kEta + gonSong(t, X(r)) * 0.6);
-  c.lineTo(x1, SRC_Y); c.lineTo(x0, SRC_Y); c.closePath();
-  const gw = c.createLinearGradient(0, yN - 180, 0, SRC_Y); gw.addColorStop(0, C.water); gw.addColorStop(1, C.waterDeep); c.fillStyle = gw; c.fill();
+  bien(c, x0, x1 - x0, u => yN - eta(600 * u - 300) * kEta, SRC_Y, t, 1.3);
   c.setLineDash([10, 8]); c.strokeStyle = 'rgba(15,30,58,.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x0, yN); c.lineTo(x1, yN); c.stroke(); c.setLineDash([]);
   if (dayDu()) chu(c, ng('mực nước khi khí áp 1.010 hPa', 'level at 1,010 hPa'), x0 + 8, yN + 40, { sz: 30, color: '#fff', haloColor: 'rgba(15,40,80,.6)' });
   thuocBo(c, xm, yN, eta(0), kEta);
