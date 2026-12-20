@@ -858,19 +858,25 @@ const MX = (lon) => MAP.x0 + (lon - MAP.lon0) * MAP.sx, MY = (lat) => MAP.y0 + (
 function veBienDong(c) {
   c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP);
   c.save(); rrect(c, MAP.x0, MAP.y0, MAP.w, MAP.h, 14); c.clip();
-  c.fillStyle = C.sea; c.fillRect(MAP.x0, MAP.y0, MAP.w, MAP.h);
+  const nuoc = c.createRadialGradient(MX(116), MY(14), 30, MX(115), MY(14), 530);
+  nuoc.addColorStop(0, '#82bde5'); nuoc.addColorStop(.6, '#b1dcf4'); nuoc.addColorStop(1, '#dcf5fb');
+  c.fillStyle = nuoc; c.fillRect(MAP.x0, MAP.y0, MAP.w, MAP.h);
   c.strokeStyle = 'rgba(27,78,143,.12)'; c.lineWidth = 1; c.beginPath();
   for (let lo = 105; lo <= 120; lo += 5) { c.moveTo(MX(lo), MAP.y0); c.lineTo(MX(lo), MAP.y0 + MAP.h); }
   for (let la = 5; la <= 20; la += 5) { c.moveTo(MAP.x0, MY(la)); c.lineTo(MAP.x0 + MAP.w, MY(la)); }
   c.stroke();
   c.beginPath();
   for (const p of LAND) { p.forEach(([lo, la], i) => (i ? c.lineTo(MX(lo), MY(la)) : c.moveTo(MX(lo), MY(la)))); c.closePath(); }
-  c.fillStyle = C.land; c.fill('nonzero'); c.strokeStyle = C.landLine; c.lineWidth = 1.1; c.lineJoin = 'round'; c.stroke();
+  c.save(); c.lineJoin = 'round';
+  c.strokeStyle = '#cdffff65'; c.lineWidth = 18; c.stroke();
+  c.shadowColor = '#0a2e5c66'; c.shadowBlur = 7; c.shadowOffsetY = 3;
+  c.fillStyle = sac(c, MAP.y0, MAP.y0 + MAP.h, '#e5e3bf', '#f9edce', '#dce5c1'); c.fill('nonzero');
+  c.restore(); c.strokeStyle = '#947b57'; c.lineWidth = 1.15; c.lineJoin = 'round'; c.stroke();
   c.fillStyle = '#7A6A4E'; for (const [lo, la] of PARACEL.concat(SPRATLY)) { c.beginPath(); c.arc(MX(lo), MY(la), 3.2, 0, TAU); c.fill(); }
   c.restore();
   c.strokeStyle = C.line; c.lineWidth = 1.5; rrect(c, MAP.x0, MAP.y0, MAP.w, MAP.h, 14); c.stroke();
   // vạch vĩ độ ở lề trái
-  if (dayDu()) for (let la = 10; la <= 20; la += 5) chu(c, la + ng('°B', '°N'), MAP.x0 + MAP.w - 8, MY(la) - 6, { sz: 30, color: C.slate, align: 'right' });
+  if (dayDu()) for (let la = 10; la <= 20; la += 5) chu(c, la + ng('°B', '°N'), MAP.x0 + MAP.w - 8, MY(la) - 6, { sz: 37, color: C.slate, align: 'right' });
 }
 function nhanBienDong(c) {
   if (!coChu()) return;
@@ -880,18 +886,20 @@ function nhanBienDong(c) {
   const dongBD = ng(['BIỂN ĐÔNG'], ['EAST', 'VIETNAM', 'SEA']), lh = tg ? 64 : 54, bx = MX(LA_EN ? 117.3 : 116.0), by = MY(LA_EN ? 14.0 : 14.2);
   dongBD.forEach((s, k) => { const y = by + (k - (dongBD.length - 1) / 2) * lh; c.strokeText(s, bx, y); c.fillText(s, bx, y); });
   c.restore();
-  nhanBD(c, ng('VIỆT NAM', 'VIETNAM'), MX(105.0), MY(16.2), { wt: 700, nen: 'rgba(255,255,255,.78)' });
-  nhanBD(c, ng('TRUNG QUỐC', 'CHINA'), MX(111.6), MY(23.05), { wt: 700, nen: 'rgba(255,255,255,.78)' });
+  nhanBD(c, ng('VIỆT NAM', 'VIETNAM'), MX(105.4), MY(16.2), { sz: 37, wt: 700, nen: 'rgba(255,255,255,.78)' });
+  nhanBD(c, ng('TRUNG QUỐC', 'CHINA'), MX(111.6), MY(23.05), { sz: 37, wt: 700, nen: 'rgba(255,255,255,.78)' });
   const oQD = { nho: true, sz: 22, szTG: 32, chinh: true, w: 400, nen: 'rgba(255,255,255,.8)' };
   const tHS = ng('Quần đảo *Hoàng Sa*\n(Việt Nam)', '*Hoang Sa* Archipelago\n(Vietnam)'), tTS = ng('Quần đảo *Trường Sa*\n(Việt Nam)', '*Truong Sa* Archipelago\n(Vietnam)');
   nhanBD(c, tHS, MX(112.9), MY(17.6) - (tg ? 78 : 56), { ...oQD, align: 'left' });
   nhanBD(c, tTS, MX(114.0) + (tg ? 34 : 0), MY(7.3), oQD);
 }
 function canh9(c, t) {
+  c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP);
+  c.save(); c.translate(80, 20); c.scale(.825, .825);
   veBienDong(c);
-  nhanBienDong(c);
-  chuLon(c, ng('Đang chờ số liệu', 'Awaiting data'), 920, 200, { sz: 40 });
-  chuThich(c, ng('Cảnh này dựng từ kết quả bài báo (mô hình SCHISM hoặc vệ tinh SWOT) khi có số liệu.', 'This scene will be built from the published results (SCHISM model or SWOT satellite) once the data arrive.'), 900, 260, 500, ep(t - 46, 0.5, 1.5), { vien: C.orange });
+  nhanBienDong(c); c.restore();
+  chuLon(c, ng('Đang chờ số liệu', 'Awaiting data'), 845, 255, { sz: 40 });
+  chuThich(c, ng('Cảnh này dựng từ kết quả bài báo (mô hình SCHISM hoặc vệ tinh SWOT) khi có số liệu.', 'This scene will be built from the published results (SCHISM model or SWOT satellite) once the data arrive.'), 80, 819, 1300, ep(t - 46, 0.5, 1.5), { vien: C.orange });
 }
 
 /* ---------- khung: tiêu đề, dải đáy ---------- */
