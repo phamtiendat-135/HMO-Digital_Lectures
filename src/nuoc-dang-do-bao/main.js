@@ -189,18 +189,6 @@ function haiChuThich(c, t, lap, s1, s2, x, y, w, o = {}) {
 }
 
 /* ---------- mây bão, khí áp kế, đê ---------- */
-function veMayBao(c, x, y, r, quay, a = 1) {
-  c.save(); c.globalAlpha *= a; c.translate(x, y);
-  for (let k = 0; k < 3; k++) {
-    c.save(); c.rotate(quay + (k * TAU) / 3);
-    c.beginPath();
-    for (let i = 0; i <= 40; i++) { const u = i / 40, rr = r * (0.25 + 0.75 * u), g = -u * 2.4; const px = Math.cos(g) * rr, py = Math.sin(g) * rr * 0.42; i ? c.lineTo(px, py) : c.moveTo(px, py); }
-    c.lineWidth = r * 0.22; c.lineCap = 'round'; c.strokeStyle = 'rgba(120,135,155,.55)'; c.stroke();
-    c.restore();
-  }
-  c.beginPath(); c.ellipse(0, 0, r * 0.2, r * 0.09, 0, 0, TAU); c.fillStyle = '#F4F8FC'; c.fill();
-  c.restore();
-}
 function veDe(c, x, yNen, cao, rong = 70) {
   const a = rong / 2 - 10;
   c.save(); c.translate(x, yNen - cao);
@@ -674,59 +662,128 @@ function mauEta(e) {
   if (e >= 0) { const u = clamp(e / 3.5, 0, 1); return [lerp(217, 198, u) | 0, lerp(236, 40, u) | 0, lerp(248, 40, u) | 0]; }
   const u = clamp(-e / 1.5, 0, 1); return [lerp(217, 30, u) | 0, lerp(236, 99, u) | 0, lerp(248, 181, u) | 0];
 }
-function canh7(c, t) {
-  const nam = DK.banCau === 'nam', h = 4 + t * 2; // giờ mô hình 4 → 44
-  const lat = (j) => (nam ? 29 - j : j); // Nam bán cầu: ảnh đối xứng bắc–nam
-  c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP);
-  // trường mực nước: ô 30 × 30 trên canvas phụ rồi phóng lên
-  const img = ctxO.createImageData(30, 30);
-  for (let j = 0; j < 30; j++) for (let i = 0; i < 30; i++) {
-    const [r, g, b] = mauEta(eta2(h, lat(j), i)); const p = ((29 - j) * 30 + i) * 4;
-    img.data[p] = r; img.data[p + 1] = g; img.data[p + 2] = b; img.data[p + 3] = 255;
-  }
-  ctxO.putImageData(img, 0, 0);
-  c.save(); c.imageSmoothingEnabled = true; c.drawImage(cvO, 0, 0, 30, 30, BX(0), BY(300), 600 * B7.s, 600 * B7.s); c.restore();
-  // đất liền
-  c.fillStyle = C.land; c.fillRect(40, B7.y, B7.x - 40, 600 * B7.s); c.strokeStyle = C.landLine; c.lineWidth = 3; c.beginPath(); c.moveTo(B7.x, B7.y); c.lineTo(B7.x, B7.y + 600 * B7.s); c.stroke();
-  c.strokeStyle = C.line; c.lineWidth = 1.5; c.strokeRect(40, B7.y, B7.x - 40 + 600 * B7.s, 600 * B7.s);
-  // bão: vị trí theo giờ, gió quay ngược (Bắc) hoặc thuận (Nam) chiều kim đồng hồ
-  const xc = MH.x0Km - MH.vKmH * h;
-  const quay = (nam ? 1 : -1) * (ST.giam ? 0 : t * 1.4);
-  c.save(); c.beginPath(); c.rect(B7.x, B7.y, 600 * B7.s, 600 * B7.s); c.clip();
-  c.setLineDash([12, 10]); c.strokeStyle = 'rgba(15,30,58,.6)'; c.lineWidth = 3; c.beginPath(); c.moveTo(BX(600), BY(0)); c.lineTo(BX(0), BY(0)); c.stroke(); c.setLineDash([]);
-  if (xc > -40) {
-    c.save(); c.translate(BX(xc), BY(0)); if (nam) c.scale(1, -1);
-    veMayBao(c, 0, 0, 150, quay, 0.9); c.restore();
-    // mũi tên gió quanh tâm (vòng bán kính 60 và 110 km)
-    for (const rk of [60, 115]) for (let k = 0; k < 8; k++) {
-      const g = (k / 8) * TAU + (k % 2 ? 0.2 : 0); const px = BX(xc + rk * Math.cos(g)), py = BY(rk * Math.sin(g) * (nam ? -1 : 1));
-      // Bắc bán cầu: gió quay ngược chiều kim đồng hồ, lệch vào tâm 20°; Nam bán cầu: ảnh đối xứng bắc–nam
-      const tx = -Math.sin(g), ty = Math.cos(g), vao = 0.35;
-      const vx = tx * Math.cos(vao) - Math.cos(g) * Math.sin(vao), vy = ty * Math.cos(vao) - Math.sin(g) * Math.sin(vao);
-      const dxp = vx * 38, dyp = -(nam ? -vy : vy) * 38;
-      muiTen(c, px - dxp / 2, py - dyp / 2, px + dxp / 2, py + dyp / 2, { w: 4, head: 14, color: C.ink, a: 0.75 });
+// Giữ mẫu tại tâm ô. Nội suy cao độ trước khi tra màu.
+const N7 = 180;
+let anh7, may7;
+function truongNuoc(c, h, nam) {
+  const a = new Float32Array(900), z = new Float32Array(N7 * N7);
+  for (let j = 0; j < 30; j++) for (let i = 0; i < 30; i++)
+    a[j * 30 + i] = eta2(h, nam ? j : 29 - j, i);
+  for (let j = 0; j < N7; j++) {
+    const y = clamp((j + .5) / 6 - .5, 0, 29), b = Math.min(28, Math.floor(y));
+    for (let i = 0; i < N7; i++) {
+      const x = clamp((i + .5) / 6 - .5, 0, 29), l = Math.min(28, Math.floor(x));
+      const k = b * 30 + l, p = j * N7 + i;
+      z[p] = lerp(lerp(a[k], a[k + 1], x - l), lerp(a[k + 30], a[k + 31], x - l), y - b);
+      const [r, g, blue] = mauEta(z[p]);
+      anh7.data[4 * p] = r; anh7.data[4 * p + 1] = g; anh7.data[4 * p + 2] = blue; anh7.data[4 * p + 3] = 255;
     }
   }
-  c.restore();
-  muiTenVien(c, BX(560), BY(0) - 0, BX(470), BY(0), { w: 6, head: 24, color: C.navy });
-  // cột nước dâng sát bờ trên dải đất (vẽ sang trái)
-  for (let j = 0; j < 60; j++) {
-    const e = etaBo(h, nam ? 59 - j : j), y = BY(-300 + (j + 0.5) * 10);
-    const len = e * 46; c.fillStyle = e >= 0 ? C.red : C.blue;
-    c.fillRect(B7.x - Math.max(0, len) - 2, y - 4, Math.abs(len), 8);
+  ctxO.putImageData(anh7, 0, 0);
+  const w = 600 * B7.s, d = w / N7;
+  c.drawImage(cvO, B7.x, B7.y, w, w);
+  // Giao điểm đẳng trị mỗi 0,5 m với bốn cạnh ô mịn.
+  c.beginPath();
+  for (let j = 0; j < N7 - 1; j++) for (let i = 0; i < N7 - 1; i++) {
+    const p = j * N7 + i, a = z[p], b = z[p + 1], f = z[p + N7], g = z[p + N7 + 1];
+    const max = Math.max(a, b, f, g);
+    for (let e = (Math.floor(2 * Math.min(a, b, f, g)) + 1) / 2; e <= max; e += .5) {
+      if (!e) continue;
+      const x = B7.x + d * (i + .5), y = B7.y + d * (j + .5);
+      let noi = false;
+      const cat = (xx, yy) => { if (noi) c.lineTo(xx, yy); else c.moveTo(xx, yy); noi = !noi; };
+      if ((a < e) !== (b < e)) cat(x + d * (e - a) / (b - a), y);
+      if ((b < e) !== (g < e)) cat(x + d, y + d * (e - b) / (g - b));
+      if ((f < e) !== (g < e)) cat(x + d * (e - f) / (g - f), y + d);
+      if ((a < e) !== (f < e)) cat(x, y + d * (e - a) / (f - a));
+    }
   }
+  c.strokeStyle = '#18385477'; c.lineWidth = 1.6; c.stroke();
+}
+
+// Dựng một lần các dải mây xoắn và thành mắt bão trên nền trong.
+function taoMay() {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 720;
+  const c = cv.getContext('2d'); c.translate(360, 360); c.scale(2, 2);
+  for (let k = 0; k < 7; k++) for (let i = 96; i >= 0; i--) {
+    const u = i / 96, a = k * TAU / 7 + u * 3.8 + .13 * Math.sin(k * 23 + u * 8), r = 19 + u * u * (118 + 23 * Math.sin(k * 13)) + Math.sin(i * 37 + k) * 5;
+    const x = r * Math.cos(a), y = r * Math.sin(a), d = 15 + 7 * Math.sin(i * 17 + k) + u * 6;
+    const g = c.createRadialGradient(x - 2, y - 3, 0, x, y, d);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(.47, '#f2f8ffae'); g.addColorStop(1, '#7d98bb00');
+    c.globalAlpha = .48 * (1 - u * u); c.fillStyle = g; c.fillRect(x - d, y - d, d * 2, d * 2);
+  }
+  c.globalAlpha = 1;
+  const mat = c.createRadialGradient(0, 0, 2, 0, 0, 23);
+  mat.addColorStop(0, '#123764'); mat.addColorStop(.4, '#487494'); mat.addColorStop(.7, '#ffffffe0'); mat.addColorStop(1, '#ffffff00');
+  c.fillStyle = mat; c.fillRect(-23, -23, 46, 46);
+  return cv;
+}
+
+function xoayBao(c, t, nam, xc) {
+  c.save(); c.translate(BX(xc), BY(0)); if (nam) c.scale(1, -1);
+  const tg = ST.giam ? 0 : t;
+  c.save(); c.rotate(-tg * .54); c.drawImage(may7, -180, -180, 360, 360); c.restore();
+  // Trục y canvas hướng xuống. Xoắn logarit cho góc thổi vào không đổi 20°.
+  for (let k = 0; k < 12; k++) {
+    const q = (k * .618 + tg / 5) % 1;
+    vet(c, u => {
+      const a = q * 3.6 + u * .89, r = 205 * Math.exp(-a * Math.tan(Math.PI / 9));
+      const g = k * TAU / 12 - a;
+      return [r * Math.cos(g), r * Math.sin(g)];
+    }, C.navy, 3.3, 12, Math.sin(q * Math.PI) ** .55);
+  }
+  c.restore();
+}
+
+function datLien(c, h, nam) {
+  c.save(); c.beginPath(); c.rect(40, B7.y, BX(600) - 40, 600 * B7.s); c.clip();
+  c.fillStyle = '#f5e3bf'; c.fillRect(40, B7.y, B7.x - 40, 660);
+  for (let k = 0; k < 4; k++) {
+    c.beginPath(); c.moveTo(32, B7.y);
+    for (let i = 0; i <= 110; i++) {
+      const x = B7.x - k * k * 14 + (3 + 4 * k) * Math.sin(i / 6 + k) + 2 * Math.sin(i / 2);
+      c.lineTo(x, B7.y + i * 6);
+    }
+    c.lineTo(30, BY(-300)); c.closePath();
+    c.fillStyle = ['#ffe3ac', '#dae3b6', '#c2d8af', '#b2cfa8'][k]; c.fill();
+    c.strokeStyle = k ? '#fff9df77' : '#bd935e'; c.lineWidth = 1.6; c.stroke();
+  }
+  // Hai phía mốc 0 dùng chung đường bao từ 60 giá trị sát bờ.
+  c.beginPath(); c.moveTo(B7.x, B7.y);
+  for (let j = 0; j < 60; j++) {
+    const e = etaBo(h, nam ? j : 59 - j);
+    c.lineTo(B7.x - e * 46, BY(295 - j * 10));
+  }
+  c.lineTo(B7.x, BY(-300)); c.closePath();
+  const g = c.createLinearGradient(B7.x - 180, 0, B7.x + 90, 0);
+  g.addColorStop(0, '#a01b25'); g.addColorStop(2 / 3, '#ef4732dd');
+  g.addColorStop(2 / 3, '#2387dddc'); g.addColorStop(1, C.navy);
+  c.fillStyle = g; c.fill(); c.restore();
+}
+
+function canh7(c, t) {
+  const nam = DK.banCau === 'nam', h = 4 + t * 2; // giờ mô hình 4 → 44
+  c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP);
+  truongNuoc(c, h, nam);
+  datLien(c, h, nam);
+  c.save(); c.beginPath(); c.rect(40, B7.y, BX(600) - 40, 600 * B7.s); c.clip();
+  c.setLineDash([12, 10]); c.strokeStyle = '#0a2e5c90'; c.lineWidth = 3; c.beginPath();
+  c.moveTo(BX(600), BY(0)); c.lineTo(BX(0), BY(0)); c.stroke(); c.setLineDash([]);
+  xoayBao(c, t, nam, MH.x0Km - MH.vKmH * h);
+  c.restore();
+  muiTenVien(c, BX(594), BY(0), BX(530), BY(0), { w: 5, head: 20, color: C.navy });
   // nhãn phải / trái so với hướng đi (về phía tây)
   if (coChu()) {
-    const yPhai = BY(60), yTrai = BY(-60); // bão đi về phía tây: bên phải luôn là phía bắc
-    nhanBD(c, ng('bên *phải* đường đi', '*right* of track'), BX(150), yPhai - 34, { sz: 30, szTG: 52, chinh: true, align: 'left' });
-    nhanBD(c, ng('bên trái', 'left of track'), BX(150), yTrai - 20, { sz: 30, szTG: 52, chinh: true, align: 'left' });
+    const yPhai = BY(190), yTrai = BY(-190); // bão đi về phía tây: bên phải luôn là phía bắc
+    nhanBD(c, ng('bên *phải* đường đi', '*right* of track'), BX(110), yPhai - 34, { sz: 30, szTG: 52, chinh: true, align: 'left' });
+    nhanBD(c, ng('bên trái', 'left of track'), BX(110), yTrai - 20, { sz: 30, szTG: 52, chinh: true, align: 'left' });
     if (dayDu()) {
       chu(c, ng('đất liền', 'land'), 60, B7.y + 40, { sz: 30, color: C.slate });
       chu(c, ng('Bắc ↑', 'North ↑'), BX(600) - 8, B7.y + 40, { sz: 30, w: 600, align: 'right', color: C.slate });
     }
   }
   // cột phải: giờ, số đỉnh, chú giải màu
-  const xR = 1000;
+  const xR = 955;
   const gioDb = MH.x0Km / MH.vKmH;
   if (dayDu()) chuLon(c, h < gioDb ? ng('Bão vào bờ sau ', 'Landfall in ') + Math.ceil(gioDb - h) + ng(' giờ', ' h') : ng('Bão đã vào bờ', 'The storm has made landfall'), xR, 170, { sz: 38 });
   let maxE = -9, minE = 9, jMax = 0, jMin = 0;
@@ -746,9 +803,9 @@ function canh7(c, t) {
     chu(c, ng('mực nước (m)', 'water level (m)'), x, y - 10, { sz: 30, color: C.slate });
   }
   chuThich(c, nam ? ng('Nam bán cầu: gió quay thuận chiều kim đồng hồ, nước dâng cao nhất bên trái.', 'Southern Hemisphere: winds turn clockwise, the surge peaks to the left.')
-    : ng('Bên phải đường đi: gió thổi vào bờ, nước dâng cao nhất.', 'Right of the track: onshore wind, the highest surge.'), 990, 590, 410, fade(t, 0.3, 10, 0.4), { vien: C.red });
+    : ng('Bên phải đường đi: gió thổi vào bờ, nước dâng cao nhất.', 'Right of the track: onshore wind, the highest surge.'), 80, 817, 1290, fade(t, 0.3, 10, 0.4), { vien: C.red });
   chuThich(c, nam ? ng('Bên phải: gió thổi ra khơi, nước rút.', 'Right side: offshore wind, the water drops.')
-    : ng('Bên trái: gió thổi từ bờ ra khơi, nước rút.', 'Left of the track: offshore wind, the water drops.'), 990, 590, 410, fade(t, 10.1, 19.9, 0.4), { vien: C.blue });
+    : ng('Bên trái: gió thổi từ bờ ra khơi, nước rút.', 'Left of the track: offshore wind, the water drops.'), 80, 817, 1290, fade(t, 10.1, 19.9, 0.4), { vien: C.blue });
 }
 
 /* ---------- Cảnh 8: thời điểm triều ---------- */
@@ -883,7 +940,8 @@ HMO.dangKy({
     cv.setAttribute('aria-label', ng('Hoạt hình nước dâng do bão: triều và nước dâng, gió dồn nước vào bờ, vai trò độ sâu thềm, áp suất thấp, so sánh gió và áp suất, nước dâng bên phải đường đi bão, thời điểm triều và một cơn bão ở Biển Đông',
       'Animation of storm surge: tide and surge, wind setup, the role of shelf depth, low pressure, wind versus pressure, the surge to the right of the storm track, tide timing and a storm in the East Vietnam Sea'));
     sanKhau.append(cv);
-    cvO = document.createElement('canvas'); cvO.width = 30; cvO.height = 30; ctxO = cvO.getContext('2d');
+    cvO = document.createElement('canvas'); cvO.width = cvO.height = N7; ctxO = cvO.getContext('2d');
+    anh7 = ctxO.createImageData(N7, N7); may7 = taoMay();
     for (const th of THEM) for (let U = 0; U <= 50; U += 5) matBien(U, th.id);
     if (document.fonts && document.fonts.load) Promise.all([400, 600, 700].map((w) => document.fonts.load(`${w} 36px "Be Vietnam Pro"`, 'Lực ạ'))).then(() => HMO.yeuCauVe(), () => {});
   },
