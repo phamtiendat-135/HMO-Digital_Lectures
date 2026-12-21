@@ -1,6 +1,6 @@
 # dong-trieu — Dòng triều: lúc nước lớn, nước có chảy mạnh nhất không?
 
-Trạng thái: **đề xuất, chờ Duyệt 1** (21/12/2026). Thiết kế và các lựa chọn: `docs/superpowers/specs/2026-12-21-dong-trieu-design.md`. Số liệu: `specs/dong-trieu-so-lieu.py`.
+Trạng thái: **đề xuất, chờ Duyệt 1** (21/12/2026; sửa thứ tự theo ý chủ bài 21/12 12:12: khái niệm dòng triều trước, nước đứng sau). Thiết kế và các lựa chọn: `docs/superpowers/specs/2026-12-21-dong-trieu-design.md`. Số liệu: `specs/dong-trieu-so-lieu.py`.
 
 ## 1. Định danh
 
@@ -14,7 +14,7 @@ Trạng thái: **đề xuất, chờ Duyệt 1** (21/12/2026). Thiết kế và 
 | Ảnh bìa | cảnh 3 (chỉ số 3, `song-dung`), giây 3: vịnh nhìn ngang, đầu vịnh nước lên cao, cửa vịnh mũi tên dòng chảy dài |
 
 Mục tiêu học tập:
-1. **Phân biệt** các khái niệm về mực nước (nước lớn, nước ròng, độ lớn triều, nước lên, nước xuống) với các khái niệm về dòng chảy (dòng triều lên, dòng triều xuống, nước đứng).
+1. **Nêu** khái niệm dòng triều, dòng triều lên, dòng triều xuống, rồi nước đứng; **phân biệt** chúng với các khái niệm về mực nước (nước lớn, nước ròng, độ lớn triều, nước lên, nước xuống).
 2. **Giải thích** vì sao trong sóng tiến dòng triều mạnh nhất lúc nước lớn và nước ròng, còn trong sóng đứng nước đứng xảy ra đúng lúc nước lớn và nước ròng.
 3. **Tính** tốc độ dòng triều cực đại của sóng tiến u = A·√(g/h) và giờ nước đứng từ giờ nước lớn.
 4. **Phân biệt** dòng thuận nghịch (trong kênh, cửa sông) với dòng xoay và elip triều (ngoài khơi).
@@ -25,7 +25,7 @@ Mục tiêu học tập:
 |---|---|---|
 | 1 Học phần, bài, sinh viên năm mấy | Thiếu | đề xuất HDHDC Bài 6, năm 1 (theo bài Lực tạo triều) |
 | 2 Khái niệm một câu | Có một phần | chủ bài nêu: sóng tiến, sóng đứng, flood, ebb, slack water, các định nghĩa liên quan |
-| 3 Các cảnh mong muốn | Có một phần | sóng tiến → cảnh 3; sóng đứng → cảnh 4; flood, ebb, slack, định nghĩa → cảnh 2, 5; thêm dòng xoay (cảnh 6) |
+| 3 Các cảnh mong muốn | Có một phần | dòng triều, flood, ebb → cảnh 1 (chủ bài: đặt đầu tiên); slack water, định nghĩa mực nước → cảnh 2; sóng tiến → cảnh 3; sóng đứng → cảnh 4; pha → cảnh 5; thêm dòng xoay (cảnh 6) |
 | 4 Tài liệu gốc | Thiếu | chưa có bài giảng thủy triều; soạn theo Segar (giáo trình gốc của HDHDC), Bowditch, Bosboom và Stive. Đối chiếu lại khi chủ bài gửi |
 | 5 Hiểu sai thường gặp | đề xuất | "lúc nước lớn nước đứng yên" và "lúc nước lớn nước chảy mạnh nhất" đều chỉ đúng một nửa; nhầm "triều cường" với nước lớn |
 | Cảnh thật Việt Nam | chủ bài bỏ (21/12) | "Chỉ làm khái niệm" |
@@ -55,8 +55,8 @@ Mô hình: sóng dài tuyến tính, đáy phẳng, không ma sát, kênh một 
 
 | ID | Loại | Vị trí | Mô tả | Tiêu chí nghiệm thu |
 |---|---|---|---|---|
-| S-01 | Dựng cảnh | Cảnh 1 | cửa sông nhìn ngang, phao neo xoay theo dòng, nước lên tới nước lớn; câu hỏi mở | câu hỏi hiện từ giây 4 |
-| S-02 | Dựng cảnh | Cảnh 2 | hai đồ thị η(t) và u(t) một chu kỳ, R = 0,5; mốc hiện lần lượt | 7 nhãn đúng thời điểm; nước đứng sau nước lớn 1 h 16 ph |
+| S-01 | Dựng cảnh | Cảnh 1 | cửa sông nhìn ngang, hạt nước và mũi tên trên phao đi vào rồi ra; nhãn dòng triều lên, dòng triều xuống; câu hỏi mở ở cuối cảnh | nhãn đúng chiều; câu hỏi hiện từ giây 15 |
+| S-02 | Dựng cảnh | Cảnh 2 | đồ thị u(t) hiện trước, đánh dấu hai lần nước đứng; sau đó thêm đồ thị η(t) với nước lớn, nước ròng, độ lớn triều; R = 0,5 | nước đứng sau nước lớn 1 h 16 ph |
 | S-03 | Dựng cảnh + điều khiển | Cảnh 3 | sóng tiến trong kênh; hạt đánh dấu đi tới lui; mũi tên dòng chảy; đồ thị nhỏ tại điểm đo; thanh trượt h 5–50 m, mặc định 10 | h 10 → c 9,9 m/s, u 0,99 m/s, λ 443 km |
 | S-04 | Dựng cảnh + điều khiển | Cảnh 4 | vịnh kín dài λ/4; bụng ở đầu vịnh, nút ở cửa; thanh trượt vị trí điểm đo; nút "hiện sóng tới và sóng phản xạ" | ở đầu vịnh u = 0; ở cửa η biên độ 0 |
 | S-05 | Dựng cảnh + điều khiển | Cảnh 5 | thanh trượt R 0–1, bước 0,05; hai đường η và u; dòng chữ giờ nước đứng sau nước lớn | R 0 → 3 h 06; 0,5 → 1 h 16; 1 → 0 h 00 |
@@ -74,15 +74,15 @@ Mô hình: sóng dài tuyến tính, đáy phẳng, không ma sát, kênh một 
 
 | # | id | Loại | Giây | Hình và chuyển động | Chữ (đầy đủ) | Tối giản | Điều khiển |
 |---|---|---|---|---|---|---|---|
-| 1 | `mo-dau` | có giờ | 0–14 | cửa sông nhìn ngang, phao neo, nước lên dần | "Lúc nước lớn, nước có chảy mạnh nhất không?" | câu hỏi | — |
-| 2 | `muc-nuoc-va-dong-chay` | có giờ | 14–44 | đồ thị η (xanh) trên, u (cam) dưới, chung trục giờ; mốc hiện lần lượt | nước lớn, nước ròng, độ lớn triều, nước lên, nước xuống, dòng triều lên, dòng triều xuống, nước đứng | tên mốc | — |
+| 1 | `dong-trieu-la-gi` | có giờ | 0–20 | cửa sông nhìn ngang, hạt nước và mũi tên trên phao đi vào (dòng triều lên) rồi ra (dòng triều xuống) | "Dòng triều lên: vào bờ, ngược sông · Dòng triều xuống: ra biển"; cuối cảnh: "Lúc nước lớn, nước có chảy mạnh nhất không?" | hai tên dòng | — |
+| 2 | `nuoc-dung` | có giờ | 20–48 | đồ thị u (cam) hiện trước, hai chấm nước đứng; rồi thêm đồ thị η (xanh) chung trục giờ | nước đứng; nước lớn, nước ròng, độ lớn triều, nước lên, nước xuống | tên mốc | — |
 | 3 | `song-tien` | tự do, `lap: 12` | | kênh dài, sóng đi vào bờ, hạt đi tới lui 14,1 km | "Dưới đỉnh sóng: chảy vào bờ" | c, u_max | thanh trượt h |
 | 4 | `song-dung` | tự do, `lap: 12` | | vịnh kín, nước bập bênh quanh nút ở cửa | "Bụng: lên xuống, không chảy · Nút: chảy mạnh, mực nước đứng yên" | bụng, nút | vị trí điểm đo; bật sóng tới/phản xạ |
 | 5 | `so-sanh-pha` | tự do, `lap: 12` | | hai đường η và u tại một điểm | "Nước đứng sau nước lớn: 1 giờ 16 phút" | số giờ | thanh trượt R |
 | 6 | `thuan-nghich-va-xoay` | tự do, `lap: 12` | | trái kênh, phải biển khơi, elip triều | "Dòng thuận nghịch · Dòng xoay" | hai tên | Bắc/Nam bán cầu |
-| 7 | `tom-tat` | có giờ | 44–64 | bảng 3 cột hiện dần | bảng | bảng rút gọn | — |
+| 7 | `tom-tat` | có giờ | 48–68 | bảng 3 cột hiện dần | bảng | bảng rút gọn | — |
 
-Tổng thời lượng các cảnh có giờ: 64 s. Một vòng lặp 12 s = một chu kỳ 12 h 25 ph; đồng hồ giờ triều hiện góc trên.
+Tổng thời lượng các cảnh có giờ: 68 s. Một vòng lặp 12 s = một chu kỳ 12 h 25 ph; đồng hồ giờ triều hiện góc trên.
 
 ## 7. Nội dung tự học
 
@@ -98,9 +98,9 @@ Tổng thời lượng các cảnh có giờ: 64 s. Một vòng lặp 12 s = m�
 
 ### Giải thích từng cảnh
 
-**Cảnh 1 — Mở đầu.** Ở cửa sông, mỗi ngày nước dâng lên rồi rút xuống, kèm theo dòng chảy vào và ra. Có người nói lúc nước lớn nước chảy mạnh nhất, có người lại nói lúc đó nước đứng yên. Cả hai đều có thể đúng: điều đó tùy vào sóng triều ở nơi ấy là sóng tiến hay sóng đứng.
+**Cảnh 1 — Dòng triều là gì.** Dòng triều là dòng chảy do thủy triều sinh ra, đổi chiều theo nhịp lên xuống của nước. Dòng triều lên chảy vào bờ hoặc ngược sông, dòng triều xuống chảy ra biển. Mũi tên trên phao ở cửa sông chỉ vào trong nửa chu kỳ, chỉ ra ngoài nửa chu kỳ. Câu hỏi đặt ra: lúc nước lớn, nước có chảy mạnh nhất không?
 
-**Cảnh 2 — Mực nước và dòng chảy.** Nước lớn và nước ròng là mực nước cao nhất và thấp nhất; hiệu của chúng là độ lớn triều. Dòng triều lên chảy vào bờ hoặc ngược sông, dòng triều xuống chảy ra biển. Nước đứng là lúc dòng chảy gần bằng không khi đổi chiều. Ở điểm đo này nước đứng đến sau nước lớn 1 giờ 16 phút.
+**Cảnh 2 — Nước đứng.** Mỗi lần dòng triều đổi chiều có một lúc dòng chảy gần bằng không, gọi là nước đứng. Nước đứng nói về dòng chảy, còn nước lớn và nước ròng nói về mực nước cao nhất và thấp nhất; hiệu của chúng là độ lớn triều. Hai việc không nhất thiết trùng nhau: ở điểm đo này nước đứng đến sau nước lớn 1 giờ 16 phút.
 
 **Cảnh 3 — Sóng tiến.** Trong kênh dài, sóng triều đi vào bờ với tốc độ √(gh), khoảng 9,9 m/s khi sâu 10 m. Dưới đỉnh sóng nước chảy vào bờ, dưới chân sóng nước chảy ra. Vì vậy dòng triều lên mạnh nhất lúc nước lớn, nước đứng rơi vào lúc mực nước ở giữa. Biên độ 1 m cho dòng chảy 0,99 m/s.
 

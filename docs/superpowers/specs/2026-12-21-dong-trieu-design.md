@@ -36,6 +36,10 @@ Chuẩn của kho (`docs/STANDARDS.md`, `lib/khung.js`, `ve(t)` thuần, build, 
 | Có cảnh thật | thêm một cảnh số liệu trạm hoặc mô hình của chủ bài (8 cảnh) |
 | **Chỉ khái niệm** | **7 cảnh trên kênh và vịnh minh họa** |
 
+### 4.1b Thứ tự (chủ bài sửa, 21/12 12:12)
+
+Khái niệm dòng triều (dòng triều lên, dòng triều xuống) đặt đầu tiên, sau đó mới đến nước đứng. Câu hỏi mở chuyển xuống cuối cảnh 1.
+
 ### 4.2 Cách dựng (người dựng đề xuất, chờ duyệt)
 
 | Cách | Nội dung | Được / mất |
@@ -50,8 +54,8 @@ Chọn cách 2 vì phần dễ sai nhất (độ lệch pha) được tính, kh�
 
 | # | id | Ý chính | Kiểu |
 |---|---|---|---|
-| 1 | `mo-dau` | Lúc nước lớn, nước có chảy mạnh nhất? | có giờ |
-| 2 | `muc-nuoc-va-dong-chay` | Định nghĩa: mực nước khác dòng chảy | có giờ |
+| 1 | `dong-trieu-la-gi` | Dòng triều, dòng triều lên, dòng triều xuống; câu hỏi mở | có giờ |
+| 2 | `nuoc-dung` | Nước đứng; khác nước lớn, nước ròng | có giờ |
 | 3 | `song-tien` | Dòng chảy cùng pha mực nước | tự do, thanh trượt h |
 | 4 | `song-dung` | Nước đứng trùng nước lớn; bụng và nút | tự do, vị trí điểm đo |
 | 5 | `so-sanh-pha` | Phản xạ R từ 0 tới 1, giờ nước đứng | tự do, thanh trượt R |
