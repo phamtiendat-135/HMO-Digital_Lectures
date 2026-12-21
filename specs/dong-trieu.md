@@ -1,0 +1,182 @@
+# dong-trieu — Dòng triều: lúc nước lớn, nước có chảy mạnh nhất không?
+
+Trạng thái: **đề xuất, chờ Duyệt 1** (21/12/2026). Thiết kế và các lựa chọn: `docs/superpowers/specs/2026-12-21-dong-trieu-design.md`. Số liệu: `specs/dong-trieu-so-lieu.py`.
+
+## 1. Định danh
+
+| Mục | Giá trị |
+|---|---|
+| Phiếu yêu cầu | lời nhờ của chủ bài trong kênh dự án, 21/12/2026; chủ bài: TS. Phạm Tiến Đạt, Khoa Khí tượng Thủy văn và Hải dương học |
+| Học phần · Bài | Hải dương học đại cương · Bài 6 (đề xuất, cùng bài với Lực tạo triều; chờ chủ bài) |
+| Đối tượng | sinh viên năm 1; đã học sóng nước nông và lực tạo triều |
+| Tầng | T2 (2D, ≤ 500 KB) |
+| Ý tưởng xuyên suốt | "Mực nước và dòng chảy là hai chuyện khác nhau: lúc nào nước đứng tùy sóng triều là sóng tiến hay sóng đứng." |
+| Ảnh bìa | cảnh 3 (chỉ số 3, `song-dung`), giây 3: vịnh nhìn ngang, đầu vịnh nước lên cao, cửa vịnh mũi tên dòng chảy dài |
+
+Mục tiêu học tập:
+1. **Phân biệt** các khái niệm về mực nước (nước lớn, nước ròng, độ lớn triều, nước lên, nước xuống) với các khái niệm về dòng chảy (dòng triều lên, dòng triều xuống, nước đứng).
+2. **Giải thích** vì sao trong sóng tiến dòng triều mạnh nhất lúc nước lớn và nước ròng, còn trong sóng đứng nước đứng xảy ra đúng lúc nước lớn và nước ròng.
+3. **Tính** tốc độ dòng triều cực đại của sóng tiến u = A·√(g/h) và giờ nước đứng từ giờ nước lớn.
+4. **Phân biệt** dòng thuận nghịch (trong kênh, cửa sông) với dòng xoay và elip triều (ngoài khơi).
+
+## 2. Đối chiếu phiếu
+
+| Mục phiếu | Có / Thiếu | Ghi chú |
+|---|---|---|
+| 1 Học phần, bài, sinh viên năm mấy | Thiếu | đề xuất HDHDC Bài 6, năm 1 (theo bài Lực tạo triều) |
+| 2 Khái niệm một câu | Có một phần | chủ bài nêu: sóng tiến, sóng đứng, flood, ebb, slack water, các định nghĩa liên quan |
+| 3 Các cảnh mong muốn | Có một phần | sóng tiến → cảnh 3; sóng đứng → cảnh 4; flood, ebb, slack, định nghĩa → cảnh 2, 5; thêm dòng xoay (cảnh 6) |
+| 4 Tài liệu gốc | Thiếu | chưa có bài giảng thủy triều; soạn theo Segar (giáo trình gốc của HDHDC), Bowditch, Bosboom và Stive. Đối chiếu lại khi chủ bài gửi |
+| 5 Hiểu sai thường gặp | đề xuất | "lúc nước lớn nước đứng yên" và "lúc nước lớn nước chảy mạnh nhất" đều chỉ đúng một nửa; nhầm "triều cường" với nước lớn |
+| Cảnh thật Việt Nam | chủ bài bỏ (21/12) | "Chỉ làm khái niệm" |
+| Thuật ngữ Việt – Anh | đề xuất, chờ duyệt | cuối mục 7 |
+
+## 3. Số liệu và kiểm tra khoa học
+
+Mô hình: sóng dài tuyến tính, đáy phẳng, không ma sát, kênh một chiều. η là mực nước, u là vận tốc (dương = vào bờ, ngược sông).
+
+| Đại lượng | Tính lại | Nguồn |
+|---|---|---|
+| Chu kỳ M2 | 360/28,9841042 °/h = 12,4206 h = 12 h 25 ph | tốc độ góc thành phần M2 (NOAA, danh sách hằng số điều hòa) |
+| Tốc độ sóng triều c = √(gh) | h 5 / 10 / 20 / 50 m → 7,00 / 9,90 / 14,01 / 22,15 m/s | công thức sóng nước nông |
+| Bước sóng λ = c·T | h 10 m → 443 km; λ/4 = 111 km | tính |
+| Sóng tiến: u = η·√(g/h) | A 1 m, h 10 m → 0,99 m/s; h 5 m → 1,40; h 50 m → 0,44 | tính; Segar 10.6: "tidal current would be at its fastest at high or low water" |
+| Quãng triều (đi tới, đi lui) 2u/ω | 14,1 km (A 1 m, h 10 m) | tính |
+| Sóng đứng: lệch pha | dòng chảy đi trước mực nước 90°; nước đứng trùng nước lớn và nước ròng | Segar 10.6; Bosboom và Stive 5.7.1 ("velocity generally leads the surface elevation") |
+| Lệch giờ nước lớn → nước đứng | sóng tiến T/4 = 3 h 06 ph; sóng đứng 0 | tính |
+| Phản xạ một phần R, điểm cách bờ λ/8 | lệch pha 2·arctan R; nước đứng sau nước lớn: R 0,25 → 2 h 08; 0,5 → 1 h 16; 0,75 → 0 h 34 | tính |
+| Dòng xoay quay chiều kim đồng hồ ở Bắc bán cầu | sơ đồ, không số | Bowditch 2019, mục 3515; Segar 10.6 |
+
+- Elip triều cảnh 6: trục 0,6 và 0,3 m/s ghi "minh họa", không phải số đo.
+- Giới hạn mô hình (ghi ở dòng nguồn): bỏ qua ma sát đáy, dòng sông, độ sâu đổi dần; cửa sông thật lệch pha trong khoảng giữa hai trường hợp.
+- Không có số `[CẦN NGUỒN]` hiển thị trên màn.
+
+## 4. Danh sách việc
+
+| ID | Loại | Vị trí | Mô tả | Tiêu chí nghiệm thu |
+|---|---|---|---|---|
+| S-01 | Dựng cảnh | Cảnh 1 | cửa sông nhìn ngang, phao neo xoay theo dòng, nước lên tới nước lớn; câu hỏi mở | câu hỏi hiện từ giây 4 |
+| S-02 | Dựng cảnh | Cảnh 2 | hai đồ thị η(t) và u(t) một chu kỳ, R = 0,5; mốc hiện lần lượt | 7 nhãn đúng thời điểm; nước đứng sau nước lớn 1 h 16 ph |
+| S-03 | Dựng cảnh + điều khiển | Cảnh 3 | sóng tiến trong kênh; hạt đánh dấu đi tới lui; mũi tên dòng chảy; đồ thị nhỏ tại điểm đo; thanh trượt h 5–50 m, mặc định 10 | h 10 → c 9,9 m/s, u 0,99 m/s, λ 443 km |
+| S-04 | Dựng cảnh + điều khiển | Cảnh 4 | vịnh kín dài λ/4; bụng ở đầu vịnh, nút ở cửa; thanh trượt vị trí điểm đo; nút "hiện sóng tới và sóng phản xạ" | ở đầu vịnh u = 0; ở cửa η biên độ 0 |
+| S-05 | Dựng cảnh + điều khiển | Cảnh 5 | thanh trượt R 0–1, bước 0,05; hai đường η và u; dòng chữ giờ nước đứng sau nước lớn | R 0 → 3 h 06; 0,5 → 1 h 16; 1 → 0 h 00 |
+| S-06 | Dựng cảnh + điều khiển | Cảnh 6 | trái: kênh, mũi tên thuận nghịch; phải: biển khơi, mũi tên xoay vẽ elip; nút Bắc/Nam bán cầu | Bắc: chiều kim đồng hồ; Nam: ngược |
+| S-07 | Dựng cảnh | Cảnh 7 | bảng tóm tắt sóng tiến – sóng đứng – dòng xoay | đủ 3 cột |
+| S-08 | Mức nhãn | Mọi cảnh | `toi-gian`: giữ tên mốc ngắn và số chính; `tat`: không chữ | ảnh 390×844 |
+| S-09 | Nội dung tự học | `noidung/dong-trieu.json` | Giải thích, 4 câu hỏi, nguồn theo mục 7 | ≤ 67 tiếng mỗi đoạn |
+| S-10 | Trang chủ | `noidung/dong-trieu.json` | hocPhan, bai, tags, canhThumb 3, giayThumb 3 | bài hiện trong Bài 6 |
+
+## 5. Phân tầng: **T2** · khối lượng **M**
+
+2D đủ: mọi ý nằm trên mặt cắt dọc kênh và một mặt bằng (cảnh 6). Nghiệm giải tích, tính ngay trong `ve(t)`, không cần bảng tính sẵn.
+
+## 6. Kịch bản cảnh
+
+| # | id | Loại | Giây | Hình và chuyển động | Chữ (đầy đủ) | Tối giản | Điều khiển |
+|---|---|---|---|---|---|---|---|
+| 1 | `mo-dau` | có giờ | 0–14 | cửa sông nhìn ngang, phao neo, nước lên dần | "Lúc nước lớn, nước có chảy mạnh nhất không?" | câu hỏi | — |
+| 2 | `muc-nuoc-va-dong-chay` | có giờ | 14–44 | đồ thị η (xanh) trên, u (cam) dưới, chung trục giờ; mốc hiện lần lượt | nước lớn, nước ròng, độ lớn triều, nước lên, nước xuống, dòng triều lên, dòng triều xuống, nước đứng | tên mốc | — |
+| 3 | `song-tien` | tự do, `lap: 12` | | kênh dài, sóng đi vào bờ, hạt đi tới lui 14,1 km | "Dưới đỉnh sóng: chảy vào bờ" | c, u_max | thanh trượt h |
+| 4 | `song-dung` | tự do, `lap: 12` | | vịnh kín, nước bập bênh quanh nút ở cửa | "Bụng: lên xuống, không chảy · Nút: chảy mạnh, mực nước đứng yên" | bụng, nút | vị trí điểm đo; bật sóng tới/phản xạ |
+| 5 | `so-sanh-pha` | tự do, `lap: 12` | | hai đường η và u tại một điểm | "Nước đứng sau nước lớn: 1 giờ 16 phút" | số giờ | thanh trượt R |
+| 6 | `thuan-nghich-va-xoay` | tự do, `lap: 12` | | trái kênh, phải biển khơi, elip triều | "Dòng thuận nghịch · Dòng xoay" | hai tên | Bắc/Nam bán cầu |
+| 7 | `tom-tat` | có giờ | 44–64 | bảng 3 cột hiện dần | bảng | bảng rút gọn | — |
+
+Tổng thời lượng các cảnh có giờ: 64 s. Một vòng lặp 12 s = một chu kỳ 12 h 25 ph; đồng hồ giờ triều hiện góc trên.
+
+## 7. Nội dung tự học
+
+`ten`: Dòng triều: sóng tiến, sóng đứng và giờ nước đứng  
+`moTa`: Dòng triều đổi chiều theo nhịp triều; lúc nước đứng đến trùng nước lớn hay chậm hơn một phần tư chu kỳ tùy sóng triều là sóng đứng hay sóng tiến.  
+`nguon`: "Nguồn: Segar, Introduction to Ocean Sciences, mục 10.6; Bowditch, American Practical Navigator (2019), chương 35; Bosboom và Stive, Coastal Dynamics, mục 5.7. Mô hình sóng dài tuyến tính, đáy phẳng, không ma sát."
+
+### Mục tiêu bài học (`tomTat`)
+
+- **Kiến thức:** Nước lớn, nước ròng nói về mực nước; dòng triều lên, dòng triều xuống, nước đứng nói về dòng chảy. Trong sóng tiến dòng chảy cùng pha với mực nước; trong sóng đứng dòng chảy đi trước một phần tư chu kỳ. Ngoài khơi dòng triều xoay và vẽ thành elip.
+- **Kỹ năng:** Tính tốc độ dòng triều cực đại của sóng tiến. Tính giờ nước đứng từ giờ nước lớn trong hai trường hợp sóng tiến và sóng đứng.
+- **Ứng dụng:** Hiểu vì sao tàu thuyền ra vào cửa sông cần bảng dự báo dòng chảy chứ không chỉ bảng giờ nước lớn.
+
+### Giải thích từng cảnh
+
+**Cảnh 1 — Mở đầu.** Ở cửa sông, mỗi ngày nước dâng lên rồi rút xuống, kèm theo dòng chảy vào và ra. Có người nói lúc nước lớn nước chảy mạnh nhất, có người lại nói lúc đó nước đứng yên. Cả hai đều có thể đúng: điều đó tùy vào sóng triều ở nơi ấy là sóng tiến hay sóng đứng.
+
+**Cảnh 2 — Mực nước và dòng chảy.** Nước lớn và nước ròng là mực nước cao nhất và thấp nhất; hiệu của chúng là độ lớn triều. Dòng triều lên chảy vào bờ hoặc ngược sông, dòng triều xuống chảy ra biển. Nước đứng là lúc dòng chảy gần bằng không khi đổi chiều. Ở điểm đo này nước đứng đến sau nước lớn 1 giờ 16 phút.
+
+**Cảnh 3 — Sóng tiến.** Trong kênh dài, sóng triều đi vào bờ với tốc độ √(gh), khoảng 9,9 m/s khi sâu 10 m. Dưới đỉnh sóng nước chảy vào bờ, dưới chân sóng nước chảy ra. Vì vậy dòng triều lên mạnh nhất lúc nước lớn, nước đứng rơi vào lúc mực nước ở giữa. Biên độ 1 m cho dòng chảy 0,99 m/s.
+
+**Cảnh 4 — Sóng đứng.** Sóng triều gặp bờ đầu vịnh thì phản xạ lại; sóng tới cộng sóng phản xạ thành sóng đứng. Ở đầu vịnh, gọi là bụng sóng, mực nước lên xuống nhiều nhất nhưng không có dòng chảy. Ở nút sóng mực nước gần như đứng yên mà dòng chảy mạnh nhất. Khắp vịnh, nước đứng xảy ra đúng lúc nước lớn và nước ròng.
+
+**Cảnh 5 — So sánh pha.** Thanh trượt cho biết phần sóng bị phản xạ quay lại. Không phản xạ là sóng tiến: nước đứng đến sau nước lớn 3 giờ 6 phút, tức một phần tư chu kỳ. Phản xạ hoàn toàn là sóng đứng: nước đứng trùng nước lớn. Cửa sông thật nằm ở giữa, nên không suy được giờ nước đứng từ giờ nước lớn.
+
+**Cảnh 6 — Dòng thuận nghịch và dòng xoay.** Trong kênh và cửa sông, bờ buộc dòng triều chảy tới lui trên một đường; đó là dòng thuận nghịch, có nước đứng mỗi lần đổi chiều. Ngoài khơi không có bờ cản, Trái Đất quay làm hướng dòng chảy xoay dần, ở Bắc bán cầu theo chiều kim đồng hồ. Đầu mũi tên vẽ thành elip triều, tốc độ không bao giờ bằng không.
+
+**Cảnh 7 — Tóm tắt.** Mực nước và dòng chảy phải xét riêng. Sóng tiến: dòng chảy mạnh nhất lúc nước lớn và nước ròng. Sóng đứng: nước đứng đúng lúc nước lớn và nước ròng. Biển thật có cả hai, và ngoài khơi dòng triều xoay. Vì vậy người đi biển tra giờ nước đứng trong bảng dự báo dòng chảy.
+
+### Câu hỏi tự kiểm tra
+
+**dong-trieu-q1** (nhớ – hiểu). Dòng triều lên là gì?  
+A. Mực nước đang dâng lên. B. Dòng chảy hướng vào bờ hoặc ngược sông. C. Mực nước cao nhất trong chu kỳ. D. Lúc dòng chảy đổi chiều.  
+Đáp án: **B**. Dòng triều lên nói về hướng chảy, không nói về mực nước.
+
+**dong-trieu-q2** (nhớ – hiểu). Trong một vịnh có sóng triều dạng sóng đứng, nước đứng xảy ra khi nào?  
+A. Lúc nước lớn và lúc nước ròng. B. Giữa nước lớn và nước ròng. C. Chỉ lúc nước ròng. D. Không bao giờ.  
+Đáp án: **A**. Trong sóng đứng dòng chảy đi trước mực nước một phần tư chu kỳ, nên bằng không khi mực nước cao nhất và thấp nhất.
+
+**dong-trieu-q3** (vận dụng). Sóng triều tiến có biên độ 0,5 m trong kênh sâu 5 m. Dòng triều mạnh nhất khoảng bao nhiêu (g = 9,81 m/s²)?  
+A. 0,35 m/s. B. 0,70 m/s. C. 1,40 m/s. D. 3,50 m/s.  
+Đáp án: **B**. u = 0,5 × √(9,81/5) ≈ 0,70 m/s.
+
+**dong-trieu-q4** (vận dụng). Ở một kênh có sóng triều tiến thuần túy, chu kỳ 12 giờ 25 phút, nước lớn lúc 14:00. Nước đứng kế tiếp lúc mấy giờ?  
+A. 14:00. B. 17:06. C. 20:12. D. 02:25.  
+Đáp án: **B**. Trong sóng tiến nước đứng đến sau nước lớn một phần tư chu kỳ, khoảng 3 giờ 6 phút.
+
+### Thuật ngữ Việt – Anh (đề xuất, chờ duyệt)
+
+| Tiếng Việt | Tiếng Anh |
+|---|---|
+| dòng triều | tidal current (tidal stream) |
+| nước lớn / nước ròng | high water / low water |
+| độ lớn triều | tidal range |
+| nước lên / nước xuống | rising tide / falling tide |
+| dòng triều lên / dòng triều xuống | flood current / ebb current |
+| nước đứng | slack water |
+| sóng tiến / sóng đứng | progressive wave / standing wave |
+| bụng sóng / nút sóng | antinode / node |
+| dòng thuận nghịch | reversing (rectilinear) current |
+| dòng xoay, elip triều | rotary current, tidal ellipse |
+| quãng triều | tidal excursion |
+
+## 7b. Nguồn và bản quyền
+
+| Nội dung | Nguồn | Xử lý |
+|---|---|---|
+| Sóng tiến, sóng đứng, nước đứng, dòng xoay | Segar, Introduction to Ocean Sciences, 6e, mục 10.6 (LibreTexts) | trích ý, không chép hình |
+| Định nghĩa flood, ebb, slack; dòng xoay chiều kim đồng hồ ở Bắc bán cầu | Bowditch, American Practical Navigator 2019, chương 35, mục 3510, 3515, 3519 | trích ý |
+| HW slack, LW slack; dòng chảy đi trước mực nước | Bosboom và Stive, Coastal Dynamics, mục 5.7.1 (TU Delft Open, CC BY-NC-SA 4.0) | trích ý |
+| Mọi hình | vẽ bằng mã | không nhúng hình ngoài |
+
+## 8. Checklist nghiệm thu
+
+1. `animations/dong-trieu/index.html` ≤ 500 KB; 0 request ra ngoài; 0 lỗi console ở 3 khung.
+2. Cảnh 3, h = 10 m: c 9,9 m/s, u 0,99 m/s, λ 443 km; h = 5: u 1,40; h = 50: u 0,44. Mũi tên dưới đỉnh sóng chỉ vào bờ.
+3. Cảnh 4: tại đầu vịnh mũi tên dòng chảy dài 0; tại cửa vịnh mực nước không đổi; nước đứng trùng nước lớn ở mọi vị trí điểm đo.
+4. Cảnh 5: R 0 → "3 giờ 6 phút"; 0,5 → "1 giờ 16 phút"; 1 → "trùng nước lớn".
+5. Cảnh 6: Bắc bán cầu quay theo chiều kim đồng hồ; Nam bán cầu ngược lại; elip có ghi "minh họa".
+6. Không dùng "triều cường" để chỉ nước lớn.
+7. Khung 390×844: Tự học, sân khấu không trống; nút, thanh trượt cao ≥ 44 px.
+8. Tua tới giây X, đi nơi khác, quay lại: hai ảnh giống nhau (`ve(t)` thuần).
+9. Quét bản phát hành: không tên gọi bị cấm; chú thích ≥ 36 px, nhãn ≥ 30 px; Giải thích ≤ 67 tiếng.
+
+## 9. Ngoài phạm vi
+
+- Cảnh số liệu thật ở Việt Nam (chủ bài bỏ, 21/12/2026).
+- Ma sát đáy, bất đối xứng thời gian triều lên và triều xuống, dòng dư, sóng triều dồn (tidal bore), điểm vô triều, cộng hưởng, ảnh hưởng dòng sông.
+- Lực tạo triều, triều cường, triều kém: đã có ở bài Lực tạo triều; chỉ dẫn sang.
+
+## Câu hỏi cho chủ bài
+
+1. Tên gọi slack water. — *Đề xuất:* "nước đứng", định nghĩa là lúc dòng chảy gần bằng không khi đổi chiều.
+2. Tên gọi rising/falling tide, để không trùng với "dòng triều lên/xuống". — *Đề xuất:* "nước lên / nước xuống".
+3. Bài giảng thủy triều để đối chiếu định nghĩa, số bài. — *Đề xuất:* dựng theo Segar, Bài 6; đối chiếu khi anh gửi.
+4. Cảnh 3 cố định biên độ 1 m, chỉ cho đổi độ sâu. — *Đề xuất:* giữ như vậy.
+5. Thêm "quãng triều" (14,1 km) vào cảnh 3. — *Đề xuất:* có, một nhãn nhỏ.
