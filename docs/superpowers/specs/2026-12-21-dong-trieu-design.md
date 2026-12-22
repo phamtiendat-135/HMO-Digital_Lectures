@@ -34,11 +34,15 @@ Chuẩn của kho (`docs/STANDARDS.md`, `lib/khung.js`, `ve(t)` thuần, build, 
 | Phương án | Nội dung |
 |---|---|
 | Có cảnh thật | thêm một cảnh số liệu trạm hoặc mô hình của chủ bài (8 cảnh) |
-| **Chỉ khái niệm** | **7 cảnh trên kênh và vịnh minh họa** |
+| **Chỉ khái niệm** | **7 cảnh trên kênh và vịnh minh họa (thành 8 cảnh khi thêm cảnh elip)** |
 
 ### 4.1b Thứ tự (chủ bài sửa, 21/12 12:12)
 
 Khái niệm dòng triều (dòng triều lên, dòng triều xuống) đặt đầu tiên, sau đó mới đến nước đứng. Câu hỏi mở chuyển xuống cuối cảnh 1.
+
+### 4.1c Cảnh elip riêng (chủ bài thêm, 22/12)
+
+Sinh viên gần như không hiểu elip vận tốc dòng triều là gì và dùng thế nào, nên tách thành cảnh 7: vectơ quay, chấm giờ, trục lớn, trục nhỏ, chiều quay, hai thành phần Đông và Bắc, trường hợp dẹt thành dòng thuận nghịch, elip quãng đường.
 
 ### 4.2 Cách dựng (người dựng đề xuất, chờ duyệt)
 
@@ -59,8 +63,9 @@ Chọn cách 2 vì phần dễ sai nhất (độ lệch pha) được tính, kh�
 | 3 | `song-tien` | Dòng chảy cùng pha mực nước | tự do, thanh trượt h |
 | 4 | `song-dung` | Nước đứng trùng nước lớn; bụng và nút | tự do, vị trí điểm đo |
 | 5 | `so-sanh-pha` | Phản xạ R từ 0 tới 1, giờ nước đứng | tự do, thanh trượt R |
-| 6 | `thuan-nghich-va-xoay` | Dòng thuận nghịch và dòng xoay, elip triều | tự do, Bắc/Nam bán cầu |
-| 7 | `tom-tat` | Bảng tóm tắt | có giờ |
+| 6 | `thuan-nghich-va-xoay` | Dòng thuận nghịch và dòng xoay | tự do, Bắc/Nam bán cầu |
+| 7 | `elip-dong-trieu` | Elip vận tốc dòng triều: đọc và dùng | tự do, tỉ số trục, hướng, elip quãng đường |
+| 8 | `tom-tat` | Bảng tóm tắt | có giờ |
 
 Công thức (x tính từ bờ phản xạ, vận tốc dương vào bờ): η = A[cos(ωt + kx) + R cos(ωt − kx)], u = A√(g/h)[cos(ωt + kx) − R cos(ωt − kx)]. Sóng tiến R = 0, sóng đứng R = 1. Tại x = λ/8 dòng chảy đi trước mực nước 2·arctan R.
 

@@ -32,3 +32,6 @@ print(f"q3: u = {0.5*math.sqrt(g/5):.2f} m/s")
 # q4: nước lớn 14:00, sóng tiến -> nước đứng sau T/4
 m = 14*60 + T_M2/4/60
 print(f"q4: {int(m//60)}:{round(m%60):02d}")
+# cảnh 7 elip triều (minh họa): trục lớn 0,8 m/s, tỉ số trục nhỏ/trục lớn -0,25 (âm = chiều kim đồng hồ), hướng 30° tính từ Đông
+a, eps = 0.8, -0.25
+print(f"elip: trục nhỏ = {abs(a*eps):.2f} m/s; elip dịch chuyển: nửa trục lớn {a/w/1000:.2f} km, dài {2*a/w/1000:.1f} km; nửa trục nhỏ {abs(a*eps)/w/1000:.2f} km")
