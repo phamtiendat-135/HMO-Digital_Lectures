@@ -1,6 +1,6 @@
 # dong-trieu — Dòng triều: lúc nước lớn, nước có chảy mạnh nhất không?
 
-Trạng thái: **đề xuất, chờ Duyệt 1** (21/12/2026; chủ bài sửa: 21/12 khái niệm dòng triều trước, nước đứng sau; 22/12 thêm cảnh riêng về elip vận tốc dòng triều). Thiết kế và các lựa chọn: `docs/superpowers/specs/2026-12-21-dong-trieu-design.md`. Số liệu: `specs/dong-trieu-so-lieu.py`.
+Trạng thái: **Duyệt 1 xong 22/12; Duyệt 2 vòng 1 (22/12 03:51): cảnh 1 mực nước lên xuống mạnh hơn, thêm cảnh so sánh sóng tiến – sóng đứng và điều kiện xảy ra, đồ họa giao Codex** (21/12/2026; chủ bài sửa: 21/12 khái niệm dòng triều trước, nước đứng sau; 22/12 thêm cảnh riêng về elip vận tốc dòng triều). Thiết kế và các lựa chọn: `docs/superpowers/specs/2026-12-21-dong-trieu-design.md`. Số liệu: `specs/dong-trieu-so-lieu.py`.
 
 ## 1. Định danh
 
@@ -82,6 +82,7 @@ Mô hình: sóng dài tuyến tính, đáy phẳng, không ma sát, kênh một 
 | 2 | `nuoc-dung` | có giờ | 20–48 | đồ thị u (cam) hiện trước, hai chấm nước đứng; rồi thêm đồ thị η (xanh) chung trục giờ | nước đứng; nước lớn, nước ròng, độ lớn triều, nước lên, nước xuống | tên mốc | — |
 | 3 | `song-tien` | tự do, `lap: 12` | | kênh dài, sóng đi vào bờ, hạt đi tới lui 14,1 km | "Dưới đỉnh sóng: chảy vào bờ" | c, u_max | thanh trượt h |
 | 4 | `song-dung` | tự do, `lap: 12` | | vịnh kín, nước bập bênh quanh nút ở cửa | "Bụng: lên xuống, không chảy · Nút: chảy mạnh, mực nước đứng yên" | bụng, nút | vị trí điểm đo; bật sóng tới/phản xạ |
+| 4b | `tien-hay-dung` | tự do, `lap: 12` | | hai mặt cắt chồng nhau: trên kênh dài (sóng tiến), dưới vịnh kín (sóng đứng), cùng điểm đo ở giữa | tên hai sóng; ô: hình sóng, lúc chảy mạnh/nước đứng, ví dụ | hai tên | — |
 | 5 | `so-sanh-pha` | tự do, `lap: 12` | | hai đường η và u tại một điểm | "Nước đứng sau nước lớn: 1 giờ 16 phút" | số giờ | thanh trượt R |
 | 6 | `thuan-nghich-va-xoay` | tự do, `lap: 12` | | trái kênh, phải biển khơi | "Dòng thuận nghịch · Dòng xoay" | hai tên | Bắc/Nam bán cầu |
 | 7 | `elip-dong-trieu` | tự do, `lap: 12` | | vectơ quay trên hệ trục Đông–Bắc, chấm giờ, elip; hai đồ thị thành phần | "Trục lớn: tốc độ lớn nhất 0,8 m/s, hướng Đông Đông Bắc · Trục nhỏ: yếu nhất 0,2 m/s · Quay chiều kim đồng hồ" | trục lớn, trục nhỏ | tỉ số trục; hướng trục lớn; elip quãng đường |
@@ -111,13 +112,15 @@ Tổng thời lượng các cảnh có giờ: 68 s. Một vòng lặp 12 s = m�
 
 **Cảnh 4 — Sóng đứng.** Sóng triều gặp bờ đầu vịnh thì phản xạ lại; sóng tới cộng sóng phản xạ thành sóng đứng. Ở đầu vịnh, gọi là bụng sóng, mực nước lên xuống nhiều nhất nhưng không có dòng chảy. Ở nút sóng mực nước gần như đứng yên mà dòng chảy mạnh nhất. Khắp vịnh, nước đứng xảy ra đúng lúc nước lớn và nước ròng.
 
-**Cảnh 5 — So sánh pha.** Thanh trượt cho biết phần sóng bị phản xạ quay lại. Không phản xạ là sóng tiến: nước đứng đến sau nước lớn 3 giờ 6 phút, tức một phần tư chu kỳ. Phản xạ hoàn toàn là sóng đứng: nước đứng trùng nước lớn. Cửa sông thật nằm ở giữa, nên không suy được giờ nước đứng từ giờ nước lớn.
+**Cảnh 5 — Sóng tiến hay sóng đứng?** Sóng tiến chạy vào bờ, dòng chảy mạnh nhất lúc nước lớn và nước ròng. Sóng đứng bập bênh tại chỗ, nước đứng đúng lúc nước lớn và nước ròng. Sóng tiến gặp ở kênh dài, nơi sóng tắt dần trước khi kịp phản xạ quay lại, như vịnh Chesapeake. Sóng đứng gặp ở vịnh kín, nơi sóng phản xạ từ đầu vịnh, như Long Island Sound.
 
-**Cảnh 6 — Dòng thuận nghịch và dòng xoay.** Trong kênh và cửa sông, bờ buộc dòng triều chảy tới lui trên một đường; đó là dòng thuận nghịch, có nước đứng mỗi lần đổi chiều. Ngoài khơi không có bờ cản, Trái Đất quay làm hướng dòng chảy xoay dần, ở Bắc bán cầu thường theo chiều kim đồng hồ. Dòng xoay không có lúc đứng yên, chỉ có lúc yếu nhất.
+**Cảnh 6 — So sánh pha.** Thanh trượt cho biết phần sóng bị phản xạ quay lại. Không phản xạ là sóng tiến: nước đứng đến sau nước lớn 3 giờ 6 phút, tức một phần tư chu kỳ. Phản xạ hoàn toàn là sóng đứng: nước đứng trùng nước lớn. Cửa sông thật nằm ở giữa, nên không suy được giờ nước đứng từ giờ nước lớn.
 
-**Cảnh 7 — Elip vận tốc dòng triều.** Vẽ vectơ dòng chảy từ một gốc, mỗi giờ một mũi tên: sau một chu kỳ, đầu mũi tên vạch thành elip. Trục lớn cho tốc độ mạnh nhất và hướng, trục nhỏ cho tốc độ yếu nhất, mũi tên đi theo chiều quay. Trục nhỏ bằng không thì elip dẹt thành đoạn thẳng: dòng thuận nghịch. Nhân vận tốc với T/2π được quãng đường hạt nước.
+**Cảnh 7 — Dòng thuận nghịch và dòng xoay.** Trong kênh và cửa sông, bờ buộc dòng triều chảy tới lui trên một đường; đó là dòng thuận nghịch, có nước đứng mỗi lần đổi chiều. Ngoài khơi không có bờ cản, Trái Đất quay làm hướng dòng chảy xoay dần, ở Bắc bán cầu thường theo chiều kim đồng hồ. Dòng xoay không có lúc đứng yên, chỉ có lúc yếu nhất.
 
-**Cảnh 8 — Tóm tắt.** Mực nước và dòng chảy phải xét riêng. Sóng tiến: dòng chảy mạnh nhất lúc nước lớn và nước ròng. Sóng đứng: nước đứng đúng lúc nước lớn và nước ròng. Biển thật có cả hai, và ngoài khơi dòng triều xoay. Vì vậy người đi biển tra giờ nước đứng trong bảng dự báo dòng chảy.
+**Cảnh 8 — Elip vận tốc dòng triều.** Vẽ vectơ dòng chảy từ một gốc, mỗi giờ một mũi tên: sau một chu kỳ, đầu mũi tên vạch thành elip. Trục lớn cho tốc độ mạnh nhất và hướng, trục nhỏ cho tốc độ yếu nhất, mũi tên đi theo chiều quay. Trục nhỏ bằng không thì elip dẹt thành đoạn thẳng: dòng thuận nghịch. Nhân vận tốc với T/2π được quãng đường hạt nước.
+
+**Cảnh 9 — Tóm tắt.** Mực nước và dòng chảy phải xét riêng. Sóng tiến: dòng chảy mạnh nhất lúc nước lớn và nước ròng. Sóng đứng: nước đứng đúng lúc nước lớn và nước ròng. Biển thật có cả hai, và ngoài khơi dòng triều xoay. Vì vậy người đi biển tra giờ nước đứng trong bảng dự báo dòng chảy.
 
 ### Câu hỏi tự kiểm tra
 

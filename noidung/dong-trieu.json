@@ -56,6 +56,11 @@
       "giaiThich": "Sóng triều gặp bờ đầu vịnh thì phản xạ lại; sóng tới cộng sóng phản xạ thành sóng đứng. Ở đầu vịnh, gọi là bụng sóng, mực nước lên xuống nhiều nhất nhưng không có dòng chảy. Ở nút sóng mực nước gần như đứng yên mà dòng chảy mạnh nhất. Khắp vịnh, nước đứng xảy ra đúng lúc nước lớn và nước ròng."
     },
     {
+      "id": "tien-hay-dung",
+      "ten": "Sóng tiến hay sóng đứng?",
+      "giaiThich": "Sóng tiến chạy vào bờ, dòng chảy mạnh nhất lúc nước lớn và nước ròng. Sóng đứng bập bênh tại chỗ, nước đứng đúng lúc nước lớn và nước ròng. Sóng tiến gặp ở kênh dài, nơi sóng tắt dần trước khi kịp phản xạ quay lại, như vịnh Chesapeake. Sóng đứng gặp ở vịnh kín, nơi sóng phản xạ từ đầu vịnh, như Long Island Sound."
+    },
+    {
       "id": "so-sanh-pha",
       "ten": "Từ sóng tiến đến sóng đứng",
       "giaiThich": "Thanh trượt cho biết phần sóng bị phản xạ quay lại. Không phản xạ là sóng tiến: nước đứng đến sau nước lớn 3 giờ 6 phút, tức một phần tư chu kỳ. Phản xạ hoàn toàn là sóng đứng: nước đứng trùng nước lớn. Cửa sông thật nằm ở giữa, nên không suy được giờ nước đứng từ giờ nước lớn.",
