@@ -151,6 +151,43 @@
       }
     },
     {
+      "slug": "dong-trieu",
+      "ten": "Dòng triều: sóng tiến, sóng đứng và elip vận tốc",
+      "hocPhan": "Hải dương học đại cương",
+      "bai": "Bài 6",
+      "moTa": "Dòng triều đổi chiều theo nhịp triều; nước đứng đến trùng nước lớn hay chậm một phần tư chu kỳ tùy sóng tiến hay sóng đứng, còn ngoài khơi dòng triều xoay và vẽ thành elip.",
+      "tags": [
+        "thủy triều",
+        "dòng triều",
+        "nước đứng",
+        "sóng tiến",
+        "sóng đứng",
+        "elip triều"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-22",
+      "phienBan": "1.0.0",
+      "dungLuong": 157551,
+      "giayThumb": 3,
+      "canhThumb": 3,
+      "tomTat": {
+        "kienThuc": [
+          "Dòng triều lên, dòng triều xuống và nước đứng nói về dòng chảy; nước lớn, nước ròng nói về mực nước.",
+          "Trong sóng tiến dòng chảy cùng pha với mực nước; trong sóng đứng dòng chảy đi trước một phần tư chu kỳ.",
+          "Ngoài khơi dòng triều xoay; đầu vectơ vận tốc vạch thành elip triều."
+        ],
+        "kyNang": [
+          "Tính tốc độ dòng triều cực đại của sóng tiến u = A√(g/h).",
+          "Xác định giờ nước đứng so với giờ nước lớn trong sóng tiến và sóng đứng.",
+          "Đọc tốc độ lớn nhất, hướng, tốc độ nhỏ nhất và chiều quay từ một elip vận tốc dòng triều."
+        ],
+        "ungDung": [
+          "Hiểu vì sao tàu thuyền ra vào cửa sông cần bảng dự báo dòng chảy chứ không chỉ bảng giờ nước lớn.",
+          "Ước lượng quãng đường hạt nước, chất ô nhiễm hay bùn cát đi trong một chu kỳ triều."
+        ]
+      }
+    },
+    {
       "slug": "hat-nuoc-quay-vong",
       "ten": "Sóng biển: hạt nước quay vòng, năng lượng truyền đi",
       "hocPhan": "Hải dương học đại cương",

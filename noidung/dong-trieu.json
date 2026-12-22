@@ -1,0 +1,157 @@
+{
+  "slug": "dong-trieu",
+  "ten": "Dòng triều: sóng tiến, sóng đứng và elip vận tốc",
+  "moTa": "Dòng triều đổi chiều theo nhịp triều; nước đứng đến trùng nước lớn hay chậm một phần tư chu kỳ tùy sóng tiến hay sóng đứng, còn ngoài khơi dòng triều xoay và vẽ thành elip.",
+  "loai": "2D",
+  "hocPhan": "Hải dương học đại cương",
+  "bai": "Bài 6",
+  "tags": [
+    "thủy triều",
+    "dòng triều",
+    "nước đứng",
+    "sóng tiến",
+    "sóng đứng",
+    "elip triều"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-22",
+  "canhThumb": 3,
+  "giayThumb": 3,
+  "nguon": "Nguồn: Segar, Introduction to Ocean Sciences, mục 10.6; Bowditch, American Practical Navigator (2019), chương 35; Bosboom và Stive, Coastal Dynamics, mục 5.7; Xu (2000), tham số elip dòng triều. Mô hình sóng dài tuyến tính, đáy phẳng, không ma sát.",
+  "tomTat": {
+    "kienThuc": [
+      "Dòng triều lên, dòng triều xuống và nước đứng nói về dòng chảy; nước lớn, nước ròng nói về mực nước.",
+      "Trong sóng tiến dòng chảy cùng pha với mực nước; trong sóng đứng dòng chảy đi trước một phần tư chu kỳ.",
+      "Ngoài khơi dòng triều xoay; đầu vectơ vận tốc vạch thành elip triều."
+    ],
+    "kyNang": [
+      "Tính tốc độ dòng triều cực đại của sóng tiến u = A√(g/h).",
+      "Xác định giờ nước đứng so với giờ nước lớn trong sóng tiến và sóng đứng.",
+      "Đọc tốc độ lớn nhất, hướng, tốc độ nhỏ nhất và chiều quay từ một elip vận tốc dòng triều."
+    ],
+    "ungDung": [
+      "Hiểu vì sao tàu thuyền ra vào cửa sông cần bảng dự báo dòng chảy chứ không chỉ bảng giờ nước lớn.",
+      "Ước lượng quãng đường hạt nước, chất ô nhiễm hay bùn cát đi trong một chu kỳ triều."
+    ]
+  },
+  "canh": [
+    {
+      "id": "dong-trieu-la-gi",
+      "ten": "Dòng triều là gì?",
+      "giaiThich": "Dòng triều là dòng chảy do thủy triều sinh ra, đổi chiều theo nhịp lên xuống của nước. Dòng triều lên chảy vào bờ hoặc ngược sông, dòng triều xuống chảy ra biển. Mũi tên trên phao ở cửa sông chỉ vào trong nửa chu kỳ, chỉ ra ngoài nửa chu kỳ. Câu hỏi đặt ra: lúc nước lớn, nước có chảy mạnh nhất không?"
+    },
+    {
+      "id": "nuoc-dung",
+      "ten": "Nước đứng: lúc dòng triều đổi chiều",
+      "giaiThich": "Mỗi lần dòng triều đổi chiều có một lúc dòng chảy gần bằng không, gọi là nước đứng. Nước đứng nói về dòng chảy, còn nước lớn và nước ròng nói về mực nước cao nhất và thấp nhất; hiệu của chúng là độ lớn triều. Hai việc không nhất thiết trùng nhau: ở điểm đo này nước đứng đến sau nước lớn 1 giờ 16 phút."
+    },
+    {
+      "id": "song-tien",
+      "ten": "Sóng tiến: chảy mạnh nhất lúc nước lớn",
+      "giaiThich": "Trong kênh dài, sóng triều đi vào bờ với tốc độ √(gh), khoảng 9,9 m/s khi sâu 10 m. Dưới đỉnh sóng nước chảy vào bờ, dưới chân sóng nước chảy ra. Vì vậy dòng triều lên mạnh nhất lúc nước lớn, nước đứng rơi vào lúc mực nước ở giữa. Biên độ 1 m cho dòng chảy 0,99 m/s."
+    },
+    {
+      "id": "song-dung",
+      "ten": "Sóng đứng: nước đứng lúc nước lớn",
+      "giaiThich": "Sóng triều gặp bờ đầu vịnh thì phản xạ lại; sóng tới cộng sóng phản xạ thành sóng đứng. Ở đầu vịnh, gọi là bụng sóng, mực nước lên xuống nhiều nhất nhưng không có dòng chảy. Ở nút sóng mực nước gần như đứng yên mà dòng chảy mạnh nhất. Khắp vịnh, nước đứng xảy ra đúng lúc nước lớn và nước ròng."
+    },
+    {
+      "id": "so-sanh-pha",
+      "ten": "Từ sóng tiến đến sóng đứng",
+      "giaiThich": "Thanh trượt cho biết phần sóng bị phản xạ quay lại. Không phản xạ là sóng tiến: nước đứng đến sau nước lớn 3 giờ 6 phút, tức một phần tư chu kỳ. Phản xạ hoàn toàn là sóng đứng: nước đứng trùng nước lớn. Cửa sông thật nằm ở giữa, nên không suy được giờ nước đứng từ giờ nước lớn.",
+      "bang": {
+        "cot": [
+          "Phần sóng phản xạ R",
+          "Nước đứng sau nước lớn"
+        ],
+        "dong": [
+          [
+            "0 (sóng tiến)",
+            "3 giờ 6 phút"
+          ],
+          [
+            "0,25",
+            "2 giờ 8 phút"
+          ],
+          [
+            "0,5",
+            "1 giờ 16 phút"
+          ],
+          [
+            "0,75",
+            "0 giờ 34 phút"
+          ],
+          [
+            "1 (sóng đứng)",
+            "trùng nước lớn"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "thuan-nghich-va-xoay",
+      "ten": "Dòng thuận nghịch và dòng xoay",
+      "giaiThich": "Trong kênh và cửa sông, bờ buộc dòng triều chảy tới lui trên một đường; đó là dòng thuận nghịch, có nước đứng mỗi lần đổi chiều. Ngoài khơi không có bờ cản, Trái Đất quay làm hướng dòng chảy xoay dần, ở Bắc bán cầu thường theo chiều kim đồng hồ. Dòng xoay không có lúc đứng yên, chỉ có lúc yếu nhất."
+    },
+    {
+      "id": "elip-dong-trieu",
+      "ten": "Elip vận tốc dòng triều",
+      "giaiThich": "Vẽ vectơ dòng chảy từ một gốc, mỗi giờ một mũi tên: sau một chu kỳ, đầu mũi tên vạch thành elip. Trục lớn cho tốc độ mạnh nhất và hướng, trục nhỏ cho tốc độ yếu nhất, mũi tên đi theo chiều quay. Trục nhỏ bằng không thì elip dẹt thành đoạn thẳng: dòng thuận nghịch. Nhân vận tốc với T/2π được quãng đường hạt nước."
+    },
+    {
+      "id": "tom-tat",
+      "ten": "Tóm tắt",
+      "giaiThich": "Mực nước và dòng chảy phải xét riêng. Sóng tiến: dòng chảy mạnh nhất lúc nước lớn và nước ròng. Sóng đứng: nước đứng đúng lúc nước lớn và nước ròng. Biển thật có cả hai, và ngoài khơi dòng triều xoay. Vì vậy người đi biển tra giờ nước đứng trong bảng dự báo dòng chảy."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "dong-trieu-q1",
+      "hoi": "Dòng triều lên là gì?",
+      "phuongAn": [
+        "Mực nước đang dâng lên",
+        "Dòng chảy hướng vào bờ hoặc ngược sông",
+        "Mực nước cao nhất trong chu kỳ",
+        "Lúc dòng chảy đổi chiều"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Dòng triều lên nói về hướng chảy, không nói về mực nước."
+    },
+    {
+      "id": "dong-trieu-q2",
+      "hoi": "Trong một vịnh có sóng triều dạng sóng đứng, nước đứng xảy ra khi nào?",
+      "phuongAn": [
+        "Lúc nước lớn và lúc nước ròng",
+        "Giữa nước lớn và nước ròng",
+        "Chỉ lúc nước ròng",
+        "Không bao giờ"
+      ],
+      "dapAn": 0,
+      "giaiThich": "Trong sóng đứng dòng chảy đi trước mực nước một phần tư chu kỳ, nên bằng không khi mực nước cao nhất và thấp nhất."
+    },
+    {
+      "id": "dong-trieu-q3",
+      "hoi": "Sóng triều tiến có biên độ 0,5 m trong kênh sâu 5 m. Dòng triều mạnh nhất khoảng bao nhiêu (g = 9,81 m/s²)?",
+      "phuongAn": [
+        "0,35 m/s",
+        "0,70 m/s",
+        "1,40 m/s",
+        "3,50 m/s"
+      ],
+      "dapAn": 1,
+      "giaiThich": "u = 0,5 × √(9,81/5) ≈ 0,70 m/s."
+    },
+    {
+      "id": "dong-trieu-q4",
+      "hoi": "Elip vận tốc dòng triều ở một trạm có trục lớn 0,8 m/s theo hướng đông bắc – tây nam và trục nhỏ 0,2 m/s. Phát biểu nào đúng?",
+      "phuongAn": [
+        "Dòng mạnh nhất 0,8 m/s về phía đông bắc hoặc tây nam, yếu nhất 0,2 m/s, không có lúc nước đứng",
+        "Dòng luôn chảy về phía đông bắc",
+        "Có hai lần nước đứng mỗi chu kỳ",
+        "Tốc độ luôn bằng 0,8 m/s"
+      ],
+      "dapAn": 0,
+      "giaiThich": "Trục lớn là tốc độ lớn nhất và hướng của nó, trục nhỏ là tốc độ nhỏ nhất; trục nhỏ khác không nên dòng không bao giờ dừng."
+    }
+  ]
+}
