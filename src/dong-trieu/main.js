@@ -172,6 +172,23 @@ function muiDong(c, x, y, u, dai, o = {}) {
 }
 
 /* ---------- đồ thị nhỏ: mực nước và dòng chảy theo giờ ---------- */
+function luoi(c, x, y, w, h, nx, ny) {
+  c.save(); c.strokeStyle = '#DAE8F2'; c.lineWidth = 1.4;
+  c.beginPath();
+  for (let i = 0; i <= nx; i++) {
+    const u = x + i * w / nx; c.moveTo(u, y); c.lineTo(u, y + h);
+  }
+  for (let i = 0; i <= ny; i++) {
+    const v = y + i * h / ny; c.moveTo(x, v); c.lineTo(x + w, v);
+  }
+  c.stroke(); c.restore();
+}
+function moc(c, x, y, mau, r = 10, rong = false) {
+  oval(c, x, y, r + 6, r + 6, mau + '23');
+  oval(c, x, y, r + 2, r + 2, '#fff');
+  oval(c, x, y, r, r, mau);
+  if (rong) oval(c, x, y, r * .62, r * .62, '#fff');
+}
 /**
  * Hai đường trên cùng trục giờ 0 → 12 giờ 25 phút. fEta, fU: θ → giá trị (−1…1).
  * o.theta: vị trí con trỏ; o.chiU / o.chiEta: chỉ vẽ một đường; o.denTheta: vẽ tới đó.
@@ -180,9 +197,9 @@ function doThi(c, x, y, w, h, fEta, fU, o = {}) {
   const X = (th) => x + (th / TAU) * w, Ym = (v) => y + h / 2 - v * h * 0.42;
   c.save();
   rrect(c, x - 16, y - 14, w + 32, h + 28, 14); c.fillStyle = 'rgba(255,255,255,.95)'; c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke();
-  c.strokeStyle = C.slate; c.lineWidth = 2; c.beginPath(); c.moveTo(x, Ym(0)); c.lineTo(x + w, Ym(0)); c.stroke();
-  c.strokeStyle = '#E3EAF2'; c.lineWidth = 1;
-  for (let k = 1; k < 4; k++) { c.beginPath(); c.moveTo(X(k * TAU / 4), y); c.lineTo(X(k * TAU / 4), y + h); c.stroke(); }
+  c.lineJoin = c.lineCap = 'round';
+  luoi(c, x, Ym(1), w, h * .84, w > 800 ? 16 : 8, 4);
+  c.strokeStyle = '#89A5BD'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, Ym(0)); c.lineTo(x + w, Ym(0)); c.stroke();
   const den = o.denTheta == null ? TAU : o.denTheta;
   const duong = (f, mau, lw, dash) => {
     c.setLineDash(dash || []); c.strokeStyle = mau; c.lineWidth = lw; c.beginPath();
@@ -194,8 +211,8 @@ function doThi(c, x, y, w, h, fEta, fU, o = {}) {
   if (o.theta != null) {
     const th = ((o.theta % TAU) + TAU) % TAU;
     c.strokeStyle = 'rgba(15,30,58,.45)'; c.lineWidth = 2; c.beginPath(); c.moveTo(X(th), y - 4); c.lineTo(X(th), y + h + 4); c.stroke();
-    if (fEta && !o.chiU) { c.fillStyle = C.navy; c.beginPath(); c.arc(X(th), Ym(fEta(th)), 9, 0, TAU); c.fill(); }
-    if (fU && !o.chiEta) { c.fillStyle = C.orange; c.beginPath(); c.arc(X(th), Ym(fU(th)), 9, 0, TAU); c.fill(); }
+    if (fEta && !o.chiU) moc(c, X(th), Ym(fEta(th)), C.navy, 11);
+    if (fU && !o.chiEta) moc(c, X(th), Ym(fU(th)), C.orange, 8);
   }
   c.restore();
   if (dayDu() && o.chuGiai !== false) {
@@ -461,8 +478,8 @@ function canh2(c, t) {
   const aDung = ep(tt, 4, 5.5);
   DIEM12.du.forEach((th, i) => {
     if (th > denU) return;
-    c.save(); c.globalAlpha = aDung; c.strokeStyle = C.ink; c.lineWidth = 4; c.fillStyle = '#fff';
-    c.beginPath(); c.arc(gU.X(th), gU.Ym(0), 13, 0, TAU); c.fill(); c.stroke(); c.restore();
+    c.save(); c.globalAlpha = aDung;
+    moc(c, gU.X(th), gU.Ym(0), C.orangeDark, 14, true); c.restore();
     if (i === 0) nhanHop(c, ng('nước đứng', 'slack'), gU.X(th), gU.Ym(0) - 30, { sz: 32, szTG: 60, chinh: true, align: 'center', a: aDung });
     else nhanHop(c, ng('nước đứng', 'slack'), gU.X(th), gU.Ym(0) + 60, { sz: 32, szTG: 60, chinh: false, align: 'center', a: aDung });
   });
@@ -472,12 +489,14 @@ function canh2(c, t) {
     if (dayDu()) chu(c, ng('Mực nước', 'Water level'), box.x + box.w, yE - 22, { sz: 34, w: 700, color: C.navy, a: ep(tt, 8.5, 9.5), align: 'right' });
     const aMoc = ep(tt, 12, 13.5);
     if (aMoc > 0) {
-      nhanHop(c, ng('nước lớn', 'high water'), gE.X(DIEM12.nl), gE.Ym(1) - 6, { sz: 32, szTG: 60, chinh: true, align: 'center', a: aMoc, color: C.navy });
+      nhanHop(c, ng('nước lớn', 'high water'), gE.X(DIEM12.nl), gE.Ym(1) - 22, { sz: 32, szTG: 60, chinh: true, align: 'center', a: aMoc, color: C.navy });
       nhanHop(c, ng('nước ròng', 'low water'), gE.X(DIEM12.nr), gE.Ym(-1) + 54, { sz: 32, szTG: 60, chinh: false, align: 'center', a: aMoc, color: C.navy });
       // độ lớn triều
       const xr = box.x + box.w + 50; c.save(); c.globalAlpha = aMoc;
       c.strokeStyle = C.navy; c.lineWidth = 2; c.setLineDash([6, 6]);
       c.beginPath(); c.moveTo(gE.X(DIEM12.nl), gE.Ym(1)); c.lineTo(xr + 20, gE.Ym(1)); c.moveTo(gE.X(DIEM12.nr), gE.Ym(-1)); c.lineTo(xr + 20, gE.Ym(-1)); c.stroke(); c.setLineDash([]);
+      moc(c, gE.X(DIEM12.nl), gE.Ym(1), C.navy, 12);
+      moc(c, gE.X(DIEM12.nr), gE.Ym(-1), C.navy, 12);
       c.restore();
       muiTen(c, xr, gE.Ym(0), xr, gE.Ym(1) + 3, { color: C.navy, w: 3, head: 14, a: aMoc });
       muiTen(c, xr, gE.Ym(0), xr, gE.Ym(-1) - 3, { color: C.navy, w: 3, head: 14, a: aMoc });
@@ -660,21 +679,21 @@ function canh5(c, t) {
   nenTroiNhe(c);
   const yK = 190;
   c.save(); rrect(c, 80, yK - 60, 1280, 150, 16); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke(); c.restore();
-  c.fillStyle = '#BFE0F4'; c.fillRect(110, yK - 30, 1100, 90);
-  c.fillStyle = '#C9B585'; c.fillRect(1210, yK - 44, 40, 118);
+  c.fillStyle = sac(c, yK - 30, yK + 60, '#C7F5F8', '#91CEEE'); rrect(c, 110, yK - 30, 1110, 90, 12); c.fill();
+  c.fillStyle = sac(c, yK - 44, yK + 74, '#F6D593', '#B07E51'); rrect(c, 1210, yK - 44, 40, 118, 8); c.fill();
   muiTen(c, 160, yK, 160 + 760, yK, { color: C.ocean, w: 10, head: 30 });
   if (R > 0.02) muiTen(c, 1170, yK + 34, 1170 - 760 * R, yK + 34, { color: C.orange, w: 4 + 6 * R, head: 18 + 12 * R });
   if (dayDu()) {
     chu(c, ng('sóng tới', 'incident wave'), 160, yK - 36, { sz: 30, w: 700, color: C.ocean });
     if (R > 0.15) chu(c, ng('sóng phản xạ', 'reflected wave'), 1160, yK + 22, { sz: 30, w: 700, color: C.orangeDark, align: 'right' });
-    chu(c, ng('bờ', 'coast'), 1230, yK - 54, { sz: 30, w: 600, color: C.landLine, align: 'center' });
+    chu(c, ng('bờ', 'coast'), 1230, yK - 54, { sz: 30, w: 600, color: '#795232', align: 'center' });
   }
   const g = doThi(c, 140, 360, 1160, 300, fE, fU, { theta: th });
   // nước lớn và nước đứng kế tiếp
   const tre = treNuocDung(R), thD = TAU / 6 + (tre / GIO_CHU_KY) * TAU;
-  c.save(); c.fillStyle = C.navy; c.beginPath(); c.arc(g.X(TAU / 6), g.Ym(fE(TAU / 6)), 13, 0, TAU); c.fill();
-  c.strokeStyle = C.orangeDark; c.lineWidth = 5; c.fillStyle = '#fff'; c.beginPath(); c.arc(g.X(thD), g.Ym(0), 14, 0, TAU); c.fill(); c.stroke(); c.restore();
-  nhanHop(c, ng('nước lớn', 'high water'), g.X(TAU / 6), g.Ym(1) - 6, { sz: 30, szTG: 60, chinh: false, align: 'center', color: C.navy });
+  moc(c, g.X(TAU / 6), g.Ym(fE(TAU / 6)), C.navy, 13);
+  moc(c, g.X(thD), g.Ym(0), C.orangeDark, 15, true);
+  nhanHop(c, ng('nước lớn', 'high water'), g.X(TAU / 6), g.Ym(1) - 23, { sz: 30, szTG: 60, chinh: false, align: 'center', color: C.navy });
   if (tre > 0.15) nhanHop(c, ng('nước đứng', 'slack'), g.X(thD) + 20, g.Ym(0) + 64, { sz: 30, align: 'left', color: C.orangeDark });
   // kết quả
   const loai = R < 0.025 ? ng('Sóng tiến', 'Progressive wave') : R > 0.975 ? ng('Sóng đứng', 'Standing wave') : ng('Ở giữa, như cửa sông thật', 'In between, like a real estuary');
