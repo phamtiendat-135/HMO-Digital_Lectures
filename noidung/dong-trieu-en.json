@@ -1,0 +1,164 @@
+{
+  "slug": "dong-trieu-en",
+  "ngonNgu": "en",
+  "ten": "Tidal currents: progressive waves, standing waves and the current ellipse",
+  "moTa": "Tidal currents turn with the tide. Slack water comes at high water or a quarter period later depending on whether the tide is a progressive or a standing wave, and offshore the current rotates and traces an ellipse. English version.",
+  "loai": "2D",
+  "hocPhan": "",
+  "bai": "",
+  "tags": [
+    "tides",
+    "tidal currents",
+    "slack water",
+    "progressive wave",
+    "standing wave",
+    "tidal ellipse",
+    "English"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-24",
+  "canhThumb": 3,
+  "giayThumb": 3,
+  "nguon": "Sources: Segar, Introduction to Ocean Sciences, section 10.6; Bowditch, American Practical Navigator (2019), chapter 35; Bosboom and Stive, Coastal Dynamics, section 5.7; Xu (2000), tidal ellipse parameters. Linear long-wave model, flat bed, no friction.",
+  "tomTat": {
+    "kienThuc": [
+      "Flood current, ebb current and slack water describe the flow; high water and low water describe the water level.",
+      "In a progressive wave the current is in phase with the water level; in a standing wave the current leads by a quarter period.",
+      "Offshore the tidal current rotates; the tip of the velocity vector traces a tidal ellipse."
+    ],
+    "kyNang": [
+      "Calculate the maximum tidal current of a progressive wave, u = A√(g/h).",
+      "Work out when slack water comes relative to high water in progressive and standing waves.",
+      "Read the maximum speed, direction, minimum speed and sense of rotation from a tidal current ellipse."
+    ],
+    "ungDung": [
+      "Understand why ships entering an estuary need tidal current predictions, not just high-water times.",
+      "Estimate how far a water parcel, a pollutant or sediment travels in one tidal cycle."
+    ]
+  },
+  "canh": [
+    {
+      "id": "dong-trieu-la-gi",
+      "ten": "What is a tidal current?",
+      "giaiThich": "A tidal current is a flow driven by the tide that turns with the rise and fall of the water. The flood current runs toward the shore, the ebb current runs out to sea. On the gently sloping beach the water's edge moves up and back; the flag on the buoy points to the shore, then out to sea. The question: is the current fastest at high water?"
+    },
+    {
+      "id": "nuoc-dung",
+      "ten": "Slack water: when the current turns",
+      "giaiThich": "Each time the tidal current turns there is a moment when the flow is almost zero: slack water. Slack water is about the current, while high and low water are about the highest and lowest water level; their difference is the tidal range. The two need not coincide: at this gauge slack water comes 1 h 16 min after high water."
+    },
+    {
+      "id": "song-tien",
+      "ten": "Progressive wave: fastest flow at high water",
+      "giaiThich": "In a long channel the tide travels toward the shore at √(gh), about 9.9 m/s in 10 m of water. Under the crest the water flows landward, under the trough it flows seaward. So the flood current is strongest at high water and slack water falls at mid-level. An amplitude of 1 m gives a current of 0.99 m/s."
+    },
+    {
+      "id": "song-dung",
+      "ten": "Standing wave: slack at high water",
+      "giaiThich": "The tide reflects at the head of the bay; incident and reflected waves add up to a standing wave. At an antinode, such as the bay head, the level rises and falls the most but there is no current. A quarter wavelength away is a node: the level barely moves and the current is strongest. Two antinodes are half a wavelength apart. Slack water comes at high and low water."
+    },
+    {
+      "id": "tien-hay-dung",
+      "ten": "Progressive or standing wave?",
+      "giaiThich": "A progressive wave runs toward the shore, and the current is strongest at high and low water. A standing wave seesaws in place, and slack water comes exactly at high and low water. Progressive waves occur in long channels where the wave dies out before it can reflect, like Chesapeake Bay. Standing waves occur in closed bays where the wave reflects from the head, like Long Island Sound."
+    },
+    {
+      "id": "so-sanh-pha",
+      "ten": "From progressive to standing wave",
+      "giaiThich": "The slider sets how much of the wave reflects back. No reflection is a progressive wave: slack water comes 3 h 6 min after high water, a quarter period. Full reflection is a standing wave: slack water coincides with high water. Real estuaries lie in between, so slack water times cannot be inferred from high-water times.",
+      "bang": {
+        "cot": [
+          "Reflected fraction R",
+          "Slack water after high water"
+        ],
+        "dong": [
+          [
+            "0 (progressive)",
+            "3 h 6 min"
+          ],
+          [
+            "0.25",
+            "2 h 8 min"
+          ],
+          [
+            "0.5",
+            "1 h 16 min"
+          ],
+          [
+            "0.75",
+            "0 h 34 min"
+          ],
+          [
+            "1 (standing)",
+            "at high water"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "thuan-nghich-va-xoay",
+      "ten": "Reversing and rotary currents",
+      "giaiThich": "In channels and estuaries the banks force the tidal current back and forth along one line: a reversing current, with slack water at each turn. Offshore there are no banks, and the Earth's rotation makes the current direction turn gradually, usually clockwise in the Northern Hemisphere. A rotary current never stops; it only has a weakest moment."
+    },
+    {
+      "id": "elip-dong-trieu",
+      "ten": "The tidal current ellipse",
+      "giaiThich": "Draw the current vector from one origin, one arrow per hour: over one cycle the arrow tips trace an ellipse. The major axis gives the maximum speed and its direction, the minor axis the minimum speed, and the arrows show the sense of rotation. If the minor axis is zero the ellipse flattens to a line: a reversing current. Multiplying velocity by T/2π gives the water parcel's path."
+    },
+    {
+      "id": "tom-tat",
+      "ten": "Summary",
+      "giaiThich": "Water level and current must be treated separately. Progressive wave: strongest current at high and low water. Standing wave: slack water at high and low water. Real seas have both, and offshore the tidal current rotates. That is why mariners look up slack water in tidal current tables."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "dong-trieu-q1",
+      "hoi": "What is the flood current?",
+      "phuongAn": [
+        "The water level is rising",
+        "Flow directed toward the shore",
+        "The highest water level in the cycle",
+        "The moment the current turns"
+      ],
+      "dapAn": 1,
+      "giaiThich": "The flood current describes the direction of flow, not the water level."
+    },
+    {
+      "id": "dong-trieu-q2",
+      "hoi": "In a bay where the tide is a standing wave, when does slack water occur?",
+      "phuongAn": [
+        "At high water and at low water",
+        "Between high and low water",
+        "Only at low water",
+        "Never"
+      ],
+      "dapAn": 0,
+      "giaiThich": "In a standing wave the current leads the water level by a quarter period, so it is zero when the level is highest and lowest."
+    },
+    {
+      "id": "dong-trieu-q3",
+      "hoi": "A progressive tide has an amplitude of 0.5 m in a 5 m deep channel. About how strong is the maximum tidal current (g = 9.81 m/s²)?",
+      "phuongAn": [
+        "0.35 m/s",
+        "0.70 m/s",
+        "1.40 m/s",
+        "3.50 m/s"
+      ],
+      "dapAn": 1,
+      "giaiThich": "u = 0.5 × √(9.81/5) ≈ 0.70 m/s."
+    },
+    {
+      "id": "dong-trieu-q4",
+      "hoi": "At a station the tidal current ellipse has a 0.8 m/s major axis running northeast–southwest and a 0.2 m/s minor axis. Which statement is correct?",
+      "phuongAn": [
+        "The current peaks at 0.8 m/s toward the northeast or southwest, is weakest at 0.2 m/s, and is never slack",
+        "The current always flows toward the northeast",
+        "There are two slack waters each cycle",
+        "The speed is always 0.8 m/s"
+      ],
+      "dapAn": 0,
+      "giaiThich": "The major axis is the maximum speed and its direction, the minor axis the minimum speed; since the minor axis is not zero, the current never stops."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # dong-trieu — Dòng triều: lúc nước lớn, nước có chảy mạnh nhất không?
 
-Trạng thái: **Duyệt 1 xong 22/12; Duyệt 2 vòng 1 (22/12 03:51): cảnh 1 mực nước lên xuống mạnh hơn, thêm cảnh so sánh sóng tiến – sóng đứng và điều kiện xảy ra, đồ họa giao Codex (đã đẩy 24/12); Duyệt 2 vòng 2 (24/12 14:57): cảnh 1 bỏ chữ bờ sông, bờ biển và đáy thoải; cảnh 4 hai điểm nút và bụng cùng lúc, ghi khoảng cách 1/4 và 1/2 bước sóng** (21/12/2026; chủ bài sửa: 21/12 khái niệm dòng triều trước, nước đứng sau; 22/12 thêm cảnh riêng về elip vận tốc dòng triều). Thiết kế và các lựa chọn: `docs/superpowers/specs/2026-12-21-dong-trieu-design.md`. Số liệu: `specs/dong-trieu-so-lieu.py`.
+Trạng thái: **Duyệt 2 xong 24/12 (thầy Đạt duyệt sau vòng sửa thứ 3: cảnh 1 bỏ khối mờ, mặt nước gợn sóng); Duyệt 1 xong 22/12; Duyệt 2 vòng 1 (22/12 03:51): cảnh 1 mực nước lên xuống mạnh hơn, thêm cảnh so sánh sóng tiến – sóng đứng và điều kiện xảy ra, đồ họa giao Codex (đã đẩy 24/12); Duyệt 2 vòng 2 (24/12 14:57): cảnh 1 bỏ chữ bờ sông, bờ biển và đáy thoải; cảnh 4 hai điểm nút và bụng cùng lúc, ghi khoảng cách 1/4 và 1/2 bước sóng** (21/12/2026; chủ bài sửa: 21/12 khái niệm dòng triều trước, nước đứng sau; 22/12 thêm cảnh riêng về elip vận tốc dòng triều). Thiết kế và các lựa chọn: `docs/superpowers/specs/2026-12-21-dong-trieu-design.md`. Số liệu: `specs/dong-trieu-so-lieu.py`.
 
 ## 1. Định danh
 

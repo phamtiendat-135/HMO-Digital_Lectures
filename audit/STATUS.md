@@ -25,3 +25,5 @@ Trạng thái: audited → spec-approved → in-progress → in-review → appro
 | `su-hinh-thanh-bao` | T2 | spec-approved | dựng lại; giao Codex (task 1) |
 
 Không phát hành: `_nguon/Chu ky trieu Mat Trang.html` (bản cũ, đã có bản `-latest`).
+| `dong-trieu` | T2 | approved | dựng 21–24/12/2026 (khái niệm, theo Segar 10.6, Bowditch ch. 35, Bosboom & Stive 5.7, Xu 2000), đồ họa Codex 24/12; thầy Phạm Tiến Đạt duyệt (Duyệt 2) 24/12/2026; kiểm bằng ảnh chụp từng cảnh, chưa xem trên trình duyệt thật |
+| `dong-trieu-en` | T2 | in-review | bản tiếng Anh 24/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chờ thầy Phạm Tiến Đạt xem; chưa xem trên trình duyệt thật |

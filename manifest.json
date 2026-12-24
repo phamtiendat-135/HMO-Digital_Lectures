@@ -188,6 +188,45 @@
       }
     },
     {
+      "slug": "dong-trieu-en",
+      "ten": "Tidal currents: progressive waves, standing waves and the current ellipse",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Tidal currents turn with the tide. Slack water comes at high water or a quarter period later depending on whether the tide is a progressive or a standing wave, and offshore the current rotates and traces an ellipse. English version.",
+      "tags": [
+        "tides",
+        "tidal currents",
+        "slack water",
+        "progressive wave",
+        "standing wave",
+        "tidal ellipse",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-24",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 167772,
+      "giayThumb": 3,
+      "canhThumb": 3,
+      "tomTat": {
+        "kienThuc": [
+          "Flood current, ebb current and slack water describe the flow; high water and low water describe the water level.",
+          "In a progressive wave the current is in phase with the water level; in a standing wave the current leads by a quarter period.",
+          "Offshore the tidal current rotates; the tip of the velocity vector traces a tidal ellipse."
+        ],
+        "kyNang": [
+          "Calculate the maximum tidal current of a progressive wave, u = A√(g/h).",
+          "Work out when slack water comes relative to high water in progressive and standing waves.",
+          "Read the maximum speed, direction, minimum speed and sense of rotation from a tidal current ellipse."
+        ],
+        "ungDung": [
+          "Understand why ships entering an estuary need tidal current predictions, not just high-water times.",
+          "Estimate how far a water parcel, a pollutant or sediment travels in one tidal cycle."
+        ]
+      }
+    },
+    {
       "slug": "hat-nuoc-quay-vong",
       "ten": "Sóng biển: hạt nước quay vòng, năng lượng truyền đi",
       "hocPhan": "Hải dương học đại cương",
