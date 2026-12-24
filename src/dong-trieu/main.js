@@ -705,7 +705,42 @@ function canh5(c, t) {
 }
 function nenTroiNhe(c) { c.fillStyle = '#F5FAFE'; c.fillRect(0, TOP, W, SRC_Y - TOP); }
 
-/* ========== cảnh 6: dòng thuận nghịch và dòng xoay ========== */
+function vanSong(c, x, y, w, h) {
+  c.save(); c.strokeStyle = '#FFFFFF70'; c.lineWidth = 3; c.lineCap = 'round';
+  for (let i = 0; i < 78; i++) {
+    const u = x + (i * 137 % w), v = y + (i * 83 % h);
+    c.beginPath(); c.moveTo(u, v);
+    c.bezierCurveTo(u + 10, v - 9, u + 23, v + 6, u + 40 + 16 * Math.cos(i), v - 4); c.stroke();
+  }
+  c.restore();
+}
+function kenh(c) {
+  c.fillStyle = sac(c, -158, 158, '#99E1D9', '#42ADD0', '#A8EAE1');
+  c.fillRect(-520, -520, 1040, 1040); vanSong(c, -490, -150, 980, 300);
+  for (const ben of [1, -1]) {
+    c.save(); c.scale(1, ben);
+    const mep = x => 106 + 19 * Math.sin(x / 98 + ben) + 13 * Math.cos(x / 57) + 7 * Math.sin(x / 35 + ben);
+    for (const [d, mau] of [[-18, '#B5EFE094'], [-4, '#E2FFF1'], [0, '#B08E64'], [12, '#D8BB86'], [29, '#F0D69F'], [41, '#A6BD70'], [54, '#C8DA90'], [93, '#DDE8AE']]) {
+      duongCong(c, -520, 520, x => mep(x) + d * (1 + .27 * Math.cos(x / 53 + d / 55)));
+      c.lineTo(520, 520); c.lineTo(-520, 520); c.fillStyle = mau; c.fill();
+    }
+    for (let x = -490; x < 510; x += 18) {
+      oval(c, x, mep(x) + 16 + 9 * Math.sin(x), 4, 2.5, '#87694480');
+    }
+    for (let i = 0; i < 46; i++) {
+      const x = (i * 119 % 890) - 445, y = mep(x) + 67 + (i * 47 % 164);
+      const r = 18 + 9 * Math.cos(i * 5 + ben);
+      oval(c, x + 7, y + 6 * ben, r * 1.14, r, '#39725040');
+      oval(c, x, y, r, r, '#30785B');
+      oval(c, x - r * .47, y - r * .2, r * .68, r * .68, '#499663');
+      oval(c, x + r * .28, y - r * .35 * ben, r * .68, r * .68, '#62AB64');
+      oval(c, x - r * .22, y - r * .55 * ben, r * .48, r * .48, '#9BC958');
+    }
+    c.restore();
+  }
+}
+
+/* ========== cảnh 7: dòng thuận nghịch và dòng xoay ========== */
 function canh6(c, t) {
   const th = TAU * (t / LAP);
   nenTroiNhe(c);
@@ -714,17 +749,16 @@ function canh6(c, t) {
   // trái: kênh nhìn từ trên
   const cx1 = 370, cy = 480, Rv = 210;
   c.save(); c.beginPath(); rrect(c, P[0].x + 1, 111, P[0].w - 2, 728, 18); c.clip();
-  c.fillStyle = C.land; c.fillRect(P[0].x, 110, P[0].w, 730);
   c.save(); c.translate(cx1, cy); c.rotate(-Math.PI / 6);
-  c.fillStyle = '#BFE0F4'; c.fillRect(-520, -95, 1040, 190); c.strokeStyle = C.landLine; c.lineWidth = 3; c.strokeRect(-520, -95, 1040, 190);
+  kenh(c);
   const uK = Math.cos(th);
   c.strokeStyle = 'rgba(15,30,58,.35)'; c.lineWidth = 4; c.setLineDash([10, 8]); c.beginPath(); c.moveTo(-Rv, 0); c.lineTo(Rv, 0); c.stroke(); c.setLineDash([]);
   if (Math.abs(uK) > 0.04) muiTenVien(c, 0, 0, uK * Rv, 0, { color: mauDong(uK), w: 9, head: 28 });
-  else { c.fillStyle = C.ink; c.beginPath(); c.arc(0, 0, 10, 0, TAU); c.fill(); }
+  moc(c, 0, 0, C.navy, 8);
   c.restore();
   c.restore();
   if (coChu()) {
-    chu(c, ng('Kênh, cửa sông', 'Channel, estuary'), cx1, 170, { sz: 36, szTG: 60, chinh: true, w: 700, color: C.navy, align: 'center' });
+    chu(c, ng('Kênh, cửa sông', 'Channel, estuary'), cx1, toiGian() ? 181 : 170, { sz: 36, szTG: 60, chinh: true, w: 700, color: C.navy, align: 'center' });
     chu(c, ng('Dòng thuận nghịch', 'Reversing current'), cx1, 800, { sz: 36, szTG: 60, chinh: true, w: 700, color: C.ink, align: 'center' });
     if (Math.abs(uK) < 0.12) nhanHop(c, ng('nước đứng', 'slack'), cx1, cy - 40, { sz: 32, szTG: 60, chinh: false, align: 'center' });
   }
@@ -733,16 +767,19 @@ function canh6(c, t) {
   const sgn = nam ? 1 : -1;                         // Bắc bán cầu: chiều kim đồng hồ
   const a = 230, b = 120, inc = Math.PI / 8;
   const pt = (q) => { const v = elip(q, 1, sgn * b / a, inc); return [cx2 + v.u * a, cy - v.v * a]; };
-  c.save(); c.fillStyle = '#D6ECF9'; rrect(c, P[1].x + 1, 111, P[1].w - 2, 728, 18); c.fill(); c.restore();
-  c.save(); c.strokeStyle = 'rgba(27,78,143,.25)'; c.lineWidth = 3; c.beginPath(); for (let i = 0; i <= 120; i++) { const p = pt((i / 120) * TAU); i ? c.lineTo(...p) : c.moveTo(...p); } c.closePath(); c.stroke();
-  c.strokeStyle = C.ocean; c.lineWidth = 5; c.beginPath(); const n0 = Math.ceil((th / TAU) * 120); for (let i = 0; i <= n0; i++) { const p = pt(Math.min(th, (i / 120) * TAU)); i ? c.lineTo(...p) : c.moveTo(...p); } c.stroke(); c.restore();
+  c.save(); rrect(c, P[1].x + 1, 111, P[1].w - 2, 728, 18); c.clip();
+  c.fillStyle = sac(c, 110, 840, '#C1F1ED', '#83D6E9', '#65BCE1', '#A3D9F0');
+  c.fillRect(740, 110, 660, 730); vanSong(c, 714, 110, 680, 730); c.restore();
+  c.save(); c.strokeStyle = '#2779A4'; c.lineWidth = 3; c.setLineDash([8, 7]); c.beginPath(); for (let i = 0; i <= 120; i++) { const p = pt((i / 120) * TAU); i ? c.lineTo(...p) : c.moveTo(...p); } c.closePath(); c.stroke();
+  c.setLineDash([]); c.lineCap = 'round'; c.strokeStyle = C.ocean; c.lineWidth = 6; c.beginPath(); const n0 = Math.ceil((th / TAU) * 120); for (let i = 0; i <= n0; i++) { const p = pt(Math.min(th, (i / 120) * TAU)); i ? c.lineTo(...p) : c.moveTo(...p); } c.stroke(); c.restore();
   const [ex, ey] = pt(th);
   muiTenVien(c, cx2, cy, ex, ey, { color: C.navy, w: 8, head: 26 });
+  moc(c, cx2, cy, C.navy, 8);
   // la bàn
   muiTen(c, 1320, 220, 1320, 160, { color: C.slate, w: 4, head: 16 });
   if (coChu()) {
     chu(c, ng('B', 'N'), 1320, 150, { sz: 30, w: 700, color: C.slate, align: 'center' });
-    chu(c, ng('Biển khơi', 'Open sea'), cx2, 170, { sz: 36, szTG: 60, chinh: true, w: 700, color: C.navy, align: 'center' });
+    chu(c, ng('Biển khơi', 'Open sea'), cx2, toiGian() ? 181 : 170, { sz: 36, szTG: 60, chinh: true, w: 700, color: C.navy, align: 'center' });
     chu(c, ng('Dòng xoay', 'Rotary current'), cx2, 800, { sz: 36, szTG: 60, chinh: true, w: 700, color: C.ink, align: 'center' });
     chu(c, nam ? ng('Nam bán cầu: ngược chiều kim đồng hồ', 'Southern Hemisphere: counterclockwise') : ng('Bắc bán cầu: chiều kim đồng hồ', 'Northern Hemisphere: clockwise'), cx2, 752, { sz: 30, w: 600, color: C.ocean, align: 'center' });
   }
