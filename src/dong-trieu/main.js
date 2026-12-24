@@ -127,8 +127,21 @@ function muiTen(c, x1, y1, x2, y2, o = {}) {
   c.restore();
 }
 function muiTenVien(c, x1, y1, x2, y2, o) {
-  muiTen(c, x1, y1, x2, y2, { ...o, color: 'rgba(255,255,255,.9)', w: (o.w || 5) + 5, head: (o.head || 22) + 6 });
-  muiTen(c, x1, y1, x2, y2, o);
+  const l = Math.hypot(x2 - x1, y2 - y1);
+  if (l < 1) return;
+  const h = Math.min(o.head, l * .65), r = Math.min(o.w * .62, h * .23);
+  c.save(); c.translate(x1, y1); c.rotate(Math.atan2(y2 - y1, x2 - x1));
+  const g = c.createLinearGradient(0, 0, l, 0);
+  g.addColorStop(0, o.color === C.orange ? '#FFB736' : o.color === C.blue ? '#38A9ED' : '#348FCA');
+  g.addColorStop(.78, o.color); g.addColorStop(1, o.color);
+  c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(0, -r, r, -r);
+  c.lineTo(l - h * .8, -r); c.lineTo(l - h, -h * .48);
+  c.quadraticCurveTo(l - h, -h * .58, l - h * .84, -h * .49);
+  c.lineTo(l, 0); c.lineTo(l - h * .84, h * .49);
+  c.quadraticCurveTo(l - h, h * .58, l - h, h * .48);
+  c.lineTo(l - h * .8, r); c.lineTo(r, r); c.quadraticCurveTo(0, r, 0, 0);
+  c.closePath(); c.lineJoin = 'round'; c.strokeStyle = '#FFFFFFED'; c.lineWidth = Math.min(5, r);
+  c.stroke(); c.fillStyle = g; c.fill(); c.restore();
 }
 /** Hộp nhãn nền trắng. */
 function nhanHop(c, s, x, y, o = {}) {
@@ -151,7 +164,9 @@ const mauDong = (u) => (u >= 0 ? MAU_LEN : MAU_XUONG);
 
 /** Mũi tên dòng chảy nằm ngang, dài theo u (−1…1), gốc ở giữa. */
 function muiDong(c, x, y, u, dai, o = {}) {
-  if (Math.abs(u) < 0.04) { c.save(); c.fillStyle = o.cham || C.slate; c.beginPath(); c.arc(x, y, 7, 0, TAU); c.fill(); c.restore(); return; }
+  if (Math.abs(u * dai) < 1) {
+    oval(c, x, y, 8, 8, '#fff'); oval(c, x, y, 5, 5, C.slate); return;
+  }
   const L = u * dai;
   muiTenVien(c, x - L / 2, y, x + L / 2, y, { color: mauDong(u), w: o.w || 6, head: o.head || 20 });
 }
@@ -503,14 +518,11 @@ function canh3(c, t) {
   khoiNuoc(c, 0, W, yMat, 770, th);
   dayBien(c, 0, W, yDay);
   // hạt nước: dịch chuyển ξ ∝ sin(pha), đều theo độ sâu (sóng dài)
-  c.save(); c.fillStyle = 'rgba(255,255,255,.9)';
-  for (let x = 90; x < W; x += 110) for (let j = 0; j < 4; j++) {
-    const xx = x + 60 * Math.sin(pha(x)), y = 540 + j * 52;
-    c.beginPath(); c.arc(xx, y, 7, 0, TAU); c.fill();
+  for (let j = 0; j < 4; j++) for (let x = 48 + (j % 2) * 61; x < W; x += 126) {
+    vetChay(c, x + 60 * Math.sin(pha(x)), 540 + j * 39 + 6 * Math.sin(x), Math.cos(pha(x)));
   }
-  c.restore();
   // mũi tên dòng chảy, cùng pha mực nước
-  for (let x = 170; x < W - 60; x += 220) muiDong(c, x, 700, Math.cos(pha(x)), 170, { w: 7, head: 22 });
+  for (let x = 170; x < W - 60; x += 220) muiDong(c, x, 700, Math.cos(pha(x)), 170, { w: 10, head: 29 });
   // điểm đo
   c.save(); c.strokeStyle = C.ink; c.lineWidth = 3; c.setLineDash([10, 8]); c.beginPath(); c.moveTo(xp, 310); c.lineTo(xp, 760); c.stroke(); c.setLineDash([]); c.restore();
   c.fillStyle = C.ink; c.beginPath(); c.arc(xp, yMat(xp), 9, 0, TAU); c.fill();
@@ -572,7 +584,11 @@ function canh4(c, t) {
     chu(c, ng('- - sóng phản xạ (đi ra)', '- - reflected (outbound)'), 640, 334, { sz: 30, w: 600, color: C.orangeDark });
   }
   // mũi tên dòng chảy
-  for (let x = xM + 40; x < xH - 30; x += 200) muiDong(c, x, 670, uX(x), 190, { w: 7, head: 22 });
+  for (let j = 0; j < 3; j++) for (let x = xM + j * 39; x < xH; x += 124) {
+    const xx = x + 56 * Math.cos(th) * Math.sin(ksOf(x));
+    vetChay(c, xx, 620 - j * 44 * Math.sin(ksOf(x)), uX(x));
+  }
+  for (let x = xM + 40; x < xH - 30; x += 200) muiDong(c, x, 670, uX(x), 190, { w: 10, head: 29 });
   // bụng và nút
   const aBN = coChu() ? 1 : 0;
   if (aBN) {
@@ -610,7 +626,7 @@ function canhTienDung(c, t) {
     khoiNuoc(c, 30, xEnd, x => Y0 - A * eta(x), yDay + 10, th);
     dayBien(c, 30, xEnd, () => yDay, p.y + 370);
     if (p.dung) vachVinh(c, xH, p.y + 80, W - 30, p.y + 370);
-    for (let x = xM + 60; x < xEnd - 40; x += 170) muiDong(c, x, yDay - 50, uu(x), 120, { w: 6, head: 18 });
+    for (let x = xM + 60; x < xEnd - 40; x += 170) muiDong(c, x, yDay - 50, uu(x), 120, { w: 8, head: 22 });
     if (!p.dung) { const g = c.createLinearGradient(xH - 120, 0, xH, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, '#fff'); c.fillStyle = g; c.fillRect(xH - 120, p.y + 60, 122, 310); }
     // điểm đo ở giữa
     const xp = (xM + xH) / 2;
