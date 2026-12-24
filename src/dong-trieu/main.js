@@ -192,28 +192,102 @@ function doThi(c, x, y, w, h, fEta, fU, o = {}) {
 }
 
 /* ---------- nước nhìn ngang ---------- */
-/** Vẽ khối nước từ x0 tới x1, mặt nước yMat(x), đáy yDay(x). */
-function khoiNuoc(c, x0, x1, yMat, yDay, yTren = 300, yDuoi = 900) {
-  c.save(); c.beginPath();
-  for (let x = x0; x <= x1; x += 6) c.lineTo(x, yMat(x));
-  c.lineTo(x1, yMat(x1));
-  for (let x = x1; x >= x0; x -= 6) c.lineTo(x, yDay(x));
-  c.closePath(); c.fillStyle = sac(c, yTren, yDuoi, '#A9D8F2', '#5FA6D8', '#2F6FAE'); c.fill();
-  c.strokeStyle = '#1F5E99'; c.lineWidth = 3; c.beginPath();
-  for (let x = x0; x <= x1; x += 6) c.lineTo(x, yMat(x));
-  c.stroke(); c.restore();
+// Nội suy qua mẫu thật ở hai đầu và giữa mỗi đoạn, kể cả tại vách vịnh.
+function duongCong(c, x0, x1, f, buoc = 30) {
+  c.beginPath(); c.moveTo(x0, f(x0));
+  for (let x = x0; x < x1; x += buoc) {
+    const b = Math.min(x + buoc, x1), m = (x + b) / 2;
+    c.quadraticCurveTo(m, 2 * f(m) - (f(x) + f(b)) / 2, b, f(b));
+  }
 }
-function nenTroi(c, y1 = 520) {
-  c.fillStyle = sac(c, TOP, y1, C.skyTop, '#F5FAFE'); c.fillRect(0, TOP, W, y1 - TOP);
-  c.fillStyle = '#F5FAFE'; c.fillRect(0, y1, W, SRC_Y - y1);
+function oval(c, x, y, rx, ry, mau, goc = 0) {
+  c.fillStyle = mau; c.beginPath(); c.ellipse(x, y, rx, ry, goc, 0, TAU); c.fill();
 }
-function dayBien(c, x0, x1, yDay, yDuoi = SRC_Y) {
-  c.save(); c.beginPath(); c.moveTo(x0, yDuoi);
-  for (let x = x0; x <= x1; x += 8) c.lineTo(x, yDay(x));
-  c.lineTo(x1, yDuoi); c.closePath(); c.fillStyle = sac(c, 600, yDuoi, '#E6D6AE', '#C9B585'); c.fill();
-  c.strokeStyle = C.landLine; c.lineWidth = 2.5; c.beginPath();
-  for (let x = x0; x <= x1; x += 8) c.lineTo(x, yDay(x));
-  c.stroke(); c.restore();
+function khoiNuoc(c, x0, x1, yMat, day, th) {
+  const nho = x1 - x0 < 1000;
+  let tren = day;
+  for (let x = x0; x <= x1; x += 40) tren = Math.min(tren, yMat(x));
+  c.save();
+  duongCong(c, x0, x1, yMat);
+  c.lineTo(x1, day); c.lineTo(x0, day); c.closePath();
+  c.fillStyle = sac(c, tren, day, '#6BE0ED', '#269ACA', '#1B67A6', '#103F79'); c.fill(); c.clip();
+  // Tia sáng xuyên xuống nông, tắt dần trước vùng mũi tên.
+  c.fillStyle = sac(c, tren, day, '#DEFFFF42', '#BAFCFF00', '#BAFCFF00');
+  for (let x = x0; x < x1 + 150; x += 187) {
+    const w = 30 + 24 * Math.cos(x);
+    c.beginPath(); c.moveTo(x, tren); c.lineTo(x + w, tren);
+    c.lineTo(x + w * 2 - 174, day); c.lineTo(x - 200, day); c.fill();
+  }
+  duongCong(c, x0, x1, yMat);
+  for (const [d, mau] of [[94, '#80F7FF30'], [42, '#98F8FF57'], [14, '#CDFCFF99'], [5, '#fff']]) {
+    c.lineWidth = nho ? d * .65 : d; c.strokeStyle = mau; c.stroke();
+  }
+  if (!ST.giam) for (const i of [1, 2]) {
+    duongCong(c, x0, x1, x => yMat(x) + i * (nho ? 8 : 13)
+      + 2 * Math.sin(x / 28 + i - 3 * th) + Math.sin(x / 12 + 2 * th), 14);
+    c.setLineDash([36, 17, 8, 23, 49, 34]); c.lineDashOffset = -167 * th / TAU;
+    c.lineWidth = 2.5; c.strokeStyle = i === 1 ? '#FFFFFFAD' : '#DAFFFF66'; c.stroke();
+  }
+  c.restore();
+  duongCong(c, x0, x1, yMat); c.strokeStyle = '#278EB4'; c.lineWidth = 2; c.stroke();
+}
+function nenTroi(c) {
+  c.fillStyle = sac(c, TOP, 530, '#C8EAFB', '#EDF9FF', '#FFFAE9'); c.fillRect(0, TOP, W, SRC_Y - TOP);
+  for (const [x, y, s] of [[90, 318, 1], [420, 354, .6], [1120, 321, .85]]) {
+    for (const [u, v, r] of [[0, 0, 112], [-32, -9, 55], [17, -16, 52], [65, -5, 42]])
+      oval(c, x + u * s, y + v * s, r * s, r * .27 * s, '#FFFFFFB0');
+  }
+}
+// Cỏ ven bờ và rong dưới nước.
+function buiCo(c, x, y, h, rong = false) {
+  c.save(); c.translate(x, y); c.scale(h, h);
+  for (let i = -3; i <= 3; i++) {
+    c.fillStyle = rong ? (i % 2 ? '#197E86' : '#46B3A2') : (i % 2 ? '#408568' : '#81AE59');
+    const a = i * .22, b = .8 + .21 * Math.cos(i * 4);
+    c.beginPath(); c.moveTo(-.08, .04); c.quadraticCurveTo(-.16, -.5, a, -b);
+    c.quadraticCurveTo(.06, -.48, .12, .04); c.fill();
+  }
+  c.restore();
+}
+function dayBien(c, x0, x1, day, duoi = SRC_Y) {
+  // Địa hình trang trí chỉ dao động vài px quanh đáy phẳng của mô hình.
+  const cat = x => day(x) + 4 * Math.sin(x / 68) + 2 * Math.cos(x / 25);
+  const nho = duoi - day(x0) < 100;
+  c.save();
+  for (const [i, mau] of ['#FFE7A9', '#EDC486', '#CA9562', '#DEB17A', '#BC855A'].entries()) {
+    duongCong(c, x0, x1, x => cat(x) + (nho ? .56 : 1) * i * (9 + 4 * i + 4 * Math.sin(x / 92 + i)));
+    c.lineTo(x1, duoi); c.lineTo(x0, duoi); c.closePath(); c.fillStyle = mau; c.fill();
+  }
+  for (let x = x0 + 9; x < x1; x += 19) {
+    oval(c, x, cat(x) + 18 + 12 * Math.sin(x), 3 + 2 * Math.sin(x), 1.6, '#97623577');
+  }
+  for (let x = x0 + 44; x < x1 - 25; x += 173 + 38 * Math.sin(x)) {
+    const y = cat(x), r = (nho ? 8 : 13) + 4 * Math.sin(x);
+    if (Math.cos(x) > -.4) buiCo(c, x + 11, y, (nho ? 19 : 31) + 6 * Math.cos(x), true);
+    oval(c, x, y + 4, r * 1.85, 4, '#92563766');
+    oval(c, x, y - 3, r, r * .6, '#586975', -.2);
+    oval(c, x - 2, y - r * .5, r * .76, r * .28, '#91A5A6', -.2);
+    oval(c, x + r, y, r * .68, r * .4, '#8E8174', .2);
+  }
+  c.restore();
+}
+function vachVinh(c, x, tren, phai, duoi) {
+  c.save(); c.beginPath(); c.rect(x, tren - 18, phai - x, duoi - tren + 18); c.clip();
+  c.fillStyle = sac(c, tren, duoi, '#E6C18A', '#99684F'); c.fillRect(x, tren, phai - x, duoi - tren);
+  for (let y = tren + 24; y < duoi + 40; y += 54) {
+    duongCong(c, x, phai, u => y + 9 * Math.sin(u / 50 + y) - (u - x) * .08);
+    c.strokeStyle = '#81524155'; c.lineWidth = 13; c.stroke();
+    c.strokeStyle = '#FFE1A37A'; c.lineWidth = 4; c.stroke();
+  }
+  for (let y = tren + 12; y < duoi; y += 39) {
+    const w = 46 + 14 * Math.sin(y);
+    rrect(c, x - 6, y, w, 41, 10); c.fillStyle = sac(c, y, y + 40, '#AFACA0', '#627381'); c.fill();
+    c.strokeStyle = '#495B68'; c.lineWidth = 2; c.stroke();
+  }
+  duongCong(c, x, phai, u => tren + 3 * Math.sin(u / 23));
+  c.lineTo(phai, tren + 15); c.lineTo(x, tren + 17); c.fillStyle = '#649755'; c.fill();
+  for (let u = x + 23; u < phai; u += 49) buiCo(c, u, tren + 5, 18);
+  c.restore();
 }
 /** Phao neo: thân nổi trên mặt nước, cờ chỉ hướng dòng chảy. */
 function phao(c, x, yMat, u) {
@@ -269,7 +343,7 @@ function canhCuaSong(c, th, o = {}) {
   // đất liền phía sau, hai bờ sông
   c.fillStyle = C.grass; c.beginPath(); c.moveTo(960, 620); c.lineTo(1010, 300); c.quadraticCurveTo(1180, 260, W, 275); c.lineTo(W, 620); c.closePath(); c.fill();
   c.fillStyle = '#7EA663'; c.beginPath(); c.moveTo(1030, 620); c.lineTo(1065, 315); c.quadraticCurveTo(1230, 285, W, 295); c.lineTo(W, 620); c.closePath(); c.fill();
-  khoiNuoc(c, 0, W, yMat, yDay);
+  khoiNuoc(c, 0, W, yMat, 830, th);
   dayBien(c, 0, W, yDay);
   // hạt nước đánh dấu: dịch chuyển = tích phân u, biên độ trên màn 120 px
   const xi = (thh) => { let s = 0; const n = 48; for (let i = 0; i < n; i++) { const a = thh - TAU + (i + 0.5) * (TAU / n); s += u12(a); } return s; };
@@ -378,7 +452,7 @@ function canh3(c, t) {
   const yMat = (x) => Y0 - A * Math.cos(pha(x));
   const yDay = () => 760;
   nenTroi(c);
-  khoiNuoc(c, -10, W + 10, yMat, yDay);
+  khoiNuoc(c, 0, W, yMat, 770, th);
   dayBien(c, 0, W, yDay);
   // hạt nước: dịch chuyển ξ ∝ sin(pha), đều theo độ sâu (sóng dài)
   c.save(); c.fillStyle = 'rgba(255,255,255,.9)';
@@ -436,14 +510,11 @@ function canh4(c, t) {
   const etaX = (x) => Math.cos(th) * Math.cos(ksOf(x));
   const uX = (x) => -Math.sin(th) * Math.sin(ksOf(x));             // dương = vào vịnh
   const yMat = (x) => Y0 - A * etaX(x);
-  const yDay = (x) => (x > xH ? 300 : 770);
+  const yDay = () => 770;
   nenTroi(c);
-  khoiNuoc(c, 0, xH, (x) => (x < xM ? Y0 - A * Math.cos(th) * Math.cos(Math.PI / 2 + (xM - x) * 0.0007) : yMat(x)), () => 770);
-  dayBien(c, 0, W, yDay);
-  // bờ đầu vịnh
-  c.fillStyle = sac(c, 300, SRC_Y, '#D9C79A', '#B49F6E'); c.fillRect(xH, 300, W - xH, SRC_Y - 300);
-  c.strokeStyle = C.landLine; c.lineWidth = 3; c.beginPath(); c.moveTo(xH, 300); c.lineTo(xH, 770); c.stroke();
-  c.fillStyle = C.grass; c.fillRect(xH, 290, W - xH, 16);
+  khoiNuoc(c, 0, xH, (x) => (x < xM ? Y0 - A * Math.cos(th) * Math.cos(Math.PI / 2 + (xM - x) * 0.0007) : yMat(x)), 780, th);
+  dayBien(c, 0, xH, yDay);
+  vachVinh(c, xH, 300, W, SRC_Y);
   if (DK.thanhPhan && dayDu()) {
     c.save(); c.lineWidth = 3; c.setLineDash([10, 8]);
     c.strokeStyle = C.ocean; c.beginPath(); for (let x = xM; x <= xH; x += 6) c.lineTo(x, Y0 - (A / 2) * Math.cos(th + ksOf(x))); c.stroke();
@@ -488,9 +559,9 @@ function canhTienDung(c, t) {
     const uu = p.dung ? (x) => -Math.sin(th) * Math.sin(ks(x)) : (x) => Math.cos(th - TAU * (x - (xM + xH) / 2) / 800);
     c.save(); rrect(c, 30, p.y, W - 60, 370, 16); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke(); c.clip();
     const xEnd = xH;
-    khoiNuoc(c, 30, xEnd, (x) => Y0 - A * eta(Math.min(x, p.dung ? xH : 2000)), () => yDay, p.y + 60, yDay);
-    c.fillStyle = sac(c, yDay, p.y + 370, '#E6D6AE', '#C9B585'); c.fillRect(30, yDay, (p.dung ? W - 60 : xH - 30), 70);
-    if (p.dung) { c.fillStyle = sac(c, p.y + 60, p.y + 370, '#D9C79A', '#B49F6E'); c.fillRect(xH, p.y + 70, W - 30 - xH, 300); c.fillStyle = C.grass; c.fillRect(xH, p.y + 62, W - 30 - xH, 12); }
+    khoiNuoc(c, 30, xEnd, x => Y0 - A * eta(x), yDay + 10, th);
+    dayBien(c, 30, xEnd, () => yDay, p.y + 370);
+    if (p.dung) vachVinh(c, xH, p.y + 80, W - 30, p.y + 370);
     for (let x = xM + 60; x < xEnd - 40; x += 170) muiDong(c, x, yDay - 50, uu(x), 120, { w: 6, head: 18 });
     if (!p.dung) { const g = c.createLinearGradient(xH - 120, 0, xH, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, '#fff'); c.fillStyle = g; c.fillRect(xH - 120, p.y + 60, 122, 310); }
     // điểm đo ở giữa
