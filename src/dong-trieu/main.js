@@ -872,7 +872,27 @@ function canh7(c, t) {
   }
 }
 
-/* ========== cảnh 8: tóm tắt ========== */
+/* ========== cảnh 9: tóm tắt ========== */
+function bieuTuong(c, j, x, y) {
+  c.save(); c.translate(x, y);
+  c.strokeStyle = C.sky; c.lineWidth = 6; c.lineCap = 'round';
+  if (j === 0) {
+    duongCong(c, -64, 64, u => 9 - 16 * Math.cos(u / 19), 12); c.stroke();
+    muiTen(c, -31, -24, 38, -24, { color: '#FFB451', head: 16 });
+  } else if (j === 1) {
+    c.setLineDash([6, 8]); duongCong(c, -60, 60, u => 23 * Math.sin(u / 38)); c.stroke();
+    c.setLineDash([]); duongCong(c, -60, 60, u => -23 * Math.sin(u / 38)); c.stroke();
+    oval(c, 0, 0, 7, 7, '#fff');
+    muiTen(c, 76, 20, 76, -20, { color: '#FFB451', head: 15 });
+    muiTen(c, -76, -20, -76, 20, { color: '#FFB451', head: 15 });
+  } else {
+    c.rotate(-.28); c.beginPath(); c.ellipse(0, 0, 56, 25, 0, 0, TAU); c.stroke();
+    muiTen(c, 0, 0, 46, 14, { color: '#FFB451', head: 17 });
+    oval(c, 0, 0, 5, 5, '#fff');
+  }
+  c.restore();
+}
+
 function canh8(c, t) {
   const tt = t - 48;
   nenTroiNhe(c);
@@ -882,27 +902,48 @@ function canh8(c, t) {
     [ng('Nước đứng', 'Slack water'), ng('lúc mực nước ở giữa', 'at mid-level'), ng('lúc nước lớn và nước ròng', 'at high and low water'), ng('không có, chỉ có lúc yếu nhất', 'none, only a weakest moment')],
     [ng('Thường gặp ở', 'Typical setting'), ng('kênh dài, sóng đi một chiều', 'long channel, one-way wave'), ng('vịnh kín, sóng phản xạ', 'closed bay, reflected wave'), ng('biển rộng, không bờ cản', 'open sea, no banks')],
   ];
-  const x0 = 40, wNhan = 300, wCot = (W - 80 - wNhan) / 3, y0 = 140, hH = 90, hR = 170;
+  const x0 = 40, wNhan = 292, wCot = (W - 80 - wNhan) / 3, y0 = 122, hH = 160, hR = 156;
   if (!coChu()) {
-    // không chữ: ba biểu tượng
+    for (let j = 0; j < 3; j++) {
+      c.save(); c.translate(260 + j * 460, 510); c.scale(2, 2);
+      oval(c, 0, 0, 102, 102, C.navy); bieuTuong(c, j, 0, 0); c.restore();
+    }
     return;
   }
   const tg = toiGian();
   if (tg) {
     const dong = [ng('Sóng tiến: nước đứng giữa kỳ', 'Progressive: slack at mid-level'), ng('Sóng đứng: nước đứng lúc nước lớn', 'Standing: slack at high water'), ng('Ngoài khơi: dòng xoay, elip', 'Offshore: rotary, ellipse')];
-    dong.forEach((d, i) => chu(c, d, 60, 260 + i * 160, { sz: 60, szTG: 60, chinh: true, w: 700, color: i === 1 ? C.orangeDark : C.navy, a: ep(tt, 1 + i * 2, 2 + i * 2), maxW: W - 120 }));
+    dong.forEach((d, i) => {
+      const y = 240 + i * 243;
+      c.save(); c.globalAlpha = ep(tt, 1 + i * 2, 2 + i * 2);
+      rrect(c, 42, y - 86, W - 84, 178, 28); c.fillStyle = '#fff'; c.fill();
+      rrect(c, 55, y - 73, 198, 152, 24); c.fillStyle = C.navy; c.fill();
+      bieuTuong(c, i, 154, y);
+      chu(c, d, 282, y + 22, { szTG: 60, chinh: true, w: 700, color: i === 1 ? C.orangeDark : C.navy, maxW: W - 354 });
+      c.restore();
+    });
     return;
   }
-  c.save(); rrect(c, x0, y0, W - 80, hH + hR * 3, 16); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke(); c.restore();
-  c.fillStyle = C.navy; rrect(c, x0, y0, W - 80, hH, 16); c.fill(); c.fillRect(x0, y0 + hH - 16, W - 80, 16);
-  cot.forEach((s, j) => chu(c, s, x0 + wNhan + wCot * j + wCot / 2, y0 + 60, { sz: 34, w: 700, color: '#fff', align: 'center', halo: false, maxW: wCot - 20 }));
+  const cao = hH + hR * 3;
+  c.save(); rrect(c, x0, y0, W - 80, cao, 30);
+  c.fillStyle = '#fff'; c.fill(); c.strokeStyle = C.line; c.lineWidth = 3; c.stroke(); c.clip();
+  c.fillStyle = C.pale; c.fillRect(x0, y0, wNhan, cao);
+  c.fillStyle = '#FFF6E8'; c.fillRect(x0 + wNhan, y0 + hH + hR, wCot * 2, hR);
+  c.fillStyle = sac(c, y0, y0 + hH, C.ocean, C.navy); c.fillRect(x0, y0, W - 80, hH);
+  cot.forEach((s, j) => {
+    const x = x0 + wNhan + wCot * j;
+    c.fillStyle = '#C1D3E16B'; c.fillRect(x, y0 + 16, 2, cao - 32);
+    bieuTuong(c, j, x + wCot / 2, y0 + 58);
+    chu(c, s, x + wCot / 2, y0 + 135, { sz: 34, w: 700, color: '#fff', align: 'center', halo: false, maxW: wCot - 20 });
+  });
+  c.restore();
   hang.forEach((r, i) => {
     const a = ep(tt, 1 + i * 3, 2 + i * 3), y = y0 + hH + hR * i;
     if (i) { c.strokeStyle = C.line; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x0 + 20, y); c.lineTo(W - 60, y); c.stroke(); }
     chu(c, r[0], x0 + 24, y + hR / 2 + 12, { sz: 34, w: 700, color: C.navy, a, halo: false, maxW: wNhan - 40 });
     for (let j = 0; j < 3; j++) {
-      const dong = boChu(c, r[j + 1], wCot - 40, 34, 400);
-      dong.forEach((d, k) => chu(c, d, x0 + wNhan + wCot * j + wCot / 2, y + hR / 2 + 12 + (k - (dong.length - 1) / 2) * 44, { sz: 34, color: i === 1 && j < 2 ? C.orangeDark : C.ink, w: i === 1 ? 600 : 400, align: 'center', a, halo: false }));
+      const dong = boChu(c, r[j + 1], wCot - 30, 32, i === 1 ? 600 : 400);
+      dong.forEach((d, k) => chu(c, d, x0 + wNhan + wCot * j + wCot / 2, y + hR / 2 + 12 + (k - (dong.length - 1) / 2) * 44, { sz: 32, color: i === 1 && j < 2 ? C.orangeDark : C.ink, w: i === 1 ? 600 : 400, align: 'center', a, halo: false }));
     }
   });
   chuThich(c, ng('Giờ nước đứng tra trong bảng dự báo dòng chảy, không suy từ giờ nước lớn.', 'Look up slack times in current tables; do not infer them from high-water times.'), W / 2, 790, 1300, ep(tt, 11, 12), { center: true, sz: 38, w: 600, vien: C.orange });
