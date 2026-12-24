@@ -406,16 +406,6 @@ function matCatBo(x) {
   const doc = 70 * (t > 30 ? t : Math.log1p(Math.exp(t)));   // nối mềm đáy phẳng với sườn bãi
   return 690 - 10 * ease(Math.min(1, x / XBAI)) - DOC_BAI * doc + 4 * Math.sin(x / 170);
 }
-function nenBoBien(c, mat) {
-  // Dải đồi thấp ở chân trời và mặt biển xa.
-  c.fillStyle = '#A8E1ED'; c.fillRect(0, mat - 40, W, 40);
-  oval(c, 260, mat - 30, 120, 2, '#E1FFFF'); oval(c, 640, mat - 22, 80, 1.5, '#D7FAFF');
-  for (const [x0, cao, mau] of [[820, 46, '#C0E1E5'], [1010, 30, '#96C9CC']]) {
-    c.beginPath(); c.moveTo(x0, mat - 40);
-    c.bezierCurveTo(x0 + 180, mat - 40 - cao, x0 + 380, mat - 40 - cao * 1.2, W, mat - 40 - cao * 1.1);
-    c.lineTo(W, mat); c.lineTo(x0, mat); c.fillStyle = mau; c.fill();
-  }
-}
 function canBo(c) {
   // Cỏ và vài cây dừa trên phần bãi luôn khô, cao hơn mực nước lớn.
   for (const [x, h] of [[1365, 92], [1405, 70], [1436, 104]]) {
@@ -435,11 +425,18 @@ function canBo(c) {
 function canhCuaSong(c, th) {
   const e = eta12(th), u = u12(th);
   const Y0 = 470, A = 105;
-  const yMat = () => Y0 - A * e;
+  const yMat = () => Y0 - A * e;                   // mực triều (cọc đo chỉ vào đây)
   const yDay = matCatBo;
+  // Gợn sóng lừng chỉ để trang trí: cao vài px, chạy vào bờ, nhỏ dần khi nước nông,
+  // nên mép nước trên bãi vẫn nằm đúng mực triều.
+  const gon = (x) => {
+    if (ST.giam) return 0;                        // giảm chuyển động: mặt nước phẳng theo mực triều
+    const nhoDan = Math.max(0, Math.min(1, (yDay(x) - yMat() - 15) / 90));
+    return nhoDan * (7 * Math.sin(TAU * x / 380 - 6 * th) + 3 * Math.sin(TAU * x / 170 - 11 * th + 1));
+  };
+  const yMatX = (x) => yMat() + gon(x);
   nenTroi(c);
-  nenBoBien(c, yMat());
-  khoiNuoc(c, 0, W, yMat, 840, th);
+  khoiNuoc(c, 0, W, yMatX, 840, th);
   dayBien(c, 0, W, yDay);
   canBo(c);
   // Nguyên hàm của u12, đồng pha chuyển động với các mũi tên.
@@ -447,10 +444,10 @@ function canhCuaSong(c, th) {
   for (let j = 0; j < 4; j++) for (let i = 0; i < 10; i++) {
     const x = 65 + i * 151 + 53 * (j % 2) + dx, sau = yDay(x) - yMat();
     if (sau < 45) continue;                       // chỉ vẽ hạt nước nơi còn nước
-    vetChay(c, x, lerp(yMat(), yDay(x), .16 + j * .2) + 9 * Math.sin(i + j), u);
+    vetChay(c, x, lerp(yMatX(x), yDay(x), .16 + j * .2) + 9 * Math.sin(i + j), u);
   }
   for (const x of [110, 430]) muiDong(c, x, (yMat() + 690) / 2, u, 200, { w: 11, head: 34 });
-  phao(c, 300, yMat(), u, yDay(300));
+  phao(c, 300, yMatX(300), u, yDay(300));
   thuocNuoc(c, 620, yMat(), Y0, A, yDay(620));
   if (coChu()) {
     chu(c, ng('BIỂN', 'SEA'), 70, 231, { sz: 40, szTG: 60, chinh: true, w: 700, color: C.ocean });
