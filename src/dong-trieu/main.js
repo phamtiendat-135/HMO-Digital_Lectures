@@ -786,7 +786,7 @@ function canh6(c, t) {
   chuThich(c, ng('Dòng xoay không bao giờ đứng yên, chỉ có lúc yếu nhất.', 'A rotary current never stops; it only weakens.'), W / 2, 858, 1360, fade(t, 0.5, 11.5), { center: true, sz: 36 });
 }
 
-/* ========== cảnh 7: elip vận tốc dòng triều ========== */
+/* ========== cảnh 8: elip vận tốc dòng triều ========== */
 const HUONG16 = ng(['Đông', 'Đông Đông Bắc', 'Đông Bắc', 'Bắc Đông Bắc', 'Bắc', 'Bắc Tây Bắc', 'Tây Bắc', 'Tây Tây Bắc', 'Tây', 'Tây Tây Nam', 'Tây Nam', 'Nam Tây Nam', 'Nam', 'Nam Đông Nam', 'Đông Nam', 'Đông Đông Nam'],
   ['E', 'ENE', 'NE', 'NNE', 'N', 'NNW', 'NW', 'WNW', 'W', 'WSW', 'SW', 'SSW', 'S', 'SSE', 'SE', 'ESE']);
 const tenHuong = (deg) => HUONG16[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16];
@@ -795,45 +795,49 @@ function canh7(c, t) {
   const th = TAU * (t / LAP), eps = DK.tiSo, inc = (DK.huong * Math.PI) / 180, qd = DK.quangDuong;
   nenTroiNhe(c);
   // bảng trái: hệ trục Đông – Bắc
-  const cx = 400, cy = 500, S = 300 / A7;                     // px trên 1 m/s
+  const cx = 400, cy = 500, S = 275 / A7;                     // px trên 1 m/s
   c.save(); rrect(c, 40, 110, 720, 780, 18); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke(); c.restore();
-  c.strokeStyle = '#D5DFEA'; c.lineWidth = 2;
+  luoi(c, cx - 275, cy - 275, 550, 550, 8, 8);
+  c.strokeStyle = '#93AFC5'; c.lineWidth = 2.5;
   c.beginPath(); c.moveTo(cx - 340, cy); c.lineTo(cx + 340, cy); c.moveTo(cx, cy - 360); c.lineTo(cx, cy + 360); c.stroke();
   muiTen(c, cx + 300, cy, cx + 345, cy, { color: C.slate, w: 3, head: 14 });
   muiTen(c, cx, cy - 320, cx, cy - 365, { color: C.slate, w: 3, head: 14 });
-  if (coChu()) { chu(c, ng('Đông', 'E'), cx + 330, cy + 40, { sz: 30, w: 600, color: C.slate, align: 'right' }); chu(c, ng('Bắc', 'N'), cx + 16, cy - 330, { sz: 30, w: 600, color: C.slate }); }
+  if (coChu()) { chu(c, ng('Đông', 'E'), cx + 346, cy + 145, { sz: 30, w: 600, color: C.slate, align: 'right' }); chu(c, ng('Bắc', 'N'), cx + 16, cy - 330, { sz: 30, w: 600, color: C.slate }); }
   const pv = (q) => { const v = elip(q, A7, eps, inc); return [cx + v.u * S, cy - v.v * S]; };
   // elip đầy đủ, nhạt
-  c.save(); c.strokeStyle = 'rgba(27,78,143,.28)'; c.lineWidth = 3; c.beginPath(); for (let i = 0; i <= 160; i++) { const p = pv((i / 160) * TAU); i ? c.lineTo(...p) : c.moveTo(...p); } c.closePath(); c.stroke(); c.restore();
+  c.save(); c.lineJoin = 'round'; c.strokeStyle = '#86BBD9'; c.lineWidth = 3; c.beginPath(); for (let i = 0; i <= 160; i++) { const p = pv((i / 160) * TAU); i ? c.lineTo(...p) : c.moveTo(...p); } c.closePath(); c.stroke(); c.restore();
   // trục lớn, trục nhỏ
   const [ax, ay] = pv(0), [bx, by] = pv(Math.PI / 2);
   c.save(); c.setLineDash([12, 8]); c.lineWidth = 3;
   c.strokeStyle = C.orangeDark; c.beginPath(); c.moveTo(2 * cx - ax, 2 * cy - ay); c.lineTo(ax, ay); c.stroke();
   if (Math.abs(eps) > 0.03) { c.strokeStyle = C.ocean; c.beginPath(); c.moveTo(2 * cx - bx, 2 * cy - by); c.lineTo(bx, by); c.stroke(); }
   c.restore();
+  // Đặt vết bên dưới các mốc giờ.
+  c.save(); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = C.ocean; c.lineWidth = 5; c.beginPath(); const n0 = Math.ceil((th / TAU) * 160); for (let i = 0; i <= n0; i++) { const p = pv(Math.min(th, (i / 160) * TAU)); i ? c.lineTo(...p) : c.moveTo(...p); } c.stroke(); c.restore();
   // chấm mỗi giờ, số giờ
   for (let hgio = 0; hgio <= 12; hgio++) {
     const q = (hgio / GIO_CHU_KY) * TAU, [px, py] = pv(q);
-    c.fillStyle = hgio === 0 ? C.orange : C.navy; c.beginPath(); c.arc(px, py, hgio === 0 ? 10 : 7, 0, TAU); c.fill();
+    if (hgio) moc(c, px, py, C.navy, 7);
     if (dayDu() && hgio % 3 === 0 && hgio < 12) {
-      const rx = px - cx, ry = py - cy, r = Math.hypot(rx, ry) || 1;
-      chu(c, String(hgio), px + (rx / r) * 30, py + (ry / r) * 30 + 10, { sz: 30, w: 700, color: C.navy, align: 'center' });
+      // Dịch ra ngoài theo từng trục, kể cả khi trục nhỏ bằng 0.
+      const goc = inc + (eps > 0 ? 1 : -1) * hgio * Math.PI / 6;
+      chu(c, String(hgio), px + 32 * Math.cos(goc), py - 32 * Math.sin(goc) + 10,
+        { sz: 30, w: 700, color: C.navy, align: 'center' });
     }
   }
-  // vết đã đi và vectơ hiện tại
-  c.save(); c.strokeStyle = C.ocean; c.lineWidth = 5; c.beginPath(); const n0 = Math.ceil((th / TAU) * 160); for (let i = 0; i <= n0; i++) { const p = pv(Math.min(th, (i / 160) * TAU)); i ? c.lineTo(...p) : c.moveTo(...p); } c.stroke(); c.restore();
+  moc(c, ax, ay, C.orange, 10);
   const [ex, ey] = pv(th);
   muiTenVien(c, cx, cy, ex, ey, { color: C.navy, w: 8, head: 26 });
   // chiều quay: mũi tên cong nhỏ cạnh elip
   if (Math.abs(eps) > 0.03) {
     const q0 = 2.0, q1 = 2.5, [p0x, p0y] = pv(q0), [p1x, p1y] = pv(q1);
-    const k = 1.22; muiTen(c, cx + (p0x - cx) * k, cy + (p0y - cy) * k, cx + (p1x - cx) * k, cy + (p1y - cy) * k, { color: C.ocean, w: 4, head: 18 });
+    const k = 1.09; muiTen(c, cx + (p0x - cx) * k, cy + (p0y - cy) * k, cx + (p1x - cx) * k, cy + (p1y - cy) * k, { color: C.ocean, w: 4, head: 18 });
   }
   const v = elip(th, A7, eps, inc), toc = Math.hypot(v.u, v.v);
   if (Math.abs(eps) < 0.03 && toc < 0.06 && coChu()) nhanHop(c, ng('nước đứng', 'slack'), cx, cy - 40, { sz: 32, szTG: 60, chinh: true, align: 'center' });
   // hạt nước theo elip quãng đường
   if (qd) {
-    const Sd = 300 / (A7 / W_M2);
+    const Sd = S * W_M2;
     const pd = (q) => { const d = dichChuyen(q, A7, eps, inc); return [cx + d.x * Sd, cy - d.y * Sd]; };
     c.save(); c.strokeStyle = 'rgba(240,120,0,.55)'; c.lineWidth = 3; c.setLineDash([4, 8]); c.beginPath(); for (let i = 0; i <= 160; i++) { const p = pd((i / 160) * TAU); i ? c.lineTo(...p) : c.moveTo(...p); } c.closePath(); c.stroke(); c.setLineDash([]);
     const [hx, hy] = pd(th); c.fillStyle = C.orange; c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(hx, hy, 13, 0, TAU); c.fill(); c.stroke(); c.restore();
