@@ -61,7 +61,7 @@ Chọn cách 2 vì phần dễ sai nhất (độ lệch pha) được tính, kh�
 | 1 | `dong-trieu-la-gi` | Dòng triều, dòng triều lên, dòng triều xuống; câu hỏi mở | có giờ |
 | 2 | `nuoc-dung` | Nước đứng; khác nước lớn, nước ròng | có giờ |
 | 3 | `song-tien` | Dòng chảy cùng pha mực nước | tự do, thanh trượt h |
-| 4 | `song-dung` | Nước đứng trùng nước lớn; bụng và nút | tự do, vị trí điểm đo |
+| 4 | `song-dung` | Nước đứng trùng nước lớn; hai điểm nút và bụng cách nhau λ/4, theo dõi cùng lúc | tự do, bật sóng tới/phản xạ |
 | 5 | `so-sanh-pha` | Phản xạ R từ 0 tới 1, giờ nước đứng | tự do, thanh trượt R |
 | 6 | `thuan-nghich-va-xoay` | Dòng thuận nghịch và dòng xoay | tự do, Bắc/Nam bán cầu |
 | 7 | `elip-dong-trieu` | Elip vận tốc dòng triều: đọc và dùng | tự do, tỉ số trục, hướng, elip quãng đường |

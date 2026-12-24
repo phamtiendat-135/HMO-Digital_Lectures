@@ -38,7 +38,7 @@
     {
       "id": "dong-trieu-la-gi",
       "ten": "Dòng triều là gì?",
-      "giaiThich": "Dòng triều là dòng chảy do thủy triều sinh ra, đổi chiều theo nhịp lên xuống của nước. Dòng triều lên chảy vào bờ hoặc ngược sông, dòng triều xuống chảy ra biển. Mũi tên trên phao ở cửa sông chỉ vào trong nửa chu kỳ, chỉ ra ngoài nửa chu kỳ. Câu hỏi đặt ra: lúc nước lớn, nước có chảy mạnh nhất không?"
+      "giaiThich": "Dòng triều là dòng chảy do thủy triều sinh ra, đổi chiều theo nhịp lên xuống của nước. Dòng triều lên chảy vào bờ, dòng triều xuống chảy ra biển. Trên bãi thoải, mép nước tiến lên rồi lùi ra; mũi tên trên phao chỉ vào bờ rồi chỉ ra biển. Câu hỏi đặt ra: lúc nước lớn, nước có chảy mạnh nhất không?"
     },
     {
       "id": "nuoc-dung",
@@ -53,7 +53,7 @@
     {
       "id": "song-dung",
       "ten": "Sóng đứng: nước đứng lúc nước lớn",
-      "giaiThich": "Sóng triều gặp bờ đầu vịnh thì phản xạ lại; sóng tới cộng sóng phản xạ thành sóng đứng. Ở đầu vịnh, gọi là bụng sóng, mực nước lên xuống nhiều nhất nhưng không có dòng chảy. Ở nút sóng mực nước gần như đứng yên mà dòng chảy mạnh nhất. Khắp vịnh, nước đứng xảy ra đúng lúc nước lớn và nước ròng."
+      "giaiThich": "Sóng triều gặp bờ đầu vịnh thì phản xạ; sóng tới cộng sóng phản xạ thành sóng đứng. Ở điểm bụng, như đầu vịnh, mực nước lên xuống nhiều nhất mà không chảy. Cách đó 1/4 bước sóng là điểm nút: mực nước gần như yên, dòng chảy mạnh nhất. Hai bụng cách nhau 1/2 bước sóng. Nước đứng xảy ra lúc nước lớn và nước ròng."
     },
     {
       "id": "tien-hay-dung",
@@ -115,7 +115,7 @@
       "hoi": "Dòng triều lên là gì?",
       "phuongAn": [
         "Mực nước đang dâng lên",
-        "Dòng chảy hướng vào bờ hoặc ngược sông",
+        "Dòng chảy hướng vào bờ",
         "Mực nước cao nhất trong chu kỳ",
         "Lúc dòng chảy đổi chiều"
       ],
