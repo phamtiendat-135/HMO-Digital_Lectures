@@ -281,14 +281,14 @@ function canh2(c, t) {
   c.fillStyle = gr; c.fillRect(0, TOP, W, S2.mat - TOP);
   const gb = c.createLinearGradient(0, S2.mat, 0, SRC_Y); gb.addColorStop(0, '#9CCFEE'); gb.addColorStop(0.42, '#4F93C9'); gb.addColorStop(1, '#1B4E8F');
   c.fillStyle = gb; c.fillRect(0, S2.mat, W, SRC_Y - S2.mat);
-  // lớp nêm mật độ (dải đứng yên)
+  // nhảy mật độ (dải đứng yên)
   const aNem = ep(tt, 6, 8);
   if (aNem > 0) {
     c.save(); c.globalAlpha = aNem;
     const gn = c.createLinearGradient(0, zY(160), 0, zY(215)); gn.addColorStop(0, 'rgba(10,46,92,0)'); gn.addColorStop(0.5, 'rgba(10,46,92,.45)'); gn.addColorStop(1, 'rgba(10,46,92,0)');
     c.fillStyle = gn; c.fillRect(0, zY(160), W, zY(215) - zY(160));
     c.restore();
-    nhanHop(c, ng('Lớp nêm mật độ', 'Pycnocline'), 1390, zY(190) + 12, { align: 'right', sz: 30, a: aNem });
+    nhanHop(c, ng('Nhảy mật độ', 'Pycnocline'), 1390, zY(190) + 12, { align: 'right', sz: 30, a: aNem });
   }
   // mặt biển gợn
   c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath();

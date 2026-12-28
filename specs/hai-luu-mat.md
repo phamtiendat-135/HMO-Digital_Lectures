@@ -8,7 +8,7 @@
 |---|---|
 | Phiếu yêu cầu | Chủ bài gửi bài giảng thay cho phiếu (kênh dự án, 18/12/2026); phiếu đề xuất rút từ bài giảng ở mục 2. Chủ bài: TS. Phạm Tiến Đạt, Khoa KTTV&HDH |
 | Học phần · Bài | Hải dương học đại cương · Bài 7 (Hải lưu), Phần 1: Hoàn lưu mặt (slide 6–20) |
-| Đối tượng | Sinh viên năm 1; đã học bài Hiệu ứng Coriolis, Vận chuyển Ekman, lớp nêm mật độ (Bài 7, slide 4–5) |
+| Đối tượng | Sinh viên năm 1; đã học bài Hiệu ứng Coriolis, Vận chuyển Ekman, nhảy mật độ (Bài 7, slide 4–5) |
 | Tầng | T2 (2D canvas, ≤ 500 KB) |
 | Ý tưởng xuyên suốt | "Gió đẩy lớp nước mặt; lục địa chắn lại và Trái Đất quay làm dòng khép thành vòng và dồn về bờ tây; ở Biển Đông gió mùa đổi chiều nên vòng hoàn lưu đổi chiều theo mùa." |
 | Ảnh bìa | cảnh 4 (chỉ số 4, cảnh `dong-bien-tay`), giây 6: bồn lý tưởng sau khi bật "Coriolis đổi theo vĩ độ", vòng hoàn lưu dồn sát bờ tây |
@@ -85,7 +85,7 @@ Kiểm tra định tính bắt buộc trước khi dùng dữ liệu: tháng 1 h
 | ID | Loại | Vị trí | Mô tả | Tiêu chí nghiệm thu |
 |---|---|---|---|---|
 | S-01 | Dựng cảnh | Cảnh 1 `cau-hoi` | Bản đồ Biển Đông, chai nhựa ở điểm thả, hai nhãn "Tháng 1?" "Tháng 7?" | có Hoàng Sa, Trường Sa "(Việt Nam)"; chai ở đúng 11,0°B, 110,0°Đ |
-| S-02 | Dựng cảnh | Cảnh 2 `gio-keo-nuoc` | Mặt cắt thẳng đứng: gió 10 m/s, lớp mặt chạy 0,2–0,3 m/s, tốc độ giảm theo độ sâu, dừng ở lớp nêm mật độ | hiện "17–26 km/ngày"; không có mũi tên dòng dưới lớp nêm |
+| S-02 | Dựng cảnh | Cảnh 2 `gio-keo-nuoc` | Mặt cắt thẳng đứng: gió 10 m/s, lớp mặt chạy 0,2–0,3 m/s, tốc độ giảm theo độ sâu, dừng ở nhảy mật độ | hiện "17–26 km/ngày"; không có mũi tên dòng dưới nhảy mật độ |
 | S-03 | Dựng cảnh | Cảnh 3 `dai-gio` | Bản đồ phẳng 60°N–60°S toàn nước: đai gió mậu dịch, gió tây; dải dòng mặt theo vĩ độ | chiều dòng cùng chiều gió ở cả 4 dải |
 | S-04 | Dựng cảnh | Cảnh 4 `luc-dia-chan` | Thêm hai bờ, dòng khép thành vòng (mô hình β = 0); hai bán cầu | Bắc bán cầu thuận chiều kim đồng hồ, Nam bán cầu ngược |
 | S-05 | Điều khiển | Cảnh 5 `dong-bien-tay` | Công tắc "Coriolis đổi theo vĩ độ" (tắt/bật); mũi tên f dài dần lên phía bắc; chữ "Bổ sung ngoài bài giảng: Stommel (1948)" | tắt: vòng đối xứng; bật: dải dòng bờ tây rộng ≈ 1/40 bồn |
@@ -110,7 +110,7 @@ Thời gian theo tốc độ 1×. Mỗi cảnh ≤ 2 chú thích, mỗi chú th�
 | # | id | Loại | Giây | Hình và chuyển động | Chữ trên sân khấu (đầy đủ) | Giữ ở tối giản | Điều khiển |
 |---|---|---|---|---|---|---|---|
 | 1 | `cau-hoi` | có giờ | 0–14 | Bản đồ Biển Đông (đường bờ thật, Hoàng Sa, Trường Sa); chai nhựa nhấp nhô ở điểm thả; hai la bàn nhỏ "Tháng 1?" "Tháng 7?" hiện lần lượt | "Chai nhựa trôi về đâu?"; "Tháng 1 và tháng 7 có giống nhau không?" | câu hỏi; tên hai quần đảo | |
-| 2 | `gio-keo-nuoc` | có giờ | 14–34 | Mặt cắt: mũi tên gió 10 m/s trên mặt; các hạt nước lớp mặt chạy chậm, tốc độ giảm dần xuống 100–200 m; dải lớp nêm mật độ đứng yên; bộ đếm km theo ngày | "Gió 10 m/s → nước 0,2–0,3 m/s"; "17–26 km mỗi ngày" | hai số | nút "Hướng thật: bài Ekman" |
+| 2 | `gio-keo-nuoc` | có giờ | 14–34 | Mặt cắt: mũi tên gió 10 m/s trên mặt; các hạt nước lớp mặt chạy chậm, tốc độ giảm dần xuống 100–200 m; dải nhảy mật độ đứng yên; bộ đếm km theo ngày | "Gió 10 m/s → nước 0,2–0,3 m/s"; "17–26 km mỗi ngày" | hai số | nút "Hướng thật: bài Ekman" |
 | 3 | `dai-gio` | có giờ | 34–52 | Bản đồ phẳng toàn nước 60°N–60°S; mũi tên gió hiện trước (xám), rồi dải dòng mặt (cam) chạy theo | "Gió mậu dịch → dòng về tây"; "Gió tây → dòng về đông" | nhãn đai gió | |
 | 4 | `luc-dia-chan` | có giờ | 52–72 | Hai khối lục địa trượt vào hai bên; dải dòng rẽ theo bờ, khép thành vòng; hạt chạy vòng tròn; nửa dưới là Nam bán cầu quay ngược | "Lục địa chắn → dòng quay thành vòng"; "Bắc bán cầu: theo chiều kim đồng hồ" | mũi tên chiều quay | nút "Vì sao lệch phải: bài Coriolis" |
 | 5 | `dong-bien-tay` | tự do, `lap: 10` | | Bồn Bắc bán cầu; hạt trôi theo nghiệm Stommel; khi bật công tắc, mũi tên f bên lề dài dần từ nam lên bắc, vòng biến dạng dần về bờ tây trong 3 s; bảng nhỏ bờ tây / bờ đông | "Coriolis mạnh dần lên phía bắc"; "Bổ sung ngoài bài giảng: Stommel (1948)" | công tắc, dòng chữ bổ sung | công tắc tắt/bật (mặc định tắt) |
@@ -136,7 +136,7 @@ Tổng thời lượng cảnh có giờ (`thoiLuong`): 118 s.
 
 **Cảnh 1 — Chai nhựa trôi về đâu.** Một chai nhựa rơi xuống biển ngoài khơi Nam Trung Bộ. Nó không tự bơi: chai trôi theo lớp nước mặt. Vậy nếu thả vào tháng 1 và tháng 7, chai sẽ đi về đâu? Để trả lời, ta cần biết ai đẩy lớp nước mặt, vì sao dòng chảy quay thành vòng, và vì sao ở Biển Đông vòng ấy đổi chiều theo mùa.
 
-**Cảnh 2 — Gió kéo nước mặt.** Gió 10 m/s thổi trên mặt biển chỉ kéo được nước mặt chạy khoảng 0,2–0,3 m/s, tức 2–3% tốc độ gió, vì nước đặc hơn không khí hơn 800 lần. Mỗi ngày nước đi được 17–26 km. Gió chỉ khuấy được lớp 100–200 m trên cùng; bên dưới là lớp nêm mật độ. Hướng chảy thật lệch khỏi hướng gió: xem bài Vận chuyển Ekman.
+**Cảnh 2 — Gió kéo nước mặt.** Gió 10 m/s thổi trên mặt biển chỉ kéo được nước mặt chạy khoảng 0,2–0,3 m/s, tức 2–3% tốc độ gió, vì nước đặc hơn không khí hơn 800 lần. Mỗi ngày nước đi được 17–26 km. Gió chỉ khuấy được lớp 100–200 m trên cùng; bên dưới là nhảy mật độ. Hướng chảy thật lệch khỏi hướng gió: xem bài Vận chuyển Ekman.
 
 **Cảnh 3 — Trái Đất toàn nước.** Giả sử Trái Đất toàn nước. Gió mậu dịch ở vĩ độ 0–30° thổi về phía tây, gió tây ở 30–60° thổi về phía đông. Không có gì chắn lại, nước mặt chạy thành các dải dọc theo vĩ độ, cùng chiều với gió: dải đi về tây gần xích đạo, dải đi về đông ở vĩ độ trung bình.
 
@@ -182,7 +182,7 @@ A. 0,6 ngày B. 6,4 ngày C. 64 ngày D. 154 ngày
 | gió mậu dịch / gió tây | trade winds / westerlies |
 | dòng vòng cực Nam Cực | Antarctic Circumpolar Current |
 | dòng ngược xích đạo | Equatorial Countercurrent |
-| lớp nêm mật độ | pycnocline |
+| nhảy mật độ | pycnocline |
 | xoáy thuận / xoáy nghịch | cyclonic / anticyclonic |
 | mảng rác | garbage patch |
 
@@ -203,7 +203,7 @@ A. 0,6 ngày B. 6,4 ngày C. 64 ngày D. 154 ngày
 ## 8. Checklist nghiệm thu
 
 1. `animations/hai-luu-mat/index.html` ≤ 500 KB; 0 request ra ngoài; 0 lỗi console ở 3 khung (1024×768, 390×844, 844×390).
-2. Cảnh 2 hiện "0,2–0,3 m/s" và "17–26 km"; không có hạt chuyển động dưới lớp nêm mật độ.
+2. Cảnh 2 hiện "0,2–0,3 m/s" và "17–26 km"; không có hạt chuyển động dưới nhảy mật độ.
 3. Cảnh 4: vòng Bắc bán cầu quay theo chiều kim đồng hồ, Nam bán cầu ngược (kiểm bằng dấu của tích có hướng vận tốc hạt quanh tâm vòng).
 4. Cảnh 5: công tắc tắt → vận tốc lớn nhất bờ tây và bờ đông bằng nhau trong 5%; bật → bờ tây ≥ 20 lần bờ đông; có dòng chữ "Bổ sung ngoài bài giảng".
 5. Cảnh 6 và mọi bản đồ có Biển Đông: có chấm và nhãn "Quần đảo Hoàng Sa (Việt Nam)", "Quần đảo Trường Sa (Việt Nam)" ở cả mức `toi-gian`.
