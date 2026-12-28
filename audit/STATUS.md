@@ -22,6 +22,8 @@ Trạng thái: audited → spec-approved → in-progress → in-review → appro
 | `hieu-ung-coriolis-en` | T2 | approved | bản tiếng Anh 14/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); thầy Phạm Tiến Đạt duyệt, nghiệm thu 14/12/2026 |
 | `van-chuyen-ekman` | T2 | approved | dựng 14/12/2026 theo phiếu đã duyệt và bài giảng Vận chuyển Ekman của thầy Phạm Tiến Đạt; thầy Đạt duyệt nội dung khi gộp PR |
 | `van-chuyen-ekman-en` | T2 | approved | bản tiếng Anh 14/12/2026, dùng chung mã sân khấu với bản tiếng Việt; thầy Phạm Tiến Đạt duyệt khi gộp PR |
+| `hoan-luu-nhiet-muoi` | T2 | approved | dựng 28/12/2026 theo bài giảng HDHDC Bài 7 của thầy Phạm Tiến Đạt, số đo phao Argo ở Biển Đông; thầy Đạt duyệt (Duyệt 2) 28/12/2026; chưa xem trên trình duyệt thật |
+| `hoan-luu-nhiet-muoi-en` | T2 | in-review | bản tiếng Anh 28/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chờ thầy Phạm Tiến Đạt duyệt |
 | `su-hinh-thanh-bao` | T2 | spec-approved | dựng lại; giao Codex (task 1) |
 
 Không phát hành: `_nguon/Chu ky trieu Mat Trang.html` (bản cũ, đã có bản `-latest`).

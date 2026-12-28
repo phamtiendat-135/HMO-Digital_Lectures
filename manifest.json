@@ -325,7 +325,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-28",
       "phienBan": "1.0.0",
-      "dungLuong": 273833,
+      "dungLuong": 273850,
       "giayThumb": 20,
       "canhThumb": 4,
       "tomTat": {
@@ -342,6 +342,48 @@
         "ungDung": [
           "Giải thích nguồn gốc nước lạnh dưới đáy Biển Đông.",
           "Làm cơ sở để hiểu vai trò của AMOC với khí hậu."
+        ]
+      }
+    },
+    {
+      "slug": "hoan-luu-nhiet-muoi-en",
+      "ten": "Deep Ocean Currents (Thermohaline Circulation)",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Surface water that cools and turns saltier grows heavy, sinks near the poles, then creeps along the sea floor of every ocean, all the way to the East Vietnam Sea.",
+      "tags": [
+        "deep ocean currents",
+        "thermohaline circulation",
+        "seawater density",
+        "water masses",
+        "AMOC",
+        "ocean conveyor",
+        "Luzon Strait",
+        "East Vietnam Sea",
+        "Argo",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-28",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 273269,
+      "giayThumb": 20,
+      "canhThumb": 4,
+      "tomTat": {
+        "kienThuc": [
+          "Deep currents are driven by differences in density, and density is set by temperature and salinity.",
+          "Surface water gets heavier when it cools, when sea ice rejects salt, or when it evaporates.",
+          "Water sinks in a few regions near the poles, then spreads through the whole ocean over about 1,000 years."
+        ],
+        "kyNang": [
+          "Read a temperature–salinity diagram to tell which water mass is denser.",
+          "Convert a speed in mm/s into km per year.",
+          "Estimate how long deep water takes to cover a given distance."
+        ],
+        "ungDung": [
+          "Explain where the cold water at the bottom of the East Vietnam Sea comes from.",
+          "Lay the groundwork for understanding the role of the AMOC in climate."
         ]
       }
     },

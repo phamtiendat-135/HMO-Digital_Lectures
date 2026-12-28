@@ -1,0 +1,163 @@
+{
+  "slug": "hoan-luu-nhiet-muoi-en",
+  "ten": "Deep Ocean Currents (Thermohaline Circulation)",
+  "moTa": "Surface water that cools and turns saltier grows heavy, sinks near the poles, then creeps along the sea floor of every ocean, all the way to the East Vietnam Sea.",
+  "loai": "2D",
+  "ngonNgu": "en",
+  "hocPhan": "",
+  "bai": "",
+  "tags": [
+    "deep ocean currents",
+    "thermohaline circulation",
+    "seawater density",
+    "water masses",
+    "AMOC",
+    "ocean conveyor",
+    "Luzon Strait",
+    "East Vietnam Sea",
+    "Argo",
+    "English"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-28",
+  "canhThumb": 4,
+  "giayThumb": 20,
+  "tomTat": {
+    "kienThuc": [
+      "Deep currents are driven by differences in density, and density is set by temperature and salinity.",
+      "Surface water gets heavier when it cools, when sea ice rejects salt, or when it evaporates.",
+      "Water sinks in a few regions near the poles, then spreads through the whole ocean over about 1,000 years."
+    ],
+    "kyNang": [
+      "Read a temperature–salinity diagram to tell which water mass is denser.",
+      "Convert a speed in mm/s into km per year.",
+      "Estimate how long deep water takes to cover a given distance."
+    ],
+    "ungDung": [
+      "Explain where the cold water at the bottom of the East Vietnam Sea comes from.",
+      "Lay the groundwork for understanding the role of the AMOC in climate."
+    ]
+  },
+  "nguon": "Sources: HMO General Oceanography lecture 7, Ocean currents (Pham Tien Dat); Argo float 2902696, cycle 1 (22 September 2016), GDAC archive; density from EOS-80 (Millero and Poisson, 1981), Deep-Sea Res. 28A, doi:10.1016/0198-0149(81)90122-9; Warren (1983), J. Mar. Res. 41, 327–347; Emile-Geay et al. (2003), J. Geophys. Res. 108, doi:10.1029/2001JC001058; Talley (2013), Oceanography 26(1), doi:10.5670/oceanog.2013.07; McCarthy et al. (2015), Prog. Oceanogr. 130, doi:10.1016/j.pocean.2014.10.006; Zhou et al. (2023), Nat. Commun. 14, doi:10.1038/s41467-023-37767-4; coastline and depth contours from Natural Earth. Limits: the paths of the water masses in scenes 5 and 6 are schematic, after the lecture; the speed of 1.27 mm/s is an average for illustration.",
+  "canh": [
+    {
+      "id": "bien-sau",
+      "ten": "What is a deep current?",
+      "giaiThich": "The wind drags only the top 100–200 m of water. Below the pycnocline the water still moves, but very slowly: this is a deep current. Lower an instrument into the East Vietnam Sea and the temperature falls from 29.5 °C at the surface to 2.5 °C at 2,000 m. No wind reaches that far. So what moves deep water, and where does this cold water come from?"
+    },
+    {
+      "id": "mat-do",
+      "ten": "Density: temperature and salinity",
+      "giaiThich": "Water that is denser than its surroundings sinks. Temperature and salinity set its density; σ₀ is density minus 1,000. Move the two sliders and see whether the parcel floats, hovers or sinks. Starting from East Vietnam Sea surface water, cooling by 27 °C raises σ₀ by 5.94, while adding 1.4 to salinity raises it by only 1.05.",
+      "bang": {
+        "cot": [
+          "Temperature (°C)",
+          "Salinity",
+          "σ₀"
+        ],
+        "dong": [
+          [
+            "29.5",
+            "33.2",
+            "20.55"
+          ],
+          [
+            "2.5",
+            "33.2",
+            "26.49"
+          ],
+          [
+            "29.5",
+            "34.6",
+            "21.60"
+          ],
+          [
+            "2.5",
+            "34.6",
+            "27.61"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ba-cach",
+      "ten": "Three ways to make surface water heavier",
+      "giaiThich": "One, cooling: from 29.5 to 19.5 °C, σ₀ rises by 2.98. Two, freezing: ice holds almost no salt, so the water left behind is saltier; from salinity 35 to 36, σ₀ rises by 0.81. Three, evaporation: water leaves and salt stays; one more unit of salinity adds 0.75. Near the poles, cold and ice act together, so water sinks deepest there."
+    },
+    {
+      "id": "ten-goi",
+      "ten": "Why “thermohaline”?",
+      "giaiThich": "Tropical water is salty but warm, so it floats. The North Pacific is cold but fresh: even at freezing point σ₀ reaches only 26.39, short of the 27.70 of deep water. The North Atlantic is both cold and salty, so its water sinks deep. It takes both heat and salt, hence the name thermohaline: thermo means heat, haline means salt."
+    },
+    {
+      "id": "xep-tang",
+      "ten": "Sinking water layers by density",
+      "giaiThich": "Slice the Atlantic from Antarctica to Greenland. North Atlantic Deep Water sinks near Greenland and flows south at a depth of 2–4 km. Antarctic Bottom Water, the heaviest, slides underneath and spreads north. Antarctic Intermediate Water is lighter and moves north at about 1 km. Each water mass settles at the level that matches its density."
+    },
+    {
+      "id": "bang-chuyen",
+      "ten": "The ocean conveyor",
+      "giaiThich": "Water sinks in a few small areas near Greenland and around Antarctica, spreads at depth into the Indian and Pacific Oceans, then slowly rises and returns near the surface. The Atlantic branch (AMOC) carries 17.2 Sv, equal to 1,143 Mekong Rivers. One loop takes about 1,000 years. Winds around Antarctica and mixing at depth bring the water back up."
+    },
+    {
+      "id": "cham-nghin-lan",
+      "ten": "A thousand times slower",
+      "giaiThich": "In one day the Gulf Stream travels about 155 km, while deep water creeps 110 m, about the length of a football pitch. The sum: a 40,000 km loop in 1,000 years is 40 km a year, or 1.27 mm/s. This is an average to give a feel for it; real speeds vary, and deep currents along the western edges of the oceans are faster."
+    },
+    {
+      "id": "bien-dong",
+      "ten": "Deep water enters the East Vietnam Sea",
+      "giaiThich": "The Luzon Strait is the only way in for deep water, over a sill at about 2,400 m. Cold, dense Pacific water spills over it at about 0.84 Sv, equal to 56 Mekong Rivers, fills the deep East Vietnam Sea and stays 30–70 years. So the 2.5 °C water at 2,000 m once sank near the poles, then crossed the Pacific to get here."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "hoan-luu-nhiet-muoi-en-q1",
+      "hoi": "Why is the deep circulation also called the thermohaline circulation?",
+      "phuongAn": [
+        "Because it exists only in warm, salty seas",
+        "Because temperature and salinity set the density, and density makes water sink",
+        "Because the wind carries heat and salt down to the sea floor",
+        "Because the temperature and salinity of deep water never change"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Thermo means heat and haline means salt; these two make water heavier or lighter."
+    },
+    {
+      "id": "hoan-luu-nhiet-muoi-en-q2",
+      "hoi": "Around Antarctica the surface water is already at freezing point. What can still make it denser?",
+      "phuongAn": [
+        "The water gets even colder",
+        "Heavy rain and snow",
+        "Ice forms and pushes salt into the water below",
+        "The wind blows harder"
+      ],
+      "dapAn": 2,
+      "giaiThich": "Water cannot get colder than its freezing point, so only salinity can still rise, as ice rejects salt."
+    },
+    {
+      "id": "hoan-luu-nhiet-muoi-en-q3",
+      "hoi": "Parcel A: 2 °C, salinity 34.9 (σ₀ = 27.89). Parcel B: −1.8 °C, salinity 32.8 (σ₀ = 26.39). Which one sinks deeper?",
+      "phuongAn": [
+        "B, because it is colder",
+        "A, because its higher salinity outweighs its extra warmth",
+        "Both the same",
+        "They cannot be compared"
+      ],
+      "dapAn": 1,
+      "giaiThich": "The σ₀ of A is 1.50 kg/m³ higher; colder does not always mean denser."
+    },
+    {
+      "id": "hoan-luu-nhiet-muoi-en-q4",
+      "hoi": "Deep water travels about 40 km a year. Roughly how long does it take to cover 12,000 km?",
+      "phuongAn": [
+        "3 years",
+        "30 years",
+        "300 years",
+        "3,000 years"
+      ],
+      "dapAn": 2,
+      "giaiThich": "12,000 ÷ 40 = 300 years."
+    }
+  ]
+}

@@ -282,6 +282,6 @@ export function canh8(c, t) {
     nhanDao(c, ng('*Hoàng Sa*\n(Việt Nam)', '*Hoang Sa*\n(Vietnam)'), mx(111), my(16.6) - (tg ? 34 : 28), { ...o, align: 'right' });
     nhanDao(c, ng('*Trường Sa*\n(Việt Nam)', '*Truong Sa*\n(Vietnam)'), mx(113.2), my(9.3) - (tg ? 30 : 26), { ...o, align: 'right' });
   }
-  chuThich(c, ng('Nước Thái Bình Dương lạnh, nặng, tràn qua ngưỡng 2.400 m', 'Cold, dense Pacific water spills over the 2,400 m sill'), 476, 104, 936, ep(tt, 4, 5), { w: 600 });
+  chuThich(c, ng('Nước Thái Bình Dương lạnh, nặng, tràn qua ngưỡng 2.400 m', 'Cold, dense Pacific water spills over the sill'), 476, 104, 936, ep(tt, 4, 5), { w: 600 });
   chuThich(c, ng('Lạnh và mặn → nặng → chìm → lan tới Biển Đông', 'Cold and salty → heavy → sinks → reaches the East Vietnam Sea'), 476, 246, 936, ep(tt, 18, 19), { w: 600, vien: C.orange });
 }

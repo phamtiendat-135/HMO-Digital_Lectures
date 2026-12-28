@@ -78,8 +78,8 @@ export function canh1(c, t) {
   chu(c, vn(29.5, 1) + ' °C', xR, yS1(toiGian() ? 430 : 300), { chinh: true, sz: 44, szTG: 60, w: 700, align: 'right', color: C.orangeDark, a: ep(t, 4.4, 5.2) });
   chu(c, vn(2.5, 1) + ' °C', xT1(5), yS1(1870), { chinh: true, sz: 44, szTG: 60, w: 700, color: C.cold, a: ep(t, 13.6, 14.4) });
   if (dayDu() && u > 0.02 && u < 0.995) nhanHop(c, `${vn(Math.round(z / 10) * 10)} m`, xF - 26, yF + 12, { sz: 30, align: 'right', a: aF });
-  chuThich(c, ng('Dòng chảy biển sâu: dưới nhảy\u00a0mật\u00a0độ, gió không với tới', 'Deep current: flow below the pycnocline, out of reach of the wind'), 20, yS1(720), 620, ep(t, 5, 6), { w: 600 });
-  chuThich(c, ng('Nước lạnh 2,5 °C này từ đâu đến?', 'Where does this 2.5 °C water come from?'), 20, yS1(1540), 720, ep(t, 15.5, 16.5), { w: 600, vien: C.orange, sz: 38 });
+  chuThich(c, ng('Dòng chảy biển sâu: dưới nhảy\u00a0mật\u00a0độ, gió không với tới', 'Deep current: flow below the pycnocline, beyond the wind'), 20, yS1(720), 620, ep(t, 5, 6), { w: 600 });
+  chuThich(c, ng('Nước lạnh 2,5 °C này từ đâu đến?', 'Where does this 2.5 °C water come\u00a0from?'), 20, yS1(1540), 720, ep(t, 15.5, 16.5), { w: 600, vien: C.orange, sz: 38 });
 }
 
 /* ================= Cảnh 2: mật độ do nhiệt độ và độ muối ================= */
@@ -131,9 +131,9 @@ export function canh2(c, t, dk) {
     chu(c, ng('nhiệt độ (°C)', 'temperature (°C)'), TS.x0 - 80, TS.y0 - 24, { sz: 34, w: 600 });
     chu(c, ng('đường cùng σ₀', 'lines of equal σ₀'), TS.x1, TS.y0 - 24, { sz: 30, align: 'right', color: C.ocean });
     // hai mốc của Biển Đông
-    for (const [a, b, n, dx, dy, al] of [[33.24, 29.45, ng('mặt Biển Đông', 'East Vietnam Sea surface'), 18, 50, 'left'], [34.61, 2.49, ng('sâu 2.000 m', '2,000 m deep'), 24, 11, 'left']]) {
+    for (const [a, b, n, dx, dy, al] of [[33.24, 29.45, ng('mặt Biển Đông', 'East Vietnam Sea|surface'), 18, 50, 'left'], [34.61, 2.49, ng('sâu 2.000 m', '2,000 m deep'), 24, 11, 'left']]) {
       c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath(); c.arc(xS2(a), yT2(b), 11, 0, TAU); c.stroke();
-      chu(c, n, xS2(a) + dx, yT2(b) + dy, { sz: 30, w: 600, align: al, color: '#fff', haloColor: '#1B5E9C' });
+      n.split('|').forEach((d, i) => chu(c, d, xS2(a) + dx, yT2(b) + dy + 34 * i, { sz: 30, w: 600, align: al, color: '#fff', haloColor: '#1B5E9C' }));
     }
   }
   if (toiGian()) {
@@ -177,7 +177,7 @@ export function canh2(c, t, dk) {
   const kq = noi ? ng('nổi', 'floats') : chim ? ng('chìm', 'sinks') : ng('lơ lửng', 'hovers');
   chu(c, 'σ₀ = ' + vn(s, 2), 1040, SRC_Y - 82, { chinh: true, sz: 56, szTG: 64, w: 700, align: 'center', color: C.orangeDark });
   nhanHop(c, kq, x + r + 16, noi || chim ? clamp(y + 14, BE.y0 + 60, BE.y1 - 16) : y - 20 < BE.y0 + 66 ? y + (toiGian() ? 78 : 56) : y - 20, { chinh: true, sz: 38, szTG: 60, w: 700, color: noi ? C.orangeDark : C.cold, a: ep(tt, 0.4, 1) });
-  if (dayDu()) chu(c, ng('Nặng hơn nước quanh nó thì chìm', 'Heavier than the water around it: it sinks'), 1040, SRC_Y - 26, { sz: 36, w: 600, align: 'center', color: C.navy, maxW: 620 });
+  if (dayDu()) chu(c, ng('Nặng hơn nước quanh nó thì chìm', 'Denser than its surroundings: sinks'), 1040, SRC_Y - 26, { sz: 36, w: 600, align: 'center', color: C.navy, maxW: 620 });
 }
 
 /* ================= Cảnh 3: ba cách làm nước mặt nặng thêm ================= */
