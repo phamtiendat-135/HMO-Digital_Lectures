@@ -1,6 +1,6 @@
 # hoan-luu-nhiet-muoi — Hoàn lưu nhiệt muối: vì sao nước chìm và chảy dưới đáy đại dương
 
-> Bản kịch bản chờ **Duyệt 1**, soạn ngày 28/12/2026. Mục ghi "đề xuất, chờ duyệt" là người dựng tự đề xuất. Mọi số tính lại bằng `specs/hoan-luu-nhiet-muoi-so-lieu.py`. Tài liệu thiết kế đi kèm: `docs/superpowers/specs/2026-12-28-hoan-luu-nhiet-muoi-design.md`.
+> Bản kịch bản soạn ngày 28/12/2026; **Duyệt 1** đã có ngày 28/12/2026 ("Duyệt, dựng đi"), giữ mọi đề xuất. Mục ghi "đề xuất, chờ duyệt" là người dựng tự đề xuất. Mọi số tính lại bằng `specs/hoan-luu-nhiet-muoi-so-lieu.py`. Tài liệu thiết kế đi kèm: `docs/superpowers/specs/2026-12-28-hoan-luu-nhiet-muoi-design.md`.
 
 ## 1. Định danh
 
@@ -79,7 +79,7 @@ Không còn số `[CẦN NGUỒN]`. Giới hạn ghi vào dòng nguồn hoặc l
 | Dữ liệu | Bộ | Dùng ở | Trạng thái |
 |---|---|---|---|
 | Nhiệt độ, độ muối theo độ sâu ở Biển Đông | phao Argo 2902696, chu kỳ 1 (22/9/2016), kho GDAC | cảnh 1, 2 | đã tải, đã đọc |
-| Đường đẳng sâu 200, 1.000, …, 6.000 m | Natural Earth 1:10 triệu | đáy biển cảnh 5 (tuyến 74°N–69°B giữa Đại Tây Dương) và cảnh 8 (tuyến 115,5–127°Đ qua eo Luzon) | đã tải, đã thử: thấy sống núi giữa Đại Tây Dương, bồn Biển Đông, sống núi Luzon |
+| Đường đẳng sâu 200, 1.000, …, 6.000 m | Natural Earth 1:10 triệu | đáy biển cảnh 5 (tuyến 76,5°N–69°B theo các bồn sâu phía tây Đại Tây Dương, tránh cung Scotia và mũi Flemish) và cảnh 8 (tuyến 115,5–127°Đ qua eo Luzon) | đã tải, đã dùng |
 | Đường bờ thế giới | Natural Earth 1:110 triệu | cảnh 6 | cùng cách với `src/hai-luu-mat/the-gioi.js`, mở rộng tới 78°N để có biển Weddell và biển Ross |
 | Đường bờ Biển Đông, chấm đảo Hoàng Sa, Trường Sa | `src/van-chuyen-ekman/duong-bo.js`, `bando-du-lieu.js` | cảnh 6, 8 | có sẵn |
 
@@ -233,3 +233,11 @@ A. 3 năm B. 30 năm C. 300 năm D. 3.000 năm
 2. Cảnh 6 thêm một câu: nước sâu trồi lên nhờ gió quanh Nam Cực và xáo trộn (Talley, 2013), để sinh viên không nghĩ mật độ một mình kéo được cả vòng. — *Đề xuất:* giữ một câu.
 3. Slide 29 ghi 154 km/ngày và 1.403 lần; với 1,8 m/s thì ra 155 km/ngày và khoảng 1.419 lần. — *Đề xuất:* animation ghi 155 km và "hơn một nghìn lần"; anh sửa slide khi tiện.
 4. Đoạn Giải thích, 4 câu hỏi và bảng thuật ngữ ở mục 7 có cần sửa gì không?
+
+## Thay đổi khi dựng (sau Duyệt 1)
+
+- Cảnh 2 mở với khối nước 2,5 °C, độ muối 33,2 (dòng thứ hai của bảng) để người xem thấy ngay khối nước chìm tới tầng của nó; giá trị nước mặt vẫn chọn được bằng thanh trượt.
+- Cảnh 2: bể nước dùng cột nước Argo thật, thước độ sâu theo căn bậc hai để nhìn rõ lớp trên.
+- Cảnh 4: ba cột đặt theo thước σ₀ (nhẹ ở trên, nặng ở dưới), không theo độ sâu; ghi rõ ở dòng ghi chú.
+- Cảnh 7: chú thích thứ hai đổi thành "Gulf Stream nhanh gấp hơn 1.000 lần nước sâu" cho dễ đọc.
+- Cảnh 7: 1,8 m/s ứng với 155,5 km một ngày; hình ghi 155 km cho khớp bài Hải lưu mặt.
