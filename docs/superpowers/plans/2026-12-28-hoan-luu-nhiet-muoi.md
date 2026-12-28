@@ -1,4 +1,4 @@
-# Kế hoạch dựng: animation "Hoàn lưu nhiệt muối" (`hoan-luu-nhiet-muoi`)
+# Kế hoạch dựng: animation "Dòng chảy biển sâu (Hoàn lưu nhiệt – muối)" (`hoan-luu-nhiet-muoi`)
 
 Duyệt 1: chủ bài duyệt ngày 28/12/2026 ("Duyệt, dựng đi"), giữ cả ba đề xuất mở. Kịch bản: `specs/hoan-luu-nhiet-muoi.md`. Thiết kế: `docs/superpowers/specs/2026-12-28-hoan-luu-nhiet-muoi-design.md`. Người dựng làm trực tiếp trong một phiên, từng việc một.
 
@@ -9,7 +9,7 @@ Duyệt 1: chủ bài duyệt ngày 28/12/2026 ("Duyệt, dựng đi"), giữ c�
 | 0 | nhánh `anim/hoan-luu-nhiet-muoi` | từ `claude/relaxed-meitner-q01202` và commit kịch bản | |
 | 1 | `specs/hoan-luu-nhiet-muoi-du-lieu.py` → `src/hoan-luu-nhiet-muoi/du-lieu.js` | xuất `ARGO` `[[z, T, S], …]` (phao 2902696, chu kỳ 1), `DAY_DTD` `[[vĩ độ, sâu m], …]`, `DAY_LUZON` `[[km, sâu m], …]`, `THE_GIOI` (đa giác, −78…80°) | ≤ 80 KB; 29,45 °C ở mặt, 2,49 °C ở 2.003 dbar; ngưỡng Luzon đúng 2.400 m |
 | 2 | `src/…/vat-ly.js` | `sigma(S, T)`, `dongBang(S)`, `tangCanBang(sig)` → độ sâu (m) trong cột nước Argo, `khoiNuocDTD(phi)` → các mặt phân tầng, `NUOC_SAU = 27,70` | bốn cặp của slide 23 trong 0,01; B không vượt 27,70; nước đáy luôn dưới nước sâu |
-| 3 | `src/…/bang-chuyen.js` | đường dòng sâu, dòng mặt (kinh độ 20…380), làm trơn, đo chiều dài | không điểm nào nằm trong `THE_GIOI` |
+| 3 | `src/…/bang-chuyen.js` | đường nhánh sâu, nhánh mặt (kinh độ 20…380), làm trơn, đo chiều dài | không điểm nào nằm trong `THE_GIOI` |
 | 4 | `src/…/ve-chung.js` | chữ, chú thích, mũi tên, nước, đáy, trời: chép từ bài Dòng triều (bản đã duyệt) | |
 | 5 | `src/…/main.js` | 8 cảnh, hai thanh trượt ở cảnh 2 | checklist mục 8 của kịch bản |
 | 6 | `noidung/hoan-luu-nhiet-muoi.json` | Giải thích, bảng cảnh 2, 4 câu hỏi, tóm tắt | build kiểm cấu trúc; đếm tiếng |

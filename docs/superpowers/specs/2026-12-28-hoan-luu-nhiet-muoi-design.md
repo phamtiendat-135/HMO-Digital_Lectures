@@ -1,4 +1,4 @@
-# Thiết kế: animation "Hoàn lưu nhiệt muối" (`hoan-luu-nhiet-muoi`)
+# Thiết kế: animation "Dòng chảy biển sâu (Hoàn lưu nhiệt – muối)" (`hoan-luu-nhiet-muoi`)
 
 Ngày 28/12/2026. Chủ bài: TS. Phạm Tiến Đạt. Trạng thái: **chờ chủ bài duyệt** (cùng lúc với Duyệt 1 của kịch bản `specs/hoan-luu-nhiet-muoi.md`). Từng cảnh, số liệu, nguồn, câu hỏi và checklist nằm trong kịch bản.
 
@@ -6,7 +6,7 @@ Ngày 28/12/2026. Chủ bài: TS. Phạm Tiến Đạt. Trạng thái: **chờ c
 
 - **Cái gì:** animation cho Phần 2 (Hoàn lưu sâu, slide 21–32) của Bài 7 "Hải lưu", học phần Hải dương học đại cương.
 - **Cho ai:** sinh viên năm 1 tự học trên điện thoại (màn dọc) và giảng viên trình chiếu (4:3).
-- **Vì sao:** chủ bài muốn sinh viên hiểu cơ chế tạo ra hải lưu sâu và vì sao nó có tên "hoàn lưu nhiệt muối". Nước chìm, xếp tầng và lan đi là chuyển động theo thời gian, slide chỉ có mũi tên đứng yên.
+- **Vì sao:** chủ bài muốn sinh viên hiểu cơ chế tạo ra dòng chảy biển sâu và vì sao nó có tên "hoàn lưu nhiệt – muối". Nước chìm, xếp tầng và lan đi là chuyển động theo thời gian, slide chỉ có mũi tên đứng yên.
 - **Vị trí trong bộ bài:** nối tiếp Hải lưu mặt. Bài đó mở bằng Câu 1 ở slide 3 (chai nhựa); bài này mở bằng Câu 2 ở slide 3 (nước 2,5 °C dưới Biển Đông) và trả lời ở cảnh cuối.
 
 ## 2. Mục tiêu, không làm, và điều coi là thất bại

@@ -1,4 +1,4 @@
-// Vật lý của bài Hoàn lưu nhiệt muối: mật độ nước biển, tầng cân bằng, mặt phân tầng Đại Tây Dương.
+// Vật lý của bài Dòng chảy biển sâu: mật độ nước biển, tầng cân bằng, mặt phân tầng Đại Tây Dương.
 // Hàm thuần, không phụ thuộc trình duyệt; đối chiếu số bằng specs/hoan-luu-nhiet-muoi-so-lieu.py.
 import { ARGO, DAY_DTD } from './du-lieu.js';
 

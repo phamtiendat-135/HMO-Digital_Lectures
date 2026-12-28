@@ -1,4 +1,4 @@
-# hoan-luu-nhiet-muoi — Hoàn lưu nhiệt muối: vì sao nước chìm và chảy dưới đáy đại dương
+# hoan-luu-nhiet-muoi — Dòng chảy biển sâu (Hoàn lưu nhiệt – muối): vì sao nước chìm và chảy dưới đáy đại dương
 
 > Bản kịch bản soạn ngày 28/12/2026; **Duyệt 1** đã có ngày 28/12/2026 ("Duyệt, dựng đi"), giữ mọi đề xuất. Mục ghi "đề xuất, chờ duyệt" là người dựng tự đề xuất. Mọi số tính lại bằng `specs/hoan-luu-nhiet-muoi-so-lieu.py`. Tài liệu thiết kế đi kèm: `docs/superpowers/specs/2026-12-28-hoan-luu-nhiet-muoi-design.md`.
 
@@ -16,7 +16,7 @@
 Mục tiêu học tập:
 1. **Giải thích** vì sao mật độ, chứ không phải gió, làm nước sâu chuyển động.
 2. **Nêu** ba cách làm nước mặt nặng thêm và nơi điều đó xảy ra mạnh nhất.
-3. **Giải thích** tên gọi "hoàn lưu nhiệt muối" bằng một ví dụ cho thấy phải đủ cả lạnh và mặn.
+3. **Giải thích** tên gọi "hoàn lưu nhiệt – muối" bằng một ví dụ cho thấy phải đủ cả lạnh và mặn.
 4. **Mô tả** đường đi của nước sâu từ gần hai cực tới Biển Đông và **ước tính** thời gian đi.
 
 ## 2. Đối chiếu phiếu và bản nháp 20/12
@@ -70,7 +70,7 @@ Bản nháp 7 cảnh của phiên 20/12 (chưa được duyệt) so với bài g
 Không còn số `[CẦN NGUỒN]`. Giới hạn ghi vào dòng nguồn hoặc lời giải thích:
 
 - σ₀ là mật độ ở áp suất mặt biển, đủ để so sánh nước mặt với nước sâu trong bài này; so hai khối nước ở đáy phải tính thêm áp suất, nên cảnh 5 không ghi σ₀ của từng khối.
-- 1,27 mm/s là số trung bình minh họa từ 40.000 km và 1.000 năm; dòng sâu sát bờ tây nhanh hơn nhiều.
+- 1,27 mm/s là số trung bình minh họa từ 40.000 km và 1.000 năm; dòng chảy biển sâu sát bờ tây nhanh hơn nhiều.
 - Cảnh 5 và cảnh 6 là sơ đồ: đường đi của khối nước vẽ theo slide 26–28, không phải số đo.
 - Đường đẳng sâu Natural Earth cách nhau 1.000 m nên không thấy được đáy kênh Bashi; ở cảnh 8, ngưỡng đặt đúng 2.400 m theo Zhou và nnk. (2023), phần đáy còn lại lấy từ đẳng sâu.
 
@@ -87,7 +87,7 @@ Không còn số `[CẦN NGUỒN]`. Giới hạn ghi vào dòng nguồn hoặc l
 
 | ID | Loại | Vị trí | Mô tả | Tiêu chí nghiệm thu |
 |---|---|---|---|---|
-| S-01 | Dựng cảnh | Cảnh 1 `hai-luu-sau` | Mặt cắt Biển Đông: lớp mặt chạy theo gió, nước sâu nhích rất chậm; máy đo hạ xuống 2.000 m, đường nhiệt độ vẽ dần | đường nhiệt độ đúng số đo Argo; hiện 29,5 °C và 2,5 °C |
+| S-01 | Dựng cảnh | Cảnh 1 `bien-sau` | Mặt cắt Biển Đông: lớp mặt chạy theo gió, nước sâu nhích rất chậm; máy đo hạ xuống 2.000 m, đường nhiệt độ vẽ dần | đường nhiệt độ đúng số đo Argo; hiện 29,5 °C và 2,5 °C |
 | S-02 | Điều khiển | Cảnh 2 `mat-do` | Thanh trượt nhiệt độ (−1,8 đến 30 °C) và độ muối (32 đến 37); biểu đồ T–S có đường σ₀; bể nước với khối nước nổi, lơ lửng hoặc chìm | 29,5 / 33,2 → 20,55 (nổi); 2,5 / 34,6 → 27,61 (chìm); 2,5 / 33,2 → 26,49 |
 | S-03 | Dựng cảnh | Cảnh 3 `ba-cach` | Ba khung cạnh nhau, chạy cùng lúc: lạnh đi, băng loại muối, bốc hơi | hiện +2,98; +0,81; +0,75 |
 | S-04 | Dựng cảnh | Cảnh 4 `ten-goi` | Ba khối nước cùng thử chìm: mặn mà ấm; lạnh mà ít muối; vừa lạnh vừa mặn; chữ THERMO + HALINE ghép lại | chỉ khối thứ ba xuống sâu; có dòng "Bổ sung ngoài bài giảng: Warren (1983)" |
@@ -98,7 +98,7 @@ Không còn số `[CẦN NGUỒN]`. Giới hạn ghi vào dòng nguồn hoặc l
 | S-09 | Dữ liệu | `specs/hoan-luu-nhiet-muoi-du-lieu.py` | Tải và rút gọn Argo, đẳng sâu, đường bờ thành `src/hoan-luu-nhiet-muoi/du-lieu.js` | chạy lại cho cùng kết quả; ≤ 80 KB |
 | S-10 | Mức nhãn | Mọi cảnh | `toi-gian`: giữ số chính, tên khối nước, tên đại dương, hai quần đảo; `tat`: không chữ | ảnh 390×844 |
 | S-11 | Nội dung tự học | `noidung/hoan-luu-nhiet-muoi.json` | theo mục 7 | ≤ 67 tiếng mỗi đoạn; đúng 4 câu |
-| S-12 | Trang chủ | `noidung/hoan-luu-nhiet-muoi.json` | `hocPhan` "Hải dương học đại cương", `bai` "Bài 7", tags "hoàn lưu", `canhThumb` 4, `giayThumb` 20 | bài nằm cạnh Hải lưu mặt |
+| S-12 | Trang chủ | `noidung/hoan-luu-nhiet-muoi.json` | `hocPhan` "Hải dương học đại cương", `bai` "Bài 7", tags có "hoàn lưu nhiệt – muối" để trang chủ xếp vào nhóm Hoàn lưu, `canhThumb` 4, `giayThumb` 20 | bài nằm cạnh Hải lưu mặt |
 
 Quy tắc hình cho mọi cảnh (rút từ góp ý của chủ bài ở ba bài trước): mặt nước lượn mềm; đáy và bờ thoải, lấy từ số đo; không có khối mờ đè lên cảnh; các trường hợp trái nhau chạy cùng lúc; chú thích tối đa hai dòng; nhãn hai quần đảo nhỏ, đặt sát chấm đảo.
 
@@ -113,7 +113,7 @@ Thời gian theo tốc độ 1×. Mỗi cảnh ≤ 2 chú thích, mỗi chú th�
 
 | # | id | Loại | Giây | Hình và chuyển động | Chữ trên sân khấu (đầy đủ) | Giữ ở tối giản |
 |---|---|---|---|---|---|---|
-| 1 | `hai-luu-sau` | có giờ | 0–22 | Mặt cắt Biển Đông, mặt nước lượn theo gió. Lớp 100–200 m trên cùng chạy nhanh, bên dưới hạt nước chỉ nhích. Máy đo hạ từ mặt xuống 2.000 m, bên phải vẽ dần đường nhiệt độ Argo | "Hải lưu sâu: dòng chảy dưới lớp nêm mật độ, gió không với tới"; "Nước lạnh 2,5 °C này từ đâu đến?" | 29,5 °C; 2,5 °C |
+| 1 | `bien-sau` | có giờ | 0–22 | Mặt cắt Biển Đông, mặt nước lượn theo gió. Lớp 100–200 m trên cùng chạy nhanh, bên dưới hạt nước chỉ nhích. Máy đo hạ từ mặt xuống 2.000 m, bên phải vẽ dần đường nhiệt độ Argo | "Dòng chảy biển sâu: dưới lớp nêm mật độ, gió không với tới"; "Nước lạnh 2,5 °C này từ đâu đến?" | 29,5 °C; 2,5 °C |
 | 2 | `mat-do` | tự do, `lap: 12` | | Trái: biểu đồ T–S với đường σ₀ cong, chấm cam là khối nước đang chọn. Phải: bể nước phân tầng (mặt 20,55, sâu 27,61), khối nước trôi tới tầng có mật độ bằng nó | "Nặng hơn xung quanh thì chìm"; giá trị σ₀ lớn | σ₀; chữ "nổi", "lơ lửng", "chìm" |
 | 3 | `ba-cach` | có giờ | 22–44 | Ba khung chạy cùng lúc: gió lạnh lấy nhiệt; băng dày dần, hạt muối rơi xuống; nắng làm nước bay hơi, muối ở lại. Dưới mỗi khung dòng nước nặng chìm, số σ₀ tăng dần. Cuối cảnh khung 1 và 2 sáng lên | "Ba cách làm nước mặt nặng thêm"; "Gần cực: vừa lạnh vừa có băng" | +2,98; +0,81; +0,75 |
 | 4 | `ten-goi` | có giờ | 44–70 | Ba cột nước cạnh nhau, có vạch ngang "nước sâu 27,70". Cả ba cùng thử chìm: A dừng ngay sát mặt, B lạnh dần tới lúc đóng băng nhưng dừng ở tầng nông, C lạnh dần rồi xuống sâu. Sau đó "THERMO nhiệt" và "HALINE muối" ghép thành tên | "Mặn mà ấm: nổi"; "Lạnh mà ít muối: chìm nông"; "Lạnh và mặn: chìm sâu" | tên ba khối; "nhiệt + muối" |
@@ -126,19 +126,19 @@ Tổng thời lượng cảnh có giờ (`thoiLuong`): 162 s.
 
 ## 7. Nội dung tự học
 
-`ten`: Hoàn lưu nhiệt muối  
+`ten`: Dòng chảy biển sâu (Hoàn lưu nhiệt – muối)  
 `moTa`: Nước mặt lạnh đi và mặn lên thì nặng, chìm gần hai cực, rồi lan rất chậm khắp đáy đại dương tới tận Biển Đông.  
 `nguon`: "Nguồn: bài giảng HDHDC Bài 7 (Phạm Tiến Đạt); phao Argo 2902696; mật độ tính bằng EOS-80 (Millero và Poisson, 1981); Warren (1983); Emile-Geay và nnk. (2003); Talley (2013); McCarthy và nnk. (2015); Zhou và nnk. (2023); đường bờ và độ sâu Natural Earth."
 
 ### Mục tiêu bài học (`tomTat`)
 
-- **Kiến thức:** Hải lưu sâu do chênh lệch mật độ, mà mật độ do nhiệt độ và độ muối quyết định. Nước mặt nặng thêm khi lạnh đi, khi băng loại muối hoặc khi bốc hơi. Nước chìm ở vài vùng gần hai cực rồi lan khắp đại dương trong khoảng 1.000 năm.
+- **Kiến thức:** Dòng chảy biển sâu do chênh lệch mật độ, mà mật độ do nhiệt độ và độ muối quyết định. Nước mặt nặng thêm khi lạnh đi, khi băng loại muối hoặc khi bốc hơi. Nước chìm ở vài vùng gần hai cực rồi lan khắp đại dương trong khoảng 1.000 năm.
 - **Kỹ năng:** Đọc biểu đồ nhiệt độ – độ muối để biết khối nước nào nặng hơn. Đổi tốc độ mm/s sang km/năm. Ước tính thời gian nước sâu đi một quãng đường.
 - **Ứng dụng:** Giải thích nguồn gốc nước lạnh dưới đáy Biển Đông. Làm cơ sở để hiểu vai trò của AMOC với khí hậu.
 
 ### Giải thích từng cảnh (đề xuất, chờ duyệt)
 
-**Cảnh 1 — Hải lưu sâu là gì.** Gió chỉ kéo được lớp nước 100–200 m trên cùng. Dưới lớp nêm mật độ, nước vẫn chảy nhưng rất chậm: đó là hải lưu sâu. Thả máy đo xuống Biển Đông, nhiệt độ giảm từ 29,5 °C ở mặt còn 2,5 °C ở 2.000 m. Ở dưới đó không có gió. Vậy cái gì làm nước sâu chuyển động, và nước lạnh này từ đâu đến?
+**Cảnh 1 — Dòng chảy biển sâu là gì.** Gió chỉ kéo được lớp nước 100–200 m trên cùng. Dưới lớp nêm mật độ, nước vẫn chảy nhưng rất chậm: đó là dòng chảy biển sâu. Thả máy đo xuống Biển Đông, nhiệt độ giảm từ 29,5 °C ở mặt còn 2,5 °C ở 2.000 m. Dưới đó không có gió. Vậy cái gì làm nước sâu chuyển động, và nước lạnh này từ đâu đến?
 
 **Cảnh 2 — Mật độ: nhiệt độ và độ muối.** Nước nặng hơn xung quanh thì chìm. Độ nặng đó là mật độ, do nhiệt độ và độ muối quyết định; σ₀ là mật độ trừ đi 1.000. Kéo hai thanh trượt và xem khối nước nổi, lơ lửng hay chìm. Từ nước mặt Biển Đông, làm lạnh 27 °C thì σ₀ tăng 5,94, còn thêm 1,4 độ muối chỉ tăng 1,05.
 
@@ -146,19 +146,19 @@ Bảng `bang`: cột Nhiệt độ (°C) | Độ muối | σ₀; dòng: 29,5 | 3
 
 **Cảnh 3 — Ba cách làm nước mặt nặng thêm.** Một, lạnh đi: từ 29,5 xuống 19,5 °C, σ₀ tăng 2,98. Hai, đóng băng: băng gần như không giữ muối, nước còn lại mặn hơn; độ muối từ 35 lên 36 thì σ₀ tăng 0,81. Ba, bốc hơi: nước bay đi, muối ở lại; thêm 1 độ muối, σ₀ tăng 0,75. Gần cực vừa lạnh vừa có băng nên nước chìm sâu nhất.
 
-**Cảnh 4 — Vì sao gọi là nhiệt muối.** Nước nhiệt đới mặn mà ấm thì vẫn nổi. Bắc Thái Bình Dương lạnh nhưng ít muối: lạnh tới lúc đóng băng, σ₀ chỉ đạt 26,39, chưa bằng nước sâu 27,70. Bắc Đại Tây Dương vừa lạnh vừa mặn nên chìm sâu. Phải đủ cả nhiệt và muối, vì vậy có tên hoàn lưu nhiệt muối (thermohaline): thermo là nhiệt, haline là muối.
+**Cảnh 4 — Vì sao gọi là hoàn lưu nhiệt – muối.** Nước nhiệt đới mặn mà ấm thì vẫn nổi. Bắc Thái Bình Dương lạnh nhưng ít muối: lạnh tới lúc đóng băng, σ₀ chỉ đạt 26,39, chưa bằng nước sâu 27,70. Bắc Đại Tây Dương vừa lạnh vừa mặn nên chìm sâu. Phải đủ cả nhiệt và muối, vì vậy có tên hoàn lưu nhiệt – muối (thermohaline): thermo là nhiệt, haline là muối.
 
 **Cảnh 5 — Nước chìm xếp tầng theo mật độ.** Cắt dọc Đại Tây Dương từ Nam Cực tới Greenland. Nước sâu Bắc Đại Tây Dương chìm gần Greenland, chảy về nam ở độ sâu 2–4 km. Nước đáy Nam Cực nặng nhất, luồn xuống dưới cùng và tỏa lên phía bắc. Nước trung gian Nam Cực nhẹ hơn, đi về bắc ở khoảng 1 km. Mỗi khối nước nằm đúng tầng của nó.
 
 **Cảnh 6 — Băng chuyền đại dương.** Nước chìm ở vài vùng nhỏ gần Greenland và quanh Nam Cực, lan dưới sâu sang Ấn Độ Dương, Thái Bình Dương, rồi trồi dần lên và theo lớp mặt trở về. Nhánh Đại Tây Dương (AMOC) chở 17,2 Sv, bằng 1.143 sông Mê Công. Một vòng mất khoảng 1.000 năm. Nước trồi lên được là nhờ gió quanh Nam Cực và sự xáo trộn dưới sâu.
 
-**Cảnh 7 — Chậm hơn một nghìn lần.** Trong một ngày, Gulf Stream đi khoảng 155 km, còn nước sâu chỉ nhích 110 m, cỡ một sân bóng đá. Cách tính: vòng 40.000 km đi trong 1.000 năm là 40 km mỗi năm, tức 1,27 mm/s. Đây là số trung bình để hình dung; tốc độ thật khác nhau tùy nơi, dòng sâu sát bờ tây đại dương nhanh hơn.
+**Cảnh 7 — Chậm hơn một nghìn lần.** Trong một ngày, Gulf Stream đi khoảng 155 km, còn nước sâu chỉ nhích 110 m, cỡ một sân bóng đá. Cách tính: vòng 40.000 km đi trong 1.000 năm là 40 km mỗi năm, tức 1,27 mm/s. Đây là số trung bình để hình dung; tốc độ thật khác nhau tùy nơi, dòng chảy biển sâu sát bờ tây đại dương nhanh hơn.
 
 **Cảnh 8 — Nước sâu vào Biển Đông.** Eo Luzon là lối duy nhất cho nước sâu, ngưỡng khoảng 2.400 m. Nước Thái Bình Dương lạnh và nặng tràn qua ngưỡng, khoảng 0,84 Sv, bằng 56 sông Mê Công, rồi lấp đầy đáy Biển Đông và ở lại 30–70 năm. Vậy nước 2,5 °C ở 2.000 m từng chìm gần cực, đi qua Thái Bình Dương, rồi mới tới đây.
 
 ### Câu hỏi tự kiểm tra (đề xuất, chờ duyệt)
 
-**hoan-luu-nhiet-muoi-q1** (nhớ – hiểu). Vì sao hoàn lưu sâu được gọi là hoàn lưu nhiệt muối?  
+**hoan-luu-nhiet-muoi-q1** (nhớ – hiểu). Vì sao dòng chảy biển sâu còn được gọi là hoàn lưu nhiệt – muối?  
 A. Vì nó chỉ có ở vùng biển ấm và mặn B. Vì nhiệt độ và độ muối quyết định mật độ, và mật độ làm nước chìm C. Vì gió mang nhiệt và muối xuống đáy D. Vì nhiệt độ và độ muối của nước sâu không đổi  
 Đáp án: **B**. Thermo là nhiệt, haline là muối; hai đại lượng này làm nước nặng hay nhẹ.
 
@@ -178,8 +178,8 @@ A. 3 năm B. 30 năm C. 300 năm D. 3.000 năm
 
 | Tiếng Việt | Tiếng Anh |
 |---|---|
-| hải lưu sâu | deep ocean current |
-| hoàn lưu nhiệt muối | thermohaline circulation |
+| dòng chảy biển sâu | deep ocean current |
+| hoàn lưu nhiệt – muối | thermohaline circulation |
 | hoàn lưu đảo lộn kinh hướng Đại Tây Dương | Atlantic meridional overturning circulation (AMOC) |
 | băng chuyền đại dương | ocean conveyor belt |
 | lớp nêm mật độ | pycnocline |
@@ -242,3 +242,4 @@ A. 3 năm B. 30 năm C. 300 năm D. 3.000 năm
 - Cảnh 7: chú thích thứ hai đổi thành "Gulf Stream nhanh gấp hơn 1.000 lần nước sâu" cho dễ đọc.
 - Cảnh 7: 1,8 m/s ứng với 155,5 km một ngày; hình ghi 155 km cho khớp bài Hải lưu mặt.
 - Góp ý Duyệt 2 (28/12): cảnh 2 thêm thang σ₀ giữa hai hình, cùng mốc và cùng màu với thước σ₀ của bể nước; đường cam nối giá trị của khối nước ở cả hai hình. Ở mức tối giản cả hai thang vẫn có số. Cảnh 4 ở mức tối giản thêm số trên thước và σ₀ của từng khối.
+- Tên bài theo lời chủ bài ngày 28/12: "Dòng chảy biển sâu (Hoàn lưu nhiệt – muối)"; trong lời bài dùng "dòng chảy biển sâu" và "hoàn lưu nhiệt – muối" (gạch ngang ngắn, có dấu cách hai bên). Giữ "nước sâu" khi nói về khối nước, và giữ tên phần của bài giảng gốc ở mục 1.

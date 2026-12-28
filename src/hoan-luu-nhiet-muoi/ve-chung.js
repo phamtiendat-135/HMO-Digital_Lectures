@@ -1,4 +1,4 @@
-// Hàm vẽ chung của bài Hoàn lưu nhiệt muối: chữ, chú thích, mũi tên, nước, trời, đáy biển, nhãn hai quần đảo.
+// Hàm vẽ chung của bài Dòng chảy biển sâu: chữ, chú thích, mũi tên, nước, trời, đáy biển, nhãn hai quần đảo.
 // Kiểu vẽ theo bài Dòng triều và Hải lưu mặt để cả bộ bài cùng một dáng. Mọi hàm nhận c (ngữ cảnh canvas) và không giữ trạng thái.
 export const W = 1440, H = 1080, TOP = 86, SRC_Y = 952;
 export const C = {

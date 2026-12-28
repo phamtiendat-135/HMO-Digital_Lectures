@@ -1,10 +1,10 @@
-// Cảnh 1–4: hải lưu sâu là gì → mật độ → ba cách làm nước mặt nặng thêm → vì sao gọi là nhiệt muối.
+// Cảnh 1–4: dòng chảy biển sâu là gì → mật độ → ba cách làm nước mặt nặng thêm → vì sao gọi là hoàn lưu nhiệt – muối.
 import { W, TOP, SRC_Y, C, TAU, F, ST, ng, vn, clamp, lerp, prog, ease, ep, rn, dayDu, toiGian, coChu, rrect, oval, sac, chu, nhanHop, chuThich, muiTen, muiTenKhoi, duongCong, matBien, vienNuoc, troi, may, vetHat, mauSigma, mauMoc, tron } from './ve-chung.js';
 import { sigma, nhietDoBD, doMuoiBD, tangCanBang, NUOC_SAU, KHOI, dongBang } from './vat-ly.js';
 
 const troiQua = (t) => (ST.giam ? 0 : t);
 
-/* ================= Cảnh 1: hải lưu sâu là gì ================= */
+/* ================= Cảnh 1: dòng chảy biển sâu là gì ================= */
 const X1 = 900, Y0_1 = 262, PX_1 = 0.316;          // mặt cắt trái rộng 900 px; 2.000 m = 632 px
 const yS1 = (z) => Y0_1 + z * PX_1;
 const xT1 = (T) => 1004 + (T / 30) * 366;
@@ -78,7 +78,7 @@ export function canh1(c, t) {
   chu(c, vn(29.5, 1) + ' °C', xR, yS1(toiGian() ? 430 : 300), { chinh: true, sz: 44, szTG: 60, w: 700, align: 'right', color: C.orangeDark, a: ep(t, 4.4, 5.2) });
   chu(c, vn(2.5, 1) + ' °C', xT1(5), yS1(1870), { chinh: true, sz: 44, szTG: 60, w: 700, color: C.cold, a: ep(t, 13.6, 14.4) });
   if (dayDu() && u > 0.02 && u < 0.995) nhanHop(c, `${vn(Math.round(z / 10) * 10)} m`, xF - 26, yF + 12, { sz: 30, align: 'right', a: aF });
-  chuThich(c, ng('Hải lưu sâu: dòng chảy dưới lớp nêm mật độ, gió không với tới', 'Deep current: flow below the pycnocline, out of reach of the wind'), 20, yS1(720), 620, ep(t, 5, 6), { w: 600 });
+  chuThich(c, ng('Dòng chảy biển sâu: dưới lớp nêm mật độ, gió không với tới', 'Deep current: flow below the pycnocline, out of reach of the wind'), 20, yS1(720), 620, ep(t, 5, 6), { w: 600 });
   chuThich(c, ng('Nước lạnh 2,5 °C này từ đâu đến?', 'Where does this 2.5 °C water come from?'), 20, yS1(1540), 720, ep(t, 15.5, 16.5), { w: 600, vien: C.orange, sz: 38 });
 }
 
@@ -257,7 +257,7 @@ export function canh3(c, t) {
   chuThich(c, ng('Gần cực: vừa lạnh vừa có băng', 'Near the poles: both cold and icy'), 487, SRC_Y - 104, 940, sang, { center: true, w: 600, vien: C.orange });
 }
 
-/* ================= Cảnh 4: vì sao gọi là nhiệt muối ================= */
+/* ================= Cảnh 4: vì sao gọi là hoàn lưu nhiệt – muối ================= */
 const COT4 = [196, 612, 1028], RG4 = 392, Y4a = 160, Y4b = 652;
 const yS4 = (s) => lerp(Y4a + 26, Y4b - 22, (s - 21) / 7.6);
 const nhietKhoi = (K, tt) => lerp(K.T0, K.T1, prog(tt, 3, 13));
@@ -300,17 +300,17 @@ export function canh4(c, t) {
       if (k === 0) chu(c, 'σ₀ ' + vn(s, 2), xx, y + 74, { sz: 34, w: 700, color: '#FFE3B8', haloColor: '#17406F' });
       else chu(c, 'σ₀ ' + vn(s, 2), xx, y - 44 + len, { sz: 34, w: 700, color: '#FFE3B8', haloColor: '#17406F' });
     } else if (toiGian()) { nhanHop(c, tenTG[k], x + RG4 / 2, Y4a - 2, { chinh: true, sz: 44, szTG: 60, w: 700, align: 'center', color: C.navy }); chu(c, vn(s, 2), x + 136, Math.min(y + 21, yL - 14), { chinh: true, w: 700, color: '#FFE3B8', haloColor: '#17406F' }); }
-    chuThich(c, ket[k], x + RG4 / 2, Y4b + 14, RG4 + 30, ep(tt, [5, 13.2, 13.8][k], [6, 14.2, 14.8][k]), { center: true, w: 600, vien: k === 2 ? C.orange : undefined });
+    chuThich(c, ket[k], x + RG4 / 2, Y4b + 14, k === 2 ? 340 : RG4 + 30, ep(tt, [5, 13.2, 13.8][k], [6, 14.2, 14.8][k]), { center: true, w: 600, vien: k === 2 ? C.orange : undefined });
   });
   if (dayDu()) chu(c, ng('nước sâu', 'deep water'), COT4[0] + RG4 - 14, yL - 14, { sz: 30, w: 700, align: 'right', color: '#fff', haloColor: '#17406F' });
   // tên gọi: thermo (nhiệt) + haline (muối)
   if (coChu()) {
     const a1 = ep(tt, 16, 17), a2 = ep(tt, 17.4, 18.4), a3 = ep(tt, 19.6, 20.8), y = toiGian() ? 800 : 858;
-    const tu = (s, x, col, a, m) => { chu(c, s, x, y, { chinh: true, sz: 66, szTG: 72, w: 700, color: col, a, align: 'center' }); chu(c, m, x, y + 58, { chinh: true, sz: 42, szTG: 60, w: 600, color: col, a, align: 'center' }); };
-    tu('THERMO', 200, C.red, a1, ng('nhiệt', 'heat')); chu(c, '+', 386, y, { chinh: true, sz: 60, w: 700, align: 'center', a: a2 });
-    tu('HALINE', 552, C.cold, a2, ng('muối', 'salt'));
-    muiTenKhoi(c, 712, y - 6, 790, y - 6, ['#FFC46B', C.orange], { w: 16, head: 38, a: a3 });
-    chu(c, ng('HOÀN LƯU NHIỆT MUỐI', 'THERMOHALINE'), 1112, y, { chinh: true, sz: 54, szTG: 60, w: 700, color: C.navy, a: a3, align: 'center', maxW: 610 });
-    chu(c, ng('phải đủ cả lạnh và mặn', 'CIRCULATION'), 1112, y + 58, { chinh: true, sz: 40, szTG: 60, w: 600, color: C.orangeDark, a: a3, align: 'center', maxW: 610 });
+    const tu = (s, x, col, a, m) => { chu(c, s, x, y, { chinh: true, sz: 64, szTG: 62, w: 700, color: col, a, align: 'center' }); chu(c, m, x, y + 58, { chinh: true, sz: 42, szTG: 60, w: 600, color: col, a, align: 'center' }); };
+    tu('THERMO', 176, C.red, a1, ng('nhiệt', 'heat')); chu(c, '+', 346, y, { chinh: true, sz: 60, w: 700, align: 'center', a: a2 });
+    tu('HALINE', 496, C.cold, a2, ng('muối', 'salt'));
+    muiTenKhoi(c, 644, y - 6, 710, y - 6, ['#FFC46B', C.orange], { w: 16, head: 38, a: a3 });
+    chu(c, ng('HOÀN LƯU NHIỆT – MUỐI', 'THERMOHALINE'), 1076, y, { chinh: true, sz: 54, szTG: 60, w: 700, color: C.navy, a: a3, align: 'center', maxW: 700 });
+    chu(c, ng('phải đủ cả lạnh và mặn', 'CIRCULATION'), 1076, y + 58, { chinh: true, sz: 40, szTG: 60, w: 600, color: C.orangeDark, a: a3, align: 'center', maxW: 700 });
   }
 }

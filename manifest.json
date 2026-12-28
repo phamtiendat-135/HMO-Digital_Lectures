@@ -306,14 +306,14 @@
     },
     {
       "slug": "hoan-luu-nhiet-muoi",
-      "ten": "Hoàn lưu nhiệt muối",
+      "ten": "Dòng chảy biển sâu (Hoàn lưu nhiệt – muối)",
       "hocPhan": "Hải dương học đại cương",
       "bai": "Bài 7",
       "moTa": "Nước mặt lạnh đi và mặn lên thì nặng, chìm gần hai cực, rồi lan rất chậm khắp đáy đại dương tới tận Biển Đông.",
       "tags": [
-        "hoàn lưu",
-        "hoàn lưu nhiệt muối",
-        "hải lưu sâu",
+        "dòng chảy biển sâu",
+        "hoàn lưu nhiệt – muối",
+        "thermohaline circulation",
         "mật độ nước biển",
         "khối nước",
         "AMOC",
@@ -325,12 +325,12 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-28",
       "phienBan": "1.0.0",
-      "dungLuong": 273704,
+      "dungLuong": 273843,
       "giayThumb": 20,
       "canhThumb": 4,
       "tomTat": {
         "kienThuc": [
-          "Hải lưu sâu do chênh lệch mật độ, mà mật độ do nhiệt độ và độ muối quyết định.",
+          "Dòng chảy biển sâu do chênh lệch mật độ, mà mật độ do nhiệt độ và độ muối quyết định.",
           "Nước mặt nặng thêm khi lạnh đi, khi băng loại muối hoặc khi bốc hơi.",
           "Nước chìm ở vài vùng gần hai cực rồi lan khắp đại dương trong khoảng 1.000 năm."
         ],

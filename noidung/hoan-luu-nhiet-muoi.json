@@ -1,14 +1,14 @@
 {
   "slug": "hoan-luu-nhiet-muoi",
-  "ten": "Hoàn lưu nhiệt muối",
+  "ten": "Dòng chảy biển sâu (Hoàn lưu nhiệt – muối)",
   "moTa": "Nước mặt lạnh đi và mặn lên thì nặng, chìm gần hai cực, rồi lan rất chậm khắp đáy đại dương tới tận Biển Đông.",
   "loai": "2D",
   "hocPhan": "Hải dương học đại cương",
   "bai": "Bài 7",
   "tags": [
-    "hoàn lưu",
-    "hoàn lưu nhiệt muối",
-    "hải lưu sâu",
+    "dòng chảy biển sâu",
+    "hoàn lưu nhiệt – muối",
+    "thermohaline circulation",
     "mật độ nước biển",
     "khối nước",
     "AMOC",
@@ -23,7 +23,7 @@
   "giayThumb": 20,
   "tomTat": {
     "kienThuc": [
-      "Hải lưu sâu do chênh lệch mật độ, mà mật độ do nhiệt độ và độ muối quyết định.",
+      "Dòng chảy biển sâu do chênh lệch mật độ, mà mật độ do nhiệt độ và độ muối quyết định.",
       "Nước mặt nặng thêm khi lạnh đi, khi băng loại muối hoặc khi bốc hơi.",
       "Nước chìm ở vài vùng gần hai cực rồi lan khắp đại dương trong khoảng 1.000 năm."
     ],
@@ -40,9 +40,9 @@
   "nguon": "Nguồn: bài giảng HDHDC Bài 7 (Phạm Tiến Đạt); phao Argo 2902696, chu kỳ 1 (22/9/2016), kho GDAC; mật độ tính bằng EOS-80 (Millero và Poisson, 1981), Deep-Sea Res. 28A, doi:10.1016/0198-0149(81)90122-9; Warren (1983), J. Mar. Res. 41, 327–347; Emile-Geay và nnk. (2003), J. Geophys. Res. 108, doi:10.1029/2001JC001058; Talley (2013), Oceanography 26(1), doi:10.5670/oceanog.2013.07; McCarthy và nnk. (2015), Prog. Oceanogr. 130, doi:10.1016/j.pocean.2014.10.006; Zhou và nnk. (2023), Nat. Commun. 14, doi:10.1038/s41467-023-37767-4; đường bờ và đẳng sâu Natural Earth. Giới hạn: đường đi của các khối nước ở cảnh 5 và cảnh 6 là sơ đồ theo bài giảng; tốc độ 1,27 mm/s là số trung bình minh họa.",
   "canh": [
     {
-      "id": "hai-luu-sau",
-      "ten": "Hải lưu sâu là gì",
-      "giaiThich": "Gió chỉ kéo được lớp nước 100–200 m trên cùng. Dưới lớp nêm mật độ, nước vẫn chảy nhưng rất chậm: đó là hải lưu sâu. Thả máy đo xuống Biển Đông, nhiệt độ giảm từ 29,5 °C ở mặt còn 2,5 °C ở 2.000 m. Ở dưới đó không có gió. Vậy cái gì làm nước sâu chuyển động, và nước lạnh này từ đâu đến?"
+      "id": "bien-sau",
+      "ten": "Dòng chảy biển sâu là gì",
+      "giaiThich": "Gió chỉ kéo được lớp nước 100–200 m trên cùng. Dưới lớp nêm mật độ, nước vẫn chảy nhưng rất chậm: đó là dòng chảy biển sâu. Thả máy đo xuống Biển Đông, nhiệt độ giảm từ 29,5 °C ở mặt còn 2,5 °C ở 2.000 m. Dưới đó không có gió. Vậy cái gì làm nước sâu chuyển động, và nước lạnh này từ đâu đến?"
     },
     {
       "id": "mat-do",
@@ -85,8 +85,8 @@
     },
     {
       "id": "ten-goi",
-      "ten": "Vì sao gọi là nhiệt muối",
-      "giaiThich": "Nước nhiệt đới mặn mà ấm thì vẫn nổi. Bắc Thái Bình Dương lạnh nhưng ít muối: lạnh tới lúc đóng băng, σ₀ chỉ đạt 26,39, chưa bằng nước sâu 27,70. Bắc Đại Tây Dương vừa lạnh vừa mặn nên chìm sâu. Phải đủ cả nhiệt và muối, vì vậy có tên hoàn lưu nhiệt muối (thermohaline): thermo là nhiệt, haline là muối."
+      "ten": "Vì sao gọi là hoàn lưu nhiệt – muối",
+      "giaiThich": "Nước nhiệt đới mặn mà ấm thì vẫn nổi. Bắc Thái Bình Dương lạnh nhưng ít muối: lạnh tới lúc đóng băng, σ₀ chỉ đạt 26,39, chưa bằng nước sâu 27,70. Bắc Đại Tây Dương vừa lạnh vừa mặn nên chìm sâu. Phải đủ cả nhiệt và muối, vì vậy có tên hoàn lưu nhiệt – muối (thermohaline): thermo là nhiệt, haline là muối."
     },
     {
       "id": "xep-tang",
@@ -101,7 +101,7 @@
     {
       "id": "cham-nghin-lan",
       "ten": "Chậm hơn một nghìn lần",
-      "giaiThich": "Trong một ngày, Gulf Stream đi khoảng 155 km, còn nước sâu chỉ nhích 110 m, cỡ một sân bóng đá. Cách tính: vòng 40.000 km đi trong 1.000 năm là 40 km mỗi năm, tức 1,27 mm/s. Đây là số trung bình để hình dung; tốc độ thật khác nhau tùy nơi, dòng sâu sát bờ tây đại dương nhanh hơn."
+      "giaiThich": "Trong một ngày, Gulf Stream đi khoảng 155 km, còn nước sâu chỉ nhích 110 m, cỡ một sân bóng đá. Cách tính: vòng 40.000 km đi trong 1.000 năm là 40 km mỗi năm, tức 1,27 mm/s. Đây là số trung bình để hình dung; tốc độ thật khác nhau tùy nơi, dòng chảy biển sâu sát bờ tây đại dương nhanh hơn."
     },
     {
       "id": "bien-dong",
@@ -112,7 +112,7 @@
   "cauHoi": [
     {
       "id": "hoan-luu-nhiet-muoi-q1",
-      "hoi": "Vì sao hoàn lưu sâu được gọi là hoàn lưu nhiệt muối?",
+      "hoi": "Vì sao dòng chảy biển sâu còn được gọi là hoàn lưu nhiệt – muối?",
       "phuongAn": [
         "Vì nó chỉ có ở vùng biển ấm và mặn",
         "Vì nhiệt độ và độ muối quyết định mật độ, và mật độ làm nước chìm",

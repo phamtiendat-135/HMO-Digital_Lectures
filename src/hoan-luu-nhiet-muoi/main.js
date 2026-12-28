@@ -1,5 +1,5 @@
-// Hoàn lưu nhiệt muối (HDHDC · Bài 7, phần hoàn lưu sâu): hải lưu sâu là gì → mật độ → ba cách làm nước mặt nặng thêm
-// → vì sao gọi là nhiệt muối → xếp tầng ở Đại Tây Dương → băng chuyền đại dương → chậm hơn nghìn lần → vào Biển Đông.
+// Dòng chảy biển sâu (Hoàn lưu nhiệt – muối), HDHDC · Bài 7: dòng chảy biển sâu là gì → mật độ → ba cách làm nước mặt nặng thêm
+// → vì sao gọi là hoàn lưu nhiệt – muối → xếp tầng ở Đại Tây Dương → băng chuyền đại dương → chậm hơn nghìn lần → vào Biển Đông.
 // Một canvas 1440 × 1080; ve(t) là hàm thuần của t, điều khiển và mức nhãn. Kịch bản: specs/hoan-luu-nhiet-muoi.md.
 // Bản tiếng Anh dùng chung mã: noidung có ngonNgu = 'en' thì ng(vi, en) chọn chuỗi tiếng Anh.
 import { W, H, TOP, SRC_Y, C, F, ST, ng, coChu, dayDu, toiGian, rrect, dongChu } from './ve-chung.js';
@@ -7,13 +7,13 @@ import { canh1, canh2, canh3, canh4 } from './canh-1-4.js';
 import { canh5, canh6, canh7, canh8 } from './canh-5-8.js';
 
 const CANH = [
-  { id: 'hai-luu-sau', batDau: 0, ketThuc: 22, ten: ng('Hải lưu sâu là gì?', 'What is a deep current?'), ve: canh1 },
+  { id: 'bien-sau', batDau: 0, ketThuc: 22, ten: ng('Dòng chảy biển sâu là gì?', 'What is a deep current?'), ve: canh1 },
   { id: 'mat-do', lap: 12, ten: ng('Mật độ: nhiệt độ và độ muối', 'Density: temperature and salinity'), ve: canh2,
     dieuKhien: [
       { id: 'nhiet-do', loai: 'truot', nhan: ng('Nhiệt độ', 'Temperature'), min: -1.8, max: 30, buoc: 0.1, giaTri: 2.5, donVi: '°C', thapPhan: 1 },
       { id: 'do-muoi', loai: 'truot', nhan: ng('Độ muối', 'Salinity'), min: 32, max: 37, buoc: 0.1, giaTri: 33.2, thapPhan: 1 }] },
   { id: 'ba-cach', batDau: 22, ketThuc: 44, ten: ng('Ba cách làm nước mặt nặng thêm', 'Three ways to make surface water heavier'), ve: canh3 },
-  { id: 'ten-goi', batDau: 44, ketThuc: 70, ten: ng('Vì sao gọi là nhiệt muối?', 'Why “thermohaline”?'), ve: canh4 },
+  { id: 'ten-goi', batDau: 44, ketThuc: 70, ten: ng('Vì sao gọi là hoàn lưu nhiệt – muối?', 'Why “thermohaline”?'), ve: canh4 },
   { id: 'xep-tang', batDau: 70, ketThuc: 96, ten: ng('Nước chìm xếp tầng theo mật độ', 'Sinking water layers by density'), ve: canh5 },
   { id: 'bang-chuyen', batDau: 96, ketThuc: 122, ten: ng('Băng chuyền đại dương', 'The ocean conveyor'), ve: canh6 },
   { id: 'cham-nghin-lan', batDau: 122, ketThuc: 138, ten: ng('Chậm hơn một nghìn lần', 'A thousand times slower'), ve: canh7 },
@@ -25,7 +25,7 @@ const DK = { T: 2.5, S: 33.2 };
 const NGUON = ng('Nguồn: bài giảng HDHDC Bài 7 (Phạm Tiến Đạt); Argo; Millero và Poisson (1981); McCarthy và nnk. (2015); Zhou và nnk. (2023); Natural Earth',
   'Sources: HDHDC lecture 7 (Dat T. Pham); Argo; Millero and Poisson (1981); McCarthy et al. (2015); Zhou et al. (2023); Natural Earth');
 const GHI_CHU = {
-  'hai-luu-sau': ng('Nhiệt độ: phao Argo 2902696, Biển Đông, 22/9/2016. Tốc độ hạt nước vẽ minh họa, không theo tỉ lệ.', 'Temperature: Argo float 2902696, East Vietnam Sea, 22 Sept 2016. Particle speeds are illustrative, not to scale.'),
+  'bien-sau': ng('Nhiệt độ: phao Argo 2902696, Biển Đông, 22/9/2016. Tốc độ hạt nước vẽ minh họa, không theo tỉ lệ.', 'Temperature: Argo float 2902696, East Vietnam Sea, 22 Sept 2016. Particle speeds are illustrative, not to scale.'),
   'mat-do': ng('σ₀: mật độ ở áp suất mặt biển trừ 1.000 (kg/m³). Hai hình chung một thang màu. Bể nước: số đo Argo ở Biển Đông, giãn ở lớp trên.', 'σ₀ = density at surface pressure minus 1,000 (kg/m³); one colour scale for both. Tank: Argo data, East Vietnam Sea, stretched near the top.'),
   'ba-cach': ng('Cách 1: độ muối 34, từ 29,5 xuống 19,5 °C. Cách 2: ở −1,8 °C, độ muối từ 35 lên 36. Cách 3: ở 29,5 °C, thêm 1 độ muối.', '1: salinity 34, from 29.5 to 19.5 °C. 2: at −1.8 °C, salinity from 35 to 36. 3: at 29.5 °C, salinity up by 1.'),
   'ten-goi': ng('Bổ sung ngoài bài giảng: Warren (1983); Emile-Geay và nnk. (2003). Vị trí khối nước vẽ theo σ₀, không theo độ sâu.', 'Added to the lecture: Warren (1983); Emile-Geay et al. (2003). Parcels are placed by σ₀, not by depth.'),
@@ -73,8 +73,8 @@ HMO.dangKy({
     cv = document.createElement('canvas'); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
     ctx = cv.getContext('2d');
     cv.setAttribute('role', 'img');
-    cv.setAttribute('aria-label', ng('Hoạt hình hoàn lưu nhiệt muối: nước mặt lạnh đi và mặn lên thì chìm, xếp tầng ở Đại Tây Dương, lan theo băng chuyền đại dương và tràn qua eo Luzon vào Biển Đông',
-      'Animation of the thermohaline circulation: surface water cools and gets saltier, sinks, forms layers in the Atlantic, spreads along the ocean conveyor and spills through the Luzon Strait into the East Vietnam Sea'));
+    cv.setAttribute('aria-label', ((window.HMO_NOIDUNG || {}).ten || '') + ng('. Hoạt hình: nước mặt lạnh đi và mặn lên thì chìm, xếp tầng ở Đại Tây Dương, lan theo băng chuyền đại dương và tràn qua eo Luzon vào Biển Đông',
+      '. Animation: surface water cools and gets saltier, sinks, forms layers in the Atlantic, spreads along the ocean conveyor and spills through the Luzon Strait into the East Vietnam Sea'));
     sanKhau.append(cv);
     if (document.fonts && document.fonts.load) Promise.all([400, 600, 700].map((w) => document.fonts.load(`${w} 36px "Be Vietnam Pro"`, 'Lực ạ'))).then(() => HMO.yeuCauVe(), () => {});
   },

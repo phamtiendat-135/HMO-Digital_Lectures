@@ -159,7 +159,7 @@ for f in json.load(open(tai(NE + 'ne_110m_land.geojson')))['features']:
 
 g2 = lambda ds: '[' + ','.join('[' + ','.join(f'{x:g}' for x in d) + ']' for d in ds) + ']'
 with open(RA, 'w', encoding='utf-8') as f:
-    f.write('// Dữ liệu cho bài Hoàn lưu nhiệt muối. Tạo bằng specs/hoan-luu-nhiet-muoi-du-lieu.py, không sửa tay.\n')
+    f.write('// Dữ liệu cho bài Dòng chảy biển sâu. Tạo bằng specs/hoan-luu-nhiet-muoi-du-lieu.py, không sửa tay.\n')
     f.write('// Phao Argo 2902696, chu kỳ 1, 22/9/2016, 12,0°B 114,5°Đ (kho GDAC): [độ sâu m, nhiệt độ °C, độ muối].\n')
     f.write(f'export const ARGO={g2(argo)};\n')
     f.write('// Đáy biển nội suy từ đẳng sâu Natural Earth 1:10 triệu. Tuyến Đại Tây Dương theo các bồn phía tây: [vĩ độ, sâu m].\n')
