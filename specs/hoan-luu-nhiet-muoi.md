@@ -241,3 +241,4 @@ A. 3 năm B. 30 năm C. 300 năm D. 3.000 năm
 - Cảnh 4: ba cột đặt theo thước σ₀ (nhẹ ở trên, nặng ở dưới), không theo độ sâu; ghi rõ ở dòng ghi chú.
 - Cảnh 7: chú thích thứ hai đổi thành "Gulf Stream nhanh gấp hơn 1.000 lần nước sâu" cho dễ đọc.
 - Cảnh 7: 1,8 m/s ứng với 155,5 km một ngày; hình ghi 155 km cho khớp bài Hải lưu mặt.
+- Góp ý Duyệt 2 (28/12): cảnh 2 thêm thang σ₀ giữa hai hình, cùng mốc và cùng màu với thước σ₀ của bể nước; đường cam nối giá trị của khối nước ở cả hai hình. Ở mức tối giản cả hai thang vẫn có số. Cảnh 4 ở mức tối giản thêm số trên thước và σ₀ của từng khối.

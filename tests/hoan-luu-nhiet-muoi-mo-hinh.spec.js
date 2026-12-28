@@ -37,6 +37,15 @@ test.describe('hoan-luu-nhiet-muoi: mật độ', () => {
     expect(tangCanBang(20)).toBe(0); expect(tangCanBang(28)).toBe(2000);
     for (const s of [22, 24, 26, 27.3]) { const z = tangCanBang(s); expect(sigma(doMuoiBD(z), nhietDoBD(z))).toBeCloseTo(s, 1); }
   });
+  test('cảnh 2: ở mọi nấc thanh trượt, chỗ đứng yên trùng giá trị trên thước σ₀', () => {
+    const mat = sigma(doMuoiBD(0), nhietDoBD(0)), day = sigma(doMuoiBD(2000), nhietDoBD(2000)); let n = 0;
+    for (let i = 0; i <= 318; i++) for (let j = 0; j <= 50; j++) {
+      const s = sigma(32 + j / 10, -1.8 + i / 10), z = tangCanBang(s);
+      if (s <= mat) expect(z).toBe(0); else if (s >= day) expect(z).toBe(2000);
+      else { n++; if (Math.abs(sigma(doMuoiBD(z), nhietDoBD(z)) - s) > 0.05) throw new Error(`lệch ở σ₀ = ${s}, z = ${z}`); }
+    }
+    expect(n).toBeGreaterThan(5000);
+  });
   test('cảnh 4: chỉ nước Bắc Đại Tây Dương vượt σ₀ của nước sâu, khi lạnh dưới 4,1 °C', () => {
     expect(NUOC_SAU).toBeCloseTo(27.70, 2);
     expect(sigma(KHOI.A.S, KHOI.A.T1)).toBeLessThan(NUOC_SAU);

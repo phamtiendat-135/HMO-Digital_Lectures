@@ -83,9 +83,12 @@ export function canh1(c, t) {
 }
 
 /* ================= Cảnh 2: mật độ do nhiệt độ và độ muối ================= */
-const TS = { x0: 118, x1: 700, y0: 176, y1: 806 };
+const TS = { x0: 100, x1: 596, y0: 176, y1: 806 };
+/** Thang σ₀ giữa hai hình: nhẹ ở trên, nặng ở dưới, cùng bảng màu với biểu đồ và bể nước. */
+const TH = { x0: 638, x1: 670, s0: 19, s1: 30 };
+const yTh = (s) => lerp(TS.y0, TS.y1, (s - TH.s0) / (TH.s1 - TH.s0));
 const xS2 = (S) => lerp(TS.x0, TS.x1, (S - 32) / 5), yT2 = (T) => lerp(TS.y1, TS.y0, (T + 2) / 33);
-const BE = { x0: 790, x1: 1240, y0: 214, y1: 806 };
+const BE = { x0: 800, x1: 1240, y0: 214, y1: 806 };
 const yB2 = (z) => lerp(BE.y0, BE.y1, Math.sqrt(z / 2000));
 /** Nhiệt độ ứng với (S, σ₀): chia đôi. */
 function nhietTheoSigma(S, s) { let a = -9, b = 40; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (sigma(S, m) > s) a = m; else b = m; } return (a + b) / 2; }
@@ -105,11 +108,21 @@ export function canh2(c, t, dk) {
   c.fillStyle = mauSigma(18.8); c.fillRect(TS.x0, TS.y0, TS.x1 - TS.x0, TS.y1 - TS.y0);
   for (const { s: k, p } of DANG_MAT_DO) { c.beginPath(); p.forEach(([a, b], i) => (i ? c.lineTo(xS2(a), yT2(b)) : c.moveTo(xS2(a), yT2(b)))); c.lineTo(TS.x1, TS.y1 + 5); c.lineTo(TS.x0, TS.y1 + 5); c.closePath(); c.fillStyle = mauSigma(k + 0.25); c.fill(); }
   for (const { s: k, p } of DANG_MAT_DO) if (k % 1 === 0) { c.beginPath(); p.forEach(([a, b], i) => (i ? c.lineTo(xS2(a), yT2(b)) : c.moveTo(xS2(a), yT2(b)))); c.strokeStyle = 'rgba(255,255,255,.72)'; c.lineWidth = k % 2 === 0 ? 3 : 1.6; c.stroke(); }
+  // đường cùng σ₀ đi qua khối nước đang chọn
+  c.strokeStyle = '#FFB25C'; c.lineWidth = 6; c.setLineDash([16, 10]); c.beginPath(); for (let k = 0; k <= 60; k++) { const a = 32 + k / 12, b = nhietTheoSigma(a, s); (k ? c.lineTo(xS2(a), yT2(b)) : c.moveTo(xS2(a), yT2(b))); } c.stroke(); c.setLineDash([]);
   c.restore();
+  // thang σ₀ và vạch chỉ giá trị của khối nước
+  const gt = c.createLinearGradient(0, TS.y0, 0, TS.y1); for (let k = 0; k <= 22; k++) gt.addColorStop(k / 22, mauSigma(lerp(TH.s0, TH.s1, k / 22)));
+  c.fillStyle = gt; c.fillRect(TH.x0, TS.y0, TH.x1 - TH.x0, TS.y1 - TS.y0); c.strokeStyle = C.slate; c.lineWidth = 2.5; c.strokeRect(TH.x0, TS.y0, TH.x1 - TH.x0, TS.y1 - TS.y0);
+  const yS = yTh(s); c.fillStyle = C.orange; c.strokeStyle = '#fff'; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); c.moveTo(TH.x0 + 3, yS); c.lineTo(TH.x0 - 26, yS - 16); c.lineTo(TH.x0 - 26, yS + 16); c.closePath(); c.stroke(); c.fill(); c.fillRect(TH.x0, yS - 3, TH.x1 - TH.x0, 6);
+  if (coChu()) {
+    chu(c, 'σ₀', (TH.x0 + TH.x1) / 2, TS.y0 - 22, { chinh: true, sz: 36, w: 700, align: 'center', color: C.navy });
+    for (const k of [20, 22, 24, 26, 28]) { c.strokeStyle = C.slate; c.lineWidth = 3; c.beginPath(); c.moveTo(TH.x1, yTh(k)); c.lineTo(TH.x1 + 10, yTh(k)); c.stroke(); chu(c, String(k), TH.x1 + 16, yTh(k) + (toiGian() ? 21 : 11), { chinh: true, sz: 32, w: 600, color: C.ocean }); }
+  }
   c.strokeStyle = C.slate; c.lineWidth = 2.5; c.strokeRect(TS.x0, TS.y0, TS.x1 - TS.x0, TS.y1 - TS.y0);
   if (dayDu()) {
     for (const k of [20, 22, 24, 26, 28]) { // nhãn nằm trên đường đẳng mật độ, gần mép phải hoặc mép trên
-      const S0 = k <= 22 ? 33.1 + (k - 20) * 1.1 : 36.55, T0 = nhietTheoSigma(S0, k), x = xS2(S0), y = yT2(T0);
+      const S0 = k <= 22 ? 33.1 + (k - 20) * 1.1 : 36.5, T0 = nhietTheoSigma(S0, k), x = xS2(S0), y = yT2(T0);
       if (T0 < 30.4 && T0 > -1) chu(c, String(k), x, y + 11, { sz: 30, w: 700, align: 'center', color: '#fff', haloColor: tron('#1B5E9C', '#0A2450', (k - 20) / 8) });
     }
     for (const a of [32, 33, 34, 35, 36, 37]) chu(c, String(a), xS2(a), TS.y1 + 40, { sz: 30, align: 'center', color: C.slate });
@@ -123,7 +136,11 @@ export function canh2(c, t, dk) {
       chu(c, n, xS2(a) + dx, yT2(b) + dy, { sz: 30, w: 600, align: al, color: '#fff', haloColor: '#1B5E9C' });
     }
   }
-  if (toiGian()) { chu(c, ng('nhiệt độ ↑', 'temperature ↑'), TS.x0 - 80, TS.y0 - 22, { chinh: true, w: 700, color: C.navy }); chu(c, ng('độ muối →', 'salinity →'), TS.x1, TS.y1 + 72, { chinh: true, w: 700, align: 'right', color: C.navy }); }
+  if (toiGian()) {
+    chu(c, ng('nhiệt độ (°C)', 'temp. (°C)'), 14, TS.y0 - 24, { chinh: true, w: 700, color: C.navy }); chu(c, ng('độ muối', 'salinity'), (TS.x0 + TS.x1) / 2, TS.y1 + 64, { chinh: true, w: 700, align: 'center', color: C.navy });
+    for (const a of [0, 30]) chu(c, String(a), TS.x0 - 10, yT2(a) + 21, { chinh: true, w: 600, align: 'right', color: C.slate });
+    for (const a of [32, 37]) chu(c, String(a), xS2(a), TS.y1 + 64, { chinh: true, w: 600, align: 'center', color: C.slate });
+  }
   const px = xS2(S), py = yT2(T);
   oval(c, px, py, 22, 22, '#fff'); oval(c, px, py, 17, 17, C.orange); oval(c, px, py, 6, 6, '#fff');
   /* bể nước: cột nước Biển Đông thật, thước độ sâu theo căn bậc hai để thấy rõ lớp trên */
@@ -134,26 +151,33 @@ export function canh2(c, t, dk) {
   for (let k = 0; k <= 20; k++) { const z = 2000 * (k / 20) ** 2; g.addColorStop(k / 20, mauSigma(sigma(doMuoiBD(z), nhietDoBD(z)))); }
   c.fillStyle = g; c.fill(); c.clip(); vienNuoc(c, BE.x0, BE.x1, yMat, true); c.restore();
   c.strokeStyle = C.slate; c.lineWidth = 5; c.lineJoin = 'round'; c.beginPath(); c.moveTo(BE.x0, 128); c.lineTo(BE.x0, BE.y1); c.lineTo(BE.x1, BE.y1); c.lineTo(BE.x1, 128); c.stroke();
-  if (dayDu()) {
-    chu(c, ng('σ₀ của', 'σ₀ of'), W - 12, 146, { sz: 30, w: 600, color: C.ocean, align: 'right' }); chu(c, ng('nước quanh', 'the water'), W - 12, 182, { sz: 30, w: 600, color: C.ocean, align: 'right' });
-    for (const z of [0, 100, 500, 1000, 2000]) {
-      const y = yB2(z), yy = clamp(y + 11, BE.y0 + 22, BE.y1 - 2);
-      c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3; c.beginPath(); c.moveTo(BE.x0 + 4, y); c.lineTo(BE.x0 + 24, y); c.moveTo(BE.x1 - 24, y); c.lineTo(BE.x1 - 4, y); c.stroke();
-      if (z) chu(c, vn(z) + ' m', BE.x0 + 32, z === 2000 ? BE.y1 - 14 : y + 11, { sz: 30, w: 600, color: '#fff', haloColor: '#1B4E8F' });
-      chu(c, vn(sigma(doMuoiBD(z), nhietDoBD(z)), 1), BE.x1 + 18, yy, { sz: 30, w: 600, color: C.ocean });
+  if (dayDu()) for (const z of [100, 500, 1000, 2000]) {
+    const y = yB2(z); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 3; c.beginPath(); c.moveTo(BE.x0 + 4, y); c.lineTo(BE.x0 + 24, y); c.stroke();
+    chu(c, vn(z) + ' m', BE.x0 + 32, z === 2000 ? BE.y1 - 14 : y + 11, { sz: 30, w: 600, color: '#fff', haloColor: '#1B4E8F' });
+  }
+  // thước σ₀ của nước trong bể: cùng các mốc 22, 24, 26 với thang bên trái, đặt đúng độ sâu có giá trị đó
+  if (coChu()) {
+    const day = sigma(doMuoiBD(2000), nhietDoBD(2000)), mat = sigma(doMuoiBD(0), nhietDoBD(0));
+    chu(c, 'σ₀', BE.x1 + 18, toiGian() ? 160 : 176, { chinh: true, sz: 36, w: 700, color: C.navy });
+    for (const [k, le] of [[mat, 1], [22, 0], ...(toiGian() ? [] : [[24, 0]]), [26, 0], [27, 0], [day, 1]]) {
+      const y = k === mat ? BE.y0 : k === day ? BE.y1 : yB2(tangCanBang(k));
+      c.strokeStyle = C.slate; c.lineWidth = 3; c.beginPath(); c.moveTo(BE.x1, y); c.lineTo(BE.x1 + 12, y); c.stroke();
+      chu(c, vn(k, le), BE.x1 + 18, y + (toiGian() ? 21 : 11) - (k === day ? 8 : 0), { chinh: true, sz: 32, w: 600, color: C.ocean });
     }
   }
   // khối nước: thả từ mặt, tới tầng có mật độ bằng nó (dao động tắt dần)
-  const r = 46, noi = zc <= 0, chim = zc >= 1500, x = toiGian() ? 880 : 1016;
-  const yTha = BE.y0 - 10, yDich = noi ? BE.y0 + 8 : chim ? BE.y1 - r - 4 : clamp(yB2(zc), BE.y0 + 30, BE.y1 - r - 4), tt = ST.giam ? 12 : t - 1;
+  const r = 46, noi = zc < 5, chim = zc >= 1500, x = toiGian() ? 872 : 1016;
+  const yTha = BE.y0 - 10, yDich = noi ? BE.y0 + 8 : Math.min(yB2(zc), BE.y1 - r - 4), tt = ST.giam ? 12 : t - 1;
   const w = 1.7, tat = 0.62, q = tt <= 0 ? 1 : Math.exp(-tat * tt) * (Math.cos(w * tt) + (tat / w) * Math.sin(w * tt));
   const y = Math.min(yDich + (yTha - yDich) * q, BE.y1 - r - 4) + (noi ? yMat(x) - BE.y0 : 0);
   if (!noi && tt > 0) { c.strokeStyle = 'rgba(255,255,255,.65)'; c.setLineDash([4, 10]); c.lineWidth = 3; c.beginPath(); c.moveTo(x, BE.y0 + 20); if (y - r > BE.y0 + 24) c.lineTo(x, y - r - 6); c.stroke(); c.setLineDash([]); }
+  // đường nối khối nước với thước σ₀: tại chỗ đứng yên, thước ghi đúng σ₀ của khối
+  if (!noi && !chim) { c.strokeStyle = '#FFB25C'; c.lineWidth = 4; c.setLineDash([12, 9]); c.beginPath(); c.moveTo(x + r, y); c.lineTo(BE.x1 - 4, y); c.stroke(); c.setLineDash([]); c.fillStyle = C.orange; c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.moveTo(BE.x1 - 2, y); c.lineTo(BE.x1 - 28, y - 15); c.lineTo(BE.x1 - 28, y + 15); c.closePath(); c.stroke(); c.fill(); }
   khoi(c, x, y, r, s);
   const kq = noi ? ng('nổi', 'floats') : chim ? ng('chìm', 'sinks') : ng('lơ lửng', 'hovers');
-  chu(c, 'σ₀ = ' + vn(s, 2), 1115, SRC_Y - 82, { chinh: true, sz: 56, szTG: 64, w: 700, align: 'center', color: C.orangeDark });
-  nhanHop(c, kq, x + r + 16, clamp(y + 14, BE.y0 + 60, BE.y1 - 16), { chinh: true, sz: 38, szTG: 60, w: 700, color: noi ? C.orangeDark : C.cold, a: ep(tt, 0.4, 1) });
-  if (dayDu()) chu(c, ng('Nặng hơn nước quanh nó thì chìm', 'Heavier than the water around it: it sinks'), 1115, SRC_Y - 26, { sz: 36, w: 600, align: 'center', color: C.navy, maxW: 620 });
+  chu(c, 'σ₀ = ' + vn(s, 2), 1040, SRC_Y - 82, { chinh: true, sz: 56, szTG: 64, w: 700, align: 'center', color: C.orangeDark });
+  nhanHop(c, kq, x + r + 16, noi || chim ? clamp(y + 14, BE.y0 + 60, BE.y1 - 16) : y - 20 < BE.y0 + 66 ? y + (toiGian() ? 78 : 56) : y - 20, { chinh: true, sz: 38, szTG: 60, w: 700, color: noi ? C.orangeDark : C.cold, a: ep(tt, 0.4, 1) });
+  if (dayDu()) chu(c, ng('Nặng hơn nước quanh nó thì chìm', 'Heavier than the water around it: it sinks'), 1040, SRC_Y - 26, { sz: 36, w: 600, align: 'center', color: C.navy, maxW: 620 });
 }
 
 /* ================= Cảnh 3: ba cách làm nước mặt nặng thêm ================= */
@@ -243,6 +267,7 @@ export function canh4(c, t) {
   // thước độ nặng bên trái
   if (coChu()) {
     muiTen(c, 172, yS4(21), 172, Y4b, { color: C.slate, w: 5, head: 22 });
+    if (toiGian()) { chu(c, 'σ₀', 30, 140, { chinh: true, w: 700, color: C.navy }); for (const [s, y, le] of [[22, yS4(22), 0], [26, yS4(26), 0], [27.7, yL, 1]]) chu(c, vn(s, le), 152, y + 21, { chinh: true, w: le ? 700 : 600, align: 'right', color: le ? C.navy : C.slate }); }
     if (dayDu()) {
       chu(c, ng('nhẹ', 'light'), 160, yS4(21) + 2, { sz: 32, w: 600, align: 'right', color: C.slate }); chu(c, ng('nặng', 'heavy'), 160, Y4b + 2, { sz: 32, w: 600, align: 'right', color: C.navy });
       chu(c, 'σ₀', 30, 130, { sz: 34, w: 700, color: C.navy });
@@ -274,7 +299,7 @@ export function canh4(c, t) {
       chu(c, ng('độ muối ', 'salinity ') + vn(K.S, 1), xx, y + 32 + len, { sz: 30, w: 600, color: '#fff', haloColor: '#17406F' });
       if (k === 0) chu(c, 'σ₀ ' + vn(s, 2), xx, y + 74, { sz: 34, w: 700, color: '#FFE3B8', haloColor: '#17406F' });
       else chu(c, 'σ₀ ' + vn(s, 2), xx, y - 44 + len, { sz: 34, w: 700, color: '#FFE3B8', haloColor: '#17406F' });
-    } else if (toiGian()) nhanHop(c, tenTG[k], x + RG4 / 2, Y4a - 2, { chinh: true, sz: 44, szTG: 60, w: 700, align: 'center', color: C.navy });
+    } else if (toiGian()) { nhanHop(c, tenTG[k], x + RG4 / 2, Y4a - 2, { chinh: true, sz: 44, szTG: 60, w: 700, align: 'center', color: C.navy }); chu(c, vn(s, 2), x + 136, Math.min(y + 21, yL - 14), { chinh: true, w: 700, color: '#FFE3B8', haloColor: '#17406F' }); }
     chuThich(c, ket[k], x + RG4 / 2, Y4b + 14, RG4 + 30, ep(tt, [5, 13.2, 13.8][k], [6, 14.2, 14.8][k]), { center: true, w: 600, vien: k === 2 ? C.orange : undefined });
   });
   if (dayDu()) chu(c, ng('nước sâu', 'deep water'), COT4[0] + RG4 - 14, yL - 14, { sz: 30, w: 700, align: 'right', color: '#fff', haloColor: '#17406F' });
