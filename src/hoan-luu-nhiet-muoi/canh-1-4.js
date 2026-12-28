@@ -48,7 +48,7 @@ export function canh1(c, t) {
   }
   if (dayDu()) {
     nhanHop(c, ng('gió kéo lớp 100–200 m trên cùng', 'wind drives the top 100–200 m'), 20, Y0_1 - 26, { sz: 32, a: aL, color: C.orangeDark, vien: '#F3C58E' });
-    nhanHop(c, ng('lớp nêm mật độ', 'pycnocline'), 48, yS1(360), { sz: 32, a: ep(t, 2, 3), color: C.ocean });
+    nhanHop(c, ng('nhảy mật độ', 'pycnocline'), 48, yS1(360), { sz: 32, a: ep(t, 2, 3), color: C.ocean });
   }
   // máy đo hạ xuống 2.000 m
   const u = ep(t, 4, 14), z = 2 + 1998 * u, yF = yS1(z) + (u < 0.02 ? yMat(780) - Y0_1 : 0), xF = 780, aF = ep(t, 2.6, 3.4);
@@ -78,7 +78,7 @@ export function canh1(c, t) {
   chu(c, vn(29.5, 1) + ' °C', xR, yS1(toiGian() ? 430 : 300), { chinh: true, sz: 44, szTG: 60, w: 700, align: 'right', color: C.orangeDark, a: ep(t, 4.4, 5.2) });
   chu(c, vn(2.5, 1) + ' °C', xT1(5), yS1(1870), { chinh: true, sz: 44, szTG: 60, w: 700, color: C.cold, a: ep(t, 13.6, 14.4) });
   if (dayDu() && u > 0.02 && u < 0.995) nhanHop(c, `${vn(Math.round(z / 10) * 10)} m`, xF - 26, yF + 12, { sz: 30, align: 'right', a: aF });
-  chuThich(c, ng('Dòng chảy biển sâu: dưới lớp nêm mật độ, gió không với tới', 'Deep current: flow below the pycnocline, out of reach of the wind'), 20, yS1(720), 620, ep(t, 5, 6), { w: 600 });
+  chuThich(c, ng('Dòng chảy biển sâu: dưới nhảy\u00a0mật\u00a0độ, gió không với tới', 'Deep current: flow below the pycnocline, out of reach of the wind'), 20, yS1(720), 620, ep(t, 5, 6), { w: 600 });
   chuThich(c, ng('Nước lạnh 2,5 °C này từ đâu đến?', 'Where does this 2.5 °C water come from?'), 20, yS1(1540), 720, ep(t, 15.5, 16.5), { w: 600, vien: C.orange, sz: 38 });
 }
 

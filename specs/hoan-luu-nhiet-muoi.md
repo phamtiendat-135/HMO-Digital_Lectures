@@ -113,7 +113,7 @@ Thời gian theo tốc độ 1×. Mỗi cảnh ≤ 2 chú thích, mỗi chú th�
 
 | # | id | Loại | Giây | Hình và chuyển động | Chữ trên sân khấu (đầy đủ) | Giữ ở tối giản |
 |---|---|---|---|---|---|---|
-| 1 | `bien-sau` | có giờ | 0–22 | Mặt cắt Biển Đông, mặt nước lượn theo gió. Lớp 100–200 m trên cùng chạy nhanh, bên dưới hạt nước chỉ nhích. Máy đo hạ từ mặt xuống 2.000 m, bên phải vẽ dần đường nhiệt độ Argo | "Dòng chảy biển sâu: dưới lớp nêm mật độ, gió không với tới"; "Nước lạnh 2,5 °C này từ đâu đến?" | 29,5 °C; 2,5 °C |
+| 1 | `bien-sau` | có giờ | 0–22 | Mặt cắt Biển Đông, mặt nước lượn theo gió. Lớp 100–200 m trên cùng chạy nhanh, bên dưới hạt nước chỉ nhích. Máy đo hạ từ mặt xuống 2.000 m, bên phải vẽ dần đường nhiệt độ Argo | "Dòng chảy biển sâu: dưới nhảy mật độ, gió không với tới"; "Nước lạnh 2,5 °C này từ đâu đến?" | 29,5 °C; 2,5 °C |
 | 2 | `mat-do` | tự do, `lap: 12` | | Trái: biểu đồ T–S với đường σ₀ cong, chấm cam là khối nước đang chọn. Phải: bể nước phân tầng (mặt 20,55, sâu 27,61), khối nước trôi tới tầng có mật độ bằng nó | "Nặng hơn xung quanh thì chìm"; giá trị σ₀ lớn | σ₀; chữ "nổi", "lơ lửng", "chìm" |
 | 3 | `ba-cach` | có giờ | 22–44 | Ba khung chạy cùng lúc: gió lạnh lấy nhiệt; băng dày dần, hạt muối rơi xuống; nắng làm nước bay hơi, muối ở lại. Dưới mỗi khung dòng nước nặng chìm, số σ₀ tăng dần. Cuối cảnh khung 1 và 2 sáng lên | "Ba cách làm nước mặt nặng thêm"; "Gần cực: vừa lạnh vừa có băng" | +2,98; +0,81; +0,75 |
 | 4 | `ten-goi` | có giờ | 44–70 | Ba cột nước cạnh nhau, có vạch ngang "nước sâu 27,70". Cả ba cùng thử chìm: A dừng ngay sát mặt, B lạnh dần tới lúc đóng băng nhưng dừng ở tầng nông, C lạnh dần rồi xuống sâu. Sau đó "THERMO nhiệt" và "HALINE muối" ghép thành tên | "Mặn mà ấm: nổi"; "Lạnh mà ít muối: chìm nông"; "Lạnh và mặn: chìm sâu" | tên ba khối; "nhiệt + muối" |
@@ -138,7 +138,7 @@ Tổng thời lượng cảnh có giờ (`thoiLuong`): 162 s.
 
 ### Giải thích từng cảnh (đề xuất, chờ duyệt)
 
-**Cảnh 1 — Dòng chảy biển sâu là gì.** Gió chỉ kéo được lớp nước 100–200 m trên cùng. Dưới lớp nêm mật độ, nước vẫn chảy nhưng rất chậm: đó là dòng chảy biển sâu. Thả máy đo xuống Biển Đông, nhiệt độ giảm từ 29,5 °C ở mặt còn 2,5 °C ở 2.000 m. Dưới đó không có gió. Vậy cái gì làm nước sâu chuyển động, và nước lạnh này từ đâu đến?
+**Cảnh 1 — Dòng chảy biển sâu là gì.** Gió chỉ kéo được lớp nước 100–200 m trên cùng. Dưới nhảy mật độ, nước vẫn chảy nhưng rất chậm: đó là dòng chảy biển sâu. Thả máy đo xuống Biển Đông, nhiệt độ giảm từ 29,5 °C ở mặt còn 2,5 °C ở 2.000 m. Dưới đó không có gió. Vậy cái gì làm nước sâu chuyển động, và nước lạnh này từ đâu đến?
 
 **Cảnh 2 — Mật độ: nhiệt độ và độ muối.** Nước nặng hơn xung quanh thì chìm. Độ nặng đó là mật độ, do nhiệt độ và độ muối quyết định; σ₀ là mật độ trừ đi 1.000. Kéo hai thanh trượt và xem khối nước nổi, lơ lửng hay chìm. Từ nước mặt Biển Đông, làm lạnh 27 °C thì σ₀ tăng 5,94, còn thêm 1,4 độ muối chỉ tăng 1,05.
 
@@ -182,7 +182,7 @@ A. 3 năm B. 30 năm C. 300 năm D. 3.000 năm
 | hoàn lưu nhiệt – muối | thermohaline circulation |
 | hoàn lưu đảo lộn kinh hướng Đại Tây Dương | Atlantic meridional overturning circulation (AMOC) |
 | băng chuyền đại dương | ocean conveyor belt |
-| lớp nêm mật độ | pycnocline |
+| nhảy mật độ | pycnocline |
 | sự loại muối khi đóng băng | brine rejection |
 | khối nước | water mass |
 | Nước sâu Bắc Đại Tây Dương | North Atlantic Deep Water (NADW) |
@@ -242,4 +242,4 @@ A. 3 năm B. 30 năm C. 300 năm D. 3.000 năm
 - Cảnh 7: chú thích thứ hai đổi thành "Gulf Stream nhanh gấp hơn 1.000 lần nước sâu" cho dễ đọc.
 - Cảnh 7: 1,8 m/s ứng với 155,5 km một ngày; hình ghi 155 km cho khớp bài Hải lưu mặt.
 - Góp ý Duyệt 2 (28/12): cảnh 2 thêm thang σ₀ giữa hai hình, cùng mốc và cùng màu với thước σ₀ của bể nước; đường cam nối giá trị của khối nước ở cả hai hình. Ở mức tối giản cả hai thang vẫn có số. Cảnh 4 ở mức tối giản thêm số trên thước và σ₀ của từng khối.
-- Tên bài theo lời chủ bài ngày 28/12: "Dòng chảy biển sâu (Hoàn lưu nhiệt – muối)"; trong lời bài dùng "dòng chảy biển sâu" và "hoàn lưu nhiệt – muối" (gạch ngang ngắn, có dấu cách hai bên). Giữ "nước sâu" khi nói về khối nước, và giữ tên phần của bài giảng gốc ở mục 1.
+- Tên bài theo lời chủ bài ngày 28/12: "Dòng chảy biển sâu (Hoàn lưu nhiệt – muối)"; trong lời bài dùng "dòng chảy biển sâu" và "hoàn lưu nhiệt – muối" (gạch ngang ngắn, có dấu cách hai bên). Pycnocline là "nhảy mật độ" (Duyệt 2, 28/12). Giữ "nước sâu" khi nói về khối nước, và giữ tên phần của bài giảng gốc ở mục 1.
