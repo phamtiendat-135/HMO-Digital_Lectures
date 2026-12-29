@@ -1,0 +1,169 @@
+{
+  "slug": "hai-luu-mat-en",
+  "ten": "Surface ocean currents",
+  "moTa": "The wind drags the surface layer into ocean gyres that crowd against the western boundary, and in the East Vietnam Sea the circulation reverses with the monsoon.",
+  "loai": "2D",
+  "ngonNgu": "en",
+  "hocPhan": "",
+  "bai": "",
+  "tags": [
+    "surface currents",
+    "wind-driven circulation",
+    "subtropical gyre",
+    "western boundary current",
+    "western intensification",
+    "Stommel",
+    "Antarctic Circumpolar Current",
+    "East Vietnam Sea",
+    "monsoon",
+    "ERA5",
+    "GLORYS12",
+    "English"
+  ],
+  "phienBan": "0.1.0",
+  "ngayCapNhat": "2026-12-19",
+  "canhThumb": 4,
+  "giayThumb": 6,
+  "tomTat": {
+    "kienThuc": [
+      "Surface currents are driven by the wind and occupy the top 100–200 m of the ocean.",
+      "Continents that block the flow, together with Earth's rotation, close the currents into subtropical gyres.",
+      "Western boundary currents are narrow, fast and warm; eastern boundary currents are broad, slow and cold."
+    ],
+    "kyNang": [
+      "Convert a current speed into kilometres per day.",
+      "Work out the sense of rotation of a gyre in each hemisphere.",
+      "Compare volume transports in sverdrups."
+    ],
+    "ungDung": [
+      "Predict, season by season, where floating objects, oil spills and plastic litter drift in the East Vietnam Sea."
+    ]
+  },
+  "nguon": "Sources: HMO General Oceanography lecture 7, Ocean currents (Pham Tien Dat); Stommel (1948), Trans. AGU 29, doi:10.1029/TR029i002p00202; Donohue et al. (2016), GRL 43, doi:10.1002/2016GL070319; Lebreton et al. (2018), Sci. Rep. 8, doi:10.1038/s41598-018-22939-w; Xie et al. (2003), J. Geophys. Res. 108, doi:10.1029/2003JC001867; wind from ERA5 (ECMWF) and currents from GLORYS12V1 (Copernicus Marine, doi:10.48670/moi-00021), January and July means, 2012–2021; coastline from Natural Earth. Limits: scenes 4–5 use Stommel's linear, single-layer model with an assumed friction; the bottle's path follows the monthly-mean surface current and leaves out the direct push of the wind on the bottle.",
+  "canh": [
+    {
+      "id": "cau-hoi",
+      "ten": "Where does a plastic bottle drift?",
+      "giaiThich": "A plastic bottle falls into the sea off south-central Vietnam. It cannot swim: it drifts with the surface water. So if it is dropped in January, and again in July, where does it go? To answer, we need to know what pushes the surface layer, why currents turn into loops, and why in the East Vietnam Sea that loop reverses with the seasons."
+    },
+    {
+      "id": "gio-keo-nuoc",
+      "ten": "The wind drags the surface layer",
+      "giaiThich": "A 10 m/s wind over the sea drives the surface water at only about 0.2–0.3 m/s, or 2–3% of the wind speed, because water is more than 800 times denser than air. That is 17–26 km a day. The wind stirs only the top 100–200 m; below lies the pycnocline. The real flow is deflected from the wind: see Ekman transport."
+    },
+    {
+      "id": "dai-gio",
+      "ten": "An all-water Earth: currents follow the wind belts",
+      "giaiThich": "Imagine an Earth covered by water. The trade winds between 0° and 30° blow towards the west, and the westerlies between 30° and 60° blow towards the east. With nothing in the way, the surface water runs in bands along the lines of latitude, in the same direction as the wind: westward near the equator and eastward at mid-latitudes."
+    },
+    {
+      "id": "luc-dia-chan",
+      "ten": "Continents block the flow, closing it into gyres",
+      "giaiThich": "With continents on either side, the bands of water cannot run on forever. At a coast the flow is blocked and turns along it, joining two opposite bands into a closed loop. In the Northern Hemisphere Earth's rotation deflects the flow to the right, so the subtropical gyre turns clockwise; in the Southern Hemisphere it turns the other way."
+    },
+    {
+      "id": "dong-bien-tay",
+      "ten": "Why currents crowd to the west",
+      "giaiThich": "Switch on \"Coriolis varies with latitude\": the Coriolis force is weak near the equator and grows towards the north. As a result, northward flow can only exist in a narrow strip along the western boundary, and it must run very fast to carry enough water. On the eastern side, the return flow to the south spreads wide and moves slowly.",
+      "bang": {
+        "cot": [
+          "Feature",
+          "Western boundary current",
+          "Eastern boundary current"
+        ],
+        "dong": [
+          [
+            "Width",
+            "Narrow",
+            "Broad"
+          ],
+          [
+            "Speed",
+            "Fast",
+            "Slow"
+          ],
+          [
+            "Depth",
+            "Deep",
+            "Shallow"
+          ],
+          [
+            "Temperature",
+            "Warm",
+            "Cold"
+          ],
+          [
+            "Examples",
+            "Gulf Stream, Kuroshio",
+            "California, Canary"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nam-vong",
+      "ten": "Five subtropical gyres",
+      "giaiThich": "The real ocean has five subtropical gyres: two in the Pacific, two in the Atlantic and one in the Indian Ocean. Western boundary currents carry warm water to high latitudes, and eastern boundary currents bring cold water back. Around Antarctica no continent blocks the way, so the circumpolar current flows all the way round. Floating debris is gathered towards the gyre centres."
+    },
+    {
+      "id": "bien-dong",
+      "ten": "The East Vietnam Sea turns with the monsoon",
+      "giaiThich": "The East Vietnam Sea has a reversing monsoon. In January the northeast monsoon blows, the basin-wide circulation is cyclonic, and the current along Vietnam flows southwest; Kuroshio water intrudes through the Luzon Strait. In July the southwest monsoon blows, the circulation reverses to anticyclonic, and off south-central Vietnam the current leaves the coast and flows east."
+    },
+    {
+      "id": "tra-loi",
+      "ten": "Answer: two seasons, two directions",
+      "giaiThich": "Dropped in January, the bottle drifts southwest, parallel to the southern coast of Vietnam, about 850 km in 30 days. Dropped in July, the offshore current carries it out to sea towards the east, about 620 km. One release point, two seasons, two opposite directions, because the monsoon reverses and so does the circulation of the East Vietnam Sea."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "hai-luu-mat-en-q1",
+      "hoi": "In the Northern Hemisphere, which way does a subtropical gyre turn?",
+      "phuongAn": [
+        "Clockwise",
+        "Anticlockwise",
+        "It changes with the season",
+        "It does not turn; it flows straight west"
+      ],
+      "dapAn": 0,
+      "giaiThich": "Earth's rotation deflects the flow to the right in the Northern Hemisphere, so the gyre turns clockwise."
+    },
+    {
+      "id": "hai-luu-mat-en-q2",
+      "hoi": "Why are western boundary currents narrower and faster than eastern boundary currents?",
+      "phuongAn": [
+        "The ocean is deeper along western boundaries",
+        "The Coriolis force grows towards the north, crowding the flow to the west of the basin",
+        "The wind is stronger along western boundaries",
+        "Water along western boundaries is warmer and so lighter"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Because the Coriolis force varies with latitude, northward flow can only exist in a narrow strip along the western boundary."
+    },
+    {
+      "id": "hai-luu-mat-en-q3",
+      "hoi": "A 15 m/s wind drives a surface current at 2% of the wind speed. About how far does the water travel in a day?",
+      "phuongAn": [
+        "2.6 km",
+        "15 km",
+        "25.9 km",
+        "30 km"
+      ],
+      "dapAn": 2,
+      "giaiThich": "0.02 × 15 = 0.3 m/s; 0.3 × 86,400 = 25,920 m ≈ 25.9 km."
+    },
+    {
+      "id": "hai-luu-mat-en-q4",
+      "hoi": "The Gulf Stream flows at 1.8 m/s. About how long does a floating object take to travel 1,000 km with it?",
+      "phuongAn": [
+        "0.6 days",
+        "6.4 days",
+        "64 days",
+        "154 days"
+      ],
+      "dapAn": 1,
+      "giaiThich": "1,000,000 m ÷ 1.8 m/s = 555,556 s ≈ 6.4 days."
+    }
+  ]
+}
