@@ -39,8 +39,9 @@ const CANH = [
   { id: 'gio-keo-nuoc', batDau: 14, ketThuc: 34, ten: ng('Gió kéo lớp nước mặt', 'Wind drags the surface layer') },
   { id: 'dai-gio', batDau: 34, ketThuc: 52, ten: ng('Trái Đất toàn nước: dòng chạy theo đai gió', 'An all-water Earth: currents follow the wind belts') },
   { id: 'luc-dia-chan', batDau: 52, ketThuc: 72, ten: ng('Lục địa chắn dòng, dòng khép thành vòng', 'Continents block the flow, closing it into gyres') },
-  { id: 'dong-bien-tay', lap: 10, ten: ng('Vì sao dòng dồn về bờ tây', 'Why currents crowd to the west'),
-    dieuKhien: [{ id: 'coriolis-doi', loai: 'chon', nhan: ng('Coriolis đổi theo vĩ độ', 'Coriolis varies with latitude'), giaTri: 'tat', luaChon: [{ giaTri: 'tat', nhan: ng('Tắt', 'Off') }, { giaTri: 'bat', nhan: ng('Bật', 'On') }] }] },
+  // lap 24: mặc định tự đổi, 9 s Coriolis như nhau rồi 15 s Coriolis đổi theo vĩ độ (anh Vin, 30/12: người xem phải thấy dòng lệch mà không cần tìm nút)
+  { id: 'dong-bien-tay', lap: 24, ten: ng('Vì sao dòng dồn về bờ tây', 'Why currents crowd to the west'),
+    dieuKhien: [{ id: 'coriolis-doi', loai: 'chon', nhan: ng('Coriolis đổi theo vĩ độ', 'Coriolis varies with latitude'), giaTri: 'tu-dong', luaChon: [{ giaTri: 'tu-dong', nhan: ng('Tự đổi', 'Alternate') }, { giaTri: 'tat', nhan: ng('Tắt', 'Off') }, { giaTri: 'bat', nhan: ng('Bật', 'On') }] }] },
   { id: 'nam-vong', batDau: 72, ketThuc: 96, ten: ng('Năm vòng hoàn lưu cận nhiệt', 'Five subtropical gyres') },
   // lap 24: mặc định tự đổi, 12 giây tháng 1 rồi 12 giây tháng 7 (góp ý Duyệt 2: người xem phải thấy được bản đồ tháng 7 mà không cần tìm nút)
   { id: 'bien-dong', lap: 24, ten: ng('Biển Đông đổi chiều theo gió mùa', 'The East Vietnam Sea turns with the monsoon'),
@@ -48,7 +49,7 @@ const CANH = [
   { id: 'tra-loi', batDau: 96, ketThuc: 118, ten: ng('Trả lời: hai mùa, hai hướng', 'Answer: two seasons, two directions') },
 ];
 const THOI_LUONG = 118;
-const DK = { coriolisDoi: false, thang: 'tu-dong' };
+const DK = { coriolis: 'tu-dong', thang: 'tu-dong' };
 
 const NGUON_1 = ng('Nguồn: bài giảng HDHDC Bài 7 Hải lưu (Phạm Tiến Đạt, Khoa KTTV&HDH); Stommel (1948), Trans. AGU 29; Donohue và nnk. (2016), GRL 43; Lebreton và nnk. (2018), Sci. Rep. 8',
   'Sources: HMO General Oceanography lecture 7, Ocean currents (Pham Tien Dat, Faculty of Meteorology, Hydrology and Oceanography); Stommel (1948), Trans. AGU 29; Donohue et al. (2016), GRL 43; Lebreton et al. (2018), Sci. Rep. 8');
@@ -535,12 +536,16 @@ function canh4(c, t) {
   chuThich(c, ng('Vì sao lệch phải: xem bài Hiệu ứng Coriolis.', 'Why it turns right: see The Coriolis effect.'), 940, 560, 470, fade(tt, 10, 99), { color: C.slate });
 }
 
-/* ---------- Cảnh 5: dòng biên tây (tự do, lap 10) ---------- */
+/* ---------- Cảnh 5: dòng biên tây (tự do, lap 24) ---------- */
+const PHA5 = 9; // tự đổi: 0–9 s Coriolis như nhau, 9–24 s Coriolis đổi theo vĩ độ
 const B5 = { x: 120, y: 200, w: 860, h: 430 };
-function canh5(c, t) {
+function canh5(c, tLap) {
   chuanBiMoHinh();
   c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP);
-  const bat = DK.coriolisDoi;
+  // t: giờ riêng của trạng thái đang hiện; chế độ chọn tay lặp lại mỗi 12 s như trước
+  const tuDong = DK.coriolis === 'tu-dong';
+  const bat = tuDong ? tLap >= PHA5 : DK.coriolis === 'bat';
+  const t = tuDong ? (bat ? tLap - PHA5 : tLap) : tLap % 12;
   // khi bật: vòng biến dạng dần về bờ tây trong 3 s đầu mỗi vòng lặp; giảm chuyển động: hình cuối luôn
   const s = bat ? (ST.giam ? 1 : ep(t, 0, 3)) : 0;
   const ks = Math.round(s * (SO_BUOC_BETA - 1));
@@ -551,7 +556,7 @@ function canh5(c, t) {
   veBon(c, MH.dong[ks], B5, { w: 3, mau: (i) => (i >= 3 ? 'rgba(10,46,92,.75)' : 'rgba(27,78,143,.5)') });
   // hạt trôi (tính sẵn theo nghiệm Stommel)
   const ds = bat ? MH.hatB : MH.hat0, t0 = bat ? 3 : 0;
-  const aHat = ST.giam ? 0 : fade(t, t0, 10, 0.4);
+  const aHat = ST.giam ? 0 : fade(t, t0, tuDong ? (bat ? 12.9 : PHA5 - 0.2) : 9.98, 0.4);
   if (aHat > 0) {
     const n = clamp(Math.floor((t - t0) * 30), 0, 299);
     c.save(); c.globalAlpha = aHat;
@@ -581,7 +586,7 @@ function canh5(c, t) {
   // bảng bờ tây / bờ đông (số tính từ mô hình)
   if (dayDu()) {
     const so = MH.so[bat && s > 0.99 ? 'bat' : 'tat'];
-    const bx = B5.x - 60, by = B5.y + B5.h + 84, cw = [280, 250, 250];
+    const bx = B5.x - 60, by = B5.y + B5.h + 84, cw = LA_EN ? [240, 280, 250] : [280, 250, 250];
     const hang = [
       ['', ng('Bờ tây', 'West side'), ng('Bờ đông', 'East side')],
       [ng('Tốc độ lớn nhất', 'Peak speed'), vn(so.tay, 2) + ' m/s', vn(so.dong, bat && s > 0.99 ? 3 : 2) + ' m/s'],
@@ -595,7 +600,15 @@ function canh5(c, t) {
     });
   }
   chuThich(c, ng('Dòng về bắc dồn sát bờ tây nên chảy rất nhanh.', 'Northward flow crowds to the west, so it runs fast.'), 870, 720, 540, bat ? fade(t, 3.5, 99) : 0);
-  chuThich(c, ng('Bật “Coriolis đổi theo vĩ độ” để so sánh.', 'Switch on “Coriolis varies with latitude” to compare.'), 870, 720, 540, bat ? 0 : 1, { color: C.slate });
+  chuThich(c, tuDong ? ng('Sắp đổi: Coriolis mạnh dần lên phía bắc.', 'Next: Coriolis grows towards the north.') : ng('Bật “Coriolis đổi theo vĩ độ” để so sánh.', 'Switch on “Coriolis varies with latitude” to compare.'), 870, 720, 540, bat ? 0 : 1, { color: C.slate });
+  if (tuDong) {
+    // thanh nhỏ: đang ở trạng thái nào trong vòng 24 s
+    const x = 1100, y = 662, w = 300, w1 = (w - 8) * (PHA5 / 24);
+    c.save(); c.globalAlpha = 0.9;
+    rrect(c, x, y, w1, 12, 6); c.fillStyle = bat ? 'rgba(10,46,92,.22)' : C.navy; c.fill();
+    rrect(c, x + w1 + 8, y, w - w1 - 8, 12, 6); c.fillStyle = bat ? C.green : 'rgba(30,123,74,.25)'; c.fill();
+    c.restore();
+  }
 }
 
 /* ---------- Cảnh 6: năm vòng hoàn lưu trên bản đồ thế giới ---------- */
@@ -953,7 +966,7 @@ HMO.dangKy({
   ve,
   datNhan(muc) { ST.muc = muc; },
   khiDoi(id, v) {
-    if (id === 'coriolis-doi') DK.coriolisDoi = v === 'bat';
+    if (id === 'coriolis-doi') DK.coriolis = v;
     else if (id === 'thang') DK.thang = v;
   },
   huy() { cv.remove(); },
