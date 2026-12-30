@@ -236,3 +236,4 @@ A. 0,6 ngày B. 6,4 ngày C. 64 ngày D. 154 ngày
 - Giữ bản đồ thế giới lấy Thái Bình Dương làm giữa: nếu dời tâm sang Đại Tây Dương, hai vòng Thái Bình Dương bị cắt ở mép bản đồ.
 - Cảnh 7: mặc định tự đổi tháng 1 và tháng 7 mỗi 12 giây (trước đây chỉ thấy tháng 7 khi bấm nút), có thanh nhỏ cho biết đang ở tháng nào; vẫn chọn cố định một tháng được.
 - Cảnh 6 mức tối giản: ghi tên ba đại dương (Thái Bình Dương, Đại Tây Dương, Ấn Độ Dương), 40 px, ở khoảng trống giữa các vòng.
+- Cảnh 5 (30/12/2026, anh Vin xem trên trang thật): mặc định "Tự đổi", lap 24: 9 s Coriolis như nhau (vòng đối xứng), rồi vòng biến dạng dần trong 3 s và 12 s vòng lệch về bờ tây; thanh nhỏ dưới mũi tên f cho biết đang ở trạng thái nào. Vẫn chọn được Tắt / Bật. Lời giải thích hai bản sửa theo.

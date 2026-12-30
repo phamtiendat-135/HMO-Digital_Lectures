@@ -64,7 +64,7 @@
     {
       "id": "dong-bien-tay",
       "ten": "Why currents crowd to the west",
-      "giaiThich": "Switch on \"Coriolis varies with latitude\": the Coriolis force is weak near the equator and grows towards the north. As a result, northward flow can only exist in a narrow strip along the western boundary, and it must run very fast to carry enough water. On the eastern side, the return flow to the south spreads wide and moves slowly.",
+      "giaiThich": "At first the Coriolis force is the same at every latitude and the gyre is symmetric. Then it becomes weak near the equator and grows towards the north: northward flow can only exist in a narrow strip along the western boundary, and it must run very fast to carry enough water. On the eastern side, the return flow to the south spreads wide and moves slowly.",
       "bang": {
         "cot": [
           "Feature",
