@@ -75,7 +75,8 @@ bai.sort((a, b) => (b.coSan - a.coSan) || (THU_TU_CHU_DE.indexOf(a.chuDe) - THU_
 const anToan = (s) => s.replace(/<\/(script|style)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
 const soCoSan = bai.filter((b) => b.coSan).length;
 // Dòng trên cùng (h1) và dòng bản quyền, viết một lần cho cả bản dựng sẵn lẫn lúc đổi ngôn ngữ.
-const dongDau = (nn) => `<span>${TEN_KHO[nn].ten} -</span> <span class="pt">${TEN_KHO[nn].phatTrien}</span>`;
+// Gạch nối nằm trong lề trái của cụm thứ hai: đủ chỗ một hàng thì hiện, xuống hàng thì lề đó ra ngoài mép h1 và bị cắt (CSS .hang).
+const dongDau = (nn) => `<span class="hang"><span>${TEN_KHO[nn].ten}</span> <span><span class="gach">-</span> <span class="pt">${TEN_KHO[nn].phatTrien}</span></span></span>`;
 const LIEN_KET_CC = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>';
 const banQuyen = {
   vi: `© ${NAM_BAN_QUYEN} ${TEN_KHO.vi.chuBanQuyen}. Nội dung bài giảng phát hành theo giấy phép ${LIEN_KET_CC}. Video nhúng thuộc bản quyền của kênh gốc.`,
@@ -120,9 +121,12 @@ header .khung{position:relative;padding-top:clamp(28px,6vw,56px);padding-bottom:
 .logo{height:clamp(64px,9vw,88px);width:auto;display:block;flex:none}
 .khoa{margin:0;font-size:14px;line-height:1.4;color:#BFDFF5;max-width:46ch}
 h1{margin:0;flex:1 1 288px;font-size:clamp(18px,5.7vw,34px);line-height:1.25;font-weight:700;letter-spacing:-.01em}
-h1 span{display:inline-block;max-width:100%;text-wrap:balance}
+h1{overflow:hidden;overflow-x:clip;overflow-y:visible}
+h1 .hang{display:flex;flex-wrap:wrap;margin-left:-1.05em}
+h1 .hang>span{position:relative;padding-left:1.05em;text-wrap:balance}
+h1 .gach{position:absolute;left:.25em;top:0}
 h1 .pt{font-size:max(16px,.58em);font-weight:400;letter-spacing:0;color:#E3EEF9}
-@media(max-width:899px){h1{flex-basis:100%}}
+@media(max-width:999px){h1{flex-basis:100%}}
 .dan{margin:12px 0 0;max-width:52ch;font-size:17px;color:#E3EEF9}
 .dem{margin:6px 0 0;font-size:15px;color:#BFDFF5}
 .tim{margin-top:22px;max-width:560px;position:relative}
