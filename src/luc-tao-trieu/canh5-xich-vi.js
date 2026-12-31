@@ -5,10 +5,10 @@ const LAP = T_THANG_SAO / 2;     // 327,84 s
 const st = { dmax: 25, diChuyen: true, nhip: 2 };
 const CX = 600, CY = 385, R = 135;
 export const DIEM = [
-  { ten: 'A', vd: 62, mau: '#0A2E5C', chu: '#0A2E5C', nhan: ng('A · 62° B', 'A · 62° N') },
-  { ten: 'C', vd: 34, mau: '#1B4E8F', chu: '#1B4E8F', nhan: ng('C · 34° B', 'C · 34° N') },
+  { ten: 'A', vd: 62, mau: '#0A2E5C', chu: '#0A2E5C', nhan: 'A · 62°N' },
+  { ten: 'C', vd: 34, mau: '#1B4E8F', chu: '#1B4E8F', nhan: 'C · 34°N' },
   { ten: 'B', vd: 0, mau: '#F07800', chu: '#A85A00', nhan: ng('B · xích đạo', 'B · equator') },
-  { ten: 'D', vd: -34, mau: '#8C4A00', chu: '#7A3E00', nhan: ng('D · 34° N', 'D · 34° S') },
+  { ten: 'D', vd: -34, mau: '#8C4A00', chu: '#7A3E00', nhan: 'D · 34°S' },
 ];
 
 /** Triều cân bằng tại vĩ độ vd (độ), góc giờ Mặt Trăng H (rad), xích vĩ xv (độ). */
@@ -77,7 +77,7 @@ export default {
     matTrang(g, mx, my, 26);
     g.strokeStyle = MAU.cam; g.lineWidth = 4; g.beginPath(); g.arc(CX, CY, R * 1.66, Math.min(0, -xv * D2R), Math.max(0, -xv * D2R)); g.stroke();
     // δ đặt cố định ở góc trên trái (không nằm trên đường đi của Mặt Trăng như trước)
-    chu(g, `δ = ${vn(Math.abs(xv), 1)}° ${xv >= 0 ? ng('B', 'N') : ng('N', 'S')}`, 48, tt.muc === 'toi-gian' ? 222 : 238, { co: 36, dam: 700, mau: MAU.camChu, khoa: true });
+    chu(g, `δ = ${vn(Math.abs(xv), 1)}°${xv >= 0 ? 'N' : 'S'}`, 48, tt.muc === 'toi-gian' ? 222 : 238, { co: 36, dam: 700, mau: MAU.camChu, khoa: true });
 
     // bốn điểm quan trắc quay theo Trái Đất; góc giờ 0 = ngay dưới Mặt Trăng (mép phải)
     DIEM.forEach((p) => {

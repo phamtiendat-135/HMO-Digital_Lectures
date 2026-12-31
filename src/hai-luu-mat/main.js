@@ -55,7 +55,7 @@ const NGUON_1 = ng('Nguồn: bài giảng HDHDC Bài 7 Hải lưu (Phạm Tiến
 const NGUON_2 = ng('Gió ERA5 (ECMWF) và dòng chảy GLORYS12V1 (Copernicus Marine): trung bình tháng 1, tháng 7 các năm 2012–2021; đường bờ: Natural Earth',
   'Wind: ERA5 (ECMWF); currents: GLORYS12V1 (Copernicus Marine); January and July means, 2012–2021; coastline: Natural Earth');
 const GHI_CHU = {
-  'cau-hoi': ng('Điểm thả chai: 11,0°B, 110,0°Đ, ngoài khơi Nam Trung Bộ; đường bờ: Natural Earth', 'Release point: 11.0°N, 110.0°E, off south-central Vietnam; coastline: Natural Earth'),
+  'cau-hoi': ng('Điểm thả chai: 11,0°N, 110,0°E, ngoài khơi Nam Trung Bộ; đường bờ: Natural Earth', 'Release point: 11.0°N, 110.0°E, off south-central Vietnam; coastline: Natural Earth'),
   'gio-keo-nuoc': ng('Sơ đồ, không theo tỉ lệ ngang; số 2–3% và 100–200 m: bài giảng Bài 7, slide 7–8; hướng chảy thật: xem bài Vận chuyển Ekman', 'Schematic, horizontal not to scale; 2–3% of wind speed and the 100–200 m layer: Lecture 7, slides 7–8; the real flow is deflected from the wind (see Ekman transport)'),
   'dai-gio': ng('Sơ đồ: Trái Đất giả định toàn nước, gió trung bình theo vĩ độ', 'Schematic: a hypothetical all-water Earth, latitude-averaged winds'),
   'luc-dia-chan': ng('Mô hình bồn lý tưởng, Coriolis không đổi (nghiệm Stommel với β = 0); chiều lệch phải: xem bài Hiệu ứng Coriolis', 'Idealised basin, constant Coriolis (Stommel solution with β = 0); why flow turns right: see The Coriolis effect'),
@@ -248,7 +248,7 @@ function canh1(c, t) {
     c.save(); c.globalAlpha = 0.5 * (1 - u); c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.ellipse(x, y + 4, 20 + 40 * u, 8 + 16 * u, 0, 0, TAU); c.stroke(); c.restore();
   }
   veChai(c, x, y + nhip * 4, -0.25 + nhip * 0.12, 1.4, ep(t, 0.5, 1.5));
-  if (dayDu()) nhanHop(c, ng('11,0°B · 110,0°Đ', '11.0°N · 110.0°E'), x - 30, y + 62, { sz: 30, w: 400, align: 'right', a: ep(t, 1.5, 2.5) });
+  if (dayDu()) nhanHop(c, ng('11,0°N · 110,0°E', '11.0°N · 110.0°E'), x - 30, y + 62, { sz: 30, w: 400, align: 'right', a: ep(t, 1.5, 2.5) });
   nhanBienDong(c);
   // hai câu hỏi theo tháng
   const thang = [[ng('Tháng 1?', 'January?'), C.cold, 4], [ng('Tháng 7?', 'July?'), C.orangeDark, 6.5]];
@@ -365,7 +365,7 @@ function veDaiNen(c) {
     c.strokeStyle = xd ? C.navy : 'rgba(10,46,92,.35)'; c.lineWidth = xd ? 4 : 2; c.setLineDash(xd ? [] : [10, 8]);
     c.beginPath(); c.moveTo(P3.x0 - 10, y); c.lineTo(P3.x0 + P3.w, y); c.stroke(); c.setLineDash([]);
     // vạch vĩ độ ở lề trái, ngoài vùng nước: giữ ở mọi mức có chữ
-    chu(c, xd ? '0°' : Math.abs(la) + '°' + (la > 0 ? ng('B', 'N') : ng('N', 'S')), P3.x0 - 18, y + (toiGian() ? 16 : 11), { nho: true, sz: 32, szTG: 46, chinh: true, w: 700, align: 'right', color: C.navy });
+    chu(c, xd ? '0°' : Math.abs(la) + '°' + (la > 0 ? 'N' : 'S'), P3.x0 - 18, y + (toiGian() ? 16 : 11), { nho: true, sz: 32, szTG: 46, chinh: true, w: 700, align: 'right', color: C.navy });
   }
   // tên đường xích đạo, ngay trên đường
   chu(c, ng('Xích đạo', 'Equator'), P3.x0 + 16, Y3(0) - 12, { sz: 32, szTG: 60, chinh: true, w: 700, color: C.navy });
@@ -640,7 +640,7 @@ function canh6(c, t) {
     const lo = P6.lon0 + ((i * 360) / 14 + (ST.giam ? 0 : tt * 9) + (la === -52 ? 12 : 0)) % 360;
     muiTen(c, X6(lo), Y6(la), X6(lo) + 46, Y6(la), { color: C.cold, w: 5, head: 15, a: aACC });
   }
-  // dòng ngược xích đạo ở Thái Bình Dương (khoảng 5°B)
+  // dòng ngược xích đạo ở Thái Bình Dương (khoảng 5°N)
   const aECC = ep(tt, 11, 12.5);
   if (aECC > 0 && !toiGian()) for (let i = 0; i < 6; i++) {
     const lo = 135 + ((i * 22 + (ST.giam ? 0 : tt * 6)) % 132);
