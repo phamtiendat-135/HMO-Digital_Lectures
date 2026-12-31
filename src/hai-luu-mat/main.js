@@ -51,8 +51,8 @@ const CANH = [
 const THOI_LUONG = 118;
 const DK = { coriolis: 'tu-dong', thang: 'tu-dong' };
 
-const NGUON_1 = ng('Nguồn: bài giảng HDHDC Bài 7 Hải lưu (Phạm Tiến Đạt, Khoa KTTV&HDH); Stommel (1948), Trans. AGU 29; Donohue và nnk. (2016), GRL 43; Lebreton và nnk. (2018), Sci. Rep. 8',
-  'Sources: HMO General Oceanography lecture 7, Ocean currents (Pham Tien Dat, Faculty of Meteorology, Hydrology and Oceanography); Stommel (1948), Trans. AGU 29; Donohue et al. (2016), GRL 43; Lebreton et al. (2018), Sci. Rep. 8');
+const NGUON_1 = ng('Nguồn: bài giảng HDHDC Bài 7 Hải lưu (Phạm Tiến Đạt); Stommel (1948), Trans. AGU 29; Donohue và nnk. (2016), GRL 43; Lebreton và nnk. (2018), Sci. Rep. 8',
+  'Sources: General Oceanography lecture 7, Ocean currents (Pham Tien Dat); Stommel (1948), Trans. AGU 29; Donohue et al. (2016), GRL 43; Lebreton et al. (2018), Sci. Rep. 8');
 const NGUON_2 = ng('Gió ERA5 (ECMWF) và dòng chảy GLORYS12V1 (Copernicus Marine): trung bình tháng 1, tháng 7 các năm 2012–2021; đường bờ: Natural Earth',
   'Wind: ERA5 (ECMWF); currents: GLORYS12V1 (Copernicus Marine); January and July means, 2012–2021; coastline: Natural Earth');
 const GHI_CHU = {

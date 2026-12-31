@@ -16,7 +16,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-31",
       "phienBan": "1.0.1",
-      "dungLuong": 160475,
+      "dungLuong": 161513,
       "giayThumb": 24,
       "canhThumb": 2,
       "tomTat": {
@@ -54,7 +54,7 @@
       "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
       "phienBan": "1.0.1",
-      "dungLuong": 160268,
+      "dungLuong": 161299,
       "giayThumb": 24,
       "canhThumb": 2,
       "tomTat": {
@@ -90,7 +90,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-31",
       "phienBan": "1.0.2",
-      "dungLuong": 191606,
+      "dungLuong": 192644,
       "giayThumb": 11,
       "canhThumb": 3,
       "tomTat": {
@@ -129,7 +129,7 @@
       "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
       "phienBan": "1.0.2",
-      "dungLuong": 190601,
+      "dungLuong": 191632,
       "giayThumb": 11,
       "canhThumb": 3,
       "tomTat": {
@@ -167,7 +167,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-31",
       "phienBan": "1.0.1",
-      "dungLuong": 169056,
+      "dungLuong": 170094,
       "giayThumb": 3,
       "canhThumb": 3,
       "tomTat": {
@@ -206,7 +206,7 @@
       "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
       "phienBan": "1.0.1",
-      "dungLuong": 168139,
+      "dungLuong": 169170,
       "giayThumb": 3,
       "canhThumb": 3,
       "tomTat": {
@@ -247,7 +247,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-31",
       "phienBan": "0.1.1",
-      "dungLuong": 295306,
+      "dungLuong": 296273,
       "giayThumb": 6,
       "canhThumb": 4,
       "tomTat": {
@@ -290,7 +290,7 @@
       "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
       "phienBan": "0.1.1",
-      "dungLuong": 295148,
+      "dungLuong": 296104,
       "giayThumb": 6,
       "canhThumb": 4,
       "tomTat": {
@@ -323,7 +323,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-11-15",
       "phienBan": "1.0.0",
-      "dungLuong": 135217,
+      "dungLuong": 136253,
       "giayThumb": 12,
       "canhThumb": 2,
       "tomTat": {
@@ -360,7 +360,7 @@
       "ngayCapNhat": "2026-12-14",
       "ngonNgu": "en",
       "phienBan": "1.0.0",
-      "dungLuong": 134957,
+      "dungLuong": 135986,
       "giayThumb": 12,
       "canhThumb": 2,
       "tomTat": {
@@ -398,7 +398,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-31",
       "phienBan": "1.0.1",
-      "dungLuong": 150257,
+      "dungLuong": 151334,
       "giayThumb": 12,
       "canhThumb": 0,
       "tomTat": {
@@ -440,7 +440,7 @@
       "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
       "phienBan": "1.0.1",
-      "dungLuong": 149658,
+      "dungLuong": 150732,
       "giayThumb": 12,
       "canhThumb": 0,
       "tomTat": {
@@ -484,7 +484,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-31",
       "phienBan": "1.0.2",
-      "dungLuong": 273908,
+      "dungLuong": 274963,
       "giayThumb": 20,
       "canhThumb": 4,
       "tomTat": {
@@ -526,7 +526,7 @@
       "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
       "phienBan": "1.0.2",
-      "dungLuong": 273327,
+      "dungLuong": 274371,
       "giayThumb": 20,
       "canhThumb": 4,
       "tomTat": {
@@ -562,7 +562,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-31",
       "phienBan": "1.0.1",
-      "dungLuong": 155629,
+      "dungLuong": 156667,
       "giayThumb": 15,
       "canhThumb": 4,
       "tomTat": {
@@ -600,7 +600,7 @@
       "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
       "phienBan": "1.0.1",
-      "dungLuong": 155550,
+      "dungLuong": 156581,
       "giayThumb": 15,
       "canhThumb": 4,
       "tomTat": {
@@ -634,7 +634,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-31",
       "phienBan": "1.0.1",
-      "dungLuong": 172383,
+      "dungLuong": 173421,
       "giayThumb": 40,
       "canhThumb": 5,
       "tomTat": {
@@ -671,7 +671,7 @@
       "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
       "phienBan": "1.0.1",
-      "dungLuong": 172125,
+      "dungLuong": 173156,
       "giayThumb": 40,
       "canhThumb": 5,
       "tomTat": {
@@ -709,7 +709,7 @@
       "loai": "3D",
       "ngayCapNhat": "2026-12-31",
       "phienBan": "1.0.1",
-      "dungLuong": 660084,
+      "dungLuong": 661126,
       "giayThumb": 2,
       "canhThumb": 2,
       "tomTat": {
@@ -748,7 +748,7 @@
       "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
       "phienBan": "1.0.1",
-      "dungLuong": 659718,
+      "dungLuong": 660753,
       "giayThumb": 2,
       "canhThumb": 2,
       "tomTat": {
@@ -789,7 +789,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-31",
       "phienBan": "1.0.0",
-      "dungLuong": 291157,
+      "dungLuong": 292199,
       "giayThumb": 11,
       "canhThumb": 0,
       "tomTat": {
@@ -833,7 +833,7 @@
       "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
       "phienBan": "1.0.0",
-      "dungLuong": 290784,
+      "dungLuong": 291819,
       "giayThumb": 11,
       "canhThumb": 0,
       "tomTat": {
@@ -871,7 +871,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-31",
       "phienBan": "1.0.1",
-      "dungLuong": 261076,
+      "dungLuong": 262114,
       "giayThumb": 28,
       "canhThumb": 5,
       "tomTat": {
@@ -911,7 +911,7 @@
       "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
       "phienBan": "1.0.1",
-      "dungLuong": 260562,
+      "dungLuong": 261593,
       "giayThumb": 28,
       "canhThumb": 5,
       "tomTat": {
@@ -953,7 +953,7 @@
       "loai": "2D",
       "ngayCapNhat": "2026-12-31",
       "phienBan": "1.1.1",
-      "dungLuong": 270255,
+      "dungLuong": 271331,
       "giayThumb": 50,
       "canhThumb": 2,
       "tomTat": {
@@ -998,7 +998,7 @@
       "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
       "phienBan": "1.1.1",
-      "dungLuong": 269438,
+      "dungLuong": 270511,
       "giayThumb": 50,
       "canhThumb": 2,
       "tomTat": {
