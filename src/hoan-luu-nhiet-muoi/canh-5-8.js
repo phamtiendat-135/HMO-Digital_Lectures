@@ -145,7 +145,7 @@ export function canh6(c, t) {
     if (tg) s.split('|').forEach((d, i) => nhanHop(c, d, X6(lo), Y6(la) + 14 + i * 50, { chinh: true, nho: true, szTG: 40, w: 700, align: 'center', color: C.navy, nen: 'rgba(255,255,255,.85)' }));
     else s.split('|').forEach((d, i) => chu(c, d, X6(lo), Y6(la) + 12 + i * 38, { sz: 32, w: 700, align: 'center', color: '#1B4E8F' }));
   if (dayDu()) {
-    for (const [la, s] of [[60, ng('60°B', '60°N')], [30, ng('30°B', '30°N')], [0, ng('0°', '0°')], [-30, ng('30°N', '30°S')], [-60, ng('60°N', '60°S')]]) chu(c, s, P6.x0 + P6.w - 10, Y6(la) - 6, { sz: 24, nho: true, w: 600, align: 'right', color: C.ocean });
+    for (const [la, s] of [[60, '60°N'], [30, '30°N'], [0, '0°'], [-30, '30°S'], [-60, '60°S']]) chu(c, s, P6.x0 + P6.w - 10, Y6(la) - 6, { sz: 24, nho: true, w: 600, align: 'right', color: C.ocean });
     // chú giải
     const y = P6.y0 + P6.h + 40; let x = 52;
     const muc = [[xanh, ng('sâu, lạnh', 'deep, cold'), 1.5], [cam, ng('mặt, ấm', 'surface, warm'), 14.6], ['chim', ng('nơi chìm', 'sinking'), 0.4], ['troi', ng('nơi trồi', 'rising'), 12.6]];
@@ -157,7 +157,7 @@ export function canh6(c, t) {
       c.restore(); const dx = m[0] === '#' ? 72 : 42; chu(c, s, x + dx, y, { sz: 32, w: 600, a }); x += dx + (LA_RONG[s] || (LA_RONG[s] = doRong(c, s, 32))) + 52;
     }
   }
-  // 17,2 Sv ở 26,5°B: đường dẫn từ nhánh Đại Tây Dương
+  // 17,2 Sv ở 26,5°N: đường dẫn từ nhánh Đại Tây Dương
   const aS = ep(tt, 9, 10);
   chuThich(c, ng('Đại Tây Dương: 17,2 Sv = 1.143 sông Mê Công', 'Atlantic branch: 17.2 Sv = 1,143 Mekong Rivers'), 44, 830, 960, aS, { w: 600 });
   if (dayDu()) chuThich(c, ng('Một vòng ≈ 1.000 năm', 'One loop ≈ 1,000 years'), W - 44, 830, 480, ep(tt, 21, 22), { w: 600, vien: C.orange, right: true });

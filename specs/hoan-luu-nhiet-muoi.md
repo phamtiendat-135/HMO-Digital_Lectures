@@ -60,7 +60,7 @@ Bản nháp 7 cảnh của phiên 20/12 (chưa được duyệt) so với bài g
 | Bắc Đại Tây Dương, nước mặt | | S = 34,9; σ₀ vượt 27,70 khi lạnh xuống dưới 4,1 °C; ở 2 °C là 27,89 | | Emile-Geay và nnk. (2003): 34,94 ở lớp mặt |
 | Nước mặn mà ấm | 29,5 °C, S 34,6: σ₀ = 21,60 | 21,60 | 0 | slide 23 |
 | Ba khối nước Đại Tây Dương | trung gian ≈ 1 km về bắc; sâu 2–4 km về nam; đáy sát đáy về bắc | | | slide 27 |
-| AMOC ở 26,5°B | 17,2 Sv ≈ 1.143 × Mê Công | 1.143 | 0 | slide 28; McCarthy và nnk. (2015): 17,2 Sv, 4/2004–10/2012 |
+| AMOC ở 26,5°N | 17,2 Sv ≈ 1.143 × Mê Công | 1.143 | 0 | slide 28; McCarthy và nnk. (2015): 17,2 Sv, 4/2004–10/2012 |
 | Một vòng băng chuyền | ≈ 1.000 năm (500–1.600) | | | slide 28 |
 | Nước sâu | ≈ 1,27 mm/s; 40 km/năm | 1,27 mm/s = 110 m/ngày = 40 km/năm | 0 | slide 29 |
 | Gulf Stream mỗi ngày | ≈ 154 km | 1,8 × 86,4 = **155,5 km** | +1,5 | slide 29; bài Hải lưu mặt đã dùng ≈ 155 km |
@@ -79,8 +79,8 @@ Không còn số `[CẦN NGUỒN]`. Giới hạn ghi vào dòng nguồn hoặc l
 | Dữ liệu | Bộ | Dùng ở | Trạng thái |
 |---|---|---|---|
 | Nhiệt độ, độ muối theo độ sâu ở Biển Đông | phao Argo 2902696, chu kỳ 1 (22/9/2016), kho GDAC | cảnh 1, 2 | đã tải, đã đọc |
-| Đường đẳng sâu 200, 1.000, …, 6.000 m | Natural Earth 1:10 triệu | đáy biển cảnh 5 (tuyến 76,5°N–69°B theo các bồn sâu phía tây Đại Tây Dương, tránh cung Scotia và mũi Flemish) và cảnh 8 (tuyến 115,5–127°Đ qua eo Luzon) | đã tải, đã dùng |
-| Đường bờ thế giới | Natural Earth 1:110 triệu | cảnh 6 | cùng cách với `src/hai-luu-mat/the-gioi.js`, mở rộng tới 78°N để có biển Weddell và biển Ross |
+| Đường đẳng sâu 200, 1.000, …, 6.000 m | Natural Earth 1:10 triệu | đáy biển cảnh 5 (tuyến 76,5°S–69°N theo các bồn sâu phía tây Đại Tây Dương, tránh cung Scotia và mũi Flemish) và cảnh 8 (tuyến 115,5–127°E qua eo Luzon) | đã tải, đã dùng |
+| Đường bờ thế giới | Natural Earth 1:110 triệu | cảnh 6 | cùng cách với `src/hai-luu-mat/the-gioi.js`, mở rộng tới 78°S để có biển Weddell và biển Ross |
 | Đường bờ Biển Đông, chấm đảo Hoàng Sa, Trường Sa | `src/van-chuyen-ekman/duong-bo.js`, `bando-du-lieu.js` | cảnh 6, 8 | có sẵn |
 
 ## 4. Danh sách việc

@@ -1,5 +1,5 @@
 // Đường băng chuyền đại dương (cảnh 6): sơ đồ theo slide 26 và 28 của bài giảng, đi qua các điểm mốc trên biển.
-// Kinh độ 20…380 (bản đồ cắt ở 20°Đ, Thái Bình Dương ở giữa). Kiểm trong tests/: không điểm nào nằm trên đất liền.
+// Kinh độ 20…380 (bản đồ cắt ở 20°E, Thái Bình Dương ở giữa). Kiểm trong tests/: không điểm nào nằm trên đất liền.
 
 /** Nhánh sâu, lạnh. Mỗi đường: [[kinh độ, vĩ độ], …] theo chiều chảy. */
 const SAU_MOC = {
