@@ -11,6 +11,7 @@ const NGUONG = { '2D': 500 * 1024, '3D': 1536 * 1024 };
 const thamSo = process.argv.slice(2);
 const kemMau = thamSo.includes('--test');
 const chon = thamSo.filter((a) => !a.startsWith('--'));
+const { TEN_KHO } = await import(pathToFileURL(path.join(GOC, 'lib/ten-kho.js')).href);
 const cauHinhGoc = (await import(pathToFileURL(path.join(GOC, 'config.js')).href)).default;
 
 const MUC_TOM_TAT = ['kienThuc', 'kyNang', 'ungDung'];
@@ -61,7 +62,7 @@ async function buildMot(slug, thuMucRa, cauHinh = cauHinhGoc) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A2E5C">
-<title>${html(nd.ten)} — ${en ? 'HMO Digital Learning Library' : 'Kho học liệu số HMO'}</title>
+<title>${html(nd.ten)} — ${html(TEN_KHO[en ? 'en' : 'vi'].ten)}</title>
 <meta name="description" content="${html(nd.moTa || nd.ten)}">
 <style>${anToan(css)}</style>
 </head>

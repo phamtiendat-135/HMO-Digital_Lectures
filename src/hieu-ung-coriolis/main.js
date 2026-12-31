@@ -61,8 +61,8 @@ const DK = { viDo: 21, banCau: 'bac', viDoQT: 21, tocDo: 0.2 };
 
 const NGUON_1 = ng('Nguồn: Ω = 7,2921 × 10⁻⁵ rad/s, R = 6.371 km, f = 2Ω·sin φ, T = 2π/f (Stewart 2008, Introduction to Physical Oceanography;',
   'Sources: Ω = 7.2921 × 10⁻⁵ rad/s, R = 6,371 km, f = 2Ω·sin φ, T = 2π/f (Stewart 2008, Introduction to Physical Oceanography;');
-const NGUON_2 = ng('Segar, Introduction to Ocean Sciences); bài giảng Lực Coriolis, Khoa KTTV&HDH. Số liệu ở cảnh số Rossby là giá trị minh họa.',
-  'Segar, Introduction to Ocean Sciences); HMO lecture slides on the Coriolis force. Values in the Rossby scene are illustrative.');
+const NGUON_2 = ng('Segar, Introduction to Ocean Sciences); bài giảng Lực Coriolis (Phạm Tiến Đạt). Số liệu ở cảnh số Rossby là giá trị minh họa.',
+  'Segar, Introduction to Ocean Sciences); lecture slides on the Coriolis force (Pham Tien Dat). Values in the Rossby scene are illustrative.');
 const GHI_CHU = {
   'nem-bong': ng('Không theo tỉ lệ: Trái Đất quay rất nhanh để thấy rõ độ lệch', 'Not to scale: Earth spins much faster here so the deflection is visible'),
   'theo-kinh-tuyen': ng('Sơ đồ, không theo tỉ lệ: độ lệch phóng đại', 'Schematic, not to scale: deflection exaggerated'),

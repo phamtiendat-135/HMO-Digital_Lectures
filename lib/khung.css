@@ -3,7 +3,13 @@
 html,body{margin:0;height:100%;background:var(--nen);color:var(--ink);font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
 body{overflow-x:hidden}
 button,input,select{font:inherit}
-#hmo-app{position:relative;display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100dvh;width:100vw}
+/* --dau: chiều cao dòng trên cùng (tên kho, người phát triển); màn dọc hẹp chữ xuống hai dòng nên cao hơn */
+#hmo-app{--dau:30px;position:relative;display:grid;grid-template-rows:var(--dau) auto auto minmax(0,1fr);height:100dvh;width:100vw}
+#hmo-dau{height:var(--dau);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;column-gap:.35em;padding:0 10px;overflow:hidden;background:#06101f;color:#E3EEF9;font-size:14px;line-height:18px;text-align:center}
+#hmo-dau b{font-weight:600;color:#fff}
+#hmo-dau b,#hmo-dau span{white-space:nowrap}
+@media (max-width:539px){#hmo-app{--dau:46px}}
+@media (max-height:480px) and (min-width:540px){#hmo-app{--dau:24px}#hmo-dau{font-size:13px;line-height:16px}}
 #hmo-vung{position:relative;width:100%;aspect-ratio:4/3;background:#06101f;overflow:hidden;touch-action:pan-y}
 #hmo-san-khau{position:absolute;left:0;top:0;width:1440px;height:1080px;transform-origin:0 0;background:#fff;overflow:hidden;user-select:none;-webkit-user-select:none}
 #hmo-san-khau canvas,#hmo-san-khau svg{display:block}
@@ -90,15 +96,16 @@ button,input,select{font:inherit}
 
 /* Màn ngang ở chế độ Tự học: sân khấu bên trái, khung bên phải */
 @media (orientation:landscape){
-  #hmo-app[data-che-do="tu-hoc"]{grid-template-rows:none;grid-template-columns:auto minmax(280px,1fr)}
-  #hmo-app[data-che-do="tu-hoc"] #hmo-vung{height:100dvh;width:auto;max-width:calc(100vw - 280px)}
+  #hmo-app[data-che-do="tu-hoc"]{grid-template-rows:var(--dau) auto;grid-template-columns:auto minmax(280px,1fr)}
+  #hmo-app[data-che-do="tu-hoc"] #hmo-dau{grid-column:1/-1}
+  #hmo-app[data-che-do="tu-hoc"] #hmo-vung{height:calc(100dvh - var(--dau));width:auto;max-width:calc(100vw - 280px)}
   #hmo-app[data-che-do="tu-hoc"] #hmo-xoay{display:none}
-  #hmo-app[data-che-do="tu-hoc"] #hmo-bang{border-top:0;border-left:4px solid var(--orange);height:100dvh}
+  #hmo-app[data-che-do="tu-hoc"] #hmo-bang{border-top:0;border-left:4px solid var(--orange);height:calc(100dvh - var(--dau))}
 }
 
 /* Trình chiếu: sân khấu toàn màn hình, khung giải thích ẩn, thanh điều khiển nổi và tự ẩn */
 #hmo-app[data-che-do="trinh-chieu"]{display:block;background:#06101f}
-#hmo-app[data-che-do="trinh-chieu"] #hmo-vung{width:100vw;height:100dvh;aspect-ratio:auto}
+#hmo-app[data-che-do="trinh-chieu"] #hmo-vung{width:100vw;height:calc(100dvh - var(--dau));aspect-ratio:auto}
 #hmo-app[data-che-do="trinh-chieu"] #hmo-xoay,#hmo-app[data-che-do="trinh-chieu"] #hmo-noi-dung{display:none}
 #hmo-app[data-che-do="trinh-chieu"] #hmo-bang{position:absolute;left:0;right:0;bottom:0;border:0;background:transparent;overflow:visible;transition:opacity .3s}
 #hmo-app[data-che-do="trinh-chieu"] #hmo-dk{position:static;background:rgba(10,46,92,.92)}

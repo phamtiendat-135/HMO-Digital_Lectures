@@ -30,7 +30,7 @@
       "Understand why the swirl of a draining sink does not tell you which hemisphere you are in."
     ]
   },
-  "nguon": "Sources: Ω = 7.2921 × 10⁻⁵ rad/s, R = 6,371 km, f = 2Ω·sin φ, T = 2π/f (Stewart 2008, Introduction to Physical Oceanography; Segar, Introduction to Ocean Sciences); HMO lecture slides on the Coriolis force. Values in the Rossby scene are illustrative.",
+  "nguon": "Sources: Ω = 7.2921 × 10⁻⁵ rad/s, R = 6,371 km, f = 2Ω·sin φ, T = 2π/f (Stewart 2008, Introduction to Physical Oceanography; Segar, Introduction to Ocean Sciences); lecture slides on the Coriolis force (Pham Tien Dat). Values in the Rossby scene are illustrative.",
   "canh": [
     {
       "id": "nem-bong",

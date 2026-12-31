@@ -29,7 +29,7 @@
       "Hiểu vì sao chiều xoáy của nước xả bồn rửa không cho biết ta đang ở bán cầu nào."
     ]
   },
-  "nguon": "Nguồn: Ω = 7,2921 × 10⁻⁵ rad/s, R = 6.371 km, f = 2Ω·sin φ, T = 2π/f (Stewart 2008, Introduction to Physical Oceanography; Segar, Introduction to Ocean Sciences); bài giảng Lực Coriolis, Khoa KTTV&HDH. Số liệu ở cảnh số Rossby là giá trị minh họa.",
+  "nguon": "Nguồn: Ω = 7,2921 × 10⁻⁵ rad/s, R = 6.371 km, f = 2Ω·sin φ, T = 2π/f (Stewart 2008, Introduction to Physical Oceanography; Segar, Introduction to Ocean Sciences); bài giảng Lực Coriolis (Phạm Tiến Đạt). Số liệu ở cảnh số Rossby là giá trị minh họa.",
   "canh": [
     {
       "id": "nem-bong",
