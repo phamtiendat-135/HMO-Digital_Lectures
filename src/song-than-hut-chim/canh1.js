@@ -1,5 +1,5 @@
 // Cảnh 1: năm nguyên nhân sóng thần (thẻ có hình động nhỏ) và biểu đồ tỉ lệ theo NOAA NCEI.
-import { W, TOP, SRC_Y, C, F, dayDu, clamp, lerp, ease, prog, ep, fadeA, gauss, layout, drawLines, rrect, caption, arrow, ng } from './chung.js';
+import { W, TOP, SRC_Y, C, F, dayDu, clamp, lerp, ease, prog, ep, fadeA, gauss, layout, drawLines, rrect, caption, label, arrow, coChu, ng } from './chung.js';
 
 function miniSea(c,x,y,w,h,y0,surf){ // surf(xx)-> offset px (positive up)
  const g=c.createLinearGradient(0,y0-10,0,y+h);g.addColorStop(0,C.sky);g.addColorStop(.55,C.ocean);g.addColorStop(1,C.navy);
@@ -58,12 +58,14 @@ const CARDS = ng([
   { name: 'Thiên thạch va chạm', stat: 'Rất hiếm', sub: 'chưa ghi nhận trong lịch sử loài người', ex: ['Chicxulub, 66 triệu năm trước'] },
   { name: 'Sóng thần khí tượng', stat: 'Hiếm', sub: 'bước nhảy khí áp vài hPa đi cùng tốc độ sóng → cộng hưởng; biên độ thường nhỏ hơn', ex: [] },
 ], [
-  { name: 'Undersea earthquake', stat: '79%', sub: 'plus 7% from landslides triggered by earthquakes', ex: ['Sumatra–Andaman, Dec 26, 2004, Mw 9.1', 'Tōhoku, Mar 11, 2011, Mw 9.0'] },
+  { name: 'Undersea earthquake', stat: '79%', sub: 'plus 7% from landslides triggered by earthquakes', ex: ['Sumatra – Andaman, Dec 26, 2004, Mw 9.1', 'Tōhoku, Mar 11, 2011, Mw 9.0'] },
   { name: 'Landslide', stat: '≈ 5%', sub: 'underwater, or a cliff collapsing into the sea', ex: ['Lituya Bay (Alaska), Jul 9, 1958: run-up 524 m'] },
   { name: 'Volcanic eruption', stat: '≈ 6%', sub: 'caldera collapse, or debris falling into the sea', ex: ['Krakatau 1883', 'Hunga Tonga–Hunga Ha’apai, Jan 15, 2022'] },
   { name: 'Meteorite impact', stat: 'Very rare', sub: 'never recorded in human history', ex: ['Chicxulub, 66 million years ago'] },
   { name: 'Meteotsunami', stat: 'Rare', sub: 'a pressure jump of a few hPa moving at wave speed → resonance; amplitude usually smaller', ex: [] },
 ]);
+// Mức tối giản (điện thoại): tên gọn, chữ to; số liệu giữ nguyên theo CARDS
+const TEN_GON = ng(['Động đất', 'Trượt lở', 'Núi lửa', 'Thiên thạch', 'Khí tượng'], ['Quake', 'Landslide', 'Volcano', 'Meteorite', 'Weather']);
 // T-2: đủ 5 nhóm (79 + 7 + 6 + 5 + 3 = 100%), mỗi đoạn rộng đúng tỉ lệ; thứ tự và nhãn theo biểu đồ nguồn.
 const BARS = [[ng('Động đất', 'Earthquake'), 79, C.orange], [ng('Động đất gây trượt lở', 'Quake-triggered landslide'), 7, '#E9A15A'], [ng('Núi lửa', 'Volcano'), 6, C.ocean], [ng('Trượt lở', 'Landslide'), 5, '#8C5A2B'], [ng('Khác', 'Other'), 3, '#9AA9BC']];
 const NHAN_BAR = (b) => b[0] + ' ' + b[1] + '%';
@@ -73,29 +75,40 @@ export function drawScene1(c, t) {
   c.fillStyle = '#F4F8FC'; c.fillRect(0, TOP, W, SRC_Y - TOP);
   const z = ep(t, 18.6, 20);
   for (const i of [1, 2, 3, 4, 0]) {
-    const a = ep(t, 0.4 + i * 0.8, 1.2 + i * 0.8); if (a <= 0) continue;
-    let R = cardRect(i); let alpha = a; if (i > 0) alpha *= 1 - z; else if (z > 0) R = { x: lerp(R.x, 0, z), y: lerp(R.y, TOP, z), w: lerp(R.w, W, z), h: lerp(R.h, SRC_Y - TOP, z) };
+    // khung và hình động có sẵn từ t = 0 (trang mở ra không trống); chữ của từng thẻ hiện lần lượt
+    const a = ep(t, 0.4 + i * 0.8, 1.2 + i * 0.8);
+    let R = cardRect(i); let alpha = 1; if (i > 0) alpha *= 1 - z; else if (z > 0) R = { x: lerp(R.x, 0, z), y: lerp(R.y, TOP, z), w: lerp(R.w, W, z), h: lerp(R.h, SRC_Y - TOP, z) };
     if (alpha <= 0.002) continue;
-    c.save(); c.globalAlpha = alpha; c.translate(0, (1 - a) * 30);
+    c.save(); c.globalAlpha = alpha;
     c.shadowColor = 'rgba(10,46,92,.14)'; c.shadowBlur = 20; c.shadowOffsetY = 6; rrect(c, R.x, R.y, R.w, R.h, lerp(18, 0, z)); c.fillStyle = '#fff'; c.fill(); c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
     c.strokeStyle = i === 0 ? C.orange : '#D3DEEA'; c.lineWidth = i === 0 ? 3 : 1.5; c.stroke();
-    const pad = lerp(10, 0, z); const ah = lerp(132, SRC_Y - TOP, z);
+    const pad = lerp(10, 0, z); const ah = lerp(dayDu() ? 116 : 300, SRC_Y - TOP, z);
     drawMini(c, i, R.x + pad, R.y + pad, R.w - 2 * pad, ah, ((t + i * 0.7) % 4) / 4);
     // chữ trên thẻ tắt hẳn trước khi thẻ ① phóng to (18,0–18,6 s) để không chữ nào chồng lên nhau khi thẻ giãn ra
-    const ta = 1 - ep(t, 18.0, 18.6);
+    const ta = a * (1 - ep(t, 18.0, 18.6));
     if (ta > 0 && dayDu()) {
       c.globalAlpha = alpha * ta; let yy = R.y + pad + ah + 12; const tw = R.w - 20, x = R.x + 10;
       c.fillStyle = '#B45500'; c.font = F(30, 700); c.textAlign = 'left'; c.fillText('①②③④⑤'[i], x, yy + 26);
       let L = layout(c, CARDS[i].name, tw - 40, 30, 700); drawLines(c, L, x + 40, yy - 2, 30, 700, C.ink, 36); yy += L.lines.length * 36 + 8;
       if (CARDS[i].stat) { c.font = F(38, 700); c.fillStyle = '#B45500'; c.fillText(CARDS[i].stat, x, yy + 36); yy += 50; }
-      L = layout(c, CARDS[i].sub, tw, 30, 400); drawLines(c, L, x, yy, 30, 400, C.slate, 35); yy += L.lines.length * 35 + 10;
-      for (const e of CARDS[i].ex) { L = layout(c, e, tw, 30, 600); drawLines(c, L, x, yy, 30, 600, C.ink, 35); yy += L.lines.length * 35 + 6; }
+      L = layout(c, CARDS[i].sub, tw, 30, 400); drawLines(c, L, x, yy, 30, 400, C.slate, 34); yy += L.lines.length * 34 + 10;
+      for (const e of CARDS[i].ex) { L = layout(c, e, tw, 30, 600); drawLines(c, L, x, yy, 30, 600, C.ink, 34); yy += L.lines.length * 34 + 6; }
+    } else if (ta > 0 && coChu()) {
+      const tw = R.w - 16, xg = R.x + R.w / 2; c.textAlign = 'center';
+      const viet = (s, coMax, mau, y) => {   // co chữ cho vừa bề ngang thẻ, không dưới 44 px
+        const dong = s.split(' '); let sz = coMax; c.font = F(sz, 700);
+        while (sz > 44 && dong.some((d) => c.measureText(d).width > tw)) { sz -= 2; c.font = F(sz, 700); }
+        c.fillStyle = mau; dong.forEach((d, k) => c.fillText(d, xg, y + k * Math.round(sz * 1.18)));
+      };
+      c.globalAlpha = alpha * ta;
+      viet(TEN_GON[i], 60, C.ink, R.y + pad + ah + 74);
+      viet(CARDS[i].stat.replace(/ (?=\d)/, '\u00A0'), 64, '#B45500', R.y + pad + ah + 230);
     }
     c.restore();
   }
   // biểu đồ tỉ lệ
   const ba = ep(t, 7.6, 8.6) * (1 - 0.78 * ep(t, 13.2, 13.8)) * (1 - z);
-  if (ba > 0) {
+  if (ba > 0 && dayDu()) {   // không có chữ thì các đoạn màu không đọc được: điện thoại chỉ giữ số trên thẻ
     c.save(); c.globalAlpha = ba; const x0 = 20, y0 = 760, bwT = W - 40;
     // chữ của biểu đồ tắt hẳn trước khi chú thích "Điểm chung" hiện (12,8–13,4 s); thanh màu chỉ mờ đi
     const aChu = ep(t, 7.6, 8.6) * (1 - ep(t, 12.8, 13.4)) * (1 - z);
@@ -122,4 +135,7 @@ export function drawScene1(c, t) {
   }
   caption(c, { text: ng('*Điểm chung:* một khối nước lớn bị dịch chuyển *ĐỘT NGỘT*…', '*In common:* a large mass of water is displaced *SUDDENLY*…'), x: 120, y: 770, w: 1200 }, fadeA(t, 13.4, 16.8));
   caption(c, { text: ng('…trọng lực kéo mặt nước về cân bằng → sinh ra *sóng rất dài*.', '…gravity pulls the water surface back to equilibrium → producing *very long waves*.'), x: 120, y: 770, w: 1200 }, fadeA(t, 16.6, 19.0));
+  label(c, ng('Điểm chung: nước bị dịch chuyển đột ngột', 'In common: water is displaced suddenly'), W / 2, 790, dayDu() ? 0 : ep(t, 6, 7) * (1 - z), { chinh: true, wTG: 1380, color: C.navy });
+  // cảnh kết ở thẻ ① phóng to: giữ một nhãn để khung cuối không trống chữ
+  label(c, ng('Động đất đáy biển: *79%* số sóng thần', 'Undersea quakes: *79%* of tsunamis'), W / 2, TOP + 24, ep(t, 19.4, 20), { chinh: true, sz: 40, w: 900, wTG: 1380 });
 }

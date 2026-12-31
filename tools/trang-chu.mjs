@@ -1,6 +1,7 @@
 // Sinh trang chủ kho (index.html ở gốc repo) từ dữ liệu sẵn có, không gõ tay danh sách bài:
 //   - manifest.json         các bài đã build (tên, mô tả, học phần, bài, 2D/3D, dung lượng)
-//   - specs/<slug>.md       các bài đã có spec nhưng chưa có bản phát hành → thẻ "Sắp có" (tên lấy từ dòng tiêu đề spec)
+//   - specs/<slug>.md       các bài đã có spec nhưng chưa có bản phát hành → thẻ "Sắp có" (tên lấy từ dòng tiêu đề spec);
+//                           bảng tra cứu đặt trong specs/ thì khai ở KHONG_PHAI_BAI để không thành thẻ
 //   Bộ lọc học phần tự hiện khi manifest có từ 2 học phần khác nhau trở lên (trường hocPhan trong noidung/<slug>.json).
 //   - logo                  assets/logo-hmo.webp (nếu có), đặt ở đầu trang
 //   - audit/STATUS.md       bài đã build nhưng chưa approved/published → nhãn "Bản thử"
@@ -58,10 +59,12 @@ for (const m of manifest) {
     link: `animations/${m.slug}/index.html`,
   });
 }
+// Tệp trong specs/ là bảng tra cứu, không phải bài giảng: không lên trang chủ.
+const KHONG_PHAI_BAI = new Set(['toa-do-dao']);
 const daCo = new Set(bai.map((b) => b.slug));
 for (const f of fs.readdirSync(path.join(GOC, 'specs')).filter((f) => f.endsWith('.md')).sort()) {
   const slug = f.slice(0, -3);
-  if (daCo.has(slug)) continue;
+  if (daCo.has(slug) || KHONG_PHAI_BAI.has(slug)) continue;
   const dau = fs.readFileSync(path.join(GOC, 'specs', f), 'utf8').split('\n').find((d) => d.startsWith('# ')) || '';
   const ten = dau.replace(/^#\s+/, '').replace(new RegExp(`^${slug}\\s*[—–-]\\s*`), '').trim() || slug;
   bai.push({ slug, ngonNgu: 'vi', ten, moTa: '', hocPhan: '', bai: '', loai: '', dungLuong: 0, tags: [], chuDe: suyChuDe(ten), anh: anhBia(slug), coSan: false, link: '' });
@@ -99,6 +102,7 @@ header .khung{position:relative;padding-top:clamp(28px,6vw,56px);padding-bottom:
 .nn button[aria-pressed=true]{background:#fff;color:#0A2E5C;font-weight:600}
 .ban{position:relative;z-index:1;font-size:14px;font-weight:600;color:var(--nhan)}
 .them{margin:0 0 40px;padding:16px 20px;border-radius:10px;background:var(--o);color:var(--phu);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.them[hidden]{display:none}
 .them button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--vien);background:var(--bg);color:var(--ink);cursor:pointer}
 .logo{height:clamp(64px,9vw,88px);width:auto;display:block;flex:none}
 .khoa{margin:0;font-size:14px;line-height:1.4;color:#BFDFF5;max-width:46ch}

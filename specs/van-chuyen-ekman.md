@@ -47,7 +47,7 @@ Tính lại bằng Python với Ω = 7,2921 × 10⁻⁵ rad/s, ρ = 1025 kg/m³,
 | f (11°N); Q | 2,78 × 10⁻⁵ s⁻¹; 3,16 → "≈ 3,2 m²/s"; 0,32 Sv/100 km | τ/(ρf) | tính lại |
 | Ngưỡng nước trồi; SST ngoài khơi | < 27,6 °C; ≈ 29,2 °C | ngưỡng và giá trị tham chiếu trong bài báo | To Duy và nnk. (2022) |
 | Dải gió mạnh ngoài khơi, xoáy gió dương | định tính | | Xie và nnk. (2003), J. Geophys. Res. 108; To Duy và nnk. (2022) |
-| Độ sâu nước trồi lên | 100–300 m | lấy từ slide bài giảng | **chưa có nguồn công bố**, cần thầy xác nhận |
+| Độ sâu nước trồi lên | 100–300 m | Stewart (2008), hình 9.7 (mục 9.4) | sơ đồ nước trồi ven bờ California, trùng với slide bài giảng |
 | Bơm Ekman | w ≈ 3,2 × 10⁻⁵ m/s ≈ 2,8 m/ngày | Δτ = 0,1 N/m² trên 100 km ở 12°N | **giá trị minh họa**, ghi rõ trên hình |
 | Nansen: băng lệch 20–40° | hình vẽ dùng 30° | | bài giảng; Stewart 2008 |
 
@@ -98,9 +98,9 @@ Xem noidung/van-chuyen-ekman.json (giải thích từng cảnh, 2 bảng, 4 câu
 
 ## 7b. Nguồn
 
-- Stewart, R. H. (2008). Introduction to Physical Oceanography, mục 9.2.
+- Stewart, R. H. (2008). Introduction to Physical Oceanography, mục 9.2; hình 9.7 (độ sâu nước trồi 100–300 m).
 - Segar, D. A. Introduction to Ocean Sciences (hình xoắn ốc, nước trồi).
-- Bài giảng "Vận chuyển Ekman", Khoa KTTV&HDH (hằng số bài tập ρa, C_D; 100–300 m).
+- Bài giảng "Vận chuyển Ekman", Khoa KTTV&HDH (hằng số bài tập ρa, C_D).
 - Xie, S.-P. và nnk. (2003). J. Geophys. Res. 108.
 - To Duy, T. và nnk. (2022). Ocean Science 18, 1131–1161.
 
@@ -119,4 +119,4 @@ Ekman đáy, lớp Ekman trong khí quyển, dòng địa chuyển và hoàn lư
 ## Câu hỏi cho chủ bài
 
 1. Bài thuộc học phần nào và bài số mấy (bài giảng gốc ghi OD Week 3)?
-2. Con số "100–300 m" có nguồn công bố nào để ghi kèm không?
+2. (Đã xong 31/12/2026: "100–300 m" lấy theo Stewart 2008, hình 9.7.)

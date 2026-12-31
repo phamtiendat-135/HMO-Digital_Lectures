@@ -12,8 +12,8 @@
     "Snell's law",
     "English"
   ],
-  "phienBan": "1.0.0",
-  "ngayCapNhat": "2026-12-14",
+  "phienBan": "1.0.1",
+  "ngayCapNhat": "2026-12-31",
   "canhThumb": 5,
   "giayThumb": 40,
   "tomTat": {
@@ -33,7 +33,7 @@
       "Understand the rocky headlands and sandy beaches common on the coast of central Vietnam."
     ]
   },
-  "nguon": "Source: linear wave theory and ray tracing over the idealised bathymetry of the Wave refraction lesson.",
+  "nguon": "Sources: linear wave theory; wave rays after Munk & Arthur (1952), Wave intensity along a refracted ray, in Gravity Waves, National Bureau of Standards Circular 521, pp. 95–108; waves break at H/h = 0.78 (McCowan, 1894). The bathymetry is idealised, for illustration only.",
   "canh": [
     {
       "id": "cau-hoi",

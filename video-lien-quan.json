@@ -23,17 +23,20 @@
     "hat-nuoc-quay-vong": [
       {
         "url": "https://www.youtube.com/watch?v=l9BV4RGhwaE",
-        "tieuDe": "Sóng biển / Ocean waves"
+        "tieuDe": "How do waves work?",
+        "ngonNgu": "en"
       }
     ],
     "hieu-ung-coriolis": [
       {
         "url": "https://www.youtube.com/watch?v=mPsLanVS1Q8",
-        "tieuDe": "Hiệu ứng Coriolis (video 1) / Coriolis effect (video 1)"
+        "tieuDe": "Coriolis Effect | National Geographic",
+        "ngonNgu": "en"
       },
       {
         "url": "https://www.youtube.com/watch?v=w0Rr6UJGhS4",
-        "tieuDe": "Hiệu ứng Coriolis (video 2) / Coriolis effect (video 2)"
+        "tieuDe": "The Coriolis Effect Explained",
+        "ngonNgu": "en"
       }
     ],
     "van-chuyen-ekman": [
@@ -69,7 +72,8 @@
     "khuc-xa-song": [
       {
         "url": "https://www.youtube.com/watch?v=E9UJjdlTQQI",
-        "tieuDe": "Khúc xạ sóng / Wave refraction"
+        "tieuDe": "Wave refraction",
+        "ngonNgu": "en"
       }
     ],
     "luc-tao-trieu": [

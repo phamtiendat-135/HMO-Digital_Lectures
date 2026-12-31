@@ -6,8 +6,8 @@
   "hocPhan": "",
   "bai": "",
   "tags": ["sóng biển", "khúc xạ sóng", "định luật Snell"],
-  "phienBan": "1.0.0",
-  "ngayCapNhat": "2026-12-12",
+  "phienBan": "1.0.1",
+  "ngayCapNhat": "2026-12-31",
   "canhThumb": 5,
   "giayThumb": 40,
   "tomTat": {
@@ -27,7 +27,7 @@
       "Hiểu dạng bờ mũi đá xen bãi cát thường gặp ở ven biển miền Trung."
     ]
   },
-  "nguon": "Nguồn: mô hình sóng tuyến tính và phép dò tia trên địa hình giả định của bài Khúc xạ sóng.",
+  "nguon": "Nguồn: lý thuyết sóng tuyến tính; tia sóng tính theo Munk & Arthur (1952), Wave intensity along a refracted ray, trong Gravity Waves, National Bureau of Standards Circular 521, tr. 95–108; sóng vỡ khi H/h = 0,78 (McCowan, 1894). Địa hình đáy là địa hình giả định, dùng để minh họa.",
   "canh": [
     {
       "id": "cau-hoi",

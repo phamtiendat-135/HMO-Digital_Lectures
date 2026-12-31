@@ -101,10 +101,10 @@ export default {
     chu(g, vn(27.3, 1), x1, y1 + 4, { co: 30, mau: MAU.slate, can: 'right', goc: 'top', vien: null });
 
     // Nhãn đặt theo quy tắc cố định:
-    // δ ở góc trên phải (mức tối giản: chữ to, đặt trong khung đồ thị, nằm trên nét phụ)
+    // δ ở góc trên phải; mức tối giản (chữ to gấp đôi) đặt cao hơn để nhãn Mặt Trăng không chạm tới
     const oDelta = { co: 40, dam: 700, mau: MAU.camChu, khoa: true, can: 'right' };
-    const chuDelta = `δ = ${vn(Math.abs(xv), 1)}° ${xv >= 0 ? ng('B', 'N') : ng('N', 'S')}`;
-    if (tt.muc === 'toi-gian') chu(g, chuDelta, 1380, 945, oDelta); else chu(g, chuDelta, 1392, 200, oDelta);
+    const chuDelta = `δ = ${vn(Math.abs(xv), 1)}°${xv >= 0 ? 'N' : 'S'}`;
+    chu(g, chuDelta, 1392, tt.muc === 'toi-gian' ? 120 : 200, oDelta);
     // Bắc, Nam trong đĩa Trái Đất, sát hai cực: với mọi độ nghiêng 18°–28°, Mặt Trăng không đè lên trong đĩa
     const oCuc = { co: 30, dam: 700, mau: '#FFFFFF', vien: MAU.navy };
     chu(g, ng('Bắc', 'North'), CX, CY - R + 13, { ...oCuc, can: 'center', goc: 'top' });
