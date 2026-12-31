@@ -158,7 +158,9 @@ function veDia(c, cx, cy, quay, nhanHN) {
   // Hà Nội quay cùng đĩa
   const a = quay + S1.goc0; const hx = cx + S1.r0 * Math.cos(a), hy = cy - S1.r0 * Math.sin(a);
   cham(c, hx, hy, 13, C.green, '#fff');
-  if (nhanHN && coChu()) chu(c, ng('Hà Nội', 'Hanoi'), hx + 20, hy + 34, { sz: dayDu() ? 30 : 60, w: 600, color: C.green });
+  // mức tối giản: chữ 60 px đặt dưới chấm, căn giữa, để không chạm mép phải khung hình
+  if (nhanHN && dayDu()) chu(c, ng('Hà Nội', 'Hanoi'), hx + 20, hy + 34, { sz: 30, w: 600, color: C.green });
+  else if (nhanHN && toiGian()) chu(c, ng('Hà Nội', 'Hanoi'), hx + 10, hy + 84, { sz: 60, w: 600, align: 'center', color: C.green });
   cham(c, cx, cy, 9, C.navy, '#fff');
   return [hx, hy];
 }
@@ -253,7 +255,13 @@ function canh2(c, t) {
       rrect(c, bx, by, 500, 150, 16); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = C.line; c.lineWidth = 1.5; c.stroke();
       chu(c, ng('Vận tốc dài hướng Đông', 'Eastward speed of the ground'), bx + 26, by + 50, { sz: 30, color: C.slate, halo: false });
       chu(c, 'v = Ω·R·cos φ', bx + 26, by + 115, { sz: 52, w: 700, color: C.navy, halo: false });
-    } else chu(c, 'v = Ω·R·cos φ', bx, by + 80, { sz: 60, w: 700, color: C.navy });
+    } else {
+      chu(c, 'v = Ω·R·cos φ', bx, by + 80, { sz: 60, w: 700, color: C.navy });
+      const cuc = '0 km/h', xd = vn(Math.round(vQuay(0))) + ' km/h';
+      chu(c, cuc, cx + 26, cy - R - 14, { sz: 60, w: 600, color: C.ink, a: ep(t, 24.3, 25) });
+      chu(c, ng('Xích đạo:', 'Equator:'), cx + R + 40, cy - 4, { sz: 60, w: 600, color: C.navy, a: ep(t, 19.5, 20.4) });
+      chu(c, xd, cx + R + 40, cy + 72, { sz: 60, w: 700, color: C.orangeDark, a: ep(t, 19.5, 20.4) });
+    }
   }
   chuThich(c, ng('Mọi điểm quay một vòng trong cùng 23 giờ 56 phút. Vòng xích đạo dài nhất nên chạy nhanh nhất; ở cực vận tốc bằng 0.', 'Every point turns once in the same 23 h 56 min. The equator is the longest circle, so it moves fastest; at the pole the speed is 0.'), bx, 380, 500, fade(t, 25.5, 99), { sz: 30 });
   chuThich(c, ng('Vật đổi vĩ độ vẫn giữ vận tốc hướng Đông cũ, nên chạy nhanh hơn hoặc chậm hơn mặt đất bên dưới.', 'A moving object keeps its old eastward speed when it changes latitude, so it runs faster or slower than the ground below.'), bx, 650, 500, fade(t, 29, 99), { vien: C.orange, sz: 30 });
@@ -323,6 +331,10 @@ function canh4(c, t) {
   const nhay = ST.giam ? 1 : 0.75 + 0.25 * Math.sin((TAU * t) / 6);
   cham(c, gx, yv + hw * 0.12, 12 * nhay + 2, C.orange, '#fff');
   if (dayDu()) chu(c, `φ = ${vn(phi)}°N`, gx, gy - gR - 28, { sz: 34, w: 700, align: 'center', color: C.navy });
+  if (toiGian()) {
+    chu(c, `${vn(phi)}°N`, gx, gy - gR - 30, { sz: 60, w: 700, align: 'center', color: C.orangeDark });
+    chu(c, ng('Vĩ độ →', 'Latitude →'), 1380, 930, { sz: 60, w: 600, align: 'right', color: C.slate });
+  }
   // đồ thị f(φ)
   const X0 = 640, X1 = 1360, Y0 = 860, Y1 = 330, fMax = 1.5e-4;
   const px = (p) => X0 + ((X1 - X0) * p) / 90, py = (v) => Y0 - ((Y0 - Y1) * v) / fMax;
@@ -441,6 +453,8 @@ function canh6(c, t) {
       chu(c, vn(TGio, 1) + ng(' giờ', ' h'), bx + 26, 624, { sz: 48, w: 700, color: C.orangeDark, halo: false });
     } else {
       chu(c, 'T = ' + vn(TGio, 1) + ng(' giờ', ' h'), 1380, 260, { sz: 60, w: 700, align: 'right', color: C.orangeDark });
+      chu(c, ng('Vận tốc', 'Velocity'), 1380, 430, { sz: 60, w: 600, align: 'right', color: C.navy });
+      chu(c, ng('Lực Coriolis', 'Coriolis force'), 1380, 520, { sz: 60, w: 600, align: 'right', color: C.red });
     }
   }
   chuThich(c, ng('8 giây hoạt hình = một chu kỳ thực. Lực Coriolis luôn vuông góc với vận tốc nên chỉ bẻ hướng, không làm nhanh hay chậm.', '8 s of animation = one real period. The Coriolis force is always at right angles to the velocity, so it turns the water without speeding it up or slowing it down.'), 900, 672, 480, 1, { sz: 30 });
@@ -461,7 +475,11 @@ function canh7(c, t) {
     if (dayDu()) {
       chu(c, 'Ro = U / (f·L)', 80, 180, { sz: 48, w: 700, color: C.navy });
       chu(c, ng(`f ở Hà Nội (21°N) = ${khoaHoc(f, 2)} s⁻¹`, `f at Hanoi (21°N) = ${khoaHoc(f, 2)} s⁻¹`), 80, 232, { sz: 30, color: C.slate });
-    } else chu(c, 'Ro = U / (f·L)', 80, 200, { sz: 60, w: 700, color: C.navy });
+    } else {
+      chu(c, 'Ro = U / (f·L)', 40, 200, { sz: 60, w: 700, color: C.navy });
+      chu(c, ng('Coriolis chi phối', 'Coriolis dominates'), px(1) - 24, 910, { sz: 60, w: 600, align: 'right', color: C.orangeDark });
+      chu(c, ng('không đáng kể', 'negligible'), px(1) + 24, 910, { sz: 60, w: 600, color: C.slate });
+    }
   }
   // nền hai vùng
   const yTop = 290, yBot = 820;
@@ -487,7 +505,8 @@ function canh7(c, t) {
       const roTxt = 'Ro ≈ ' + (ro >= 100 ? vn(Math.round(ro / 100) * 100) : vn(ro, 1));
       chu(c, roTxt, px(ro) + (ro > 1000 ? -26 : 26), y - 26, { sz: 30, w: 700, align: ro > 1000 ? 'right' : 'left', color: C.ink });
     } else if (toiGian()) {
-      chu(c, LA_EN ? v.en : v.vi, 80, y + 20, { sz: 44, w: 700, color: C.navy });
+      chu(c, LA_EN ? v.en : v.vi, 40, y + 20, { sz: 60, w: 700, color: C.navy });
+      chu(c, 'Ro ≈ ' + (ro >= 100 ? vn(Math.round(ro / 100) * 100) : vn(ro, 1)), px(ro) + (ro > 1000 ? -30 : 30), y - 14, { sz: 60, w: 700, align: ro > 1000 ? 'right' : 'left', color: C.ink });
     }
     c.restore();
   });
@@ -507,7 +526,7 @@ const DAI = [
 const AP = [{ phi: 90, k: 'H' }, { phi: 60, k: 'L' }, { phi: 30, k: 'H' }, { phi: 0, k: 'L' }, { phi: -30, k: 'H' }, { phi: -60, k: 'L' }, { phi: -90, k: 'H' }];
 function canh8(c, t) {
   c.fillStyle = C.pale; c.fillRect(0, TOP, W, SRC_Y - TOP);
-  const cx = 440, cy = 520, R = 360;
+  const cx = 440, cy = 520, R = dayDu() ? 360 : 340; // tối giản: chữ H, L cỡ 60 px cần thêm chỗ ở hai cực
   veTraiDat(c, cx, cy, R, false);
   for (const p of [-60, -30, 0, 30, 60]) vongViDo(c, cx, cy, R, p, p === 0 ? { color: C.navy, w: 3 } : { dash: [8, 6] });
   const u = ep(t, 71, 78);
@@ -538,6 +557,14 @@ function canh8(c, t) {
     }
     chu(c, ng('H: áp cao', 'H: high pressure'), 1110, 150, { sz: 30, color: C.red, w: 600 });
     chu(c, ng('L: áp thấp', 'L: low pressure'), 1110, 192, { sz: 30, color: C.ocean, w: 600 });
+  }
+  if (toiGian()) {
+    DAI.forEach((d) => {
+      const y = cy - R * Math.sin((d.phi * Math.PI) / 180);
+      chu(c, LA_EN ? d.en : d.vi, 806, y + 21, { sz: 60, w: 600, color: C.navy, a: prog(u, 0.6, 1) });
+    });
+    chu(c, ng('H áp cao', 'H high'), 806, cy + 21, { sz: 60, w: 700, color: C.red });
+    chu(c, ng('L áp thấp', 'L low'), 1112, cy + 21, { sz: 60, w: 700, color: C.ocean });
   }
   chuThich(c, ng('Gió từ áp cao về áp thấp bị Coriolis bẻ lệch: phải ở Bắc, trái ở Nam bán cầu.', 'Air flowing from high to low pressure is bent: right in the north, left in the south.'), 1115, 650, 310, fade(t, 78.5, 99), { sz: 30, vien: C.orange });
 }

@@ -694,6 +694,39 @@ function veChuCanh(c, t, i, MV) {
   }
 }
 let Hmin = { H: 0, h: 0, x: 0 };
+/** Mức tối giản (điện thoại): vài nhãn then chốt cỡ 60 px, đặt ở khoảng trời của hai khung nên không đè mặt nước. */
+function veChuGon(c, t, i, MV) {
+  const yT = PR.y + 8, yD = MV.r.y + 8, trai = 32, phai = PR.x + PR.w - 12;
+  const g = (text, x, y, a, o = {}) => nhan(c, text, x, y, a, { sz: 60, wt: 700, align: 'left', w: 1360, toiGian: true, ...o });
+  if (i === 0) {
+    g(ng('Nước sâu: h > L/2', 'Deep water: h > L/2'), trai, yT, ep(t, 0.4, 1.2));
+    g(ng('Hạt nước quay tròn tại chỗ', 'Water circles in place'), trai, yD, ep(t, 3, 3.8), { color: C.camDam });
+  }
+  if (i === 1) {
+    const a = ep(t, KB.dai2.tu, KB.dai2.tu + 1.5);
+    g(ng('Nước sâu', 'Deep water'), trai, yT, a);
+    g(ng('Gần bờ', 'Nearshore'), phai, yT, a, { align: 'right' });
+    g(ng('Đáy cản nước, sóng chậm lại', 'Bottom drag slows the wave'), trai, yD, ep(t, KB.c2.tu, KB.c2.tu + 0.8), { color: C.camDam });
+  }
+  if (i === 2) {
+    const x = kep(xOrange(), 0, mixS('xs') - 0.5), H = x < mixS('xb') ? mixArr('Hs', x) : mixArr('Hf', x);
+    g('L ' + vn(mixArr('L', x), 0) + ' m', trai, yD, 1);
+    g('c ' + vn(mixArr('c', x), 1) + ' m/s', 480, yD, 1);
+    g('H ' + vn(H, 2) + ' m', 1000, yD, 1, { color: C.camDam });
+    g(ng('Vào bờ: L và c giảm, H tăng', 'Shoreward: L, c drop, H rises'), trai, yT, ep(t, KB.c3e.tu, KB.c3e.tu + 0.8));
+  }
+  if (i === 3) {
+    g(ng('1. Sóng dốc lên', '1. The wave steepens'), trai, yT, fadeA(t, KB.r1, KB.r2 - 0.1));
+    g(ng('2. Đỉnh nhanh hơn chân', '2. Crest outruns trough'), trai, yT, fadeA(t, KB.r2, KB.r3 - 0.1));
+    g(ng('3. Thiếu nước bên dưới', '3. Too little water below'), trai, yT, ep(t, KB.r3, KB.r3 + 0.6), { color: C.red });
+  }
+  if (i === 5) {
+    const a = ep(t, MOC[5][0] + 1, MOC[5][0] + 2), xs = mixS('xs'), xw = xs + mixS('Rh') * 0.5, xd = MV.Xi(MV.r.x + 260);
+    g(ng('Vùng sóng đổ', 'Surf zone'), trai, MV.r.y + 60, a, { anchor: [MV.X(xd), MV.Yw(0)] });
+    g(ng('Vùng sóng vỗ', 'Swash zone'), MV.X(xw), MV.r.y + MV.r.h - 100, a, { align: 'center', color: C.nau, maxX: MV.r.x + MV.r.w - 10, minX: MV.r.x + 10, anchor: [MV.X(xw), MV.Yz(ground(xw)) + 3] });
+    g(ng('Đường sóng vỡ', 'Breaker line'), PV.X(mixS('xb')) + 60, yT, a, { align: 'right', color: C.red, maxX: phai });
+  }
+}
 
 /* ===================== TIÊU ĐỀ VÀ DẢI ĐÁY ===================== */
 function veKhungTren(c, t, i) {
@@ -733,6 +766,7 @@ function veKhung(t, id) {
   if (dayDu() && b < 1) { c.save(); c.globalAlpha = Math.max(0, 1 - 2 * b); if (i <= 3) veBang(c, t, i); else if (i === 6) veKetQua(c); c.restore(); }
   const MV = veKinhLup(c, t, i);
   if (coChu()) veChuCanh(c, t, i, MV);
+  if (mucNhan === 'toi-gian') veChuGon(c, t, i, MV);
   veKhungTren(c, t, i);
   veDaiDay(c, i);
 }

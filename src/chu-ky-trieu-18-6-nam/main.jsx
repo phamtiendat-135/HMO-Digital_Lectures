@@ -44,7 +44,7 @@ const CANH = {
   'hinh-hoc': { ngan: 'Ba mặt phẳng', aria: 'Hoàng đạo, xích đạo nghiêng 23°27′ và quỹ đạo Mặt Trăng nghiêng 5°9′ quanh Trái Đất.' },
   'diem-nut': { ngan: 'Điểm nút lên', aria: 'Điểm nút lên xoay quanh hoàng đạo; độ xích vĩ cực đại 28°36′ khi N = 0°, 18°18′ khi N = 180°.' },
   'chu-ky-nut': { ngan: 'Chu kỳ nút 18,61 năm', aria: 'Đường nút lùi về tây trong 18,61 năm; đồ thị độ xích vĩ cực đại từ 2006 đến 2025.' },
-  'xich-vi': { ngan: 'Độ xích vĩ và nước lớn', aria: 'Bướu triều cân bằng nghiêng theo độ xích vĩ; mực nước tại điểm 20°B trong một ngày Mặt Trăng.' },
+  'xich-vi': { ngan: 'Độ xích vĩ và nước lớn', aria: 'Bướu triều cân bằng nghiêng theo độ xích vĩ; mực nước tại điểm 20°N trong một ngày Mặt Trăng.' },
   'he-so-nut': { ngan: 'Hệ số nút f', aria: 'Thanh hệ số nút f của K1, O1 và M2 thay đổi theo kinh độ nút N.' },
   'khoang-cach': { ngan: 'Cận điểm và viễn điểm', aria: 'Khoảng cách cận điểm 363.300 km, viễn điểm 405.500 km và lực tạo triều tương ứng 1,185 và 0,852.' },
   'can-diem': { ngan: 'Chu kỳ cận điểm 8,85 năm', aria: 'Đường cận–viễn điểm tiến về đông; đồ thị mức trùng với hướng xuân phân – thu phân từ 2015 đến 2024.' },
@@ -97,6 +97,15 @@ function MucChuGiai({ x, y, kieu, mau, nhan, phu, op }) {
     <Mau x={x} y={y} kieu={kieu} mau={mau} />
     <Tx x={x + 66} y={y} s={30} w={600}>{nhan}</Tx>
     {phu && <Tx x={x + 66} y={y + 38} s={30} c={C.slate}>{phu}</Tx>}
+  </g>;
+}
+/** Chú giải mức tối giản (điện thoại): mẫu phóng 1,6 lần, chữ 60 px, dòng phụ màu xám. */
+function MucTg({ x, y, kieu, mau, nhan, phu = [], op = 1 }) {
+  if (op <= 0.001) return null;
+  return <g opacity={op < 1 ? op.toFixed(3) : undefined}>
+    <g transform={`translate(${x} ${y - 6}) scale(1.6)`}><Mau x={0} y={0} kieu={kieu} mau={mau} /></g>
+    <Tx x={x + 96} y={y} s={60} w={700}>{nhan}</Tx>
+    {phu.map((d, i) => <Tx key={i} x={x + 96} y={y + 72 * (i + 1)} s={60} c={C.slate}>{d}</Tx>)}
   </g>;
 }
 function SoDoc({ x, y, nhan, gt, c = C.ink, op = 1, lon }) {
@@ -240,6 +249,11 @@ function CanhHinhHoc({ T }) {
   return <g>
     <QuyDao T={T} cam={cam} Ndeg={nodeLon(2006.46)} pdeg={0} incl={INC * iScale()} ecc={0} hien={hien} vetNut={0} vetCan={0} trung={0} />
     {du && items.map(([at, kieu, mau, nhan, phu], i) => <MucChuGiai key={i} x={790} y={160 + i * 100} kieu={kieu} mau={mau} nhan={nhan} phu={phu} op={enter(T, at, 0.7)} />)}
+    {st.muc === 'toi-gian' && <g>
+      <MucTg x={770} y={230} kieu="vong" mau={C.sky} nhan="Hoàng đạo" op={enter(T, G + 0.3, 0.7)} />
+      <MucTg x={770} y={370} kieu="net-dut" mau={C.slate} nhan="Xích đạo" phu={['nghiêng 23°27′']} op={enter(T, G + 1.8, 0.7)} />
+      <MucTg x={770} y={582} kieu="net" mau={C.orange} nhan={LA_EN ? 'Quỹ đạo Mặt Trăng' : 'Quỹ đạo'} phu={LA_EN ? ['nghiêng 5°9′'] : ['Mặt Trăng', 'nghiêng 5°9′']} op={enter(T, G + 3.6, 0.7)} />
+    </g>}
     {du && <SoDoc x={790} y={780} nhan="Độ xích vĩ δ cực đại của Mặt Trăng" gt="23°27′ ± 5°9′" c={CAM_CHU} op={enter(T, G + 7.2, 0.7)} />}
     <GhiChuQuyDao />
   </g>;
@@ -275,7 +289,12 @@ function CanhDiemNut({ T }) {
         </g>)}
       </g>}
     </g>}
-    {st.muc === 'toi-gian' && <SoDoc x={800} y={300} nhan="" gt={'δ = ' + dm} c={CAM_CHU} lon />}
+    {st.muc === 'toi-gian' && <g>
+      <MucTg x={770} y={240} kieu="cham-dac" mau={C.navy} nhan="Điểm nút lên" op={enter(T, No + 0.3, 0.7)} />
+      <MucTg x={770} y={340} kieu="cham-rong" mau={C.navy} nhan="Điểm nút xuống" op={enter(T, No + 0.8, 0.7)} />
+      <Tx x={866} y={520} s={60} c={C.slate}>δ cực đại</Tx>
+      <Tx x={866} y={600} s={60} w={700} c={CAM_CHU} style="font-variant-numeric:tabular-nums">{dm}</Tx>
+    </g>}
     <GhiChuQuyDao />
   </g>;
 }
@@ -311,6 +330,13 @@ function CanhChuKyNut({ T }) {
     {du && <Tx x={box.x0 - 110} y={box.y0 - 26} s={30} w={600} c={C.slate}>δ cực đại theo năm</Tx>}
     <Duong d={linePath(f, box, xr, yr, year)} fill="none" stroke={C.orange} stroke-width="5" stroke-linecap="round" />
     {year > xr[0] && <circle cx={X(Math.min(year, xr[1]))} cy={Y(cur)} r="10" fill={C.orange} />}
+    {st.muc === 'toi-gian' && <g>
+      <Tx x={box.x0} y={Y(28.6) - 98} s={60} w={600} c={CAM_CHU}>δ cực đại</Tx>
+      <Tx x={box.x1} y={Y(28.6) - 20} s={60} w={600} c={C.slate} a="end">28°36′</Tx>
+      <Tx x={X(2015.77)} y={Y(18.3) + 60} s={60} w={600} c={C.slate} a="middle">18°18′</Tx>
+      <Tx x={box.x0} y={box.y1 + 66} s={60} c={C.slate}>2006</Tx>
+      <Tx x={box.x1} y={box.y1 + 66} s={60} c={C.slate} a="end">2025</Tx>
+    </g>}
     {coChu && du && <g>
       <Tx x={X(2006.46) + 8} y={Y(28.6) - 16} s={30} w={600} c={C.navy}>N = 0°: 2006</Tx>
       <Tx x={X(2015.77)} y={Y(18.3) + 40} s={30} w={600} c={C.navy} a="middle" op={enter(year, 2015.3, 0.8)}>N = 180°: 2015</Tx>
@@ -356,12 +382,19 @@ function CanhXichVi({ T }) {
     {du && <g>
       <Tx x={cx + 12} y={cy - R - 28} s={30} w={700} c={C.navy}>Bắc</Tx>
       <Tx x={mx} y={my - 46} s={30} w={600} a="middle" halo>Mặt Trăng</Tx>
-      <Tx x={cx - R - 24} y={sy - 12} s={30} w={600} c={CAM_CHU} a="end" halo>20°B</Tx>
+      <Tx x={cx - R - 24} y={sy - 12} s={30} w={600} c={CAM_CHU} a="end" halo>20°N</Tx>
       <Tx x={cx + R + 24} y={cy + 66} s={30} w={600} c={CAM_CHU} halo>δ = {fmtDM(Math.max(0, dDeg))}</Tx>
       <Lines x={48} y={870} s={36} c={C.ocean} w={600} dong={['Nước phình về phía Mặt Trăng', 'và phía đối diện']} />
     </g>}
-    {st.muc === 'toi-gian' && <Tx x={860} y={360} s={60} w={700} c={CAM_CHU}>δ = {fmtDM(Math.max(0, dDeg))}</Tx>}
-    {du && <Lines x={box.x0 - 40} y={box.y0 - 80} s={30} w={600} c={C.slate} dong={['Mực nước tại điểm 20°B', 'trong một ngày Mặt Trăng']} />}
+    {st.muc === 'toi-gian' && <g>
+      <Tx x={860} y={360} s={60} w={700} c={CAM_CHU}>δ = {fmtDM(Math.max(0, dDeg))}</Tx>
+      <Tx x={mx} y={my - 48} s={60} w={600} a="middle" halo>Mặt Trăng</Tx>
+      <Tx x={48} y={190} s={60} w={700} c={C.navy}>Hai lần nước lớn 1 và 2</Tx>
+      {[[t0, t0 + 4.9, 'gần bằng nhau'], [t0 + 6.3, t0 + 9.9, 'chênh nhau nhiều'], [t0 + 10.8, Co + 1, 'chênh nhau ít hơn']].map(([a, b, s]) => <Tx key={s} x={48} y={266} s={60} c={C.ocean} op={a === t0 ? 1 - glide(T, b - 0.5, b) : vis(T, a, b, 0.5)}>{s}</Tx>)}
+      <Tx x={X(0) + 4} y={Y(f(0)) - 24} s={60} w={700} c={C.navy} halo>1</Tx>
+      <Tx x={X(12.42)} y={Y(f(12.42)) - 24} s={60} w={700} c={C.navy} a="middle" halo>2</Tx>
+    </g>}
+    {du && <Lines x={box.x0 - 40} y={box.y0 - 80} s={30} w={600} c={C.slate} dong={['Mực nước tại điểm 20°N', 'trong một ngày Mặt Trăng']} />}
     <line x1={box.x0} x2={box.x1} y1={Y(0)} y2={Y(0)} stroke={C.line} stroke-width="2" />
     <line x1={box.x0} x2={box.x1} y1={box.y1 + 16} y2={box.y1 + 16} stroke={C.slate} stroke-width="2" />
     {du && [0, 6, 12, 18, 24].map((t) => <Tx key={t} x={X(t)} y={box.y1 + 56} s={30} c={C.slate} a="middle">{t} h</Tx>)}
@@ -403,9 +436,11 @@ function CanhHeSoNut({ T }) {
         {st.muc !== 'tat' && <Tx x={790} y={y + (tg ? 52 : 36)} s={tg ? 60 : 40} w={700}><Sub k={ky} s={so} /></Tx>}
         <rect x={x0} y={y} width={(f * unit).toFixed(1)} height={tg ? 64 : 44} rx="6" fill={mau} />
         {du && <Tx x={x0} y={y + 84} s={30} c={C.ink} style="font-variant-numeric:tabular-nums">f = {vn(f, 3)}<tspan fill={C.slate}>{'\u00a0\u00a0·\u00a0\u00a0' + dich(loai)}</tspan></Tx>}
+        {tg && <Tx x={x0} y={y + 122} s={60} c={C.slate} halo>{loai}</Tx>}
       </g>;
     })}
     {du && <Tx x={x0 + unit} y={900} s={30} w={600} c={C.slate} a="middle">f = 1</Tx>}
+    {tg && <Tx x={x0 + unit} y={306} s={60} w={600} c={C.slate} a="middle">f = 1</Tx>}
     <GhiChuQuyDao />
   </g>;
 }
@@ -432,16 +467,18 @@ function CanhKhoangCach({ T }) {
         <line x1="170" y1={y} x2={(xm - 20).toFixed(1)} y2={y} stroke={C.slate} stroke-width="2" stroke-dasharray="6 8" />
         <circle cx={xm.toFixed(1)} cy={y} r="14" fill={C.white} stroke={C.slate} stroke-width="3" />
         {du && <Tx x={(120 + x) / 2} y={y - 20} s={30} w={600} a="middle">{r.nhan} <tspan fill={C.slate} font-weight="400">{dich(r.so)}</tspan></Tx>}
+        {tg && <Tx x={(120 + x) / 2} y={y - 26} s={60} w={600} a="middle" halo>{r.nhan} <tspan fill={C.slate} font-weight="400">{dich(r.so).replace('≈ ', '')}</tspan></Tx>}
       </g>;
     })}
     {du && <Tx x={48} y={612} s={30} w={600} c={C.slate} op={enter(T, t0 + 3.2, 0.6)}>Lực tạo triều của Mặt Trăng so với khi ở khoảng cách trung bình 384.400 km</Tx>}
+    {tg && <Tx x={48} y={616} s={60} w={600} c={C.slate} op={enter(T, t0 + 3.2, 0.6)}>Lực tạo triều so với trung bình</Tx>}
     {bars.map((b, i) => {
-      const k = enter(T, b.at, 1.0), y = 660 + i * 92;
+      const k = enter(T, b.at, 1.0), y = 660 + i * 92, xb = tg ? 390 : 300, dv = tg ? 640 : 720;
       if (k <= 0.001) return null;
       return <g key={b.nhan} opacity={k.toFixed(3)}>
-        {du && <Tx x={48} y={y + 34} s={30} w={600}>{b.nhan}</Tx>}
-        <rect x="300" y={y} width={(b.v * 720 * k).toFixed(1)} height="48" rx="6" fill={b.mau} />
-        {(du || (tg && b.v !== 1)) && <Tx x={300 + b.v * 720 * k + 20} y={y + (tg ? 46 : 36)} s={tg ? 60 : 36} w={700} style="font-variant-numeric:tabular-nums">{vn(b.v, 3)}</Tx>}
+        {st.muc !== 'tat' && <Tx x={48} y={y + (tg ? 46 : 34)} s={tg ? 60 : 30} w={600}>{b.nhan}</Tx>}
+        <rect x={xb} y={y} width={(b.v * dv * k).toFixed(1)} height="48" rx="6" fill={b.mau} />
+        {st.muc !== 'tat' && <Tx x={xb + b.v * dv * k + 20} y={y + (tg ? 46 : 36)} s={tg ? 60 : 36} w={700} style="font-variant-numeric:tabular-nums">{vn(b.v, 3)}</Tx>}
       </g>;
     })}
     {du && <Tx x={48} y={1012} s={22} c={C.slate}>Không theo tỉ lệ kích thước; khoảng cách: 1 px = 400 km tính từ tâm Trái Đất.</Tx>}
@@ -479,7 +516,15 @@ function CanhCanDiem({ T }) {
       <Tx x={box.x0 - 14} y={Y(-1) + 10} s={30} c={C.slate} a="end">Vuông góc</Tx>
       {[2016, 2020, 2024].map((y) => <Tx key={y} x={X(y)} y={box.y1 + 62} s={30} c={C.slate} a="middle">{y}</Tx>)}
     </g>}
-    {st.muc === 'toi-gian' && <SoDoc x={800} y={200} nhan="" gt={nam(pYear, 0)} lon />}
+    {st.muc === 'toi-gian' && <g>
+      <SoDoc x={866} y={130} nhan="" gt={nam(pYear, 0)} lon />
+      <MucTg x={770} y={300} kieu="cham-dac" mau={C.navy} nhan="Cận điểm" op={hien.aps} />
+      <MucTg x={770} y={385} kieu="cham-rong" mau={C.navy} nhan="Viễn điểm" op={hien.aps} />
+      <MucTg x={770} y={470} kieu="mat-troi" mau={C.orange} nhan="Mặt Trời" op={hien.aps} />
+      <Tx x={(X(2015.65) + X(2020.08)) / 2} y={Y(1) - 34} s={60} w={600} c={C.navy} a="middle" op={enter(pYear, 2020.1, 0.4)}>4,4 năm</Tx>
+      <Tx x={box.x0} y={box.y1 + 84} s={60} c={C.slate}>2016</Tx>
+      <Tx x={box.x1} y={box.y1 + 84} s={60} c={C.slate} a="end">2024</Tx>
+    </g>}
     <line x1={box.x0} x2={box.x1} y1={box.y1 + 20} y2={box.y1 + 20} stroke={C.slate} stroke-width="2" />
     <Duong d={linePath(f, box, xr, yr, pYear)} fill="none" stroke={C.orange} stroke-width="5" stroke-linecap="round" />
     {DINH_CAN.map((p) => <circle key={p} cx={X(p)} cy={Y(1)} r="10" fill={C.navy} opacity={pYear >= p - 0.02 ? 1 : 0} />)}
@@ -517,7 +562,13 @@ function CanhTongHop({ T }) {
       <MucChuGiai x={1010} y={160} kieu="net" mau={C.navy} nhan="Tổng hợp" op={enter(T, t0 + 6.1)} />
       <Tx x={48} y={238} s={36} w={600} c={C.navy}>{dau > 0 ? 'Vùng nhật triều: dao động nút lên đỉnh khi N = 0°.' : 'Vùng bán nhật triều: dao động nút lên đỉnh khi N = 180°.'}</Tx>
     </g>}
-    {st.muc === 'toi-gian' && <Tx x={48} y={220} s={60} w={700} c={C.navy}>{dau > 0 ? 'Nhật triều' : 'Bán nhật triều'}</Tx>}
+    {st.muc === 'toi-gian' && <g>
+      <Tx x={48} y={200} s={60} w={700} c={C.navy}>{dau > 0 ? 'Mực triều cao, vùng nhật triều' : 'Mực triều cao, vùng bán nhật triều'}</Tx>
+      <MucTg x={48} y={914} kieu="net" mau={C.sky} nhan="18,61 năm" op={enter(T, t0 + 0.4)} />
+      <MucTg x={530} y={914} kieu="net" mau={C.orange} nhan="4,4 năm" op={enter(T, t0 + 3.4)} />
+      <MucTg x={950} y={914} kieu="net" mau={C.navy} nhan="Tổng hợp" op={enter(T, t0 + 6.1)} />
+      {dinh.map(([y, s]) => <Tx key={s} x={X(y)} y={Y(1.4) - 24} s={60} w={600} c={C.ocean} a="middle" halo op={up(k1) > y ? 1 : 0}>{s}</Tx>)}
+    </g>}
     <line x1={box.x0} x2={box.x1} y1={Y(0)} y2={Y(0)} stroke={C.line} stroke-width="2" />
     <line x1={box.x0} x2={box.x0} y1={box.y0} y2={box.y1} stroke={C.slate} stroke-width="2" />
     {du && <Tx x={0} y={0} s={30} c={C.slate} a="middle" transform={`translate(${box.x0 - 40} ${(box.y0 + box.y1) / 2}) rotate(-90)`}>Mực nước triều cao (tương đối)</Tx>}
@@ -628,8 +679,12 @@ function CanhTomTat({ T }) {
       <DongNguon mau={C.skyL} />
     </g>}
     {tg && <g>
-      <Tx x={96} y={400} s={60} w={700} c={C.orange}>18,61 năm</Tx>
-      <Tx x={96} y={560} s={60} w={700} c={C.orange}>8,85 năm</Tx>
+      <Tx x={48} y={220} s={60} w={700} c={C.orange}>18,61 năm</Tx>
+      <Lines x={48} y={300} s={60} lh={78} c={C.white} op={o(0.4)} dong={['Mặt phẳng quỹ đạo Mặt Trăng xoay', 'Rõ nhất ở vùng nhật triều']} />
+      <Tx x={48} y={500} s={60} w={700} c={C.orange}>8,85 năm</Tx>
+      <Lines x={48} y={580} s={60} lh={78} c={C.white} op={o(1.4)} dong={['Đường cận–viễn điểm xoay', 'Rõ nhất ở vùng bán nhật triều']} />
+      <rect x="48" y="720" width="1344" height="3" fill={C.ocean} opacity={o(2.4).toFixed(3)} />
+      <Tx x={48} y={820} s={60} w={600} c={C.skyL} op={o(2.6)}>Dự báo ngập cần cả hai chu kỳ</Tx>
     </g>}
   </g>;
 }
