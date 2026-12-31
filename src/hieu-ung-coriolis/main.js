@@ -526,7 +526,7 @@ const DAI = [
 const AP = [{ phi: 90, k: 'H' }, { phi: 60, k: 'L' }, { phi: 30, k: 'H' }, { phi: 0, k: 'L' }, { phi: -30, k: 'H' }, { phi: -60, k: 'L' }, { phi: -90, k: 'H' }];
 function canh8(c, t) {
   c.fillStyle = C.pale; c.fillRect(0, TOP, W, SRC_Y - TOP);
-  const cx = 440, cy = 520, R = dayDu() ? 360 : 340; // tối giản: chữ H, L cỡ 60 px cần thêm chỗ ở hai cực
+  const cx = 440, cy = 520, R = toiGian() ? 340 : 360; // tối giản: chữ H, L cỡ 60 px cần thêm chỗ ở hai cực
   veTraiDat(c, cx, cy, R, false);
   for (const p of [-60, -30, 0, 30, 60]) vongViDo(c, cx, cy, R, p, p === 0 ? { color: C.navy, w: 3 } : { dash: [8, 6] });
   const u = ep(t, 71, 78);
