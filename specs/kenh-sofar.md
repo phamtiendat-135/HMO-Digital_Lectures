@@ -151,7 +151,7 @@ Không áp dụng (T2).
 | Font Be Vietnam Pro | SIL Open Font License 1.1 | Giữ, nhúng subset |
 | Font JetBrains Mono, Source Serif 4 | SIL OFL 1.1 | Bỏ (không dùng) |
 | React 18.3.1 | MIT | Giữ hoặc thay Preact (MIT) |
-| Số liệu phao Argo 2902696 | Dữ liệu Argo công khai; cần ghi lời cảm ơn chuẩn của chương trình Argo và DOI của GDAC `[CẦN NGUỒN: câu trích dẫn Argo TS. Đạt muốn dùng]` | Thêm vào dòng nguồn hoặc khung Giải thích |
+| Số liệu phao Argo 2902696 | Dữ liệu Argo công khai; trích dẫn: Argo (2000), Argo float data and metadata from Global Data Assembly Centre (Argo GDAC), SEANOE, doi:10.17882/42182 (DOI theo slide Bài 4 của TS. Đạt; thêm 31/12/2026) | Thêm vào dòng nguồn hoặc khung Giải thích |
 
 ## 8. Checklist nghiệm thu
 
@@ -180,8 +180,8 @@ Không áp dụng (T2).
 - **C-1 (K-3).** Độ sâu quay đầu và chiều dài múi của tia 2° và múi trên tia 4° lệch với đường c(z) 13 điểm đang vẽ (2°: 927 / 1.322 m so với 951 / 1.345 m; múi trên 4°: 22,3 km so với 19,7 km). Tôi đoán `figs2.py` dò tia trên profile Argo đầy đủ. Đề xuất: giữ nguyên quỹ đạo, thêm một dòng ở dòng nguồn "Quỹ đạo tia dò trên profile đầy đủ; hình chỉ vẽ 13 mức đại diện". Phương án khác: thầy gửi `figs2.py` hoặc profile đầy đủ để vẽ đường c(z) mịn đúng như dữ liệu dò tia.
 - **C-2 (K-2).** Độ sâu đáy tại 12,0°N, 114,5°E là bao nhiêu `[CẦN NGUỒN]`? Nếu khoảng 4.000 m thì kênh ở đây bị giới hạn bởi đáy trước khi tới độ sâu liên hợp của mặt (nơi c = 1.542,4 m/s). Đề xuất: không nêu số, chỉ ghi "kênh thực rộng hơn dải này".
 - **C-3.** Bảng không có cột độ muối. Giá trị suy ngược từ ρ và T là 33,3 (mặt) đến 34,4–34,6 (dưới 100 m). Thầy có muốn thêm cột S vào bảng trong khung Giải thích không? Đề xuất: có, lấy từ file phao gốc `[CẦN NGUỒN]`.
-- **C-4.** Câu trích dẫn dữ liệu Argo thầy muốn dùng (mục 7b).
+- **C-4.** (Đã xong 31/12/2026.) Câu trích dẫn dữ liệu Argo, theo DOI trên slide Bài 4 của thầy (mục 7b).
 
 ## Quyết định ở G2 (TS. Đạt duyệt ngày 19/11/2026)
 
-Duyệt phương án đang dùng: C-2 (độ sâu đáy tại 12,0°N 114,5°E), C-3 (cột độ muối của phao 2902696) và C-4 (câu trích dẫn Argo, DOI GDAC) chưa có nguồn nên **không hiển thị**. Khi có nguồn: C-2, C-4 là thay đổi T1; C-3 thêm cột S vào bảng 13 mức (`bang`).
+Duyệt phương án đang dùng: C-2 (độ sâu đáy tại 12,0°N 114,5°E), C-3 (cột độ muối của phao 2902696) chưa có nguồn nên **không hiển thị**; C-4 (câu trích dẫn Argo, DOI GDAC) đã thêm vào dòng nguồn 31/12/2026. Khi có nguồn: C-2 là thay đổi T1; C-3 thêm cột S vào bảng 13 mức (`bang`).

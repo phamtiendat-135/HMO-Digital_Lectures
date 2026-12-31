@@ -56,7 +56,7 @@
 - Năm N = 0°: 1969,24; 1987,85; 2006,46; 2025,08. Năm N = 180°: 1978,54; 1997,16; 2015,77; 2034,38 (dòng 213, 242–247, 516–517, 683, 687). "1987" thực ra là cuối 1987.
 - Hệ số nút (dòng 257–259): K₁ 1,121 / 0,891; O₁ 1,196 / 0,822; M₂ 0,963 / 1,037 tại N = 0° / 180°.
 - Khoảng cách (dòng 447–453, 459): (384.400/363.300)³ = 1,185; (384.400/405.500)³ = 0,852; cận điểm gần hơn trung bình 5,49%.
-- Bướu triều cân bằng tại 20°B (dòng 380): hai lần nước lớn 0,825 và 0,825 (δ = 0°); 0,999 và 0,424 (δ = 18,3°); 0,966 và 0,156 (δ = 28,6°). Ngày Mặt Trăng 24,84 h, nước lớn 2 tại 12,42 h (dòng 384, 433).
+- Bướu triều cân bằng tại 20°N (dòng 380): hai lần nước lớn 0,825 và 0,825 (δ = 0°); 0,999 và 0,424 (δ = 18,3°); 0,966 và 0,156 (δ = 28,6°). Ngày Mặt Trăng 24,84 h, nước lớn 2 tại 12,42 h (dòng 384, 433).
 - Chiều: Mặt Trăng đi ngược kim đồng hồ nhìn từ cực Bắc (dòng 82–86); đường nút lùi về tây (dòng 107, 568); đường cận–viễn điểm tiến về đông (dòng 111). Trục Trái Đất và mặt xích đạo dựng nhất quán (dòng 88, 91).
 
 ## 4. Danh sách thay đổi
@@ -135,7 +135,7 @@ Cấu trúc cảnh đề xuất: 10 cảnh **có giờ**, tổng 119 s. Cảnh b
 
 3. **chu-ky-nut.** Lực hút của Mặt Trời làm mặt phẳng quỹ đạo Mặt Trăng xoay chậm về phía tây, giống trục con quay đảo vòng, hết một vòng sau 18,61 năm. Do đó độ xích vĩ cực đại của Mặt Trăng lên xuống đều đặn: lớn nhất vào các năm 2006 và 2025, nhỏ nhất vào năm 2015. Đồ thị bên cạnh vẽ đúng dao động này.
 
-4. **xich-vi.** Trong mô hình triều cân bằng, nước phình về phía Mặt Trăng và phía đối diện. Khi Mặt Trăng ở trên xích đạo, một điểm ở 20°B gặp hai lần nước lớn bằng nhau mỗi ngày. Khi độ xích vĩ lớn, chỗ phình nghiêng đi, một lần nước lớn cao hơn hẳn lần kia: tính nhật triều tăng.
+4. **xich-vi.** Trong mô hình triều cân bằng, nước phình về phía Mặt Trăng và phía đối diện. Khi Mặt Trăng ở trên xích đạo, một điểm ở 20°N gặp hai lần nước lớn bằng nhau mỗi ngày. Khi độ xích vĩ lớn, chỗ phình nghiêng đi, một lần nước lớn cao hơn hẳn lần kia: tính nhật triều tăng.
 
 5. **he-so-nut.** Thủy triều thực là tổng của nhiều sóng triều thành phần. K₁ và O₁ là sóng nhật triều, M₂ là sóng bán nhật triều chính. Hệ số nút f cho biết biên độ mỗi sóng thay đổi bao nhiêu theo N. Khi N = 0°, O₁ lớn hơn trung bình khoảng 19%, còn M₂ nhỏ đi khoảng 4%; khi N = 180° thì ngược lại.
 
