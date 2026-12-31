@@ -294,12 +294,12 @@ export function canh4(c, t) {
     if (T <= dongBang(K.S) + 0.05) { c.save(); c.translate(x + 78, y); c.strokeStyle = '#fff'; c.lineWidth = 4; c.lineCap = 'round'; for (let i = 0; i < 6; i++) { c.rotate(TAU / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -22); c.moveTo(0, -14); c.lineTo(6, -20); c.moveTo(0, -14); c.lineTo(-6, -20); c.stroke(); } c.restore(); }
     if (dayDu()) {
       chu(c, ten[k], x + RG4 / 2, Y4a - 38, { sz: 34, w: 700, align: 'center', color: C.navy, maxW: RG4 });
-      const xx = x + 134, len = Math.min(0, yL - 48 - y);
+      const xx = x + 134, len = k > 0 && y < 212 ? 212 - y : Math.min(0, yL - 48 - y); // khối còn ở mặt nước: hạ chữ xuống để dòng σ₀ không đè tên cột
       chu(c, `${vn(T, 1)} °C`, xx, y - 4 + len, { sz: 34, w: 700, color: '#fff', haloColor: '#17406F' });
       chu(c, ng('độ muối ', 'salinity ') + vn(K.S, 1), xx, y + 32 + len, { sz: 30, w: 600, color: '#fff', haloColor: '#17406F' });
       if (k === 0) chu(c, 'σ₀ ' + vn(s, 2), xx, y + 74, { sz: 34, w: 700, color: '#FFE3B8', haloColor: '#17406F' });
       else chu(c, 'σ₀ ' + vn(s, 2), xx, y - 44 + len, { sz: 34, w: 700, color: '#FFE3B8', haloColor: '#17406F' });
-    } else if (toiGian()) { nhanHop(c, tenTG[k], x + RG4 / 2, Y4a - 2, { chinh: true, sz: 44, szTG: 60, w: 700, align: 'center', color: C.navy }); chu(c, vn(s, 2), x + 136, Math.min(y + 21, yL - 14), { chinh: true, w: 700, color: '#FFE3B8', haloColor: '#17406F' }); }
+    } else if (toiGian()) { nhanHop(c, tenTG[k], x + RG4 / 2, Y4a - 2, { chinh: true, sz: 44, szTG: 60, w: 700, align: 'center', color: C.navy }); chu(c, vn(s, 2), x + 136, clamp(y + 21, 234, yL - 14), { chinh: true, w: 700, color: '#FFE3B8', haloColor: '#17406F' }); }
     chuThich(c, ket[k], x + RG4 / 2, Y4b + 14, k === 2 ? 340 : RG4 + 30, ep(tt, [5, 13.2, 13.8][k], [6, 14.2, 14.8][k]), { center: true, w: 600, vien: k === 2 ? C.orange : undefined });
   });
   if (dayDu()) chu(c, ng('nước sâu', 'deep water'), COT4[0] + RG4 - 14, yL - 14, { sz: 30, w: 700, align: 'right', color: '#fff', haloColor: '#17406F' });

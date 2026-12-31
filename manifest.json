@@ -482,9 +482,9 @@
         "Argo"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-28",
-      "phienBan": "1.0.0",
-      "dungLuong": 273787,
+      "ngayCapNhat": "2026-12-31",
+      "phienBan": "1.0.1",
+      "dungLuong": 273802,
       "giayThumb": 20,
       "canhThumb": 4,
       "tomTat": {
@@ -523,10 +523,10 @@
         "English"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-28",
+      "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
-      "phienBan": "1.0.0",
-      "dungLuong": 273206,
+      "phienBan": "1.0.1",
+      "dungLuong": 273221,
       "giayThumb": 20,
       "canhThumb": 4,
       "tomTat": {
