@@ -1,0 +1,233 @@
+{
+  "slug": "phan-tang-nuoc-bien-en",
+  "ten": "Temperature, Salinity and Density with Depth",
+  "moTa": "Lower a probe into the East Vietnam Sea: three layers of water, a mixed layer that changes with the seasons, the pycnocline, and typhoon Ketsana stirring through it, all drawn from real measurements.",
+  "loai": "2D",
+  "ngonNgu": "en",
+  "hocPhan": "",
+  "bai": "",
+  "tags": [
+    "seawater temperature",
+    "salinity",
+    "seawater density",
+    "mixed layer",
+    "thermocline",
+    "pycnocline",
+    "static stability",
+    "stratification",
+    "East Vietnam Sea",
+    "Argo",
+    "English"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-31",
+  "canhThumb": 0,
+  "giayThumb": 11,
+  "tomTat": {
+    "kienThuc": [
+      "By temperature, seawater has three layers: the mixed layer, the thermocline and the deep layer.",
+      "The mixed layer of the northern East Vietnam Sea is thickest in winter.",
+      "Temperature controls the layering in the tropics; salinity controls it in the North Pacific.",
+      "The pycnocline is where the water is most stable."
+    ],
+    "kyNang": [
+      "Read profiles of temperature, salinity and density.",
+      "Separate the shares of temperature and salinity in a density change.",
+      "Calculate stability and the period of a displaced parcel from two depths."
+    ],
+    "ungDung": [
+      "Explain why the surface of the East Vietnam Sea cools after a typhoon.",
+      "Prepare for the lessons on the SOFAR channel, Ekman transport and deep ocean currents."
+    ]
+  },
+  "nguon": "Sources: General Oceanography lecture 3 by Pham Tien Dat; Segar, Introduction to Ocean Sciences; Argo data: GDAC, doi:10.17882/42182 (floats 2902745, 2900822, 2901145, 2901146, 2900834, 2901144 and 3,700 climatology profiles); density from TEOS-10 (IOC, SCOR and IAPSO, 2010); mixed layer base after de Boyer Montégut et al. (2004), J. Geophys. Res. 109, doi:10.1029/2004JC002378; Qu et al. (2000), J. Geophys. Res. 105, doi:10.1029/1999JC900323; Price (1981), J. Phys. Oceanogr. 11, 153–175; 10 m wind from ERA5 (Copernicus, ECMWF); typhoon track from JMA via Digital Typhoon; coastlines from Natural Earth. Limits: the ship, the probe, the eddies in the mixed layer and the typhoon symbol are illustrative; scene 7 ignores friction.",
+  "canh": [
+    {
+      "id": "tha-may",
+      "ten": "Lowering a probe into the East Vietnam Sea",
+      "giaiThich": "On 18 June 2018, Argo float 2902745 profiled the water between the Hoang Sa and Truong Sa archipelagos of Vietnam. It was 28.9 °C near the surface, 15.3 °C at 200 m and 2.5 °C near 2,000 m, so more than half of the cooling happens in the first 200 m. Density does the opposite: it rises quickly at the top and hardly changes below."
+    },
+    {
+      "id": "ba-lop",
+      "ten": "Three layers by temperature",
+      "giaiThich": "From the surface to 45 m the temperature hardly changes: this is the mixed layer, stirred by wind and waves. Just below is the thermocline, where temperature drops fast: 9.4 °C between 40 and 100 m. Below about 1,000 m lies the deep layer, very cold and very uniform. About three quarters of all ocean water is between 0 and 5 °C."
+    },
+    {
+      "id": "lop-tron-theo-mua",
+      "ten": "The mixed layer through the seasons",
+      "giaiThich": "In May the wind is weak, 4.8 m/s, and sunshine makes the surface water warm and light, so the mixed layer is only 20 m thick. From October the northeast monsoon strengthens; surface water cools, grows heavier and sinks. Wind stirring and sinking together deepen the layer to 65 m in December and January. Winter water is colder, yet its mixed layer is thicker."
+    },
+    {
+      "id": "vi-do",
+      "ten": "From the equator to high latitudes",
+      "giaiThich": "At 5°N the water cools from 29.3 °C near the surface to 13.3 °C at 200 m: a very strong thermocline. At 51°N it goes only from 6.9 to 4.0 °C, and the thermocline almost vanishes. That water is still layered, because salinity rises from 32.6 to 33.8. At 1,000 m, all the way from the equator to 53°N, the water is colder than 5 °C."
+    },
+    {
+      "id": "do-muoi",
+      "ten": "Salinity does not rise steadily with depth",
+      "giaiThich": "Rain and rivers keep the surface of the East Vietnam Sea fairly fresh, about 33.7. Salinity peaks at 34.58 at 140 m, falls to 34.42 at 450 m, then rises very slowly. The salty water comes from the Pacific through the Luzon Strait: it is 34.88 east of the strait, and mixing with the surrounding water dilutes it on the way in."
+    },
+    {
+      "id": "mat-do",
+      "ten": "Temperature or salinity: which adds weight?",
+      "giaiThich": "Water gets denser when it cools or gains salt. In the East Vietnam Sea density rises by 4.66 kg/m³ from 10 to 200 m, and temperature supplies 81% of it. At 51°N the water is already cold, so another degree of cooling adds little, and salinity supplies 73%. Pressure also adds about 9 kg/m³ at 2,000 m, but it does not create layers.",
+      "bang": {
+        "cot": [
+          "Temperature (°C)",
+          "Cooling by 1 °C (kg/m³)",
+          "Adding 1 unit of salinity (kg/m³)"
+        ],
+        "dong": [
+          [
+            "0",
+            "+0.05",
+            "+0.81"
+          ],
+          [
+            "10",
+            "+0.17",
+            "+0.78"
+          ],
+          [
+            "20",
+            "+0.26",
+            "+0.76"
+          ],
+          [
+            "30",
+            "+0.34",
+            "+0.75"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "do-on-dinh",
+      "ten": "Push a water parcel 10 m down and let go",
+      "giaiThich": "Push a water parcel 10 m down and let go. In the pycnocline the water below is much heavier, so the parcel is pushed back up, overshoots and falls again, once every 4.7 minutes. In the mixed layer and the deep layer the water above and below weighs almost the same; the restoring force is tiny and one cycle takes 45 to 54 minutes.",
+      "bang": {
+        "cot": [
+          "Layer",
+          "Δσ₀ (kg/m³)",
+          "E (m⁻¹)",
+          "Period"
+        ],
+        "dong": [
+          [
+            "10–40 m",
+            "0.017",
+            "5.6 × 10⁻⁷",
+            "45 min"
+          ],
+          [
+            "50–100 m",
+            "2.59",
+            "5.1 × 10⁻⁵",
+            "4.7 min"
+          ],
+          [
+            "1,000–1,500 m",
+            "0.20",
+            "3.9 × 10⁻⁷",
+            "54 min"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bao-ketsana",
+      "ten": "When a typhoon stirs the pycnocline",
+      "giaiThich": "In September 2009 typhoon Ketsana crossed five Argo floats. At the southern float the surface cooled by 2.6 °C while water at 60 m warmed by 4.0 °C, and the 0–75 m mean barely changed: the storm stirred warm water down and cold water up. At the four northern floats this whole layer cooled, perhaps also through upwelling and currents. Normally the pycnocline works like a lid.",
+      "bang": {
+        "cot": [
+          "Float",
+          "Distance from track",
+          "Surface (°C)",
+          "Mean 0–75 m (°C)"
+        ],
+        "dong": [
+          [
+            "South",
+            "140 km",
+            "29.1 → 26.4",
+            "24.7 → 25.0"
+          ],
+          [
+            "North 1",
+            "100 km",
+            "29.6 → 24.6",
+            "26.5 → 24.0"
+          ],
+          [
+            "North 2",
+            "100 km",
+            "29.7 → 25.6",
+            "26.7 → 23.8"
+          ],
+          [
+            "North 3",
+            "180 km",
+            "29.3 → 27.0",
+            "26.4 → 25.7"
+          ],
+          [
+            "North 4",
+            "210 km",
+            "29.2 → 27.1",
+            "26.4 → 25.4"
+          ]
+        ]
+      }
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "phan-tang-nuoc-bien-en-q1",
+      "hoi": "In the East Vietnam Sea profile of 18 June 2018, at what depth does temperature drop fastest?",
+      "phuongAn": [
+        "0–40 m",
+        "40–100 m",
+        "500–1,000 m",
+        "Below 1,000 m"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Between 40 and 100 m the water cools by 9.4 °C; over the top 40 m it cools by less than 0.1 °C."
+    },
+    {
+      "id": "phan-tang-nuoc-bien-en-q2",
+      "hoi": "Why is the mixed layer in the northern East Vietnam Sea thicker in January than in May?",
+      "phuongAn": [
+        "Surface water is warmer in January",
+        "The January wind is stronger, and surface water cools, grows heavier and sinks",
+        "January is rainier, so the surface water is fresher",
+        "Deep water warms up in winter"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Wind 9.7 m/s against 4.8 m/s; mixed layer 65 m against 20 m."
+    },
+    {
+      "id": "phan-tang-nuoc-bien-en-q3",
+      "hoi": "At a station σ₀ is 22.0 at 50 m and 24.6 kg/m³ at 100 m. Take ρ = 1,025 kg/m³ and g = 9.8 m/s². What is the approximate period of a displaced water parcel?",
+      "phuongAn": [
+        "0.7 minutes",
+        "4.7 minutes",
+        "54 minutes",
+        "211 minutes"
+      ],
+      "dapAn": 1,
+      "giaiThich": "E = 2.6/(1,025 × 50) = 5.1 × 10⁻⁵ m⁻¹; N = √(gE) = 0.022 s⁻¹; period 2π/N ≈ 282 s. Leaving out 2π gives 0.7 minutes; leaving out the square root gives 211 minutes."
+    },
+    {
+      "id": "phan-tang-nuoc-bien-en-q4",
+      "hoi": "Near 20 °C, α = 2.6 × 10⁻⁴ (per °C), β = 7.4 × 10⁻⁴ (per unit of salinity) and ρ₀ = 1,025 kg/m³. From the surface to 200 m the water cools by 10 °C and salinity rises by 1. How much does density increase, and what causes most of it?",
+      "phuongAn": [
+        "3.4 kg/m³, mostly temperature",
+        "3.4 kg/m³, mostly salinity",
+        "1.9 kg/m³, mostly temperature",
+        "1.9 kg/m³, mostly salinity"
+      ],
+      "dapAn": 0,
+      "giaiThich": "1,025 × (2.6 × 10⁻⁴ × 10 + 7.4 × 10⁻⁴ × 1) = 2.7 + 0.8 ≈ 3.4 kg/m³."
+    }
+  ]
+}

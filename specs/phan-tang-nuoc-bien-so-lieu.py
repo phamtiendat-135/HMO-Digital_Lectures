@@ -163,6 +163,7 @@ def canh_1_2_6_7():
         r1, r2 = (gsw.rho(f(SA, v), f(CT, v), pm) for v in (a, b))
         E_ = float((r2 - r1) / ((r1 + r2) / 2) / (b - a))
         print(f'  {a}→{b} m: Δσ₀ {f(sg, b) - f(sg, a):.3f}; E {E:.2e} m⁻¹; chu kỳ {phut(E):.1f} phút (tính ở áp suất tại chỗ: E {E_:.2e}, {phut(E_):.1f} phút)')
+    return z, t, s, sg, rho, lo, la
 
 
 def canh_3(bd):
@@ -181,9 +182,12 @@ def canh_3(bd):
         return t.month, np.hypot(u, v).mean()
     with ThreadPoolExecutor(32) as ex:
         W = np.array(list(ex.map(gio, [dt.datetime(y, m, d) for y in range(2012, 2022) for m in range(1, 13) for d in (3, 10, 17, 24)])))
+    ra = []
     for m in range(1, 13):
         k = [r for r in q if (DAY0 + dt.timedelta(days=r[4])).month == m]
+        ra.append((np.nanmedian([lop_tron(r[5]) for r in k]), W[W[:, 0] == m, 1].mean(), np.nanmedian([r[5] for r in k], 0)))
         print(f'  tháng {m:>2}: {len(k):>3} profile; T 10 m {np.nanmedian([r[5][1] for r in k]):.1f} °C; lớp trộn {np.nanmedian([lop_tron(r[5]) for r in k]):.0f} m; gió {W[W[:, 0] == m, 1].mean():.1f} m/s')
+    return ra
 
 
 def canh_4():
@@ -200,6 +204,8 @@ def canh_4():
         t, s = (np.nanmean([r[c] for r, kk in zip(Q, k) if kk], 0) for c in (2, 3))
         print(f'  {v}°N:', '; '.join(f'{h} m {t[Z == h][0]:.1f} °C, {s[Z == h][0]:.2f}' for h in (10, 200, 500, 1000)))
         gop(f'{v}°N', t, s, Z, 180, v, 10, 200)
+    L = np.arange(1, 54, 2)
+    return L, *(np.array([np.nanmean([r[c] for r in Q if r[0] // 2 == v // 2], 0) for v in L]) for c in (2, 3))
 
 
 def canh_5(bd):
@@ -221,26 +227,36 @@ def canh_5(bd):
         s = np.nanmean([tb[i] for i in range(a, b)], 0)
         h, g = Z < 320, (Z > 300) & (Z < 1000)
         print(f'  {ten}: {s[h].max():.2f} ở {Z[h][s[h].argmax()]:.0f} m; {s[g].min():.2f} ở {Z[g][s[g].argmin()]:.0f} m')
+    return tb
 
 
 def canh_8(bd):
     print('\n== Cảnh 8: trước và sau bão Ketsana (26–30/9/2009)')
     P = {(r[0], r[1]): r for r in bd}
+    ra = []
     for n, a, b in (('2900822', 223, 225), ('2901145', 27, 29), ('2901146', 27, 28), ('2900834', 175, 177), ('2901144', 28, 29)):
         x, y = P[n, a], P[n, b]
         tb = lambda r: np.trapezoid(np.r_[r[5][0], r[5][Z <= 75]], np.r_[0, Z[Z <= 75]]) / 75
         ngay = ['{:%d/%m}'.format(DAY0 + dt.timedelta(days=r[4])) for r in (x, y)]
         i60 = Z == 60
         print(f'  {n} {ngay[0]}→{ngay[1]} ({y[2]:.2f}°N, {y[3]:.2f}°E): 10 m {x[5][1]:.1f}→{y[5][1]:.1f} °C; 60 m {x[5][i60][0]:.1f}→{y[5][i60][0]:.1f}; lớp trộn {lop_tron(x[5]):.0f}→{lop_tron(y[5]):.0f} m; trung bình 0–75 m {tb(x):.2f}→{tb(y):.2f}')
+        ra.append((n, ngay, x, y, tb(x), tb(y)))
+    return ra
 
 
-if __name__ == '__main__':
+def bien_dong():
+    """Mọi profile dùng được ở Biển Đông (5–23°N, 105–121°E)."""
     phao = sorted({tuple(x[0].split('/')[:2]) for x in chi_muc() if 5 <= x[2] <= 23 and 105 <= x[3] <= 121})
     with ThreadPoolExecutor(24) as ex:
         list(ex.map(lambda k: luu(f'nc/{k[1]}.nc', f'{GDAC}dac/{k[0]}/{k[1]}/{k[1]}_prof.nc'), phao))
     with ProcessPoolExecutor() as ex:
         bd = sum(ex.map(mot_phao, sorted(glob.glob(os.path.join(TAM, 'nc/*.nc')))), [])
     print(len(phao), 'phao;', len(bd), 'profile dùng được ở Biển Đông (5–23°N, 105–121°E)')
+    return bd
+
+
+if __name__ == '__main__':
+    bd = bien_dong()
     canh_1_2_6_7()
     canh_3(bd)
     canh_4()

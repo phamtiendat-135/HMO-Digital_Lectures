@@ -1,12 +1,12 @@
 # phan-tang-nuoc-bien — Nhiệt độ, độ muối, mật độ nước biển theo độ sâu
 
-> **Trạng thái: kịch bản chờ chủ bài duyệt (Duyệt 1).** Chưa dựng gì. Bài chỉ được dựng sau khi chủ bài duyệt kịch bản này.
+> **Trạng thái: đã dựng, chờ chủ bài xem và duyệt gộp (Duyệt 2).** Duyệt 1: chủ bài duyệt cả 8 cảnh ngày 31/12/2026. Những chỗ khác kịch bản ghi ở mục 10.
 
 ## 1. Định danh
 
 | Mục | Giá trị |
 |---|---|
-| Phiếu yêu cầu | yêu cầu của chủ bài trong kênh dự án ngày 31/12/2026 ("Soạn kịch bản Bài 3"); chủ bài: Phạm Tiến Đạt, Khoa KTTV&HDH |
+| Phiếu yêu cầu | yêu cầu của chủ bài trong kênh dự án ngày 31/12/2026 ("Soạn kịch bản Bài 3"); chủ bài: Phạm Tiến Đạt |
 | Học phần · Bài | Hải dương học đại cương · Bài 3 (phần theo độ sâu) |
 | Đối tượng | sinh viên năm 1; chưa cần học bài nào trước |
 | Tầng | T2 (2D, ≤ 500 KB) |
@@ -128,7 +128,7 @@ Cảnh có giờ: 1, 2, 5, tổng `thoiLuong` 68 s. Cảnh tự do: 3, 4, 6, 7, 
 | 5 | `do-muoi` | có giờ | 42–68 | Mặt cắt độ muối 20°N từ Biển Đông qua eo Luzon sang biển Philippines, màu hiện dần từ đông sang tây. Mũi tên chỉ nước muối cao ở khoảng 150 m đi qua eo. Đường độ muối của hai bên eo vẽ cạnh nhau. Bản đồ có tuyến cắt và nhãn Quần đảo Hoàng Sa (Việt Nam), Quần đảo Trường Sa (Việt Nam). | Mặn nhất ở 140 m, nhạt nhất tầng giữa ở 450 m<br>Biển Đông; eo Luzon; biển Philippines | tên hai biển, eo Luzon, hai số 34,58 và 34,42 | Không. |
 | 6 | `mat-do` | tự do, lap 8 | tự do | Hai trạm đứng cạnh nhau: Biển Đông và Bắc Thái Bình Dương 51°N. Ở mỗi trạm, đường mật độ vẽ ba lần: cả hai cùng thay đổi, chỉ nhiệt độ thay đổi, chỉ độ muối thay đổi. Thanh ngang bên dưới chia phần góp của từng yếu tố. | ρ = ρ(S, T, p); ρ ≈ ρ₀[1 − α(T − T₀) + β(S − S₀)]<br>Phần góp vào mức tăng σ₀ từ 10 đến 200 m: 81% và 18%; 27% và 73% | tên hai trạm, hai thanh phần góp | Chọn cho thay đổi: cả hai, chỉ nhiệt độ, chỉ độ muối, kể cả áp suất. |
 | 7 | `do-on-dinh` | tự do, lap 15 | tự do | Ba cột nước chạy cùng lúc: lớp trộn, nhảy mật độ, lớp sâu. Ở mỗi cột, hạt nước bị đẩy xuống 10 m rồi thả; đường bên cạnh ghi vị trí của hạt theo thời gian. 15 giây trên màn hình bằng 30 phút thật. | E = (1/ρ)·Δσ₀/Δz; N² = g·E<br>Chu kỳ của từng cột: 45 phút; 4,7 phút; 54 phút<br>Nhảy mật độ ổn định hơn lớp trộn và lớp sâu khoảng 100 lần | tên ba lớp và ba chu kỳ | Chọn cách xếp lớp: số đo thật; nước trên dưới nặng bằng nhau (phiếm định, hạt đứng yên chỗ mới); nước nặng nằm trên (bất ổn định, hạt chìm tiếp). |
-| 8 | `bao-ketsana` | tự do, lap 14 | tự do | Bão Ketsana (bão số 9 năm 2009) chạy trên bản đồ Biển Đông từ 26 đến 29/9, đi qua giữa năm phao Argo. Bên phải là đường nhiệt độ của phao đang chọn, trước bão nét đứt, sau bão nét liền; phần lạnh đi tô xanh, phần ấm lên tô cam. Bản đồ có nhãn Quần đảo Hoàng Sa (Việt Nam), Quần đảo Trường Sa (Việt Nam). | Mức lạnh đi ở từng phao: −5,0; −4,1; −2,3; −2,1; −2,7 °C<br>Phao phía nam: lạnh đi 2,7 °C ở mặt, ấm lên 4,0 °C ở 60 m<br>Trung bình 0–75 m: 24,8 → 25,0 °C, gần như cũ | đường đi bão, ngày, nhãn hai quần đảo, mức lạnh đi của phao đang chọn | Chọn phao: 5 phao, mặc định phao phía nam đường đi. |
+| 8 | `bao-ketsana` | tự do, lap 14 | tự do | Bão Ketsana (bão số 9 năm 2009) chạy trên bản đồ Biển Đông từ 26 đến 29/9, đi qua giữa năm phao Argo. Bên phải là đường nhiệt độ của phao đang chọn, trước bão nét đứt, sau bão nét liền; phần lạnh đi tô xanh, phần ấm lên tô cam. Bản đồ có nhãn Quần đảo Hoàng Sa (Việt Nam), Quần đảo Trường Sa (Việt Nam). | Mức lạnh đi ở từng phao: −5,0; −4,1; −2,3; −2,1; −2,6 °C<br>Phao phía nam: lạnh đi 2,6 °C ở mặt, ấm lên 4,0 °C ở 60 m<br>Trung bình 0–75 m: 24,7 → 25,0 °C, gần như cũ; ở bốn phao phía bắc cả lớp này lạnh đi | đường đi bão, ngày, nhãn hai quần đảo, mức lạnh đi của phao đang chọn | Chọn phao: 5 phao, mặc định phao phía nam đường đi. |
 
 Hiểu sai mà mỗi cảnh sửa:
 
@@ -184,7 +184,7 @@ Tổng thời lượng các cảnh có giờ (`thoiLuong`): 68 s.
 | 50–100 m | 2,59 | 5,1 × 10⁻⁵ | 4,7 phút |
 | 1.000–1.500 m | 0,20 | 3,9 × 10⁻⁷ | 54 phút |
 
-**Cảnh 8 — Khi bão khuấy qua nhảy mật độ.** Tháng 9/2009 bão Ketsana đi qua giữa năm phao Argo ở Biển Đông. Tại phao phía nam, nước mặt lạnh đi 2,7 °C nhưng nước ở 60 m ấm lên 4,0 °C; trung bình 0–75 m gần như không đổi. Gió bão đã khuấy nước ấm xuống, đưa nước lạnh lên. Bình thường nhảy mật độ như chiếc nắp, giữ nước mặt tách khỏi nước sâu.
+**Cảnh 8 — Khi bão khuấy qua nhảy mật độ.** Tháng 9/2009 bão Ketsana đi qua giữa năm phao Argo. Ở phao phía nam, mặt biển lạnh đi 2,6 °C, ở 60 m ấm lên 4,0 °C, trung bình 0–75 m gần như cũ: gió bão khuấy nước ấm xuống, nước lạnh lên. Ở bốn phao phía bắc, cả lớp này lạnh đi, có thể còn do nước trồi. Bình thường nhảy mật độ như chiếc nắp.
 
 ### Câu hỏi tự kiểm tra
 
@@ -237,7 +237,7 @@ Argo, ERA5 và Natural Earth cho dùng lại khi ghi nguồn. Không nhúng hìn
 
 1. `animations/phan-tang-nuoc-bien/index.html` ≤ 500 KB; 0 request ra ngoài; 0 lỗi console ở 3 khung.
 2. Cảnh 1 giây 18: hiện 28,9; 15,3; 2,5 °C. Cảnh 2 giây 40: hiện 45 m, 2,9 °C. Cảnh 5 giây 66: hiện 34,58 và 34,42.
-3. Cảnh 3: tháng 1 → 65 m, 9,7 m/s; tháng 5 → 20 m, 4,8 m/s. Cảnh 4: 5°N → 29,3 °C; 51°N → 6,9 °C. Cảnh 6: 81% và 73%. Cảnh 7: 45; 4,7; 54 phút. Cảnh 8: phao 2901144 → −2,7 °C, +4,0 °C.
+3. Cảnh 3: tháng 1 → 65 m, 9,7 m/s; tháng 5 → 20 m, 4,8 m/s. Cảnh 4: 5°N → 29,3 °C; 51°N → 6,9 °C. Cảnh 6: 81% và 73%. Cảnh 7: 45; 4,7; 54 phút. Cảnh 8: phao 2901144 → −2,6 °C, +4,0 °C.
 4. Bản đồ cảnh 5 và cảnh 8 có nhãn Quần đảo Hoàng Sa (Việt Nam) và Quần đảo Trường Sa (Việt Nam), kể cả ở mức tối giản.
 5. Khung 390×844: vào chế độ Tự học; sân khấu không trống; mọi nút, thanh trượt cao ≥ 44 px.
 6. Tua tới giây X, tua đi nơi khác, quay lại giây X: hai ảnh giống nhau.
@@ -255,3 +255,27 @@ Argo, ERA5 và Natural Earth cho dùng lại khi ghi nguồn. Không nhúng hìn
 
 1. Tách Bài 3 thành ba bài và làm bài A trước? — *Đề xuất:* đồng ý tách.
 2. Giữ cảnh 8 (bão Ketsana)? Slide 66 chỉ có câu gợi ý, chưa có số. — *Đề xuất:* giữ, vì đây là cảnh duy nhất cho sinh viên thấy nhảy mật độ bị khuấy qua bằng số đo ở Biển Đông.
+
+*Trả lời ngày 31/12/2026: duyệt cả 8 cảnh.*
+
+## 10. Thay đổi khi dựng (sau Duyệt 1)
+
+1. **Cảnh 8, mức lạnh đi ở phao phía nam: 2,6 °C thay cho 2,7 °C.** Kịch bản lấy hiệu của hai số đã làm tròn (29,1 − 26,4). Tính từ số chưa làm tròn: 29,080 − 26,442 = 2,638 °C. Cũng vì vậy trung bình 0–75 m trước bão ghi 24,7 (24,749) thay cho 24,8.
+2. **Cảnh 8 nói rõ bốn phao phía bắc.** Trung bình 0–75 m ở bốn phao này cũng giảm: 26,5 → 24,0; 26,7 → 23,8; 26,4 → 25,7; 26,4 → 25,4 °C. Khuấy trộn thẳng đứng không làm đổi trung bình, nên chỉ phao phía nam (24,7 → 25,0) minh họa được khuấy trộn; ở phía bắc có thể còn có nước trồi và dòng chảy. Câu này có trên hình, trong Giải thích và trong bảng năm phao.
+3. **Cảnh 7, điều khiển có hai lựa chọn** thay cho ba: "Số đo thật" và "Ba kiểu xếp lớp". Ở lựa chọn sau, ổn định, phiếm định, bất ổn định đứng cạnh nhau để so sánh ngay; cột phiếm định và bất ổn định là ví dụ giả định, ghi rõ trên hình.
+4. **Mật độ tính sẵn theo TEOS-10** trong `specs/phan-tang-nuoc-bien-du-lieu.py` rồi ghi vào `src/phan-tang-nuoc-bien/du-lieu.js`; bài không chứa phương trình trạng thái. Cảnh 6 dùng bốn đường tính sẵn (cả hai, chỉ nhiệt độ, chỉ độ muối, kể cả áp suất).
+5. **Cảnh 1 có thêm câu hỏi ở 200 m**: "Ở 200 m còn 15,3 °C. Xuống 2.000 m còn bao nhiêu?", hiện trong lúc máy dừng.
+6. **Ảnh bìa tạm** `animations/phan-tang-nuoc-bien/thumb.webp` vẽ bằng mã của cảnh 1 (800 × 600, WebP 86). Khi có ảnh ImageGen thì đặt ở `assets/thumb-ai/phan-tang-nuoc-bien.webp`, trang chủ tự ưu tiên ảnh đó.
+
+Đã kiểm: 14 test thuần (`tests/phan-tang-nuoc-bien-mo-hinh.spec.js`); chụp 8 cảnh ở ba mức nhãn, hai ngôn ngữ, mọi giá trị điều khiển; chạy thử file đã build trong môi trường trang giả lập. Chưa xem trên trình duyệt thật và điện thoại thật.
+
+### Prompt ảnh bìa đề xuất (ImageGen)
+
+```text
+4:3 landscape, cover keyframe for a university oceanography lesson about temperature, salinity and density with depth. Realistic split-level photograph look, half above and half below the water line, natural daylight, true colours, no neon, no glow, no glass blocks, no black background.
+Top 28%: calm tropical sea, a small blue and white research ship at left of centre, its stern A-frame holding a thin steel cable that goes straight down into the water.
+Below the water line: a deep water column seen from the side. The top band is thin, warm and well lit, gently stirred by small wave eddies. Directly under it, a narrow zone where the colour changes quickly from warm turquoise to cold blue: this rapid change is the hero of the picture. Below that, uniform deep navy water down to the bottom of the frame, very still.
+On the cable hangs one orange-framed water sampler with a ring of grey bottles, just below the rapid-change zone, sharply focused.
+On the right half, exactly one smooth orange line overlaid on the water: it runs straight down through the thin top band, bends sharply to the left inside the rapid-change zone, then falls almost vertically through the deep water. No other lines, no arrows.
+No text, numbers, letters, logos, flags, people, fish or maps. Clear and readable at 400 px wide.
+```
