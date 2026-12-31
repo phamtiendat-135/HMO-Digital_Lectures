@@ -29,7 +29,7 @@
       "Understand equatorial upwelling and the raised sea surface in the middle of ocean gyres."
     ]
   },
-  "nguon": "Sources: D_E = 7.6·U₁₀/√sin|φ|, V₀ = 0.0127·U₁₀/√sin|φ| (Stewart 2008, Introduction to Physical Oceanography, section 9.2; upwelling depth of 100–300 m: same book, figure 9.7; Segar, Introduction to Ocean Sciences); Q = τ/(ρf), τ = ρa·C_D·U₁₀² with ρa = 1 kg/m³, C_D = 2 × 10⁻³ (HMO lecture on Ekman transport); 10 m wind and sea surface temperature: ERA5 reanalysis, August mean 2012–2021 (Hersbach et al., 2020, Q. J. R. Meteorol. Soc. 146); coastline: Natural Earth; upwelling off Vietnam: Xie et al. (2003), J. Geophys. Res. 108; To Duy et al. (2022), Ocean Science 18. The w ≈ 2.8 m/day example in the suction and pumping scenes is illustrative.",
+  "nguon": "Sources: D_E = 7.6·U₁₀/√sin|φ|, V₀ = 0.0127·U₁₀/√sin|φ| (Stewart 2008, Introduction to Physical Oceanography, section 9.2; upwelling depth of 100–300 m: same book, figure 9.7; Segar, Introduction to Ocean Sciences); Q = τ/(ρf), τ = ρa·C_D·U₁₀² with ρa = 1 kg/m³, C_D = 2 × 10⁻³ (lecture on Ekman transport, Pham Tien Dat); 10 m wind and sea surface temperature: ERA5 reanalysis, August mean 2012–2021 (Hersbach et al., 2020, Q. J. R. Meteorol. Soc. 146); coastline: Natural Earth; upwelling off Vietnam: Xie et al. (2003), J. Geophys. Res. 108; To Duy et al. (2022), Ocean Science 18. The w ≈ 2.8 m/day example in the suction and pumping scenes is illustrative.",
   "canh": [
     {
       "id": "cau-hoi",

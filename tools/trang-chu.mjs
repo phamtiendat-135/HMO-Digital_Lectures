@@ -3,7 +3,7 @@
 //   - specs/<slug>.md       các bài đã có spec nhưng chưa có bản phát hành → thẻ "Sắp có" (tên lấy từ dòng tiêu đề spec);
 //                           bảng tra cứu đặt trong specs/ thì khai ở KHONG_PHAI_BAI để không thành thẻ
 //   Bộ lọc học phần tự hiện khi manifest có từ 2 học phần khác nhau trở lên (trường hocPhan trong noidung/<slug>.json).
-//   - logo                  assets/logo-hmo.webp (nếu có), đặt ở đầu trang
+//   - tên kho, người phát triển, chủ bản quyền, logo đầu trang: lib/ten-kho.js
 //   - audit/STATUS.md       bài đã build nhưng chưa approved/published → nhãn "Bản thử"
 //   - ảnh bìa               assets/thumb-ai/<slug>.webp (bài -en dùng ảnh bản tiếng Việt), nếu không có thì animations/<slug>/thumb.webp, nếu không có nữa thì hình vẽ giữ chỗ
 //   - ngôn ngữ              trường ngonNgu trong manifest ('en' cho bản tiếng Anh, mặc định 'vi'). Nút Tiếng Việt / English ở đầu trang
@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TEN_KHO, NAM_BAN_QUYEN, LOGO } from '../lib/ten-kho.js';
 
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const thamSo = process.argv.slice(2);
@@ -73,6 +74,19 @@ bai.sort((a, b) => (b.coSan - a.coSan) || (THU_TU_CHU_DE.indexOf(a.chuDe) - THU_
 
 const anToan = (s) => s.replace(/<\/(script|style)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
 const soCoSan = bai.filter((b) => b.coSan).length;
+// Dòng trên cùng (h1) và dòng bản quyền, viết một lần cho cả bản dựng sẵn lẫn lúc đổi ngôn ngữ.
+// Gạch nối nằm trong lề trái của cụm thứ hai: đủ chỗ một hàng thì hiện, xuống hàng thì lề đó ra ngoài mép h1 và bị cắt (CSS .hang).
+const dongDau = (nn) => `<span class="hang"><span>${TEN_KHO[nn].ten}</span> <span><span class="gach">-</span> <span class="pt">${TEN_KHO[nn].phatTrien}</span></span></span>`;
+const LIEN_KET_CC = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>';
+const banQuyen = {
+  vi: `© ${NAM_BAN_QUYEN} ${TEN_KHO.vi.chuBanQuyen}. Nội dung bài giảng phát hành theo giấy phép ${LIEN_KET_CC}. Video nhúng thuộc bản quyền của kênh gốc.`,
+  en: `© ${NAM_BAN_QUYEN} ${TEN_KHO.en.chuBanQuyen}. Lesson content is released under the ${LIEN_KET_CC} license. Embedded videos remain the property of their original channels.`,
+};
+// Hàng logo + tên đơn vị dưới dòng trên cùng: chỉ có khi lib/ten-kho.js khai LOGO.tep hoặc donVi.
+const hangDonVi = [
+  LOGO.tep && coTep(LOGO.tep) ? `<img class="logo" src="${LOGO.tep}" width="${LOGO.rong}" height="${LOGO.cao}" alt="${LOGO.moTa}">` : '',
+  TEN_KHO.vi.donVi ? `<p class="khoa" data-th="khoa">${TEN_KHO.vi.donVi}</p>` : '',
+].join('');
 
 const trang = `<!doctype html>
 <html lang="vi">
@@ -80,9 +94,9 @@ const trang = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0A2E5C">
-<title>Kho học liệu số HMO</title>
-<meta name="claude:search" content="Trang chủ kho bài giảng số dạng animation tương tác của một khoa hải dương học. Sinh viên tìm bài theo tên, lọc theo chủ đề như sóng biển, thủy triều, sóng thần, âm học biển, bão, rồi bấm thẻ để mở animation. Dải tiêu đề xanh navy có sọc cam và đường sóng, lưới thẻ có ảnh bìa, dung lượng và nhãn Sắp có. Giống một thư viện bài giảng hoặc gallery học liệu.">
-<meta name="description" content="Animation tương tác cho các học phần hải dương học của Khoa Khí tượng Thủy văn và Hải dương học, Trường ĐH Khoa học Tự nhiên, ĐHQG Hà Nội.">
+<title>${TEN_KHO.vi.ten}</title>
+<meta name="claude:search" content="Trang chủ kho bài giảng số dạng animation tương tác về hải dương học. Sinh viên tìm bài theo tên, lọc theo chủ đề như sóng biển, thủy triều, sóng thần, âm học biển, bão, rồi bấm thẻ để mở animation. Dải tiêu đề xanh navy có sọc cam và đường sóng, lưới thẻ có ảnh bìa, dung lượng và nhãn Sắp có. Giống một thư viện bài giảng hoặc gallery học liệu.">
+<meta name="description" content="Animation tương tác cho các học phần hải dương học. ${TEN_KHO.vi.phatTrien}.">
 <link rel="stylesheet" href="lib/fonts/fonts.css">
 <style>
 :root{color-scheme:light dark;--navy:#0A2E5C;--ocean:#1B4E8F;--sky:#60C0F0;--cam:#F07800;
@@ -106,7 +120,13 @@ header .khung{position:relative;padding-top:clamp(28px,6vw,56px);padding-bottom:
 .them button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--vien);background:var(--bg);color:var(--ink);cursor:pointer}
 .logo{height:clamp(64px,9vw,88px);width:auto;display:block;flex:none}
 .khoa{margin:0;font-size:14px;line-height:1.4;color:#BFDFF5;max-width:46ch}
-h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
+h1{margin:0;flex:1 1 288px;font-size:clamp(18px,5.7vw,34px);line-height:1.25;font-weight:700;letter-spacing:-.01em}
+h1{overflow:hidden;overflow-x:clip;overflow-y:visible}
+h1 .hang{display:flex;flex-wrap:wrap;margin-left:-1.05em}
+h1 .hang>span{position:relative;padding-left:1.05em;text-wrap:balance}
+h1 .gach{position:absolute;left:.25em;top:0}
+h1 .pt{font-size:max(16px,.58em);font-weight:400;letter-spacing:0;color:#E3EEF9}
+@media(max-width:999px){h1{flex-basis:100%}}
 .dan{margin:12px 0 0;max-width:52ch;font-size:17px;color:#E3EEF9}
 .dem{margin:6px 0 0;font-size:15px;color:#BFDFF5}
 .tim{margin-top:22px;max-width:560px;position:relative}
@@ -142,7 +162,7 @@ h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700;lett
 .meo b{color:var(--ink);font-weight:600;display:block}
 footer .khung{padding-top:20px;padding-bottom:32px;font-size:14px;color:var(--phu)}
 footer p{margin:0}
-footer .bq{margin-top:6px;font-size:13px;line-height:1.45}
+footer .bq{font-size:13px;line-height:1.45}
 footer .bq a{color:var(--nhan)}
 .hoc{position:relative;z-index:1;margin:8px 0 0;font-size:15px;color:var(--phu)}
 .hoc summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--nhan)}
@@ -166,10 +186,9 @@ footer .bq a{color:var(--nhan)}
 <body>
 ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh họa chưa duyệt.</div>\n' : ''}<header>
 <div class="khung">
-<div class="dau">${coTep('assets/logo-hmo.webp') ? '<img class="logo" src="assets/logo-hmo.webp" width="480" height="299" alt="Logo Khoa Khí tượng Thủy văn và Hải dương học (HMO)">' : ''}<p class="khoa" data-th="khoa">Khoa Khí tượng Thủy văn và Hải dương học<br>Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội</p>
+<div class="dau"><h1 data-th="h1">${dongDau('vi')}</h1>
 <div class="nn" id="nn" role="group" aria-label="Ngôn ngữ / Language"><button type="button" lang="vi" data-nn="vi" aria-pressed="true">Tiếng Việt</button><button type="button" lang="en" data-nn="en" aria-pressed="false">English</button></div></div>
-<h1 data-t="h1">Kho học liệu số</h1>
-<p class="dan" data-t="dan">Animation tương tác cho các học phần hải dương học. Chọn một bài để xem ngay trên điện thoại hoặc máy tính.</p>
+${hangDonVi ? `<div class="dau">${hangDonVi}</div>\n` : ''}<p class="dan" data-t="dan">Animation tương tác cho các học phần hải dương học. Chọn một bài để xem ngay trên điện thoại hoặc máy tính.</p>
 <p class="dem" id="dem"></p>
 <div class="tim"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
 <input id="q" type="search" data-p="q" placeholder="Tìm bài, ví dụ: song than, thuy trieu" aria-label="Tìm bài giảng" autocomplete="off"></div>
@@ -204,7 +223,7 @@ ${xemTruoc ? '<div class="bao">Bản xem trước. Ảnh bìa là ảnh minh h�
 <p data-th="m3"><b>Trên máy chiếu</b>Phím Space để phát hoặc dừng, mũi tên trái phải để đổi cảnh, F để toàn màn hình.</p>
 </div>
 </section>
-<footer><div class="khung"><p data-t="cuoi">Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội</p><p class="bq" data-th="bq">© 2026 Khoa Khí tượng Thủy văn và Hải dương học, Trường Đại học Khoa học Tự nhiên, ĐHQGHN. Nội dung bài giảng phát hành theo giấy phép <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>. Video nhúng thuộc bản quyền của kênh gốc.</p></div></footer>
+<footer><div class="khung"><p class="bq" data-th="bq">${banQuyen.vi}</p></div></footer>
 <script>
 {
 const BAI=${anToan(JSON.stringify(bai))};
@@ -213,8 +232,7 @@ const $=(s)=>document.querySelector(s);
 const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bo=(s)=>String(s).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 const T={
-vi:{lang:'vi',title:'Kho học liệu số HMO',h1:'Kho học liệu số',dan:'Animation tương tác cho các học phần hải dương học. Chọn một bài để xem ngay trên điện thoại hoặc máy tính.',
-khoa:'Khoa Khí tượng Thủy văn và Hải dương học<br>Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội',
+vi:{lang:'vi',title:${JSON.stringify(TEN_KHO.vi.ten)},h1:${JSON.stringify(dongDau('vi'))},khoa:${JSON.stringify(TEN_KHO.vi.donVi)},dan:'Animation tương tác cho các học phần hải dương học. Chọn một bài để xem ngay trên điện thoại hoặc máy tính.',
 q:'Tìm bài, ví dụ: song than, thuy trieu',qa:'Tìm bài giảng',tatCa:'Tất cả',moiHp:'Mọi học phần',locCd:'Lọc theo chủ đề',locHp:'Lọc theo học phần',
 san:(n)=>n+' bài sẵn sàng',sap:(n)=>', '+n+' bài sắp có',rong:'Không có bài nào khớp. Thử từ khác hoặc chọn Tất cả.',
 sapCo:'Sắp có',sapMt:'Bài đang được hoàn thiện.',banThu:'Bản thử',banThuMt:'Bản thử: nội dung đang được nghiệm thu, có thể còn chỉnh sửa.',
@@ -222,19 +240,17 @@ chep:'Sao chép link',daChep:'Đã sao chép',khongChep:'Không sao chép đư�
 m1:'<b>Xoay ngang điện thoại</b>Hình và nhãn to hơn khi xem ngang. Màn dọc có thêm khung giải thích từng cảnh.',
 m2:'<b>Dung lượng trên mỗi thẻ</b>Là lượng dữ liệu cần tải một lần. Mở xong, bài chạy không cần mạng.',
 m3:'<b>Trên máy chiếu</b>Phím Space để phát hoặc dừng, mũi tên trái phải để đổi cảnh, F để toàn màn hình.',
-cuoi:'Khoa Khí tượng Thủy văn và Hải dương học, 334 Nguyễn Trãi, Thanh Xuân, Hà Nội',
-bq:'© 2026 Khoa Khí tượng Thủy văn và Hải dương học, Trường Đại học Khoa học Tự nhiên, ĐHQGHN. Nội dung bài giảng phát hành theo giấy phép <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a>. Video nhúng thuộc bản quyền của kênh gốc.',dau:',',
+bq:${JSON.stringify(banQuyen.vi)},dau:',',
 hocDuoc:'Tóm tắt bài',kt:'Kiến thức',kn:'Kỹ năng',ud:'Ứng dụng',
 gioiH:'Giới thiệu kho học liệu',
-gioiDan:'Kho học liệu số HMO gồm các bài giảng dạng animation tương tác do giảng viên Khoa Khí tượng Thủy văn và Hải dương học xây dựng cho sinh viên. Mỗi bài mô phỏng một quá trình biển dựa trên số liệu và công thức có nguồn dẫn.',
+gioiDan:'Kho gồm các bài giảng dạng animation tương tác dành cho sinh viên. Mỗi bài mô phỏng một quá trình biển dựa trên số liệu và công thức có nguồn dẫn.',
 hocH:'Mục tiêu',hocL:['Hiểu cơ chế vật lý của các quá trình biển.','Tính các đại lượng chính bằng công thức trong bài.','Liên hệ kiến thức với các hiện tượng ở biển Việt Nam.'],
 coH:'Cấu trúc bài',coL:['Chuỗi cảnh ngắn theo trình tự, mỗi cảnh có phần giải thích.','Mục tiêu bài học: kiến thức, kỹ năng, ứng dụng.','Câu hỏi tự kiểm tra có đáp án, nguồn số liệu và video về hiện tượng ngoài thực tế (nếu có).'],
 dungH:'Cách sử dụng',dungL:['Tự học: xem lần lượt từng cảnh, đọc phần giải thích, làm câu hỏi tự kiểm tra.','Trên lớp: giảng viên dùng chế độ Trình chiếu.','Bài chạy trực tiếp trên trình duyệt, không cần cài đặt.'],
 cdH:'Chủ đề',soBai:(n)=>n+' bài',sapCd:'Sắp có',
 cdMoTa:{'Sóng biển':'Quỹ đạo hạt nước, sóng vào bờ, biến dạng, vỡ và khúc xạ.','Thủy triều':'Lực tạo triều, triều cường, triều kém và các chu kỳ triều nhiều năm.','Sóng thần':'Nguồn phát sinh, tốc độ lan truyền và sự tăng độ cao của sóng thần khi vào bờ.','Âm học biển':'Tốc độ âm trong nước biển và kênh âm SOFAR.','Hoàn lưu':'Lực Coriolis và hoàn lưu khí quyển, đại dương.','Bão':'Sự hình thành và phát triển của bão.','Khác':''},
 cd:{}},
-en:{lang:'en',title:'HMO Digital Learning Library',h1:'Digital learning library',dan:'Interactive animations for oceanography courses. Pick a lesson to open it on your phone or computer.',
-khoa:'Faculty of Meteorology, Hydrology and Oceanography<br>VNU University of Science, Vietnam National University, Hanoi',
+en:{lang:'en',title:${JSON.stringify(TEN_KHO.en.ten)},h1:${JSON.stringify(dongDau('en'))},khoa:${JSON.stringify(TEN_KHO.en.donVi)},dan:'Interactive animations for oceanography courses. Pick a lesson to open it on your phone or computer.',
 q:'Search lessons, e.g. tides',qa:'Search lessons',tatCa:'All',moiHp:'All courses',locCd:'Filter by topic',locHp:'Filter by course',
 san:(n)=>n+(n===1?' lesson':' lessons')+' in English',sap:()=>'',rong:'No lessons match. Try another word or choose All.',
 sapCo:'Coming soon',sapMt:'This lesson is being finished.',banThu:'Preview',banThuMt:'Preview: the content is still being reviewed and may change.',
@@ -243,11 +259,10 @@ them:(n)=>n+(n===1?' more lesson is':' more lessons are')+' available in Vietnam
 m1:'<b>Turn your phone sideways</b>Figures and labels are larger in landscape. Portrait view adds a text panel for each scene.',
 m2:'<b>Size on each card</b>The amount of data to download once. After it opens, the lesson runs without a connection.',
 m3:'<b>On a projector</b>Space plays or pauses, the left and right arrows change scene, F goes full screen.',
-cuoi:'Faculty of Meteorology, Hydrology and Oceanography, 334 Nguyen Trai, Thanh Xuan, Hanoi, Vietnam',
-bq:'© 2026 Faculty of Meteorology, Hydrology and Oceanography, VNU University of Science. Lesson content is released under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a> license. Embedded videos remain the property of their original channels.',dau:'.',
+bq:${JSON.stringify(banQuyen.en)},dau:'.',
 hocDuoc:'Overview',kt:'Knowledge',kn:'Skills',ud:'Applications',
 gioiH:'About the library',
-gioiDan:'The HMO Digital Learning Library is a collection of interactive animated lessons developed by lecturers of the Faculty of Meteorology, Hydrology and Oceanography for their students. Each lesson simulates an ocean process using sourced data and formulas.',
+gioiDan:'The library is a collection of interactive animated lessons for students. Each lesson simulates an ocean process using sourced data and formulas.',
 hocH:'Objectives',hocL:['Understand the physical mechanisms of ocean processes.','Calculate the key quantities with the formulas in each lesson.','Relate the concepts to processes observed in the seas of Vietnam.'],
 coH:'Lesson structure',coL:['A sequence of short scenes, each with an explanation.','Learning goals: knowledge, skills and applications.','Self-check questions with answers, data sources and videos of the real phenomenon (where available).'],
 dungH:'How to use',dungL:['Self-study: view the scenes in order, read the explanations and answer the self-check questions.','In class: lecturers use Presentation mode.','Lessons run directly in a web browser; no installation is needed.'],

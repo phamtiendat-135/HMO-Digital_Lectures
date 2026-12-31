@@ -69,8 +69,8 @@ const CANH = [
 const THOI_LUONG = 78;
 const DK = { banCau: 'bac', gio: 10, viDo: 21, chieuGio: 'bac', kieuGio: 'thuan' };
 
-const NGUON_1 = ng('Nguồn: D_E, V₀ theo Stewart (2008), Introduction to Physical Oceanography, mục 9.2; τ = ρa·C_D·U₁₀², ρa = 1 kg/m³, C_D = 2 × 10⁻³ (bài giảng Vận chuyển Ekman, Khoa KTTV&HDH)',
-  'Sources: D_E, V₀ after Stewart (2008), Introduction to Physical Oceanography, section 9.2; τ = ρa·C_D·U₁₀², ρa = 1 kg/m³, C_D = 2 × 10⁻³ (HMO lecture on Ekman transport)');
+const NGUON_1 = ng('Nguồn: D_E, V₀ theo Stewart (2008), Introduction to Physical Oceanography, mục 9.2; τ = ρa·C_D·U₁₀², ρa = 1 kg/m³, C_D = 2 × 10⁻³ (bài giảng Vận chuyển Ekman, Phạm Tiến Đạt)',
+  'Sources: D_E, V₀ after Stewart (2008), Introduction to Physical Oceanography, section 9.2; τ = ρa·C_D·U₁₀², ρa = 1 kg/m³, C_D = 2 × 10⁻³ (lecture on Ekman transport, Pham Tien Dat)');
 const NGUON_2 = ng('ERA5: Hersbach và nnk. (2020), Q. J. R. Meteorol. Soc. 146. Nước trồi Nam Trung Bộ: Xie và nnk. (2003), J. Geophys. Res.; To Duy và nnk. (2022), Ocean Science 18.',
   'ERA5: Hersbach et al. (2020), Q. J. R. Meteorol. Soc. 146. Upwelling off Vietnam: Xie et al. (2003), J. Geophys. Res.; To Duy et al. (2022), Ocean Science 18.');
 const GHI_CHU = {

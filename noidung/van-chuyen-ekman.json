@@ -28,7 +28,7 @@
       "Hiểu nước trồi ở xích đạo và mặt biển dâng cao ở giữa các xoáy nghịch đại dương."
     ]
   },
-  "nguon": "Nguồn: D_E = 7,6·U₁₀/√sin|φ|, V₀ = 0,0127·U₁₀/√sin|φ| (Stewart 2008, Introduction to Physical Oceanography, mục 9.2; độ sâu nước trồi 100–300 m: cùng sách, hình 9.7; Segar, Introduction to Ocean Sciences); Q = τ/(ρf), τ = ρa·C_D·U₁₀² với ρa = 1 kg/m³, C_D = 2 × 10⁻³ (bài giảng Vận chuyển Ekman, Khoa KTTV&HDH); gió 10 m và nhiệt độ mặt biển: tái phân tích ERA5, trung bình tháng 8 các năm 2012–2021 (Hersbach và nnk., 2020, Q. J. R. Meteorol. Soc. 146); đường bờ: Natural Earth; nước trồi Nam Trung Bộ: Xie và nnk. (2003), J. Geophys. Res. 108; To Duy và nnk. (2022), Ocean Science 18. Ví dụ w ≈ 2,8 m/ngày ở cảnh hút và bơm Ekman là giá trị minh họa.",
+  "nguon": "Nguồn: D_E = 7,6·U₁₀/√sin|φ|, V₀ = 0,0127·U₁₀/√sin|φ| (Stewart 2008, Introduction to Physical Oceanography, mục 9.2; độ sâu nước trồi 100–300 m: cùng sách, hình 9.7; Segar, Introduction to Ocean Sciences); Q = τ/(ρf), τ = ρa·C_D·U₁₀² với ρa = 1 kg/m³, C_D = 2 × 10⁻³ (bài giảng Vận chuyển Ekman, Phạm Tiến Đạt); gió 10 m và nhiệt độ mặt biển: tái phân tích ERA5, trung bình tháng 8 các năm 2012–2021 (Hersbach và nnk., 2020, Q. J. R. Meteorol. Soc. 146); đường bờ: Natural Earth; nước trồi Nam Trung Bộ: Xie và nnk. (2003), J. Geophys. Res. 108; To Duy và nnk. (2022), Ocean Science 18. Ví dụ w ≈ 2,8 m/ngày ở cảnh hút và bơm Ekman là giá trị minh họa.",
   "canh": [
     {
       "id": "cau-hoi",

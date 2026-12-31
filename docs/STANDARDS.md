@@ -1,4 +1,4 @@
-# Chuẩn chung cho mọi animation trong Kho học liệu số HMO
+# Chuẩn chung cho mọi animation trong Kho học liệu số Hải dương học
 
 Người dựng nhận hai thứ: file này và `specs/<slug>.md` (bài sửa từ bản HTML cũ thì nhận thêm file đó). Mọi điều dưới đây là bắt buộc trừ khi spec ghi khác.
 
@@ -104,7 +104,7 @@ Mẫu chạy được: `src/_mau/main.js` và `noidung/_mau.json`.
   6. **Đầu mũi tên của vành điểm mẫu** (nhiều mũi tên nhỏ minh hoạ trường lực) là nét phụ, áp dụng quy tắc 3; "đầu mũi tên vectơ" ở quy tắc 2 là các mũi tên lực chính có tên.
 - Không có thông tin nào chỉ hiện khi rê chuột.
 - `moiTruong.giamChuyenDong` = true: tắt chuyển động trang trí (gợn sóng nền, hạt lấp lánh), giữ chuyển động mang nội dung.
-- Không nhúng logo hay thanh tiêu đề của Khoa lên sân khấu.
+- Không nhúng logo hay thanh tiêu đề lên sân khấu. Dòng trên cùng của trang (tên kho, người phát triển) do bộ khung hiện ở ngoài sân khấu, lấy từ `lib/ten-kho.js`; không gõ lại tên đó trong bài.
 
 ## 5. Ngôn ngữ và quy tắc bắt buộc
 
@@ -112,6 +112,7 @@ Mẫu chạy được: `src/_mau/main.js` và `noidung/_mau.json`.
 - Chỉ dùng "Biển Đông" (tiếng Việt) và "East Vietnam Sea" (tiếng Anh). Mọi bản đồ có Biển Đông phải thể hiện quần đảo Hoàng Sa và quần đảo Trường Sa (Việt Nam). Test tự động quét các tên gọi bị cấm trong mã nguồn và DOM.
 - Số thập phân dùng dấu phẩy, phân nhóm nghìn dùng dấu chấm: 1.483,5 m/s.
 - Mọi số liệu phải có dòng nguồn (`nguon` trong noidung, và dòng nguồn ≥ 22 px trên sân khấu ở mức `day-du`). Không bịa số. Số nào spec ghi `[CẦN NGUỒN]` mà chưa có nguồn thì **không hiển thị**; ghi lại trong báo cáo.
+- Không ghi tên Khoa, tên Trường hay chữ "HMO" trong tên bài, lời giải thích, dòng nguồn và chữ trên sân khấu. Dẫn bài giảng bằng tên bài và tên người dạy, ví dụ "bài giảng Vận chuyển Ekman (Phạm Tiến Đạt)".
 - Không đưa MSSV, tên sinh viên hay điểm vào repo.
 
 ## 6. Kiểm tra trước khi báo xong

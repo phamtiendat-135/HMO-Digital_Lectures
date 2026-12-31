@@ -39,7 +39,7 @@
       "Predict, season by season, where floating objects, oil spills and plastic litter drift in the East Vietnam Sea."
     ]
   },
-  "nguon": "Sources: HMO General Oceanography lecture 7, Ocean currents (Pham Tien Dat); Stommel (1948), Trans. AGU 29, doi:10.1029/TR029i002p00202; Donohue et al. (2016), GRL 43, doi:10.1002/2016GL070319; Lebreton et al. (2018), Sci. Rep. 8, doi:10.1038/s41598-018-22939-w; Xie et al. (2003), J. Geophys. Res. 108, doi:10.1029/2003JC001867; wind from ERA5 (ECMWF) and currents from GLORYS12V1 (Copernicus Marine, doi:10.48670/moi-00021), January and July means, 2012–2021; coastline from Natural Earth. Limits: scenes 4–5 use Stommel's linear, single-layer model with an assumed friction; the bottle's path follows the monthly-mean surface current and leaves out the direct push of the wind on the bottle.",
+  "nguon": "Sources: General Oceanography lecture 7, Ocean currents (Pham Tien Dat); Stommel (1948), Trans. AGU 29, doi:10.1029/TR029i002p00202; Donohue et al. (2016), GRL 43, doi:10.1002/2016GL070319; Lebreton et al. (2018), Sci. Rep. 8, doi:10.1038/s41598-018-22939-w; Xie et al. (2003), J. Geophys. Res. 108, doi:10.1029/2003JC001867; wind from ERA5 (ECMWF) and currents from GLORYS12V1 (Copernicus Marine, doi:10.48670/moi-00021), January and July means, 2012–2021; coastline from Natural Earth. Limits: scenes 4–5 use Stommel's linear, single-layer model with an assumed friction; the bottle's path follows the monthly-mean surface current and leaves out the direct push of the wind on the bottle.",
   "canh": [
     {
       "id": "cau-hoi",

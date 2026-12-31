@@ -23,7 +23,7 @@ const THOI_LUONG = 162;
 const DK = { T: 2.5, S: 33.2 };
 
 const NGUON = ng('Nguồn: bài giảng HDHDC Bài 7 (Phạm Tiến Đạt); Argo; Millero và Poisson (1981); McCarthy và nnk. (2015); Zhou và nnk. (2023); Natural Earth',
-  'Sources: HMO lecture 7 (Pham Tien Dat); Argo; Millero and Poisson (1981); McCarthy et al. (2015); Zhou et al. (2023); Natural Earth');
+  'Sources: General Oceanography lecture 7 (Pham Tien Dat); Argo; Millero and Poisson (1981); McCarthy et al. (2015); Zhou et al. (2023); Natural Earth');
 const GHI_CHU = {
   'bien-sau': ng('Nhiệt độ: phao Argo 2902696, Biển Đông, 22/9/2016. Tốc độ hạt nước vẽ minh họa, không theo tỉ lệ.', 'Temperature: Argo float 2902696, East Vietnam Sea, 22 Sept 2016. Particle speeds are illustrative, not to scale.'),
   'mat-do': ng('σ₀: mật độ ở áp suất mặt biển trừ 1.000 (kg/m³). Hai hình chung một thang màu. Bể nước: số đo Argo ở Biển Đông, giãn ở lớp trên.', 'σ₀ = density at surface pressure minus 1,000 (kg/m³); one colour scale for both. Tank: Argo data, East Vietnam Sea, stretched near the top.'),
