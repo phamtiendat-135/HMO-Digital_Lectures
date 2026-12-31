@@ -145,7 +145,7 @@ A. 0,63  B. 0,79  C. 1,26  D. 1,59
 
 Không có ảnh chụp, không có hình từ sách. Mọi hình còn lại (bản đồ độ sâu, đỉnh sóng, tia sóng, hai ví dụ đời thường, bờ biển cảnh 7) vẽ bằng mã. Địa hình mũi đất – vịnh là hàm giải tích tự đặt (dòng 175), không phải địa danh thật, không cần nguồn.
 
-Nguồn số liệu ghi trên hình: "Lý thuyết sóng tuyến tính; tia sóng tính theo Munk & Arthur (1952)" (dòng 90). **[CẦN NGUỒN]** tên đầy đủ công trình Munk & Arthur (1952) để ghi trong khung Giải thích (đề xuất: *Wave intensity along a refracted ray*, trong Gravity Waves, NBS Circular 521, tr. 95–108 — nhờ TS. Đạt xác nhận). **[CẦN NGUỒN]** tiêu chí vỡ H/h = 0,78 (đề xuất ghi: McCowan, 1894, sóng đơn độc).
+Nguồn số liệu ghi trên hình: "Lý thuyết sóng tuyến tính; tia sóng tính theo Munk & Arthur (1952)" (dòng 90). Munk, W. H., Arthur, R. S. (1952). *Wave intensity along a refracted ray*, trong *Gravity Waves*, National Bureau of Standards Circular 521, tr. 95–108 (đối chiếu mục lục bản quét của NIST ngày 31/12/2026: bài số 13, bắt đầu tr. 95; bài kế tiếp bắt đầu tr. 109). Tiêu chí vỡ H/h = 0,78: McCowan (1894), sóng đơn độc. Cả hai đã ghi ở dòng nguồn dưới bài.
 
 ## 8. Checklist nghiệm thu
 

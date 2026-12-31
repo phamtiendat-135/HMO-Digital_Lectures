@@ -6,8 +6,8 @@
   "hocPhan": "",
   "bai": "",
   "tags": ["thủy triều", "chu kỳ nút", "chu kỳ cận điểm", "Mặt Trăng", "nâng cao"],
-  "phienBan": "1.0.0",
-  "ngayCapNhat": "2026-12-12",
+  "phienBan": "1.0.1",
+  "ngayCapNhat": "2026-12-31",
   "canhThumb": 3,
   "giayThumb": 11,
   "tomTat": {
@@ -32,7 +32,7 @@
     { "id": "hinh-hoc", "ten": "Quỹ đạo Mặt Trăng và các mặt phẳng tham chiếu", "giaiThich": "Có ba mặt phẳng cần phân biệt. Hoàng đạo là mặt phẳng Trái Đất quay quanh Mặt Trời. Xích đạo nghiêng 23°27′ so với hoàng đạo vì trục Trái Đất nghiêng. Quỹ đạo Mặt Trăng lại nghiêng thêm 5°9′ so với hoàng đạo. Vì thế Mặt Trăng lúc ở phía bắc, lúc ở phía nam xích đạo; góc lệch đó gọi là độ xích vĩ δ." },
     { "id": "diem-nut", "ten": "Điểm nút lên là gì?", "giaiThich": "Quỹ đạo Mặt Trăng cắt hoàng đạo tại hai điểm. Điểm nút lên là nơi Mặt Trăng đi từ nam lên bắc, điểm nút xuống thì ngược lại; đường nối hai điểm gọi là đường nút. Kinh độ của điểm nút lên ký hiệu là N. Khi N = 0°, hai độ nghiêng cộng lại thành 28°36′; khi N = 180°, chúng trừ nhau còn 18°18′." },
     { "id": "chu-ky-nut", "ten": "Chu kỳ nút 18,61 năm", "giaiThich": "Lực hút của Mặt Trời làm mặt phẳng quỹ đạo Mặt Trăng xoay chậm về phía tây, giống trục con quay đảo vòng, hết một vòng sau 18,61 năm. Do đó độ xích vĩ cực đại của Mặt Trăng lên xuống đều đặn: lớn nhất vào các năm 2006 và 2025, nhỏ nhất vào năm 2015. Đồ thị bên cạnh vẽ đúng dao động này." },
-    { "id": "xich-vi", "ten": "Vì sao độ xích vĩ quan trọng?", "giaiThich": "Trong mô hình triều cân bằng, nước phình về phía Mặt Trăng và phía đối diện. Khi Mặt Trăng ở trên xích đạo, một điểm ở 20°B gặp hai lần nước lớn bằng nhau mỗi ngày. Khi độ xích vĩ lớn, chỗ phình nghiêng đi, một lần nước lớn cao hơn hẳn lần kia: tính nhật triều tăng." },
+    { "id": "xich-vi", "ten": "Vì sao độ xích vĩ quan trọng?", "giaiThich": "Trong mô hình triều cân bằng, nước phình về phía Mặt Trăng và phía đối diện. Khi Mặt Trăng ở trên xích đạo, một điểm ở 20°N gặp hai lần nước lớn bằng nhau mỗi ngày. Khi độ xích vĩ lớn, chỗ phình nghiêng đi, một lần nước lớn cao hơn hẳn lần kia: tính nhật triều tăng." },
     { "id": "he-so-nut", "ten": "Chu kỳ nút tác động lên các sóng triều thành phần", "giaiThich": "Thủy triều thực là tổng của nhiều sóng triều thành phần. K₁ và O₁ là sóng nhật triều, M₂ là sóng bán nhật triều chính. Hệ số nút f cho biết biên độ mỗi sóng thay đổi bao nhiêu theo N. Khi N = 0°, O₁ lớn hơn trung bình khoảng 19%, còn M₂ nhỏ đi khoảng 4%; khi N = 180° thì ngược lại.",
       "bang": { "cot": ["Sóng", "Loại", "Hệ số nút f", "N = 0°", "N = 180°"], "dong": [
         ["K₁", "nhật triều", "1,006 + 0,115 cos N", "1,121", "0,891"],

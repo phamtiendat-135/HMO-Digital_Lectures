@@ -71,20 +71,20 @@ Giới hạn ghi vào dòng nguồn: mô hình tuyến tính, một lớp, ma s�
 | Dữ liệu | Bộ | Kỳ | Trạng thái |
 |---|---|---|---|
 | Gió 10 m | ERA5 (bộ ARCO-ERA5 công khai trên Google Cloud, lưới 1°) | trung bình tháng 1 và tháng 7, 2012–2021 | tải được; chép từ `specs/van-chuyen-ekman-era5.py` |
-| Dòng chảy mặt uo, vo | GLORYS12V1 (Copernicus Marine, GLOBAL_MULTIYEAR_PHY_001_030, doi:10.48670/moi-00021), tầng trên cùng, 99–125°Đ, 0–26°B; chủ bài chọn ngày 18/12/2026 và gửi file NetCDF | trung bình tháng 1 và tháng 7, 2012–2021 | chờ file của chủ bài |
+| Dòng chảy mặt uo, vo | GLORYS12V1 (Copernicus Marine, GLOBAL_MULTIYEAR_PHY_001_030, doi:10.48670/moi-00021), tầng trên cùng, 99–125°E, 0–26°N; chủ bài chọn ngày 18/12/2026 và gửi file NetCDF | trung bình tháng 1 và tháng 7, 2012–2021 | chờ file của chủ bài |
 | Đường bờ | Natural Earth 1:10 triệu | | dùng lại `src/van-chuyen-ekman/duong-bo.js` |
 | Hoàng Sa, Trường Sa | tọa độ thật | | dùng lại `PARACEL`, `SPRATLY` trong `src/van-chuyen-ekman/bando-du-lieu.js` |
 | Đường bờ thế giới (cảnh 6) | Natural Earth 1:110 triệu | | cần tải mới; giản lược để ≤ 40 KB |
 
-Đường trôi của chai: tích phân Runge–Kutta bậc 4, bước 3 giờ, trong trường dòng tháng (không đổi theo thời gian), 30 ngày, thả tại điểm đề xuất **11,0°B, 110,0°Đ** (chờ duyệt). Không cộng hệ số gió tác động lên chai (windage); ghi trong dòng nguồn. Tính sẵn lúc build, lưu thành mảng điểm, để `ve(t)` là hàm thuần.
+Đường trôi của chai: tích phân Runge–Kutta bậc 4, bước 3 giờ, trong trường dòng tháng (không đổi theo thời gian), 30 ngày, thả tại điểm đề xuất **11,0°N, 110,0°E** (chờ duyệt). Không cộng hệ số gió tác động lên chai (windage); ghi trong dòng nguồn. Tính sẵn lúc build, lưu thành mảng điểm, để `ve(t)` là hàm thuần.
 
-Kiểm tra định tính bắt buộc trước khi dùng dữ liệu: tháng 1 hoàn lưu toàn bồn xoáy thuận và dòng dọc bờ Việt Nam về tây nam; tháng 7 có dòng tách bờ đi về phía đông quanh 11–12°B (Xie và nnk., 2003, J. Geophys. Res. 108, doi:10.1029/2003JC001867; trích bằng tác giả, năm, tạp chí, không chép tên bài). Dữ liệu không cho kết quả này thì dừng, báo chủ bài.
+Kiểm tra định tính bắt buộc trước khi dùng dữ liệu: tháng 1 hoàn lưu toàn bồn xoáy thuận và dòng dọc bờ Việt Nam về tây nam; tháng 7 có dòng tách bờ đi về phía đông quanh 11–12°N (Xie và nnk., 2003, J. Geophys. Res. 108, doi:10.1029/2003JC001867; trích bằng tác giả, năm, tạp chí, không chép tên bài). Dữ liệu không cho kết quả này thì dừng, báo chủ bài.
 
 ## 4. Danh sách việc
 
 | ID | Loại | Vị trí | Mô tả | Tiêu chí nghiệm thu |
 |---|---|---|---|---|
-| S-01 | Dựng cảnh | Cảnh 1 `cau-hoi` | Bản đồ Biển Đông, chai nhựa ở điểm thả, hai nhãn "Tháng 1?" "Tháng 7?" | có Hoàng Sa, Trường Sa "(Việt Nam)"; chai ở đúng 11,0°B, 110,0°Đ |
+| S-01 | Dựng cảnh | Cảnh 1 `cau-hoi` | Bản đồ Biển Đông, chai nhựa ở điểm thả, hai nhãn "Tháng 1?" "Tháng 7?" | có Hoàng Sa, Trường Sa "(Việt Nam)"; chai ở đúng 11,0°N, 110,0°E |
 | S-02 | Dựng cảnh | Cảnh 2 `gio-keo-nuoc` | Mặt cắt thẳng đứng: gió 10 m/s, lớp mặt chạy 0,2–0,3 m/s, tốc độ giảm theo độ sâu, dừng ở nhảy mật độ | hiện "17–26 km/ngày"; không có mũi tên dòng dưới nhảy mật độ |
 | S-03 | Dựng cảnh | Cảnh 3 `dai-gio` | Bản đồ phẳng 60°N–60°S toàn nước: đai gió mậu dịch, gió tây; dải dòng mặt theo vĩ độ | chiều dòng cùng chiều gió ở cả 4 dải |
 | S-04 | Dựng cảnh | Cảnh 4 `luc-dia-chan` | Thêm hai bờ, dòng khép thành vòng (mô hình β = 0); hai bán cầu | Bắc bán cầu thuận chiều kim đồng hồ, Nam bán cầu ngược |
@@ -222,15 +222,15 @@ A. 0,6 ngày B. 6,4 ngày C. 64 ngày D. 154 ngày
 
 ## Câu hỏi cho chủ bài
 
-1. (Đã chốt 18/12/2026: GLORYS12V1, anh gửi file.) File cần có uo, vo tầng trên cùng, trung bình tháng 1 và tháng 7, 2012–2021, vùng 99–125°Đ, 0–26°B.
-2. Điểm thả chai 11,0°B, 110,0°Đ có đúng ý anh "ngoài khơi Nam Trung Bộ" không? — *Đề xuất:* giữ.
+1. (Đã chốt 18/12/2026: GLORYS12V1, anh gửi file.) File cần có uo, vo tầng trên cùng, trung bình tháng 1 và tháng 7, 2012–2021, vùng 99–125°E, 0–26°N.
+2. Điểm thả chai 11,0°N, 110,0°E có đúng ý anh "ngoài khơi Nam Trung Bộ" không? — *Đề xuất:* giữ.
 3. Nguồn cho Gulf Stream 1,8 m/s, Kuroshio 21,5 Sv, Mê Công 15.052 m³/s, tỉ lệ 2–3% và lớp 100–200 m? — *Đề xuất:* anh cho nguồn; số nào chưa có thì không hiển thị (câu q4 đổi sang số khác).
 4. Slide 12 và 29 ghi 154 km/ngày; 1,8 × 86.400 = 155,5 km/ngày. — *Đề xuất:* animation dùng ≈ 155 km/ngày và anh sửa slide.
 5. Bốn câu hỏi, đoạn Giải thích và bảng thuật ngữ ở mục 7 có cần sửa gì không?
 
 ## Góp ý Duyệt 2 (19/12/2026) và cách đã sửa
 
-- Cảnh 3: thêm đường xích đạo đậm có tên, vạch vĩ độ 60°B, 30°B, 0°, 30°N, 60°N ở lề trái (mọi mức có chữ), tô nhẹ từng đới gió; mức đầy đủ ghi vĩ độ đới (0–30°, 30–60°).
+- Cảnh 3: thêm đường xích đạo đậm có tên, vạch vĩ độ 60°N, 30°N, 0°, 30°S, 60°S ở lề trái (mọi mức có chữ), tô nhẹ từng đới gió; mức đầy đủ ghi vĩ độ đới (0–30°, 30–60°).
 - Cảnh 1, 7, 8: nhãn hai quần đảo nhỏ lại (22 px đầy đủ, 32 px tối giản) theo yêu cầu chủ bài, đặt sát cụm đảo. Đây là ngoại lệ có chủ đích so với mức tối thiểu 30/60 px của STANDARDS.
 - Cảnh 6: bỏ nhãn kéo dài; chấm hai quần đảo phóng to quanh tâm mỗi cụm (sơ đồ, không theo tỉ lệ), nhãn nhỏ (20 px đầy đủ, 26 px tối giản) ngay bên trái chấm.
 - Giữ bản đồ thế giới lấy Thái Bình Dương làm giữa: nếu dời tâm sang Đại Tây Dương, hai vòng Thái Bình Dương bị cắt ở mép bản đồ.

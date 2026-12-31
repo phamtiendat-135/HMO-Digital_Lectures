@@ -14,8 +14,8 @@
     "East Vietnam Sea",
     "English"
   ],
-  "phienBan": "1.0.0",
-  "ngayCapNhat": "2026-12-14",
+  "phienBan": "1.0.1",
+  "ngayCapNhat": "2026-12-31",
   "canhThumb": 4,
   "giayThumb": 15,
   "tomTat": {
@@ -34,7 +34,7 @@
       "Provide the basis for sonar, underwater communication and acoustic ocean measurements."
     ]
   },
-  "nguon": "Source: Argo float 2902696, East Vietnam Sea (12.0°N, 114.5°E), 22 September 2016; sound speed computed with TEOS-10; ρ is the in situ density, not σθ. Rays are traced on the full profile; the figure shows only 13 representative levels.",
+  "nguon": "Source: Argo float 2902696, East Vietnam Sea (12.0°N, 114.5°E), 22 September 2016 (Argo, 2000, Argo float data and metadata from Global Data Assembly Centre, SEANOE, doi:10.17882/42182); sound speed computed with TEOS-10; ρ is the in situ density, not σθ. Rays are traced on the full profile; the figure shows only 13 representative levels.",
   "canh": [
     {
       "id": "lop-nuoc",
