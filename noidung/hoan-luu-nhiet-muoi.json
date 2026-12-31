@@ -1,0 +1,162 @@
+{
+  "slug": "hoan-luu-nhiet-muoi",
+  "ten": "Dòng chảy biển sâu (Hoàn lưu nhiệt – muối)",
+  "moTa": "Nước mặt lạnh đi và mặn lên thì nặng, chìm gần hai cực, rồi lan rất chậm khắp đáy đại dương tới tận Biển Đông.",
+  "loai": "2D",
+  "hocPhan": "Hải dương học đại cương",
+  "bai": "Bài 7",
+  "tags": [
+    "dòng chảy biển sâu",
+    "hoàn lưu nhiệt – muối",
+    "thermohaline circulation",
+    "mật độ nước biển",
+    "khối nước",
+    "AMOC",
+    "băng chuyền đại dương",
+    "eo Luzon",
+    "Biển Đông",
+    "Argo"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2026-12-28",
+  "canhThumb": 4,
+  "giayThumb": 20,
+  "tomTat": {
+    "kienThuc": [
+      "Dòng chảy biển sâu do chênh lệch mật độ, mà mật độ do nhiệt độ và độ muối quyết định.",
+      "Nước mặt nặng thêm khi lạnh đi, khi băng loại muối hoặc khi bốc hơi.",
+      "Nước chìm ở vài vùng gần hai cực rồi lan khắp đại dương trong khoảng 1.000 năm."
+    ],
+    "kyNang": [
+      "Đọc biểu đồ nhiệt độ – độ muối để biết khối nước nào nặng hơn.",
+      "Đổi tốc độ mm/s sang km/năm.",
+      "Ước tính thời gian nước sâu đi một quãng đường."
+    ],
+    "ungDung": [
+      "Giải thích nguồn gốc nước lạnh dưới đáy Biển Đông.",
+      "Làm cơ sở để hiểu vai trò của AMOC với khí hậu."
+    ]
+  },
+  "nguon": "Nguồn: bài giảng HDHDC Bài 7 (Phạm Tiến Đạt); phao Argo 2902696, chu kỳ 1 (22/9/2016), kho GDAC; mật độ tính bằng EOS-80 (Millero và Poisson, 1981), Deep-Sea Res. 28A, doi:10.1016/0198-0149(81)90122-9; Warren (1983), J. Mar. Res. 41, 327–347; Emile-Geay và nnk. (2003), J. Geophys. Res. 108, doi:10.1029/2001JC001058; Talley (2013), Oceanography 26(1), doi:10.5670/oceanog.2013.07; McCarthy và nnk. (2015), Prog. Oceanogr. 130, doi:10.1016/j.pocean.2014.10.006; Zhou và nnk. (2023), Nat. Commun. 14, doi:10.1038/s41467-023-37767-4; đường bờ và đẳng sâu Natural Earth. Giới hạn: đường đi của các khối nước ở cảnh 5 và cảnh 6 là sơ đồ theo bài giảng; tốc độ 1,27 mm/s là số trung bình minh họa.",
+  "canh": [
+    {
+      "id": "bien-sau",
+      "ten": "Dòng chảy biển sâu là gì",
+      "giaiThich": "Gió chỉ kéo được lớp nước 100–200 m trên cùng. Dưới nhảy mật độ, nước vẫn chảy nhưng rất chậm: đó là dòng chảy biển sâu. Thả máy đo xuống Biển Đông, nhiệt độ giảm từ 29,5 °C ở mặt còn 2,5 °C ở 2.000 m. Dưới đó không có gió. Vậy cái gì làm nước sâu chuyển động, và nước lạnh này từ đâu đến?"
+    },
+    {
+      "id": "mat-do",
+      "ten": "Mật độ: nhiệt độ và độ muối",
+      "giaiThich": "Nước nặng hơn xung quanh thì chìm. Độ nặng đó là mật độ, do nhiệt độ và độ muối quyết định; σ₀ là mật độ trừ đi 1.000. Kéo hai thanh trượt và xem khối nước nổi, lơ lửng hay chìm. Từ nước mặt Biển Đông, làm lạnh 27 °C thì σ₀ tăng 5,94, còn thêm 1,4 độ muối chỉ tăng 1,05.",
+      "bang": {
+        "cot": [
+          "Nhiệt độ (°C)",
+          "Độ muối",
+          "σ₀"
+        ],
+        "dong": [
+          [
+            "29,5",
+            "33,2",
+            "20,55"
+          ],
+          [
+            "2,5",
+            "33,2",
+            "26,49"
+          ],
+          [
+            "29,5",
+            "34,6",
+            "21,60"
+          ],
+          [
+            "2,5",
+            "34,6",
+            "27,61"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ba-cach",
+      "ten": "Ba cách làm nước mặt nặng thêm",
+      "giaiThich": "Một, lạnh đi: từ 29,5 xuống 19,5 °C, σ₀ tăng 2,98. Hai, đóng băng: băng gần như không giữ muối, nước còn lại mặn hơn; độ muối từ 35 lên 36 thì σ₀ tăng 0,81. Ba, bốc hơi: nước bay đi, muối ở lại; thêm 1 độ muối, σ₀ tăng 0,75. Gần cực vừa lạnh vừa có băng nên nước chìm sâu nhất."
+    },
+    {
+      "id": "ten-goi",
+      "ten": "Vì sao gọi là hoàn lưu nhiệt – muối",
+      "giaiThich": "Nước nhiệt đới mặn mà ấm thì vẫn nổi. Bắc Thái Bình Dương lạnh nhưng ít muối: lạnh tới lúc đóng băng, σ₀ chỉ đạt 26,39, chưa bằng nước sâu 27,70. Bắc Đại Tây Dương vừa lạnh vừa mặn nên chìm sâu. Phải đủ cả nhiệt và muối, vì vậy có tên hoàn lưu nhiệt – muối (thermohaline): thermo là nhiệt, haline là muối."
+    },
+    {
+      "id": "xep-tang",
+      "ten": "Nước chìm xếp tầng theo mật độ",
+      "giaiThich": "Cắt dọc Đại Tây Dương từ Nam Cực tới Greenland. Nước sâu Bắc Đại Tây Dương chìm gần Greenland, chảy về nam ở độ sâu 2–4 km. Nước đáy Nam Cực nặng nhất, luồn xuống dưới cùng và tỏa lên phía bắc. Nước trung gian Nam Cực nhẹ hơn, đi về bắc ở khoảng 1 km. Mỗi khối nước nằm đúng tầng của nó."
+    },
+    {
+      "id": "bang-chuyen",
+      "ten": "Băng chuyền đại dương",
+      "giaiThich": "Nước chìm ở vài vùng nhỏ gần Greenland và quanh Nam Cực, lan dưới sâu sang Ấn Độ Dương, Thái Bình Dương, rồi trồi dần lên và theo lớp mặt trở về. Nhánh Đại Tây Dương (AMOC) chở 17,2 Sv, bằng 1.143 sông Mê Công. Một vòng mất khoảng 1.000 năm. Nước trồi lên được là nhờ gió quanh Nam Cực và sự xáo trộn dưới sâu."
+    },
+    {
+      "id": "cham-nghin-lan",
+      "ten": "Chậm hơn một nghìn lần",
+      "giaiThich": "Trong một ngày, Gulf Stream đi khoảng 155 km, còn nước sâu chỉ nhích 110 m, cỡ một sân bóng đá. Cách tính: vòng 40.000 km đi trong 1.000 năm là 40 km mỗi năm, tức 1,27 mm/s. Đây là số trung bình để hình dung; tốc độ thật khác nhau tùy nơi, dòng chảy biển sâu sát bờ tây đại dương nhanh hơn."
+    },
+    {
+      "id": "bien-dong",
+      "ten": "Nước sâu vào Biển Đông",
+      "giaiThich": "Eo Luzon là lối duy nhất cho nước sâu, ngưỡng khoảng 2.400 m. Nước Thái Bình Dương lạnh và nặng tràn qua ngưỡng, khoảng 0,84 Sv, bằng 56 sông Mê Công, rồi lấp đầy đáy Biển Đông và ở lại 30–70 năm. Vậy nước 2,5 °C ở 2.000 m từng chìm gần cực, đi qua Thái Bình Dương, rồi mới tới đây."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "hoan-luu-nhiet-muoi-q1",
+      "hoi": "Vì sao dòng chảy biển sâu còn được gọi là hoàn lưu nhiệt – muối?",
+      "phuongAn": [
+        "Vì nó chỉ có ở vùng biển ấm và mặn",
+        "Vì nhiệt độ và độ muối quyết định mật độ, và mật độ làm nước chìm",
+        "Vì gió mang nhiệt và muối xuống đáy",
+        "Vì nhiệt độ và độ muối của nước sâu không đổi"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Thermo là nhiệt, haline là muối; hai đại lượng này làm nước nặng hay nhẹ."
+    },
+    {
+      "id": "hoan-luu-nhiet-muoi-q2",
+      "hoi": "Quanh Nam Cực, nước mặt đã lạnh tới điểm đóng băng. Điều gì còn làm nước nặng thêm?",
+      "phuongAn": [
+        "Nước lạnh thêm nữa",
+        "Mưa và tuyết rơi nhiều",
+        "Băng hình thành, muối bị đẩy xuống nước bên dưới",
+        "Gió thổi mạnh hơn"
+      ],
+      "dapAn": 2,
+      "giaiThich": "Nước không lạnh hơn điểm đóng băng, nên chỉ còn độ muối tăng khi băng loại muối."
+    },
+    {
+      "id": "hoan-luu-nhiet-muoi-q3",
+      "hoi": "Khối A: 2 °C, độ muối 34,9 (σ₀ = 27,89). Khối B: −1,8 °C, độ muối 32,8 (σ₀ = 26,39). Khối nào chìm sâu hơn?",
+      "phuongAn": [
+        "B, vì lạnh hơn",
+        "A, vì độ muối cao bù được phần ấm hơn",
+        "Hai khối như nhau",
+        "Không so sánh được"
+      ],
+      "dapAn": 1,
+      "giaiThich": "σ₀ của A lớn hơn 1,50 kg/m³; lạnh hơn chưa chắc đã nặng hơn."
+    },
+    {
+      "id": "hoan-luu-nhiet-muoi-q4",
+      "hoi": "Nước sâu đi khoảng 40 km mỗi năm. Đi 12.000 km mất khoảng bao lâu?",
+      "phuongAn": [
+        "3 năm",
+        "30 năm",
+        "300 năm",
+        "3.000 năm"
+      ],
+      "dapAn": 2,
+      "giaiThich": "12.000 ÷ 40 = 300 năm."
+    }
+  ]
+}
