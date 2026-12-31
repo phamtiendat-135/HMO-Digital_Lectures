@@ -1,0 +1,6 @@
+Đọc AGENTS.md mục 3 (ràng buộc) và specs/song-than-hut-chim.md, mục "Quyết định của TS. Đạt (30/11/2026)". Không cần chuẩn bị môi trường, không cần chạy test.
+
+Việc: tìm nguồn chính thức cho hai số còn [CẦN NGUỒN] của song-than-hut-chim. Không sửa file nào, không push.
+(1) Dung tích hồ Hòa Bình. Cần nguồn chính thức (Bộ Nông nghiệp và Môi trường, EVN, Tổng cục Thủy lợi, hoặc văn bản pháp quy). Phân biệt rõ: dung tích toàn bộ, dung tích hữu ích, dung tích phòng lũ; ghi đơn vị tỉ m³. Phép so sánh "20 km³ ≈ 2 lần dung tích hồ" chỉ đúng nếu dung tích dùng được nằm trong 9,45–9,86 tỉ m³.
+(2) Thống kê nguyên nhân sóng thần của NOAA NCEI (bộ 83 % động đất / 6 % núi lửa / 6 % động đất gây trượt lở / 3 % không rõ): đối chiếu với trang NCEI hiện hành. Phần trượt lở là 2 % hay "2–3 %"? Ghi năm truy cập và phiên bản/ngày cập nhật của bộ dữ liệu.
+Với mỗi số: URL, trích nguyên văn câu chứa số (đặt trong ngoặc kép, kèm trang/mục), ngày bạn truy cập, và mức chắc chắn (nguồn gốc / thứ cấp). Không tìm được nguồn gốc thì nói rõ là không tìm được; tuyệt đối không suy ra hay làm tròn thay nguồn.

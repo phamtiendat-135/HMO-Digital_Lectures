@@ -1,0 +1,11 @@
+Đọc AGENTS.md ở gốc repo và làm đúng mục 1 (chuẩn bị) trước mọi việc. Sau đó đọc docs/STANDARDS.md.
+Không đọc docs/HANDOFF.md. Chỉ sửa đúng phạm vi được giao dưới đây.
+Thuật ngữ: "độ muối", "Biển Đông" / "East Vietnam Sea". Bản đồ có Biển Đông phải có quần đảo Hoàng Sa và quần đảo Trường Sa (Việt Nam).
+Số thập phân dùng dấu phẩy, nhóm nghìn dùng dấu chấm. Mọi số có nguồn; số chưa có nguồn thì không hiển thị và ghi vào báo cáo.
+Báo cáo cuối: danh sách file, kích thước thực từng file. Không cần chạy build/test của slug.
+
+Nhánh: codex/thumbnails, tạo từ claude/relaxed-meitner-q01202. Phạm vi duy nhất được sửa: assets/thumb-ai/ (ngoại lệ so với AGENTS.md mục 3, vì task này không thuộc slug nào).
+Tạo 8 ảnh: assets/thumb-ai/<slug>.webp, đúng 800×600, ≤ 40 KB mỗi ảnh, cho các slug: luc-tao-trieu, kenh-sofar, hat-nuoc-quay-vong, song-than-hut-chim, bien-dang-song-vo, khuc-xa-song, chu-ky-trieu-18-6-nam, su-hinh-thanh-bao.
+Mỗi ảnh minh hoạ đúng hiện tượng của bài (xem specs/<slug>.md mục 1), phong cách thống nhất cho cả 8, màu hợp với thương hiệu HMO. KHÔNG có chữ, số, ký hiệu, logo, bản đồ hay đường bờ có thật (tránh sai chủ quyền Biển Đông). Hiện tượng vật lý phải đúng chiều (ví dụ bão Bắc bán cầu xoáy ngược chiều kim đồng hồ, sóng tới bờ có đỉnh gần song song bờ).
+Ghi assets/thumb-ai/PROMPTS.md: với mỗi ảnh, prompt đã dùng, công cụ tạo, và một dòng mô tả vật lý của ảnh để Thầy đối chiếu bằng mắt.
+Không sửa gì ngoài assets/thumb-ai/. Báo cáo kèm kích thước thực của từng file. Thầy tự duyệt từng ảnh; không tự merge.
