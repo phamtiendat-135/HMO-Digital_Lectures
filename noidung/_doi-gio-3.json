@@ -1,0 +1,121 @@
+{
+ "slug": "_doi-gio-3",
+ "ten": "Các đới gió nhìn từ mặt cắt khí quyển",
+ "moTa": "Cắt dọc khí quyển từ cực tới cực: vòng Hadley, Ferrel theo tháng, vì sao dừng ở 30° và dòng vượt xích đạo tạo gió mùa.",
+ "loai": "2D",
+ "hocPhan": "Khí tượng và Khí hậu",
+ "bai": "Chương Hoàn lưu khí quyển",
+ "tags": [
+  "đới gió",
+  "tín phong",
+  "gió mùa",
+  "hoàn lưu khí quyển"
+ ],
+ "phienBan": "0.1.0",
+ "ngayCapNhat": "2026-12-31",
+ "canhThumb": 0,
+ "giayThumb": 9,
+ "tomTat": {
+  "kienThuc": [
+   "Tín phong là nhánh sát mặt đất của vòng Hadley.",
+   "Vòng Hadley của bán cầu mùa đông mạnh nhất và vượt sang bán cầu kia.",
+   "Động lượng góc giải thích gió tây trên cao và giới hạn của vòng Hadley."
+  ],
+  "kyNang": [
+   "Đọc mặt cắt vĩ độ – khí áp và hàm dòng khối lượng.",
+   "Liên hệ mặt cắt với gió và mưa ở mặt đất."
+  ],
+  "ungDung": [
+   "Giải thích dải sa mạc quanh 30°.",
+   "Liên hệ dòng vượt xích đạo với gió mùa ở Việt Nam."
+  ]
+ },
+ "nguon": "Nguồn: gió, khí áp, mưa: ERA5 1991–2020 (Copernicus, ECMWF), lấy từ kho WeatherBench 2; Trần Công Minh (2007), Khí hậu và khí tượng đại cương, NXB Đại học Quốc gia Hà Nội, chương 7; Segar, Introduction to Ocean Sciences, chương 7 (CC BY-NC-ND, chỉ tham khảo nội dung); NOAA JetStream, Global Atmospheric Circulations; Met Office, Global circulation patterns; Geen và nnk. (2020), Rev. Geophys. 58, doi:10.1029/2020RG000700; đường bờ Natural Earth. Giới hạn: mặt cắt lấy trung bình mọi kinh độ; số ở vùng Nam Cực không dùng vì cao nguyên băng.",
+ "canh": [
+  {
+   "id": "cau-hoi",
+   "ten": "Cùng tháng 7, gió mỗi miền một khác",
+   "giaiThich": "Tháng 7, Nam Bộ có gió Tây Nam trong 67% số ngày. Đồng bằng Bắc Bộ chủ yếu là gió Nam (42%) và Đông Nam (23%). Theo hình vẽ quen thuộc, vùng từ xích đạo tới 30°N là đới tín phong Đông Bắc. Vì sao gió thật ở Việt Nam lại khác?"
+  },
+  {
+   "id": "lat-cat",
+   "ten": "Cắt dọc khí quyển từ cực tới cực",
+   "giaiThich": "Lấy trung bình mọi kinh độ rồi cắt khí quyển từ cực Bắc tới cực Nam, ta thấy không khí đi thành từng vòng kín. Gần xích đạo không khí đi lên, mây và mưa nhiều. Quanh 30°N và 30°S không khí đi xuống, trời quang, khô. Nhiều sa mạc lớn nằm ở dải vĩ độ này."
+  },
+  {
+   "id": "ca-nam",
+   "ten": "Ba vòng hoàn lưu và gió sát mặt đất",
+   "giaiThich": "Vòng Hadley mang khoảng 80 triệu tấn khí mỗi giây ở Bắc bán cầu, 120 triệu tấn ở Nam bán cầu. Vòng Ferrel chỉ bằng khoảng một phần ba, vòng cực yếu hơn nữa. Nhánh sát mặt đất của vòng Hadley là tín phong (còn gọi là gió mậu dịch); dưới vòng Ferrel là gió Tây ôn đới."
+  },
+  {
+   "id": "theo-thang",
+   "ten": "Vòng Hadley đổi theo tháng",
+   "giaiThich": "Kéo tháng để xem vòng Hadley đổi theo mùa. Tháng 1 vòng của Bắc bán cầu mạnh nhất, khoảng 230 triệu tấn mỗi giây. Tháng 7 vòng của Nam bán cầu mạnh nhất, khoảng 260 triệu tấn, nhánh dưới vượt xích đạo sang phía bắc. Hai vòng chỉ cân nhau vào khoảng tháng 4 và tháng 10–11. Dải mưa đi theo nhánh khí bốc lên."
+  },
+  {
+   "id": "dong-luong-goc",
+   "ten": "Vì sao vòng Hadley dừng ở khoảng 30°",
+   "giaiThich": "Vành khí ở xích đạo quay cùng Trái Đất với tốc độ 465 m/s. Đi về phía cực, vành khí thu nhỏ, giữ nguyên động lượng góc nên quay nhanh hơn mặt đất: 134 m/s ở 30°. Trong thực tế gió ở 200 hPa chỉ khoảng 44 m/s, vì dòng khí mất ổn định và sinh xoáy, mang động lượng đi. Vòng Hadley kết thúc ở đó."
+  },
+  {
+   "id": "vuot-xich-dao",
+   "ten": "Tháng 7, gió vượt xích đạo ở đâu?",
+   "giaiThich": "Trung bình theo vĩ tuyến che mất một điều: dòng vượt xích đạo không đều. Tháng 7, gió về phía bắc mạnh nhất ở ven Đông Phi, 8,3 m/s, so với trung bình 2,2 m/s. Dòng khí tới Việt Nam vượt xích đạo ở khoảng 85–95°E. Sang Bắc bán cầu, gió lệch phải thành gió mùa Tây Nam."
+  },
+  {
+   "id": "ba-mien",
+   "ten": "Gió ba miền theo tháng",
+   "giaiThich": "Kéo tháng để so gió ba miền. Tháng 1, Biển Trung Bộ có gió Đông Bắc 58% số ngày; tháng 7, Nam Bộ có gió Tây Nam 67%. Gió mùa Đông Bắc đến từ áp cao Siberia, lạnh. Tín phong Đông Bắc đến từ áp cao cận nhiệt trên Thái Bình Dương, ấm và ẩm. Hai loại gió này trùng hướng nhưng khác nguồn."
+  }
+ ],
+ "cauHoi": [
+  {
+   "id": "_doi-gio-3-q1",
+   "hoi": "Gió Tây Nam ở Nam Bộ vào tháng 7 bắt nguồn từ đâu?",
+   "phuongAn": [
+    "Áp cao Siberia",
+    "Tín phong Đông Nam của Nam bán cầu vượt qua xích đạo",
+    "Gió Tây ôn đới từ châu Âu",
+    "Gió biển thổi từ vịnh Thái Lan vào"
+   ],
+   "dapAn": 1,
+   "giaiThich": "Đường dòng của gió trung bình tháng 7 vượt xích đạo ở khoảng 93°E và nối vào tín phong Đông Nam gần Úc."
+  },
+  {
+   "id": "_doi-gio-3-q2",
+   "hoi": "Vào tháng 7, vòng Hadley nào mạnh nhất?",
+   "phuongAn": [
+    "Vòng của Bắc bán cầu",
+    "Vòng của Nam bán cầu, tức bán cầu đang mùa đông",
+    "Hai vòng mạnh ngang nhau",
+    "Vòng Ferrel"
+   ],
+   "dapAn": 1,
+   "giaiThich": "Khoảng 260 triệu tấn khí mỗi giây; vòng của Bắc bán cầu gần như biến mất."
+  },
+  {
+   "id": "_doi-gio-3-q3",
+   "hoi": "Vì sao gió tây trên cao ở 30° không đạt 134 m/s như khi giữ nguyên động lượng góc?",
+   "phuongAn": [
+    "Vì ở 30° không có lực Coriolis",
+    "Vì dòng khí mất ổn định, sinh xoáy và mất bớt động lượng",
+    "Vì Trái Đất quay chậm hơn ở 30°",
+    "Vì không khí ở 30° không chuyển động"
+   ],
+   "dapAn": 1,
+   "giaiThich": "Gió thật ở 200 hPa vào tháng 1 khoảng 44 m/s."
+  },
+  {
+   "id": "_doi-gio-3-q4",
+   "hoi": "Không khí đi xuống quanh 30°N và 30°S gây ra điều gì?",
+   "phuongAn": [
+    "Mưa nhiều quanh năm",
+    "Thời tiết khô, nhiều sa mạc",
+    "Bão mạnh nhất Trái Đất",
+    "Tuyết rơi ở xích đạo"
+   ],
+   "dapAn": 1,
+   "giaiThich": "Không khí đi xuống nóng lên, khó thành mây."
+  }
+ ]
+}

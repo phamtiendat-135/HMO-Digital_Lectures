@@ -1,0 +1,126 @@
+{
+ "slug": "_doi-gio-1",
+ "ten": "Các đới gió trên bề mặt Trái Đất",
+ "moTa": "Từ hình ba vòng hoàn lưu trong sách tới gió thật theo tháng và gió mùa ở Việt Nam, vẽ từ số liệu 1991–2020.",
+ "loai": "2D",
+ "hocPhan": "Khí tượng và Khí hậu",
+ "bai": "Chương Hoàn lưu khí quyển",
+ "tags": [
+  "đới gió",
+  "tín phong",
+  "gió mùa",
+  "hoàn lưu khí quyển"
+ ],
+ "phienBan": "0.1.0",
+ "ngayCapNhat": "2026-12-31",
+ "canhThumb": 0,
+ "giayThumb": 9,
+ "tomTat": {
+  "kienThuc": [
+   "Ba vòng hoàn lưu và ba đới gió sát mặt đất ở mỗi bán cầu.",
+   "Gió sát mặt đất là kết quả cân bằng của lực gradient khí áp, lực Coriolis và ma sát.",
+   "Các đới gió dịch theo mùa; ở châu Á, gió mùa thay tín phong vào mùa hè."
+  ],
+  "kyNang": [
+   "Đọc bản đồ gió và cột gió trung bình theo vĩ tuyến.",
+   "Đọc hoa gió của ba miền theo tháng."
+  ],
+  "ungDung": [
+   "Giải thích gió Tây Nam ở Nam Bộ và gió Đông Bắc vào mùa đông.",
+   "Phân biệt gió mùa Đông Bắc với tín phong Đông Bắc."
+  ]
+ },
+ "nguon": "Nguồn: gió, khí áp, mưa: ERA5 1991–2020 (Copernicus, ECMWF), lấy từ kho WeatherBench 2; Trần Công Minh (2007), Khí hậu và khí tượng đại cương, NXB Đại học Quốc gia Hà Nội, chương 7; Segar, Introduction to Ocean Sciences, chương 7 (CC BY-NC-ND, chỉ tham khảo nội dung); NOAA JetStream, Global Atmospheric Circulations; Met Office, Global circulation patterns; Geen và nnk. (2020), Rev. Geophys. 58, doi:10.1029/2020RG000700; đường bờ Natural Earth. Giới hạn: hình ba vòng hoàn lưu và khung lực là sơ đồ; đường dòng dựng trên gió trung bình tháng, không phải quỹ đạo của một khối khí có thật.",
+ "canh": [
+  {
+   "id": "cau-hoi",
+   "ten": "Cùng tháng 7, gió mỗi miền một khác",
+   "giaiThich": "Tháng 7, Nam Bộ có gió Tây Nam trong 67% số ngày. Đồng bằng Bắc Bộ chủ yếu là gió Nam (42%) và Đông Nam (23%). Theo hình vẽ quen thuộc, vùng từ xích đạo tới 30°N là đới tín phong Đông Bắc. Vì sao gió thật ở Việt Nam lại khác?"
+  },
+  {
+   "id": "ba-vong",
+   "ten": "Từ một vòng hoàn lưu tới ba vòng",
+   "giaiThich": "Không khí nóng bốc lên ở xích đạo, chảy về phía cực, lệch dần thành gió tây rồi hạ xuống ở khoảng 30°: đó là vòng Hadley. Vòng Ferrel do xoáy thuận, xoáy nghịch duy trì. Ba nhánh sát mặt đất là ba đới gió: tín phong (gió mậu dịch), gió Tây ôn đới, gió Đông cực."
+  },
+  {
+   "id": "can-bang-luc",
+   "ten": "Vì sao gió thổi chéo qua đường đẳng áp",
+   "giaiThich": "Lực gradient khí áp kéo không khí từ áp cao về áp thấp. Khi không khí chuyển động, lực Coriolis kéo lệch sang phải ở Bắc bán cầu, sang trái ở Nam bán cầu; ma sát cản lại. Ba lực cân bằng thì gió thổi chéo qua đẳng áp: khoảng 20° trên biển, 35° trên đất liền. Chọn bán cầu để so hai loại tín phong."
+  },
+  {
+   "id": "sach-va-that",
+   "ten": "Hình trong sách và gió đo được",
+   "giaiThich": "Số liệu 30 năm cho thấy gió đông đổi sang gió tây ở 31,1°N và 32,2°S, gần với mốc 30° trong sách. Khác biệt lớn hơn nằm ở độ mạnh: gió Tây ôn đới ở Nam bán cầu đạt 6,9 m/s, ở Bắc bán cầu chỉ 1,6 m/s. Gió Đông cực ở Bắc bán cầu yếu và hay đổi hướng."
+  },
+  {
+   "id": "theo-thang",
+   "ten": "Các đới gió dịch theo mùa",
+   "giaiThich": "Kéo tháng để xem các đới gió dịch theo mùa. Ranh giới phía bắc của tín phong đi từ 27,6°N (tháng 1) lên 34,3°N (tháng 7). Dải hội tụ nhiệt đới lệch nhiều nhất ở châu Á. Tháng 7, từ Ấn Độ Dương tới Việt Nam, tín phong Đông Bắc bị thay bằng gió Tây Nam."
+  },
+  {
+   "id": "hai-mua",
+   "ten": "Lục địa châu Á và hai mùa gió",
+   "giaiThich": "Mùa đông, lục địa châu Á lạnh, áp cao Siberia lên tới khoảng 1.039 hPa, gió thổi từ lục địa ra biển. Mùa hè, lục địa nóng, áp thấp Nam Á xuống khoảng 994 hPa, gió thổi từ biển vào. Gió mùa là sự đổi hướng ấy của cả hoàn lưu, không chỉ là gió đất, gió biển phóng to."
+  },
+  {
+   "id": "duong-di",
+   "ten": "Gió Tây Nam tới từ Nam bán cầu",
+   "giaiThich": "Dò ngược theo gió trung bình tháng 7 từ TP. Hồ Chí Minh, đường dòng đi qua vịnh Thái Lan, vượt xích đạo ở khoảng 93°E và nối vào tín phong Đông Nam gần Úc. Ở Nam bán cầu gió lệch trái, sang Bắc bán cầu lệch phải, nên cùng một dòng khí đổi từ Đông Nam thành Tây Nam."
+  },
+  {
+   "id": "ba-mien",
+   "ten": "Gió ba miền theo tháng",
+   "giaiThich": "Kéo tháng để so gió ba miền. Tháng 1, Biển Trung Bộ có gió Đông Bắc 58% số ngày; tháng 7, Nam Bộ có gió Tây Nam 67%. Gió mùa Đông Bắc đến từ áp cao Siberia, lạnh. Tín phong Đông Bắc đến từ áp cao cận nhiệt trên Thái Bình Dương, ấm và ẩm. Hai loại gió này trùng hướng nhưng khác nguồn."
+  }
+ ],
+ "cauHoi": [
+  {
+   "id": "_doi-gio-1-q1",
+   "hoi": "Gió Tây Nam ở Nam Bộ vào tháng 7 bắt nguồn từ đâu?",
+   "phuongAn": [
+    "Áp cao Siberia",
+    "Tín phong Đông Nam của Nam bán cầu vượt qua xích đạo",
+    "Gió Tây ôn đới từ châu Âu",
+    "Gió biển thổi từ vịnh Thái Lan vào"
+   ],
+   "dapAn": 1,
+   "giaiThich": "Đường dòng của gió trung bình tháng 7 vượt xích đạo ở khoảng 93°E và nối vào tín phong Đông Nam gần Úc."
+  },
+  {
+   "id": "_doi-gio-1-q2",
+   "hoi": "Khi vượt xích đạo từ nam sang bắc, vì sao gió đổi từ Đông Nam sang Tây Nam?",
+   "phuongAn": [
+    "Ma sát biến mất ở xích đạo",
+    "Lực Coriolis đổi chiều, kéo gió lệch sang phải ở Bắc bán cầu",
+    "Trái Đất quay chậm lại ở xích đạo",
+    "Gradient khí áp đổi chiều ngay tại xích đạo"
+   ],
+   "dapAn": 1,
+   "giaiThich": "f = 2Ω sin φ âm ở phía nam, dương ở phía bắc."
+  },
+  {
+   "id": "_doi-gio-1-q3",
+   "hoi": "Gió mùa Đông Bắc khác tín phong Đông Bắc ở điểm nào?",
+   "phuongAn": [
+    "Hướng gió ngược nhau",
+    "Gió mùa Đông Bắc đến từ áp cao Siberia, tín phong đến từ áp cao cận nhiệt trên Thái Bình Dương",
+    "Tín phong chỉ có trên đất liền",
+    "Gió mùa Đông Bắc chỉ có ở Nam bán cầu"
+   ],
+   "dapAn": 1,
+   "giaiThich": "Hai loại gió trùng hướng nhưng khác nguồn, một bên lạnh từ lục địa, một bên ấm, ẩm từ đại dương."
+  },
+  {
+   "id": "_doi-gio-1-q4",
+   "hoi": "Theo số liệu 1991–2020, gió đông đổi sang gió tây ở vĩ độ nào của Bắc bán cầu, tính trung bình năm?",
+   "phuongAn": [
+    "Khoảng 15°N",
+    "Khoảng 31°N",
+    "Khoảng 45°N",
+    "Khoảng 60°N"
+   ],
+   "dapAn": 1,
+   "giaiThich": "31,1°N, dịch từ 27,6°N vào tháng 1 lên 34,3°N vào tháng 7."
+  }
+ ]
+}

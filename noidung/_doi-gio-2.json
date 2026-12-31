@@ -1,0 +1,116 @@
+{
+ "slug": "_doi-gio-2",
+ "ten": "Theo một dòng khí tới Việt Nam",
+ "moTa": "Lần ngược gió Tây Nam ở Nam Bộ về tín phong Nam bán cầu, vượt xích đạo, rồi theo dòng khí mùa đông đi ngược lại.",
+ "loai": "2D",
+ "hocPhan": "Khí tượng và Khí hậu",
+ "bai": "Chương Hoàn lưu khí quyển",
+ "tags": [
+  "đới gió",
+  "tín phong",
+  "gió mùa",
+  "hoàn lưu khí quyển"
+ ],
+ "phienBan": "0.1.0",
+ "ngayCapNhat": "2026-12-31",
+ "canhThumb": 0,
+ "giayThumb": 9,
+ "tomTat": {
+  "kienThuc": [
+   "Gió Tây Nam ở Nam Bộ bắt nguồn từ tín phong Đông Nam của Nam bán cầu.",
+   "Lực Coriolis đổi chiều khi dòng khí vượt xích đạo.",
+   "Gió mùa Đông Bắc và tín phong Đông Bắc khác nguồn."
+  ],
+  "kyNang": [
+   "Dò đường đi của dòng khí trên bản đồ gió.",
+   "Xác định ba lực tác dụng lên không khí ở mỗi bán cầu."
+  ],
+  "ungDung": [
+   "Giải thích gió Lào ở miền Trung.",
+   "Giải thích hướng gió khác nhau giữa ba miền vào tháng 7."
+  ]
+ },
+ "nguon": "Nguồn: gió, khí áp, mưa: ERA5 1991–2020 (Copernicus, ECMWF), lấy từ kho WeatherBench 2; Trần Công Minh (2007), Khí hậu và khí tượng đại cương, NXB Đại học Quốc gia Hà Nội, chương 7; Segar, Introduction to Ocean Sciences, chương 7 (CC BY-NC-ND, chỉ tham khảo nội dung); NOAA JetStream, Global Atmospheric Circulations; Met Office, Global circulation patterns; Geen và nnk. (2020), Rev. Geophys. 58, doi:10.1029/2020RG000700; đường bờ Natural Earth. Giới hạn: khung lực là sơ đồ; đường dòng dựng trên gió trung bình tháng, không phải quỹ đạo của một khối khí có thật.",
+ "canh": [
+  {
+   "id": "lan-nguoc",
+   "ten": "Gió Tây Nam ở Nam Bộ từ đâu tới?",
+   "giaiThich": "Tháng 7, Nam Bộ có gió Tây Nam trong 67% số ngày. Đi ngược theo gió trung bình, dòng khí qua vịnh Thái Lan, ra Ấn Độ Dương, vượt xích đạo rồi về vùng biển và lục địa Úc. Như vậy gió Tây Nam ở Nam Bộ bắt nguồn từ tín phong Đông Nam của Nam bán cầu."
+  },
+  {
+   "id": "ap-cao",
+   "ten": "Nơi xuất phát: tín phong Nam bán cầu",
+   "giaiThich": "Tháng 7 là mùa đông ở Úc, áp cao cận nhiệt mạnh, khoảng 1.022 hPa. Lực gradient khí áp đẩy không khí về phía xích đạo, lực Coriolis kéo lệch sang trái, ma sát cản lại. Ba lực cân bằng thì gió thổi chéo qua đẳng áp khoảng 20° trên biển, thành tín phong Đông Nam (còn gọi là gió mậu dịch)."
+  },
+  {
+   "id": "vuot-xich-dao",
+   "ten": "Vượt xích đạo, gió đổi hướng",
+   "giaiThich": "Lực Coriolis tỉ lệ với f = 2Ω sin φ, bằng 0 ở xích đạo và đổi dấu khi sang bán cầu bên kia. Ở phía nam, lực nằm bên trái hướng gió; ở phía bắc, nằm bên phải. Áp thấp Nam Á kéo dòng khí qua xích đạo, sau đó gió rẽ dần sang đông và thành gió Tây Nam."
+  },
+  {
+   "id": "noi-den",
+   "ten": "Ba nơi đến ở Việt Nam",
+   "giaiThich": "Chọn nơi đến để xem đường đi. Dòng khí tới TP. Hồ Chí Minh vượt xích đạo ở khoảng 93°E, tới Đà Nẵng ở 90°E, tới Hà Nội ở 85°E. Đến Nam Bộ là gió Tây Nam. Qua dãy Trường Sơn, không khí đi xuống, khô và nóng: gió Lào. Đến đồng bằng Bắc Bộ, gió chuyển thành Nam và Đông Nam."
+  },
+  {
+   "id": "mua-dong",
+   "ten": "Mùa đông, dòng khí đi ngược lại",
+   "giaiThich": "Tháng 1, không khí lạnh từ áp cao Siberia vòng qua biển Hoa Đông rồi xuống Việt Nam: gió mùa Đông Bắc, lạnh, đi càng lâu trên biển càng ẩm. Tín phong Đông Bắc xuất phát từ áp cao cận nhiệt trên Thái Bình Dương, ấm và ẩm. Dòng khí ấy đi tiếp qua xích đạo, thành gió mùa Tây Bắc ở Indonesia và bắc Úc."
+  },
+  {
+   "id": "ca-trai-dat",
+   "ten": "Dòng khí ấy trong các đới gió Trái Đất",
+   "giaiThich": "Nhìn cả Trái Đất: xanh là gió đông, cam là gió tây. Tín phong nằm giữa hai bán cầu, gió Tây ôn đới ở hai bên, gió Đông cực gần hai cực. Ranh giới phía bắc của tín phong ở 27,6°N vào tháng 1, 34,3°N vào tháng 7. Dòng khí vừa theo là chỗ tín phong Nam bán cầu lấn sang phía bắc."
+  }
+ ],
+ "cauHoi": [
+  {
+   "id": "_doi-gio-2-q1",
+   "hoi": "Gió Tây Nam ở Nam Bộ vào tháng 7 bắt nguồn từ đâu?",
+   "phuongAn": [
+    "Áp cao Siberia",
+    "Tín phong Đông Nam của Nam bán cầu vượt qua xích đạo",
+    "Gió Tây ôn đới từ châu Âu",
+    "Gió biển thổi từ vịnh Thái Lan vào"
+   ],
+   "dapAn": 1,
+   "giaiThich": "Đường dòng của gió trung bình tháng 7 vượt xích đạo ở khoảng 93°E và nối vào tín phong Đông Nam gần Úc."
+  },
+  {
+   "id": "_doi-gio-2-q2",
+   "hoi": "Khi vượt xích đạo từ nam sang bắc, vì sao gió đổi từ Đông Nam sang Tây Nam?",
+   "phuongAn": [
+    "Ma sát biến mất ở xích đạo",
+    "Lực Coriolis đổi chiều, kéo gió lệch sang phải ở Bắc bán cầu",
+    "Trái Đất quay chậm lại ở xích đạo",
+    "Gradient khí áp đổi chiều ngay tại xích đạo"
+   ],
+   "dapAn": 1,
+   "giaiThich": "f = 2Ω sin φ âm ở phía nam, dương ở phía bắc."
+  },
+  {
+   "id": "_doi-gio-2-q3",
+   "hoi": "Gió mùa Đông Bắc khác tín phong Đông Bắc ở điểm nào?",
+   "phuongAn": [
+    "Hướng gió ngược nhau",
+    "Gió mùa Đông Bắc đến từ áp cao Siberia, tín phong đến từ áp cao cận nhiệt trên Thái Bình Dương",
+    "Tín phong chỉ có trên đất liền",
+    "Gió mùa Đông Bắc chỉ có ở Nam bán cầu"
+   ],
+   "dapAn": 1,
+   "giaiThich": "Hai loại gió trùng hướng nhưng khác nguồn, một bên lạnh từ lục địa, một bên ấm, ẩm từ đại dương."
+  },
+  {
+   "id": "_doi-gio-2-q4",
+   "hoi": "Tháng 7, gió ở đồng bằng Bắc Bộ chủ yếu có hướng nào?",
+   "phuongAn": [
+    "Đông Bắc",
+    "Tây Bắc",
+    "Nam và Đông Nam",
+    "Tây"
+   ],
+   "dapAn": 2,
+   "giaiThich": "Gió Nam 42% và Đông Nam 23% số ngày; gió Tây Nam chỉ 11%."
+  }
+ ]
+}

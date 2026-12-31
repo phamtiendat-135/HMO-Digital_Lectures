@@ -1,0 +1,14 @@
+// Bản xem thử, hướng 2: đi theo một dòng khí tới Việt Nam. Kịch bản: docs/kich-ban/cac-doi-gio.md. Chưa đưa lên trang.
+import { ng } from '../hoan-luu-nhiet-muoi/ve-chung.js';
+import { dung, truotThang } from '../_doi-gio/khung-bai.js';
+import { canhLui, canhApCao, canhVuot, canhDen, canhDong } from '../_doi-gio/dongkhi.js';
+import { canhTheoThang } from '../_doi-gio/thegioi.js';
+const DUONG = ng('Đường dòng dò trên gió 10 m trung bình tháng 7, ERA5 1991–2020. Không phải quỹ đạo của một khối khí có thật.', 'Streamlines of the July mean 10 m wind, ERA5 1991–2020, not the path of one real air parcel.');
+dung([
+  { id: 'lan-nguoc', giay: 20, ten: ng('Gió Tây Nam ở Nam Bộ từ đâu tới?', 'Where does the southwesterly come from?'), ve: canhLui, ghiChu: DUONG },
+  { id: 'ap-cao', giay: 24, ten: ng('Nơi xuất phát: tín phong Nam bán cầu', 'The start: the southern trades'), ve: canhApCao, ghiChu: ng('Khí áp mực biển và gió 10 m trung bình tháng 7, ERA5 1991–2020, đẳng áp cách nhau 2 hPa. Khung nhỏ là sơ đồ lực.', 'July mean sea-level pressure and 10 m wind, ERA5 1991–2020, isobars every 2 hPa. The inset is a force diagram.') },
+  { id: 'vuot-xich-dao', giay: 26, ten: ng('Vượt xích đạo, gió đổi hướng', 'Crossing the equator, the wind turns'), ve: canhVuot, ghiChu: ng('Mũi tên tím: hướng lực Coriolis, dài theo f = 2Ω sin φ. Đường dòng trên gió 10 m trung bình tháng 7, ERA5.', 'Purple arrow: Coriolis force, length follows f = 2Ω sin φ. Streamline of the July mean 10 m wind, ERA5.') },
+  { id: 'noi-den', lap: 16, ten: ng('Ba nơi đến ở Việt Nam', 'Three destinations in Viet Nam'), ve: canhDen, dieuKhien: [{ id: 'noi', loai: 'chon', nhan: ng('Nơi đến', 'Destination'), giaTri: 'hcm', luaChon: [{ giaTri: 'hcm', nhan: ng('TP. Hồ Chí Minh', 'Ho Chi Minh City') }, { giaTri: 'dn', nhan: ng('Đà Nẵng', 'Da Nang') }, { giaTri: 'hn', nhan: ng('Hà Nội', 'Ha Noi') }] }], ghiChu: DUONG },
+  { id: 'mua-dong', giay: 30, ten: ng('Mùa đông, dòng khí đi ngược lại', 'In winter the flow reverses'), ve: canhDong, ghiChu: ng('Đường dòng dò trên gió 10 m trung bình tháng 1, ERA5 1991–2020. Không phải quỹ đạo của một khối khí có thật.', 'Streamlines of the January mean 10 m wind, ERA5 1991–2020, not the path of one real air parcel.') },
+  { id: 'ca-trai-dat', lap: 10, ten: ng('Dòng khí ấy trong các đới gió Trái Đất', 'That air stream among the wind belts'), ve: canhTheoThang, dieuKhien: [truotThang(7)], ghiChu: ng('Gió 10 m trung bình tháng, ERA5 1991–2020. Dải hội tụ vẽ theo vệt mưa nhiều nhất vùng nhiệt đới.', 'Monthly mean 10 m wind, ERA5 1991–2020. The convergence zone follows the heaviest tropical rain.') },
+], ng('Hoạt hình: lần theo gió Tây Nam từ Nam Bộ về tín phong Nam bán cầu, vượt xích đạo, rồi dòng khí mùa đông đi ngược lại', 'Animation: tracing the southwesterly from southern Viet Nam back to the southern trades, across the equator, then the winter flow in reverse'));
