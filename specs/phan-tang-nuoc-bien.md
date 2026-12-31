@@ -267,7 +267,17 @@ Argo, ERA5 và Natural Earth cho dùng lại khi ghi nguồn. Không nhúng hìn
 5. **Cảnh 1 có thêm câu hỏi ở 200 m**: "Ở 200 m còn 15,3 °C. Xuống 2.000 m còn bao nhiêu?", hiện trong lúc máy dừng.
 6. **Ảnh bìa tạm** `animations/phan-tang-nuoc-bien/thumb.webp` vẽ bằng mã của cảnh 1 (800 × 600, WebP 86). Khi có ảnh ImageGen thì đặt ở `assets/thumb-ai/phan-tang-nuoc-bien.webp`, trang chủ tự ưu tiên ảnh đó.
 
-Đã kiểm: 14 test thuần (`tests/phan-tang-nuoc-bien-mo-hinh.spec.js`); chụp 8 cảnh ở ba mức nhãn, hai ngôn ngữ, mọi giá trị điều khiển; chạy thử file đã build trong môi trường trang giả lập. Chưa xem trên trình duyệt thật và điện thoại thật.
+Đã kiểm: 14 test thuần (`tests/phan-tang-nuoc-bien-mo-hinh.spec.js`); chụp 8 cảnh ở ba mức nhãn, hai ngôn ngữ, mọi giá trị điều khiển; chạy thử file đã build trong môi trường trang giả lập.
+
+**Sau khi lên trang (31/12/2026)**, mở trang thật trong trình duyệt: đủ 8 cảnh, bản Việt và bản Anh, khổ 1366 px và 500 px, đều chạy. Chưa xem trên điện thoại thật. Các chỗ sửa sau lần xem này:
+
+- Cảnh 8: trước khi bão tới gần phao chỉ hiện đường đo trước bão (nét đứt) và trung bình trước bão; bản đầu vẽ đường này bằng nét liền trong khi nhãn ghi nét liền là sau bão. Đường sau bão và phần kết quả hiện cùng lúc.
+- Bảng cảnh 8: nước mặt ghi hai số lẻ (29,08 → 26,44) để hiệu khớp với 2,6 °C trên hình.
+- Cảnh 2 và cảnh 5: lúc mở cảnh đã thấy đường và mặt cắt ở dạng mờ, không còn khung trống.
+- Cảnh 6: chấm xanh không che số 0 trên trục.
+- Lời chú ý dưới thanh điều khiển: nhiều cảnh chạy liên tục thì gộp một câu theo số cảnh (`lib/khung.js`; bài khác nhận câu mới ở lần build sau).
+- Trang chủ: thêm chủ đề "Tính chất nước biển" thay cho "Khác".
+- Hai video thực tế (`video-lien-quan.json`), chờ chủ bài xem và chọn.
 
 ### Prompt ảnh bìa đề xuất (ImageGen)
 
