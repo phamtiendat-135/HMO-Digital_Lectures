@@ -165,9 +165,9 @@
         "elip triều"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-22",
-      "phienBan": "1.0.0",
-      "dungLuong": 168689,
+      "ngayCapNhat": "2026-12-31",
+      "phienBan": "1.0.1",
+      "dungLuong": 169056,
       "giayThumb": 3,
       "canhThumb": 3,
       "tomTat": {
@@ -203,10 +203,10 @@
         "English"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-24",
+      "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
-      "phienBan": "1.0.0",
-      "dungLuong": 167772,
+      "phienBan": "1.0.1",
+      "dungLuong": 168139,
       "giayThumb": 3,
       "canhThumb": 3,
       "tomTat": {

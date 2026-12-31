@@ -29,5 +29,5 @@ Trạng thái: audited → spec-approved → in-progress → in-review → appro
 | `su-hinh-thanh-bao` | T2 | spec-approved | dựng lại; giao Codex (task 1) |
 
 Không phát hành: `_nguon/Chu ky trieu Mat Trang.html` (bản cũ, đã có bản `-latest`).
-| `dong-trieu` | T2 | approved | dựng 21–24/12/2026 (khái niệm, theo Segar 10.6, Bowditch ch. 35, Bosboom & Stive 5.7, Xu 2000), đồ họa Codex 24/12; thầy Phạm Tiến Đạt duyệt (Duyệt 2) 24/12/2026; kiểm bằng ảnh chụp từng cảnh, chưa xem trên trình duyệt thật |
-| `dong-trieu-en` | T2 | approved | bản tiếng Anh 24/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); thầy Phạm Tiến Đạt duyệt 24/12/2026; chưa xem trên trình duyệt thật |
+| `dong-trieu` | T2 | approved | dựng 21–24/12/2026 (khái niệm, theo Segar 10.6, Bowditch ch. 35, Bosboom & Stive 5.7, Xu 2000), đồ họa Codex 24/12; thầy Phạm Tiến Đạt duyệt (Duyệt 2) 24/12/2026; kiểm bằng ảnh chụp từng cảnh, chưa xem trên trình duyệt thật; v1.0.1 31/12/2026: cảnh 4 hiện sóng tới, sóng phản xạ cả trên điện thoại; cảnh 8 hộp trục lớn, trục nhỏ nằm trong khung |
+| `dong-trieu-en` | T2 | approved | bản tiếng Anh 24/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); thầy Phạm Tiến Đạt duyệt 24/12/2026; chưa xem trên trình duyệt thật; v1.0.1 31/12/2026: cảnh 4 hiện sóng tới, sóng phản xạ cả trên điện thoại; cảnh 8 hộp trục lớn, trục nhỏ nằm trong khung |

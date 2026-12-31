@@ -614,13 +614,21 @@ function canh4(c, t) {
   khoiNuoc(c, 0, xH, yMat, 780, th);
   dayBien(c, 0, xH, yDay);
   vachVinh(c, xH, 300, W, SRC_Y);
-  if (DK.thanhPhan && dayDu()) {
-    c.save(); c.lineWidth = 3; c.setLineDash([10, 8]);
+  if (DK.thanhPhan) {
+    // Hai sóng thành phần: ở mọi mức nhãn (trên điện thoại nét dày hơn, nhãn ngắn 60 px ở dải cát).
+    const tg = toiGian();
+    c.save(); c.lineWidth = tg ? 6 : 3; c.setLineDash(tg ? [18, 12] : [10, 8]);
     c.strokeStyle = C.ocean; duongCong(c, 0, xH, x => Y0 - (A / 2) * Math.cos(th + ksOf(x))); c.stroke();
+    c.lineDashOffset = tg ? 15 : 9; // so le nét: lúc hai sóng trùng nhau (nước lớn, nước ròng) vẫn thấy cả hai màu
     c.strokeStyle = C.orange; duongCong(c, 0, xH, x => Y0 - (A / 2) * Math.cos(th - ksOf(x))); c.stroke();
     c.restore();
-    chu(c, ng('- - sóng tới (đi vào)', '- - incident (inbound)'), 24, 844, { sz: 30, w: 600, color: C.ocean });
-    chu(c, ng('- - sóng phản xạ (đi ra)', '- - reflected (outbound)'), xH - 12, 844, { sz: 30, w: 600, color: C.orangeDark, align: 'right' });
+    if (tg) {
+      chu(c, ng('- - sóng tới', '- - incident'), 24, 890, { szTG: 60, chinh: true, w: 700, color: C.ocean });
+      chu(c, ng('- - sóng phản xạ', '- - reflected'), xH - 12, 890, { szTG: 60, chinh: true, w: 700, color: C.orangeDark, align: 'right' });
+    } else {
+      chu(c, ng('- - sóng tới (đi vào)', '- - incident (inbound)'), 24, 844, { sz: 30, w: 600, color: C.ocean });
+      chu(c, ng('- - sóng phản xạ (đi ra)', '- - reflected (outbound)'), xH - 12, 844, { sz: 30, w: 600, color: C.orangeDark, align: 'right' });
+    }
   }
   // hạt nước và mũi tên dòng chảy
   for (let j = 0; j < 3; j++) for (let x = 20 + j * 39; x < xH; x += 124) {
@@ -902,7 +910,11 @@ function canh7(c, t) {
       ng('Chấm cam: giờ 0, lúc dòng mạnh nhất', 'Orange dot: hour 0, the time of fastest flow'),
       qd ? ng(`Hạt nước đi elip dài ${vn((2 * A7) / W_M2 / 1000, 1)} km, rộng ${vn((2 * Math.abs(eps) * A7) / W_M2 / 1000, 1)} km`, `The parcel traces an ellipse ${vn((2 * A7) / W_M2 / 1000, 1)} km long, ${vn((2 * Math.abs(eps) * A7) / W_M2 / 1000, 1)} km wide`) : null,
     ].filter(Boolean);
-    const sz = tg ? 60 : 30, lh = sz * 1.32, bxx = 790, byy = 590, bww = 620;
+    const sz = tg ? 60 : 30, lh = sz * 1.32, byy = 590;
+    // Hộp nằm hẳn trong khung: mép phải cách mép hình 60 px (trên điện thoại thanh cuộn có thể che mép phải).
+    let bww = 600;
+    if (tg) { c.font = F(60, 700); bww = Math.min(590, Math.max(...dong.map((d) => c.measureText(d).width)) + 40); }
+    const bxx = tg ? W - 60 - bww : 790;
     c.save(); rrect(c, bxx, byy, bww, dong.length * lh + 24, 14); c.fillStyle = 'rgba(255,255,255,.96)'; c.fill(); c.strokeStyle = C.orange; c.lineWidth = 2.5; c.stroke(); c.restore();
     dong.forEach((d, i) => chu(c, d, bxx + 18, byy + 14 + sz + i * lh - 6, { sz, szTG: 60, chinh: true, w: i === 0 || (i === 2 && !tg) || (i === 1 && tg) ? 700 : 400, color: i <= 1 && !tg ? C.orangeDark : (i === 2 && !tg) || (i === 1 && tg) ? C.ocean : C.ink, halo: false, maxW: bww - 36 }));
   }
