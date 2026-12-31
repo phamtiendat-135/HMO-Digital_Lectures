@@ -307,8 +307,8 @@ export function drawSection(c, t, idx = canhCua(t)) {
   const L1 = (x) => ep(t, x, x + 0.8) * (1 - ep(t, 55.6, 56.4));
   if (t < 57) {
     label(c, ng('Rãnh đại dương', 'Ocean trench'), X(0) - 40, cm.ys + 10, L1(21) * (1 - ep(t, 35.4, 36.4)), { align: 'right', anchor: [X(0), Yd(moi ? 7.5 : 7.7)] });
-    label(c, ng('*Mảng đại dương* vỏ bazan ~7 km · 3,0 g/cm³', '*Oceanic plate* basaltic crust ~7 km · 3.0 g/cm³'), X(-116), Yd(19), L1(22), { align: 'left', w: 400, bg: moi ? '#fff' : undefined });
-    label(c, ng('*Mảng lục địa* vỏ ~35 km · 2,7 g/cm³', '*Continental plate* crust ~35 km · 2.7 g/cm³'), X(94), Yd(14), L1(23), { align: 'left', w: 420 });
+    label(c, dayDu() ? ng('*Mảng đại dương* vỏ bazan ~7 km · 3,0 g/cm³', '*Oceanic plate* basaltic crust ~7 km · 3.0 g/cm³') : ng('Mảng đại dương', 'Oceanic plate'), X(-116), Yd(19), L1(22), { chinh: true, align: 'left', w: 400, bg: moi ? '#fff' : undefined });
+    label(c, dayDu() ? ng('*Mảng lục địa* vỏ ~35 km · 2,7 g/cm³', '*Continental plate* crust ~35 km · 2.7 g/cm³') : ng('Mảng lục địa', 'Continental plate'), X(94), Yd(14), L1(23), { chinh: true, align: 'left', w: 420, wTG: 400 });
     label(c, ng('Quyển mềm', 'Asthenosphere'), X(150), Yd(48), L1(24), { align: 'left' });
     label(c, ng('Đường bờ', 'Shoreline'), X(180) - 30, cm.ys + 40, ep(t, 25, 25.8) * (1 - ep(t, 35, 36)), { align: 'right', anchor: [X(180), cm.ys] });
   }

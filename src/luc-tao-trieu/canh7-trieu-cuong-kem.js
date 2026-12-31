@@ -83,7 +83,8 @@ export default {
     const loai = cuong ? ng('Kỳ triều cường', 'Spring tide period') : ng('Kỳ triều kém', 'Neap tide period');
     // "Ngày": hộp chữ kể cả viền cách đáy đĩa Mặt Trời (y = 518) hơn 4 px
     chu(g, `${ng('Ngày', 'Day')} ${vn(d, 1)}`, 48, 553, { co: 30, mau: MAU.slate });
-    chu(g, loai, 48, toiGian ? 950 : 608, { co: 40, dam: 700, mau: cuong ? MAU.camChu : MAU.ocean, khoa: true });
+    chu(g, loai, 48, toiGian ? 90 : 608,   // tối giản: góc trên trái, xa đường biên độ và nhãn Mặt Trăng
+      { co: 40, dam: 700, mau: cuong ? MAU.camChu : MAU.ocean, khoa: true });
     if (st.thanh && !toiGian) {
       const wb = 170, hang = [[ng('Mặt Trăng', 'Moon'), 1, MAU.ocean, MAU.ocean], [ng('Mặt Trời', 'Sun'), TI_SO_MT, MAU.ft, MAU.ftChu], [ng('Tổng', 'Total'), bd, MAU.cam, MAU.camChu]];
       chu(g, ng('Biên độ triều tương đối', 'Relative tidal amplitude'), 48, 652, { co: 30, mau: MAU.navy, vien: null });

@@ -17,8 +17,8 @@
     "ERA5",
     "GLORYS12"
   ],
-  "phienBan": "0.1.0",
-  "ngayCapNhat": "2026-12-18",
+  "phienBan": "0.1.1",
+  "ngayCapNhat": "2026-12-31",
   "canhThumb": 4,
   "giayThumb": 6,
   "tomTat": {
@@ -61,7 +61,7 @@
     {
       "id": "dong-bien-tay",
       "ten": "Vì sao dòng dồn về bờ tây",
-      "giaiThich": "Bật \"Coriolis đổi theo vĩ độ\": lực Coriolis yếu ở gần xích đạo và mạnh dần lên phía bắc. Vì vậy dòng chảy về phía bắc chỉ tồn tại được trong một dải hẹp sát bờ tây, và phải chảy rất nhanh để mang đủ nước. Bên bờ đông, dòng trả nước về nam trải rộng và chậm.",
+      "giaiThich": "Lúc đầu, Coriolis như nhau ở mọi vĩ độ và vòng hoàn lưu đối xứng. Sau đó Coriolis yếu ở gần xích đạo và mạnh dần lên phía bắc: dòng chảy về phía bắc chỉ tồn tại được trong một dải hẹp sát bờ tây, và phải chảy rất nhanh để mang đủ nước. Bên bờ đông, dòng trả nước về nam trải rộng và chậm.",
       "bang": {
         "cot": [
           "Đặc điểm",

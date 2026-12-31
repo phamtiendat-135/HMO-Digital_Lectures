@@ -14,9 +14,9 @@
         "lý thuyết sóng tuyến tính"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-11-30",
-      "phienBan": "1.0.0",
-      "dungLuong": 158728,
+      "ngayCapNhat": "2026-12-31",
+      "phienBan": "1.0.1",
+      "dungLuong": 160475,
       "giayThumb": 24,
       "canhThumb": 2,
       "tomTat": {
@@ -51,10 +51,10 @@
         "English"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-13",
+      "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
-      "phienBan": "1.0.0",
-      "dungLuong": 158521,
+      "phienBan": "1.0.1",
+      "dungLuong": 160268,
       "giayThumb": 24,
       "canhThumb": 2,
       "tomTat": {
@@ -88,9 +88,9 @@
         "nâng cao"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-12",
-      "phienBan": "1.0.0",
-      "dungLuong": 186436,
+      "ngayCapNhat": "2026-12-31",
+      "phienBan": "1.0.1",
+      "dungLuong": 191605,
       "giayThumb": 11,
       "canhThumb": 3,
       "tomTat": {
@@ -126,10 +126,10 @@
         "English"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-12",
+      "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
-      "phienBan": "1.0.0",
-      "dungLuong": 185431,
+      "phienBan": "1.0.1",
+      "dungLuong": 190600,
       "giayThumb": 11,
       "canhThumb": 3,
       "tomTat": {
@@ -245,9 +245,9 @@
         "GLORYS12"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-18",
-      "phienBan": "0.1.0",
-      "dungLuong": 294784,
+      "ngayCapNhat": "2026-12-31",
+      "phienBan": "0.1.1",
+      "dungLuong": 295306,
       "giayThumb": 6,
       "canhThumb": 4,
       "tomTat": {
@@ -287,10 +287,10 @@
         "English"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-19",
+      "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
-      "phienBan": "0.1.0",
-      "dungLuong": 294644,
+      "phienBan": "0.1.1",
+      "dungLuong": 295148,
       "giayThumb": 6,
       "canhThumb": 4,
       "tomTat": {
@@ -396,9 +396,9 @@
         "hoàn lưu khí quyển"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-14",
-      "phienBan": "1.0.0",
-      "dungLuong": 148889,
+      "ngayCapNhat": "2026-12-31",
+      "phienBan": "1.0.1",
+      "dungLuong": 150257,
       "giayThumb": 12,
       "canhThumb": 0,
       "tomTat": {
@@ -437,10 +437,10 @@
         "English"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-14",
+      "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
-      "phienBan": "1.0.0",
-      "dungLuong": 148290,
+      "phienBan": "1.0.1",
+      "dungLuong": 149658,
       "giayThumb": 12,
       "canhThumb": 0,
       "tomTat": {
@@ -464,6 +464,89 @@
       }
     },
     {
+      "slug": "hoan-luu-nhiet-muoi",
+      "ten": "Dòng chảy biển sâu (Hoàn lưu nhiệt – muối)",
+      "hocPhan": "Hải dương học đại cương",
+      "bai": "Bài 7",
+      "moTa": "Nước mặt lạnh đi và mặn lên thì nặng, chìm gần hai cực, rồi lan rất chậm khắp đáy đại dương tới tận Biển Đông.",
+      "tags": [
+        "dòng chảy biển sâu",
+        "hoàn lưu nhiệt – muối",
+        "thermohaline circulation",
+        "mật độ nước biển",
+        "khối nước",
+        "AMOC",
+        "băng chuyền đại dương",
+        "eo Luzon",
+        "Biển Đông",
+        "Argo"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-28",
+      "phienBan": "1.0.0",
+      "dungLuong": 273787,
+      "giayThumb": 20,
+      "canhThumb": 4,
+      "tomTat": {
+        "kienThuc": [
+          "Dòng chảy biển sâu do chênh lệch mật độ, mà mật độ do nhiệt độ và độ muối quyết định.",
+          "Nước mặt nặng thêm khi lạnh đi, khi băng loại muối hoặc khi bốc hơi.",
+          "Nước chìm ở vài vùng gần hai cực rồi lan khắp đại dương trong khoảng 1.000 năm."
+        ],
+        "kyNang": [
+          "Đọc biểu đồ nhiệt độ – độ muối để biết khối nước nào nặng hơn.",
+          "Đổi tốc độ mm/s sang km/năm.",
+          "Ước tính thời gian nước sâu đi một quãng đường."
+        ],
+        "ungDung": [
+          "Giải thích nguồn gốc nước lạnh dưới đáy Biển Đông.",
+          "Làm cơ sở để hiểu vai trò của AMOC với khí hậu."
+        ]
+      }
+    },
+    {
+      "slug": "hoan-luu-nhiet-muoi-en",
+      "ten": "Deep Ocean Currents (Thermohaline Circulation)",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Surface water that cools and turns saltier grows heavy, sinks near the poles, then creeps along the sea floor of every ocean, all the way to the East Vietnam Sea.",
+      "tags": [
+        "deep ocean currents",
+        "thermohaline circulation",
+        "seawater density",
+        "water masses",
+        "AMOC",
+        "ocean conveyor",
+        "Luzon Strait",
+        "East Vietnam Sea",
+        "Argo",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2026-12-28",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 273206,
+      "giayThumb": 20,
+      "canhThumb": 4,
+      "tomTat": {
+        "kienThuc": [
+          "Deep currents are driven by differences in density, and density is set by temperature and salinity.",
+          "Surface water gets heavier when it cools, when sea ice rejects salt, or when it evaporates.",
+          "Water sinks in a few regions near the poles, then spreads through the whole ocean over about 1,000 years."
+        ],
+        "kyNang": [
+          "Read a temperature–salinity diagram to tell which water mass is denser.",
+          "Convert a speed in mm/s into km per year.",
+          "Estimate how long deep water takes to cover a given distance."
+        ],
+        "ungDung": [
+          "Explain where the cold water at the bottom of the East Vietnam Sea comes from.",
+          "Lay the groundwork for understanding the role of the AMOC in climate."
+        ]
+      }
+    },
+    {
       "slug": "kenh-sofar",
       "ten": "Kênh SOFAR hình thành như thế nào?",
       "hocPhan": "Hải dương học đại cương",
@@ -477,9 +560,9 @@
         "Biển Đông"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-11-18",
-      "phienBan": "1.0.0",
-      "dungLuong": 155525,
+      "ngayCapNhat": "2026-12-31",
+      "phienBan": "1.0.1",
+      "dungLuong": 155629,
       "giayThumb": 15,
       "canhThumb": 4,
       "tomTat": {
@@ -514,10 +597,10 @@
         "English"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-14",
+      "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
-      "phienBan": "1.0.0",
-      "dungLuong": 155446,
+      "phienBan": "1.0.1",
+      "dungLuong": 155550,
       "giayThumb": 15,
       "canhThumb": 4,
       "tomTat": {
@@ -549,9 +632,9 @@
         "định luật Snell"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-12",
-      "phienBan": "1.0.0",
-      "dungLuong": 172182,
+      "ngayCapNhat": "2026-12-31",
+      "phienBan": "1.0.1",
+      "dungLuong": 172383,
       "giayThumb": 40,
       "canhThumb": 5,
       "tomTat": {
@@ -585,10 +668,10 @@
         "English"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-14",
+      "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
-      "phienBan": "1.0.0",
-      "dungLuong": 171954,
+      "phienBan": "1.0.1",
+      "dungLuong": 172125,
       "giayThumb": 40,
       "canhThumb": 5,
       "tomTat": {
@@ -624,9 +707,9 @@
         "3D"
       ],
       "loai": "3D",
-      "ngayCapNhat": "2026-11-15",
-      "phienBan": "1.0.0",
-      "dungLuong": 660196,
+      "ngayCapNhat": "2026-12-31",
+      "phienBan": "1.0.1",
+      "dungLuong": 660084,
       "giayThumb": 2,
       "canhThumb": 2,
       "tomTat": {
@@ -662,10 +745,10 @@
         "English"
       ],
       "loai": "3D",
-      "ngayCapNhat": "2026-12-14",
+      "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
-      "phienBan": "1.0.0",
-      "dungLuong": 659830,
+      "phienBan": "1.0.1",
+      "dungLuong": 659718,
       "giayThumb": 2,
       "canhThumb": 2,
       "tomTat": {
@@ -700,9 +783,9 @@
         "Biển Đông"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-12",
-      "phienBan": "1.0.0",
-      "dungLuong": 259990,
+      "ngayCapNhat": "2026-12-31",
+      "phienBan": "1.0.1",
+      "dungLuong": 261076,
       "giayThumb": 28,
       "canhThumb": 5,
       "tomTat": {
@@ -739,10 +822,10 @@
         "English"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-14",
+      "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
-      "phienBan": "1.0.0",
-      "dungLuong": 259476,
+      "phienBan": "1.0.1",
+      "dungLuong": 260562,
       "giayThumb": 28,
       "canhThumb": 5,
       "tomTat": {
@@ -782,9 +865,9 @@
         "ERA5"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-15",
-      "phienBan": "1.1.0",
-      "dungLuong": 270192,
+      "ngayCapNhat": "2026-12-31",
+      "phienBan": "1.1.1",
+      "dungLuong": 270255,
       "giayThumb": 50,
       "canhThumb": 2,
       "tomTat": {
@@ -826,10 +909,10 @@
         "English"
       ],
       "loai": "2D",
-      "ngayCapNhat": "2026-12-15",
+      "ngayCapNhat": "2026-12-31",
       "ngonNgu": "en",
-      "phienBan": "1.1.0",
-      "dungLuong": 269383,
+      "phienBan": "1.1.1",
+      "dungLuong": 269438,
       "giayThumb": 50,
       "canhThumb": 2,
       "tomTat": {
