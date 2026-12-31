@@ -86,6 +86,7 @@ export function canh2(c, t) {
   });
   doan(c, XB, P2.y0, XB, P2.y1, 'rgba(84,110,143,.45)', 2);
   // đường nhiệt độ
+  duongDo(c, nhiet, xT2, yz2, 0, Z_CUOI, { mau: 'rgba(84,110,143,.22)', w: tg ? 9 : 6 });
   const zD = 2000 * prog(tt, 0.2, 2.4) ** 2; duongDo(c, nhiet, xT2, yz2, 0, Math.min(zD, Z_CUOI), { mau: '#D65F00', w: tg ? 14 : 9 });
   // ranh giới và mốc độ sâu
   for (const [z, a] of [[45, a1], [1000, a3]]) if (a > 0) { c.save(); c.globalAlpha = a; doan(c, P2.x0, yz2(z), X2, yz2(z), C.navy, 3, [14, 9]); c.restore(); }

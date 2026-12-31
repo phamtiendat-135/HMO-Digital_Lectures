@@ -34,8 +34,9 @@ const QUY_TAC = [
   ['Bão', /bão|xoáy thuận|cyclone|typhoon/],
   ['Thủy triều', /triều|tide/i],
   ['Sóng biển', /sóng|wave/],
+  ['Tính chất nước biển', /độ muối|mật độ nước biển|salinity|seawater/],
 ];
-const THU_TU_CHU_DE = ['Sóng biển', 'Thủy triều', 'Sóng thần', 'Âm học biển', 'Hoàn lưu', 'Bão', 'Khác'];
+const THU_TU_CHU_DE = ['Sóng biển', 'Thủy triều', 'Sóng thần', 'Âm học biển', 'Hoàn lưu', 'Tính chất nước biển', 'Bão', 'Khác'];
 const suyChuDe = (chu) => (QUY_TAC.find(([, re]) => re.test(chu.toLowerCase())) || ['Khác'])[0];
 
 // Ảnh bìa minh họa (assets/thumb-ai) dùng trước; bài tiếng Anh (-en) dùng chung ảnh của bản tiếng Việt.
@@ -248,7 +249,7 @@ hocH:'Mục tiêu',hocL:['Hiểu cơ chế vật lý của các quá trình bi�
 coH:'Cấu trúc bài',coL:['Chuỗi cảnh ngắn theo trình tự, mỗi cảnh có phần giải thích.','Mục tiêu bài học: kiến thức, kỹ năng, ứng dụng.','Câu hỏi tự kiểm tra có đáp án, nguồn số liệu và video về hiện tượng ngoài thực tế (nếu có).'],
 dungH:'Cách sử dụng',dungL:['Tự học: xem lần lượt từng cảnh, đọc phần giải thích, làm câu hỏi tự kiểm tra.','Trên lớp: giảng viên dùng chế độ Trình chiếu.','Bài chạy trực tiếp trên trình duyệt, không cần cài đặt.'],
 cdH:'Chủ đề',soBai:(n)=>n+' bài',sapCd:'Sắp có',
-cdMoTa:{'Sóng biển':'Quỹ đạo hạt nước, sóng vào bờ, biến dạng, vỡ và khúc xạ.','Thủy triều':'Lực tạo triều, triều cường, triều kém và các chu kỳ triều nhiều năm.','Sóng thần':'Nguồn phát sinh, tốc độ lan truyền và sự tăng độ cao của sóng thần khi vào bờ.','Âm học biển':'Tốc độ âm trong nước biển và kênh âm SOFAR.','Hoàn lưu':'Lực Coriolis và hoàn lưu khí quyển, đại dương.','Bão':'Sự hình thành và phát triển của bão.','Khác':''},
+cdMoTa:{'Sóng biển':'Quỹ đạo hạt nước, sóng vào bờ, biến dạng, vỡ và khúc xạ.','Thủy triều':'Lực tạo triều, triều cường, triều kém và các chu kỳ triều nhiều năm.','Sóng thần':'Nguồn phát sinh, tốc độ lan truyền và sự tăng độ cao của sóng thần khi vào bờ.','Âm học biển':'Tốc độ âm trong nước biển và kênh âm SOFAR.','Hoàn lưu':'Lực Coriolis và hoàn lưu khí quyển, đại dương.','Tính chất nước biển':'Nhiệt độ, độ muối, mật độ và sự phân tầng của nước biển.','Bão':'Sự hình thành và phát triển của bão.','Khác':''},
 cd:{}},
 en:{lang:'en',title:${JSON.stringify(TEN_KHO.en.ten)},h1:${JSON.stringify(dongDau('en'))},khoa:${JSON.stringify(TEN_KHO.en.donVi)},dan:'Interactive animations for oceanography courses. Pick a lesson to open it on your phone or computer.',
 q:'Search lessons, e.g. tides',qa:'Search lessons',tatCa:'All',moiHp:'All courses',locCd:'Filter by topic',locHp:'Filter by course',
@@ -267,8 +268,8 @@ hocH:'Objectives',hocL:['Understand the physical mechanisms of ocean processes.'
 coH:'Lesson structure',coL:['A sequence of short scenes, each with an explanation.','Learning goals: knowledge, skills and applications.','Self-check questions with answers, data sources and videos of the real phenomenon (where available).'],
 dungH:'How to use',dungL:['Self-study: view the scenes in order, read the explanations and answer the self-check questions.','In class: lecturers use Presentation mode.','Lessons run directly in a web browser; no installation is needed.'],
 cdH:'Topics',soBai:(n)=>n+(n===1?' lesson':' lessons'),sapCd:'Coming soon',
-cdMoTa:{'Sóng biển':'Water particle orbits, waves approaching the shore, shoaling, breaking and refraction.','Thủy triều':'The tide-generating force, spring and neap tides, and multi-year tidal cycles.','Sóng thần':'Tsunami generation, propagation speed and amplification near the coast.','Âm học biển':'The speed of sound in seawater and the SOFAR sound channel.','Hoàn lưu':'The Coriolis force and the circulation of the atmosphere and ocean.','Bão':'Formation and development of tropical cyclones.','Khác':''},
-cd:{'Sóng biển':'Ocean waves','Thủy triều':'Tides','Sóng thần':'Tsunamis','Âm học biển':'Ocean acoustics','Hoàn lưu':'Circulation','Bão':'Tropical cyclones','Khác':'Other'}}};
+cdMoTa:{'Sóng biển':'Water particle orbits, waves approaching the shore, shoaling, breaking and refraction.','Thủy triều':'The tide-generating force, spring and neap tides, and multi-year tidal cycles.','Sóng thần':'Tsunami generation, propagation speed and amplification near the coast.','Âm học biển':'The speed of sound in seawater and the SOFAR sound channel.','Hoàn lưu':'The Coriolis force and the circulation of the atmosphere and ocean.','Tính chất nước biển':'Temperature, salinity, density and the layering of seawater.','Bão':'Formation and development of tropical cyclones.','Khác':''},
+cd:{'Sóng biển':'Ocean waves','Thủy triều':'Tides','Sóng thần':'Tsunamis','Âm học biển':'Ocean acoustics','Hoàn lưu':'Circulation','Tính chất nước biển':'Seawater properties','Bão':'Tropical cyclones','Khác':'Other'}}};
 const docNn=()=>{try{const u=new URLSearchParams(location.search).get('lang');if(u==='en'||u==='vi')return u;const l=localStorage.getItem('hmo-ngon-ngu');if(l==='en'||l==='vi')return l;}catch{}
 // Chưa có link hay lựa chọn đã lưu: máy không cài tiếng Việt ở vị trí nào thì mở English, còn lại mở Tiếng Việt.
 const ds=((navigator.languages&&navigator.languages.length)?[...navigator.languages]:[navigator.language]).filter(Boolean);
@@ -285,6 +286,7 @@ const VE={
 'Âm học biển':'<path d="M0 150 C60 110 120 110 200 150 S340 190 400 150" fill="none" stroke="#60C0F0" stroke-width="5"/><path d="M0 150 H400" stroke="#1B4E8F" stroke-width="4" stroke-dasharray="10 10"/>',
 'Hoàn lưu':'<circle cx="200" cy="150" r="95" fill="#1B4E8F"/><path d="M130 95 Q200 80 255 120 M270 205 Q200 220 145 180" fill="none" stroke="#60C0F0" stroke-width="7" stroke-linecap="round"/>',
 'Bão':'<path d="M200 150 m-80 0 a80 80 0 1 1 80 80 M200 150 m-40 0 a40 40 0 1 1 40 40" fill="none" stroke="#60C0F0" stroke-width="7" stroke-linecap="round"/>',
+'Tính chất nước biển':'<path d="M0 110 H400 M0 190 H400" stroke="#1B4E8F" stroke-width="6"/><path d="M290 40 V105 C290 150 150 130 130 260" fill="none" stroke="#60C0F0" stroke-width="7" stroke-linecap="round"/>',
 'Khác':'<path d="M0 170 C100 140 300 200 400 170" fill="none" stroke="#60C0F0" stroke-width="6"/>'};
 const hinh=(b)=>b.anh?'<img src="'+esc(b.anh)+'" alt="" loading="lazy" decoding="async" width="800" height="600">'
 :'<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#0A2E5C"/>'+(VE[b.chuDe]||VE['Khác'])+'<circle cx="40" cy="40" r="7" fill="#F07800"/></svg>';

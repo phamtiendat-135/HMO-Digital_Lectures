@@ -113,6 +113,20 @@
         "tieuDe": "The world's most powerful tidal current",
         "ngonNgu": "en"
       }
+    ],
+    "phan-tang-nuoc-bien": [
+      {
+        "url": "https://www.youtube.com/watch?v=f_SHCc5Ton4",
+        "tieuDe": "CTD Rosette System, Deployment and Retrieval",
+        "ngonNgu": "en",
+        "ghiChu": "National Oceanography Centre, 1:50"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=IixnxfysYAE",
+        "tieuDe": "NOAA's ARGO Float Program at AOML",
+        "ngonNgu": "en",
+        "ghiChu": "NOAA, 3:51"
+      }
     ]
   }
 }

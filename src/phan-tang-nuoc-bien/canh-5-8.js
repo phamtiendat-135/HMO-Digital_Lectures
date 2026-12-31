@@ -27,9 +27,11 @@ export function canh5(c, t) {
   const tt = t - 42, tr = troiQua(t), tg = toiGian(); nen(c);
   const w = S5.x1 - S5.x0, h = S5.y1 - S5.y0, xChu = 300, lo = (u) => LO0 + u * (LO1 - LO0), hien = ep(tt, 0.4, 5.5);
   c.fillStyle = '#E3EAF2'; c.fillRect(S5.x0, S5.y0, w, h);
-  // màu độ muối hiện dần từ phía Thái Bình Dương sang Biển Đông
+  // lúc mở cảnh: mặt cắt hiện mờ; sau đó màu độ muối đậm dần từ phía Thái Bình Dương sang Biển Đông
+  const anh = anhMatCat('luzon', 170, 130, (u, v) => mauMuoi(muoiLuzon(lo(u), 1000 * v * v)));
+  c.save(); c.globalAlpha = 0.28; c.imageSmoothingEnabled = true; c.drawImage(anh, S5.x0, S5.y0, w, h); c.restore();
   c.save(); c.beginPath(); c.rect(S5.x1 - w * hien, S5.y0, w * hien + 1, h); c.clip(); c.imageSmoothingEnabled = true;
-  c.drawImage(anhMatCat('luzon', 170, 130, (u, v) => mauMuoi(muoiLuzon(lo(u), 1000 * v * v))), S5.x0, S5.y0, w, h);
+  c.drawImage(anh, S5.x0, S5.y0, w, h);
   veDangTri(c, dangTri('luzon-dt', 68, 60, (u, v) => muoiLuzon(lo(u), 1000 * v * v), [34.3, 34.55, 34.8]), S5.x0, S5.y0, w, h, 'rgba(255,255,255,.85)', 2.4);
   c.restore();
   // hạt nước muối cao đi từ đông sang tây qua eo, ở khoảng 100–200 m
@@ -53,6 +55,7 @@ export function canh5(c, t) {
   chu(c, ng('Độ muối', 'Salinity'), (D5.x0 + D5.x1) / 2, tg ? 176 : 138, { chinh: true, sz: 34, szTG: 64, w: 700, align: 'center', color: LUC, halo: false });
   for (const v of [33.5, 34, 34.5, 35]) soTruc(c, vn(v, v % 1 ? 1 : 0), xS5(v), S5.y0 - 12, { align: 'center' }); for (const z of [0, 50, 200, 500, 1000]) soTruc(c, vn(z), D5.x0 - 10, yz5(z) + 11, { align: 'right', sz: 30 });
   const zD = 1000 * prog(tt, 1.5, 6) ** 2, zT = 1000 * prog(tt, 9.5, 14) ** 2;
+  for (const f of [fDong, fTay]) duongDo(c, f, xS5, yz5, 0, 1000, { mau: 'rgba(84,110,143,.16)', w: tg ? 8 : 5, n: 120 });
   duongDo(c, fDong, xS5, yz5, 0, zD, { mau: '#7F95AD', w: tg ? 10 : 7, net: [20, 11], n: 120 }); duongDo(c, fTay, xS5, yz5, 0, zT, { mau: LUC, w: tg ? 15 : 10, n: 120 });
   const a1 = ep(tt, 14, 14.8), a2 = ep(tt, 16.2, 17);
   if (a1 > 0) { c.save(); c.globalAlpha = a1; cham(c, xS5(fTay(140)), yz5(140), LUC, tg ? 17 : 12); c.restore(); } if (a2 > 0) { c.save(); c.globalAlpha = a2; cham(c, xS5(fTay(450)), yz5(450), LUC, tg ? 17 : 12); c.restore(); }
@@ -91,11 +94,11 @@ export function canh6(c, t, dk) {
     the(c, o.x0 - 82, 186, o.x1 - o.x0 + 104, 712); khungDoThi(c, { ...o, ...Y6 }, x, yz6, o.xs[ap ? 1 : 0], [0, 50, 100, 200, 500]);
     chu(c, tg ? o.tg : o.ten, (o.x0 + o.x1) / 2 - 20, tg ? 262 : 230, { chinh: true, sz: 38, szTG: i === 0 && LA_EN ? 56 : 68, w: 700, align: 'center', color: C.navy, halo: false });
     if (dayDu()) chu(c, ng('mật độ tăng so với mức 10 m (kg/m³)', 'density increase from 10 m (kg/m³)'), (o.x0 + o.x1) / 2 - 20, 270, { sz: 30, align: 'center', color: C.slate, halo: false });
-    for (const v of o.xs[ap ? 1 : 0]) soTruc(c, (v ? '+' : '') + vn(v, v % 1 ? 1 : 0), x(v), Y6.y0 - 13, { align: 'center' }); for (const zz of [0, 50, 100, 200, 500]) soTruc(c, vn(zz), o.x0 - 10, yz6(zz) + 11, { align: 'right' });
+    for (const v of o.xs[ap ? 1 : 0]) soTruc(c, (v ? '+' : '') + vn(v, v % 1 ? 1 : 0), x(v), Y6.y0 - (v ? 13 : 20), { align: 'center' }); for (const zz of [0, 50, 100, 200, 500]) soTruc(c, vn(zz), o.x0 - 10, yz6(zz) + 11, { align: 'right' });
     c.save(); c.beginPath(); c.rect(o.x0 - 4, Y6.y0 - 4, o.x1 - o.x0 + 8, Y6.y1 - Y6.y0 + 8); c.clip();
     for (const l of LOAI6) if (l !== chon && (l.k < 4)) duongDo(c, (zz) => tai(o.d, l.k, zz), x, yz6, 0, 500, { mau: l.mau, w: tg ? 8 : 5, a: 0.4, n: 90 });
     duongDo(c, (zz) => tai(o.d, chon.k, zz), x, yz6, 0, 500, { mau: chon.mau, w: tg ? 16 : 11, n: 90 }); c.restore();
-    const v = tai(o.d, chon.k, z); cham(c, x(v), yz6(z), chon.mau, tg ? 20 : 14);
+    const v = tai(o.d, chon.k, z); cham(c, x(v), yz6(z), chon.mau, tg ? 20 : 12);
     if (dayDu() && z > 25) { const phai = x(v) > (o.x0 + o.x1) / 2 + 40; nhanHop(c, `${vn(Math.round(z / 10) * 10)} m: +${vn(v, 2)}`, x(v) + (phai ? -30 : 30), Math.min(yz6(z) + 11, Y6.y1 - 14), { sz: 32, w: 700, align: phai ? 'right' : 'left', color: chon.mau }); }
     // phần góp từ 10 đến 200 m
     const [pT, pS] = GOP6[i], w = o.x1 - o.x0 + 40, xb = o.x0 - 40, r = w / (pT + pS), y = tg ? 772 : 816, hB = tg ? 108 : 60;
@@ -204,19 +207,27 @@ export function canh8(c, t, dk) {
     c.fillStyle = m; c.beginPath(); for (let z = 0; z <= 120; z += 1) (z ? c.lineTo(xT8(truoc(z)), yy(z)) : c.moveTo(xT8(truoc(z)), yy(z)));
     for (let z = 120; z >= 0; z -= 1) { const a = truoc(z), b = sau(z); c.lineTo(xT8((b - a) * dauHieu > 0 ? b : a), yy(z)); } c.closePath(); c.fill();
   }
-  duongDo(c, truoc, xT8, yy, 0, 120, { mau: C.slate, w: tg ? 9 : 6, net: [18, 11], n: 100 }); duongDo(c, sau, xT8, yy, 0, 120, { mau: CAM, w: tg ? 14 : 9, n: 100 });
+  duongDo(c, truoc, xT8, yy, 0, 120, { mau: C.slate, w: tg ? 9 : 6, net: [18, 11], n: 100 });
+  // trước khi bão tới gần phao: chỉ có đường đo trước bão (nét đứt); đường sau bão và phần kết quả hiện cùng lúc với u
+  const aS = clamp(u * 5, 0, 1); if (aS > 0) { c.save(); c.globalAlpha = aS; duongDo(c, sau, xT8, yy, 0, 120, { mau: CAM, w: tg ? 14 : 9, n: 100 }); c.restore(); }
   for (const v of [16, 20, 24, 28]) soTruc(c, String(v), xT8(v), D.y0 - 12, { align: 'center' }); for (const z of [0, 40, 80, 120]) soTruc(c, String(z), D.x0 - 10, yy(z) + 11, { align: 'right' });
   const nam = i8 === 4, tenP = nam ? ng('Phao phía nam đường đi', 'Float south of the track') : ng(`Phao phía bắc số ${i8 + 1}`, `Northern float ${i8 + 1}`);
   chu(c, tg ? ng(nam ? 'phao nam' : `phao bắc ${i8 + 1}`, nam ? 'south float' : `north float ${i8 + 1}`) : tenP, (D.x0 + D.x1) / 2 - 20, tg ? 166 : 138, { chinh: true, sz: 36, szTG: 60, w: 700, align: 'center', color: C.navy, halo: false });
   const d60 = nhietBao(i8, 'sau', 60) - nhietBao(i8, 'truoc', 60), dau = (v) => (v > 0 ? '+' : '') + vn(v, 1), NG = P.ngay.map((s) => +s.slice(0, 2));
   if (dayDu()) {
-    chu(c, ng(`${NG[0]}/9: nét đứt`, `${NG[0]} Sep: dashed`), D.x1, yy(98), { sz: 30, w: 600, align: 'right', color: C.slate }); chu(c, ng(`${NG[1]}/9: nét liền`, `${NG[1]} Sep: solid`), D.x1, yy(108), { sz: 30, w: 700, align: 'right', color: '#B34F00' });
+    chu(c, ng(`${NG[0]}/9: nét đứt`, `${NG[0]} Sep: dashed`), D.x1, yy(98), { sz: 30, w: 600, align: 'right', color: C.slate }); chu(c, ng(`${NG[1]}/9: nét liền`, `${NG[1]} Sep: solid`), D.x1, yy(108), { sz: 30, w: 700, align: 'right', color: '#B34F00', a: aS });
     [ng('mặt lạnh đi', 'surface cooled'), `${vn(-hieu(i8), 1)} °C`].forEach((s, k) => chu(c, s, D.x0 + 12, yy(12 + k * 9), { sz: 32, w: 700, color: XANH, a: u }));
     if (Math.abs(d60) >= 0.5) [d60 > 0 ? ng('60 m ấm lên', '60 m warmed') : ng('60 m lạnh đi', '60 m cooled'), `${vn(Math.abs(d60), 1)} °C`].forEach((s, k) => chu(c, s, D.x1, yy(72 + k * 9), { sz: 32, w: 700, align: 'right', color: d60 > 0 ? '#A84300' : XANH, a: u }));
     the(c, 868, 740, W - 882, 198, 16, '#FFF6EB', C.orange); const xm = 868 + (W - 882) / 2;
-    dongChu(c, ng(`Trung bình 0–75 m: ${vn(P.tb[0], 1)} → ${vn(P.tb[1], 1)} °C`, `Mean 0–75 m: ${vn(P.tb[0], 1)} → ${vn(P.tb[1], 1)} °C`), xm, 786, 36, { w: 700, align: 'center', color: '#9A4A00', maxW: 520 });
-    (nam ? ng(['Gần như cũ: gió bão khuấy nước ấm', 'xuống, đưa nước lạnh lên'], ['Almost unchanged: the storm stirred', 'warm water down, cold water up']) : ng(['Cả lớp lạnh đi: ngoài khuấy trộn còn', 'có thể có nước trồi và dòng chảy'], ['The whole layer cooled: besides mixing,', 'perhaps upwelling and currents too'])).forEach((s, k) => dongChu(c, s, xm, 838 + k * 42, 32, { align: 'center', color: C.ink, maxW: 530 }));
-    dongChu(c, nam ? ng('Ở bốn phao phía bắc, cả lớp này lạnh đi', 'At the four northern floats it cooled') : ng('Cả bốn phao phía bắc đều như vậy', 'All four northern floats cooled this way'), xm, 922, 31, { w: 600, align: 'center', color: C.navy, maxW: 530 });
+    // trước bão chỉ nêu số đo trước bão; kết quả và lời giải thích hiện cùng lúc đường sau bão
+    if (aS < 1) { c.save(); c.globalAlpha = 1 - aS; dongChu(c, ng(`Trung bình 0–75 m: ${vn(P.tb[0], 1)} °C`, `Mean 0–75 m: ${vn(P.tb[0], 1)} °C`), xm, 822, 36, { w: 700, align: 'center', color: '#9A4A00', maxW: 520 }); dongChu(c, ng(`Phao đo ngày ${NG[0]}/9, bão chưa tới`, `Measured on ${NG[0]} Sep, before the storm`), xm, 874, 32, { align: 'center', color: C.ink, maxW: 530 }); c.restore(); }
+    if (aS > 0) {
+      c.save(); c.globalAlpha = aS;
+      dongChu(c, ng(`Trung bình 0–75 m: ${vn(P.tb[0], 1)} → ${vn(P.tb[1], 1)} °C`, `Mean 0–75 m: ${vn(P.tb[0], 1)} → ${vn(P.tb[1], 1)} °C`), xm, 786, 36, { w: 700, align: 'center', color: '#9A4A00', maxW: 520 });
+      (nam ? ng(['Gần như cũ: gió bão khuấy nước ấm', 'xuống, đưa nước lạnh lên'], ['Almost unchanged: the storm stirred', 'warm water down, cold water up']) : ng(['Cả lớp lạnh đi: ngoài khuấy trộn còn', 'có thể có nước trồi và dòng chảy'], ['The whole layer cooled: besides mixing,', 'perhaps upwelling and currents too'])).forEach((s, k) => dongChu(c, s, xm, 838 + k * 42, 32, { align: 'center', color: C.ink, maxW: 530 }));
+      dongChu(c, nam ? ng('Ở bốn phao phía bắc, cả lớp này lạnh đi', 'At the four northern floats it cooled') : ng('Cả bốn phao phía bắc đều như vậy', 'All four northern floats cooled this way'), xm, 922, 31, { w: 600, align: 'center', color: C.navy, maxW: 530 });
+      c.restore();
+    }
   }
   if (tg && Math.abs(d60) >= 0.5) ['60 m:', `${dau(d60)} °C`].forEach((s, k) => chu(c, s, D.x1, yy(95) + k * 74, { chinh: true, szTG: 64, w: 700, align: 'right', color: d60 > 0 ? '#A84300' : XANH, a: u }));
 }
