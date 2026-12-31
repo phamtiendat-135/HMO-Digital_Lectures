@@ -1,5 +1,5 @@
 // Cảnh 5–8: xếp tầng ở Đại Tây Dương → băng chuyền đại dương → chậm hơn nghìn lần → nước sâu vào Biển Đông.
-import { W, TOP, SRC_Y, C, TAU, F, ST, ng, vn, clamp, lerp, prog, ease, ep, rn, dayDu, toiGian, coChu, rrect, oval, sac, chu, dongChu, nhanHop, nhanDao, chuThich, muiTen, muiTenKhoi, duongCong, matBien, vienNuoc, troi, may, dayCat, vetHat, tron } from './ve-chung.js';
+import { W, TOP, SRC_Y, C, TAU, F, ST, ng, vn, clamp, lerp, prog, ease, ep, rn, dayDu, toiGian, coChu, rrect, oval, sac, chu, rongChu, dongChu, nhanHop, nhanDao, chuThich, muiTen, muiTenKhoi, duongCong, matBien, vienNuoc, troi, may, dayCat, vetHat, tron } from './ve-chung.js';
 import { noiSuyBang, dayDTD, tangNuoc, VI_DO_TG, TOC_DO } from './vat-ly.js';
 import { DAY_DTD, DAY_LUZON, THE_GIOI } from './du-lieu.js';
 import { SAU, MAT, NOI_CHIM, NOI_TROI } from './bang-chuyen.js';
@@ -81,10 +81,14 @@ export function canh5(c, t) {
   }
   // chiều đi của từng khối: mũi tên cạnh nhãn
   for (const [la, z, d, a, m] of [[9.5, 960, 1, ep(tt, 15.5, 16.5), '#0C6A60'], [-22, 2560, -1, ep(tt, 7.6, 8.6), '#134488'], [-57, 3760, 1, ep(tt, 11.5, 12.5), '#0D1348']]) muiTenKhoi(c, xLa(la) - 34 * d, yZ5(z), xLa(la) + 34 * d, yZ5(z), ['#E8F4FF', m], { w: 15, head: 36, a });
-  const nh = (s, sTG, la, z, a, mau) => nhanHop(c, toiGian() ? sTG : s, xLa(la), yZ5(z) + 12, { chinh: true, sz: 34, szTG: 60, w: 700, align: 'center', a, color: mau });
-  nh(ng('Nước trung gian Nam Cực', 'Antarctic Intermediate Water'), ng('nước trung gian', 'intermediate'), -22, 1000, ep(tt, 15, 16), '#0C6A60');
-  nh(ng('Nước sâu Bắc Đại Tây Dương', 'North Atlantic Deep Water'), ng('nước sâu', 'deep water'), 14, 2560, ep(tt, 7, 8), '#1B5298');
-  nh(ng('Nước đáy Nam Cực', 'Antarctic Bottom Water'), ng('nước đáy', 'bottom water'), -30, 4030, ep(tt, 11.5, 12.5), '#1B2470');
+  // nhãn đặt giữa vĩ độ la, nhưng luôn cách mũi tên (tâm ở vĩ độ laM, dài 68) ít nhất 12 px dù chữ dài hay ngắn
+  const nh = (s, sTG, la, laM, z, a, mau) => {
+    const chuNhan = toiGian() ? sTG : s, nua = rongChu(c, chuNhan, toiGian() ? 60 : 34, 700) / 2 + 10, cach = 34 + 12 + nua;
+    nhanHop(c, chuNhan, la > laM ? Math.max(xLa(la), xLa(laM) + cach) : Math.min(xLa(la), xLa(laM) - cach), yZ5(z) + 12, { chinh: true, sz: 34, szTG: 60, w: 700, align: 'center', a, color: mau });
+  };
+  nh(ng('Nước trung gian Nam Cực', 'Antarctic Intermediate Water'), ng('nước trung gian', 'intermediate'), -22, 9.5, 1000, ep(tt, 15, 16), '#0C6A60');
+  nh(ng('Nước sâu Bắc Đại Tây Dương', 'North Atlantic Deep Water'), ng('nước sâu', 'deep water'), 14, -22, 2560, ep(tt, 7, 8), '#1B5298');
+  nh(ng('Nước đáy Nam Cực', 'Antarctic Bottom Water'), ng('nước đáy', 'bottom water'), -30, -57, 4030, ep(tt, 11.5, 12.5), '#1B2470');
   chuThich(c, ng('Nặng nhất nằm sát đáy, nhẹ hơn nằm trên', 'The heaviest lies on the bottom, lighter water above'), W / 2, 862, 1000, ep(tt, 18.5, 19.5), { center: true, w: 600, vien: C.orange });
 }
 
