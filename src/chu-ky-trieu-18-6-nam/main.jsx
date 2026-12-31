@@ -391,7 +391,7 @@ function CanhXichVi({ T }) {
       <Tx x={mx} y={my - 48} s={60} w={600} a="middle" halo>Mặt Trăng</Tx>
       <Tx x={48} y={190} s={60} w={700} c={C.navy}>Hai lần nước lớn 1 và 2</Tx>
       {[[t0, t0 + 4.9, 'gần bằng nhau'], [t0 + 6.3, t0 + 9.9, 'chênh nhau nhiều'], [t0 + 10.8, Co + 1, 'chênh nhau ít hơn']].map(([a, b, s]) => <Tx key={s} x={48} y={266} s={60} c={C.ocean} op={a === t0 ? 1 - glide(T, b - 0.5, b) : vis(T, a, b, 0.5)}>{s}</Tx>)}
-      <Tx x={X(0) + 4} y={Y(f(0)) - 24} s={60} w={700} c={C.navy} halo>1</Tx>
+      <Tx x={X(0) + 34} y={Y(f(0)) - 24} s={60} w={700} c={C.navy} halo>1</Tx>
       <Tx x={X(12.42)} y={Y(f(12.42)) - 24} s={60} w={700} c={C.navy} a="middle" halo>2</Tx>
     </g>}
     {du && <Lines x={box.x0 - 40} y={box.y0 - 80} s={30} w={600} c={C.slate} dong={['Mực nước tại điểm 20°N', 'trong một ngày Mặt Trăng']} />}
