@@ -1,0 +1,172 @@
+{
+  "slug": "tinh-chat-nuoc-bien",
+  "ten": "Tính chất của nước biển và vai trò với khí hậu",
+  "moTa": "Vì sao băng nổi, biển nóng chậm và nguội chậm, và muối trong nước biển từ đâu mà có.",
+  "loai": "2D",
+  "hocPhan": "Hải dương học đại cương",
+  "bai": "Bài 3",
+  "tags": [
+    "tính chất của nước biển",
+    "liên kết hydro",
+    "băng nổi",
+    "nhiệt dung riêng",
+    "ẩn nhiệt",
+    "khí hậu",
+    "độ muối",
+    "thành phần muối",
+    "Biển Đông"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2027-01-01",
+  "canhThumb": 1,
+  "giayThumb": 2,
+  "tomTat": {
+    "kienThuc": [
+      "Liên kết hydro làm nước khó nóng, khó bay hơi và làm băng nhẹ hơn nước.",
+      "Hồ đóng băng từ mặt xuống; biển phải lạnh cả cột nước.",
+      "Biển làm khí hậu ven bờ ôn hòa và mang nhiệt về phía cực.",
+      "Tỉ lệ giữa các ion chính trong nước biển gần như không đổi."
+    ],
+    "kyNang": [
+      "Tính mức lạnh đi của một lớp nước khi biết nhiệt mất.",
+      "Tính độ muối từ nồng độ clo.",
+      "Đọc bản đồ biên độ năm và bản đồ nhiệt qua mặt biển."
+    ],
+    "ungDung": [
+      "Giải thích vì sao ven biển mùa hè mát, mùa đông ấm hơn trong lục địa.",
+      "Giải thích vì sao đại dương giữ phần lớn nhiệt dư khi khí hậu ấm lên."
+    ]
+  },
+  "nguon": "Nguồn: bài giảng HDHDC Bài 3 (Phạm Tiến Đạt); Segar, Introduction to Ocean Sciences, chương 5; mật độ, điểm đóng băng, nhiệt dung của nước, băng, nước biển: TEOS-10 (IOC, SCOR và IAPSO, 2010); nhiệt dung riêng và ẩn nhiệt: OpenStax, University Physics Volume 2, bảng 1.3 và 1.4; nhiệt độ sôi của H₂S, H₂Se, H₂Te: AUS-e-TUTE; nhiệt độ không khí, nhiệt qua mặt biển: ERA5 (Copernicus, ECMWF), 1991–2020; mùa đông Tây Âu: Seager và nnk. (2002), Q. J. R. Meteorol. Soc. 128, doi:10.1256/qj.01.128; thành phần muối: Millero và nnk. (2008), Deep-Sea Res. I 55, doi:10.1016/j.dsr.2007.10.001; độ muối các biển: Argo, doi:10.17882/42182, và World Ocean Database (NOAA); nước sông: White, Geochemistry, bảng 15.1; nhiệt dư của Trái Đất: IPCC AR6 WG1 (2021); đường bờ Natural Earth. Giới hạn: phân tử, hải lưu, gió, vỏ sinh vật vẽ minh họa; cột nước ở cảnh 3 là mô hình không có gió, dòng chảy, số ngày chỉ để so sánh; nhiệt biển mang đi suy ra từ ERA5, sai số cỡ vài phần mười PW; thời gian lưu thay đổi tùy bảng số liệu nước sông.",
+  "canh": [
+    {
+      "id": "phan-tu",
+      "ten": "Các phân tử nước níu lấy nhau",
+      "giaiThich": "Trong phân tử nước, phía oxy mang điện âm, phía hydro mang điện dương. Đầu dương của phân tử này hút đầu âm của phân tử kia: đó là liên kết hydro. Muốn nước nóng lên hay bay hơi phải tốn thêm năng lượng để bứt liên kết này. Nhờ vậy nước sôi ở 100 °C; không có liên kết hydro thì sôi ở khoảng −70 °C.",
+      "bang": {
+        "cot": [
+          "Tính chất",
+          "Với nước",
+          "Ý nghĩa với biển"
+        ],
+        "dong": [
+          [
+            "Nhiệt dung riêng",
+            "4.184 J cho 1 kg, 1 °C",
+            "nóng chậm, nguội chậm"
+          ],
+          [
+            "Ẩn nhiệt bay hơi",
+            "2.257 J cho 1 g",
+            "đưa nhiệt từ biển vào khí quyển"
+          ],
+          [
+            "Nước ngọt nặng nhất ở 4 °C",
+            "999,97 kg/m³",
+            "hồ đóng băng từ mặt xuống"
+          ],
+          [
+            "Đóng băng thì nở ra",
+            "9%",
+            "băng nổi"
+          ],
+          [
+            "Hòa tan",
+            "nhiều chất hơn mọi chất lỏng thường gặp",
+            "biển có muối và chất dinh dưỡng"
+          ],
+          [
+            "Sức căng bề mặt",
+            "lớn nhất, chỉ sau thủy ngân",
+            "giọt nước, bọt sóng"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bang-noi",
+      "ten": "Vì sao băng nổi?",
+      "giaiThich": "Nước ngọt nặng nhất ở 4 °C. Lạnh hơn nữa, các phân tử bắt đầu xếp thành khung thưa; đóng băng xong thì nở ra 9%, mỗi mét khối nhẹ hơn nước 83 kg. Vì thế băng nổi, với 89% nằm dưới mặt nước biển. Lớp băng nổi che nước bên dưới khỏi khí lạnh, nên sinh vật sống qua được mùa đông."
+    },
+    {
+      "id": "ho-va-bien",
+      "ten": "Hồ đóng băng trước, biển đóng băng sau",
+      "giaiThich": "Nước hồ lạnh tới 4 °C thì nặng nhất và nằm dưới đáy; nước mặt lạnh hơn lại nhẹ, ở yên phía trên và đóng băng sớm. Nước biển có độ muối trên 24 thì càng lạnh càng nặng: nước mặt cứ chìm, cả cột phải lạnh tới −1,9 °C. Trong mô hình 50 m, hồ có băng sau 98 ngày, biển sau 188 ngày."
+    },
+    {
+      "id": "nhiet-dung",
+      "ten": "Nước khó nóng, khó nguội",
+      "giaiThich": "Nhận cùng lượng nhiệt, 1 kg đá granit nóng lên gấp 5 lần 1 kg nước. Bay hơi còn tốn nhiệt hơn: để biến 1 g băng thành hơi, ba phần tư số nhiệt dùng cho bay hơi. Chỉ 3,5 m nước biển trên mặt đã trữ nhiệt bằng cả khí quyển. Từ 1971 tới 2018, biển nhận khoảng 91% nhiệt dư của Trái Đất."
+    },
+    {
+      "id": "mot-nam",
+      "ten": "Biển đổi ít, đất đổi nhiều",
+      "giaiThich": "Ở vĩ độ 50°N, không khí giữa Đại Tây Dương trong năm chỉ thay đổi từ 8,3 tới 14,7 °C, còn ở Kazakhstan từ −14,4 tới 19,4 °C. Nắng như nhau, nhưng nước khó nóng, khó nguội và trộn nhiệt xuống sâu; đất chỉ nóng lạnh ở lớp mặt mỏng. Gió từ biển thổi vào làm vùng ven bờ ôn hòa hơn."
+    },
+    {
+      "id": "mang-nhiet",
+      "ten": "Biển mang nhiệt từ xích đạo về phía cực",
+      "giaiThich": "Ở xích đạo, biển nhận nhiều nhiệt hơn trả. Hải lưu mang nhiệt đó về phía cực, nhiều nhất khoảng 1,9 PW ở 19°N, rồi trả cho không khí, mạnh nhất ở ngoài khơi Nhật Bản và Bắc Mỹ. Mùa đông Tây Âu ấm chủ yếu nhờ nhiệt biển tích từ mùa hè và gió đưa khí ấm vào; hải lưu góp thêm khoảng 3 °C."
+    },
+    {
+      "id": "trong-1-kg",
+      "ten": "Trong 1 kg nước biển có gì?",
+      "giaiThich": "Trong 1 kg nước biển có khoảng 35 g muối. Clorua và natri chiếm 86%; thêm sunfat, magie, canxi, kali là hơn 99%. Độ muối ở Baltic chỉ 7, ở Biển Đỏ gần 40, nhưng tỉ lệ giữa các ion gần như không đổi, vì biển trộn đều nhanh hơn nhiều so với lúc muối mới thêm vào. Nhờ vậy đo clo là tính được độ muối."
+    },
+    {
+      "id": "muoi-tu-dau",
+      "ten": "Muối từ đâu ra, vì sao biển không mặn thêm?",
+      "giaiThich": "Nước sông hòa tan chất khoáng từ đá rồi mang ra biển. Sông có canxi nhiều gần gấp 3 natri, nhưng sinh vật lấy canxi làm vỏ, xương rồi lắng xuống đáy; natri ở lại khoảng 55 triệu năm nên tích được nhiều. Muối vào và muối ra gần bằng nhau, vì thế độ muối của đại dương hầu như không tăng nữa."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "tinh-chat-nuoc-bien-q1",
+      "hoi": "Vì sao băng nổi trên nước?",
+      "phuongAn": [
+        "Băng lạnh hơn nước nên nhẹ hơn",
+        "Trong băng có nhiều bọt khí",
+        "Trong băng, phân tử xếp thành khung thưa nên 1 m³ băng nhẹ hơn 1 m³ nước",
+        "Muối bị đẩy ra khỏi băng"
+      ],
+      "dapAn": 2,
+      "giaiThich": "Băng 0 °C nặng 917 kg/m³, nước 0 °C nặng 1.000 kg/m³. Băng không có bọt khí vẫn nổi."
+    },
+    {
+      "id": "tinh-chat-nuoc-bien-q2",
+      "hoi": "Vì sao tỉ lệ giữa các ion chính gần như giống nhau ở mọi đại dương?",
+      "phuongAn": [
+        "Vì mọi con sông có thành phần như nhau",
+        "Vì các ion ở lại biển hàng triệu năm, còn nước biển trộn đều trong khoảng một nghìn năm",
+        "Vì mưa phân bố đều",
+        "Vì sinh vật giữ cho các ion bằng nhau"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Mưa, bốc hơi, nước sông chỉ thêm hay bớt nước, làm mặn nhạt khác đi mà gần như không đổi tỉ lệ giữa các ion."
+    },
+    {
+      "id": "tinh-chat-nuoc-bien-q3",
+      "hoi": "Lớp nước biển dày 50 m mất 150 W/m² trong 30 ngày. Lấy ρ = 1.025 kg/m³, nhiệt dung riêng 3.990 J/kg/K. Nhiệt độ lớp nước giảm bao nhiêu?",
+      "phuongAn": [
+        "0,08 °C",
+        "1,9 °C",
+        "19 °C",
+        "95 °C"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Nhiệt mất: 150 × 30 × 86.400 = 3,9 × 10⁸ J/m². Chia cho 1.025 × 3.990 × 50 = 2,0 × 10⁸ J/m²/K, được 1,9 °C. Ra 95 °C là quên nhân bề dày 50 m."
+    },
+    {
+      "id": "tinh-chat-nuoc-bien-q4",
+      "hoi": "Một mẫu nước Biển Đông có nồng độ clo 18,5 g/kg. Độ muối của mẫu là bao nhiêu, và 1 kg nước đó có khoảng bao nhiêu gam natri?",
+      "phuongAn": [
+        "33,4 và 10,3 g",
+        "33,4 và 18,5 g",
+        "35,0 và 10,8 g",
+        "10,2 và 3,2 g"
+      ],
+      "dapAn": 0,
+      "giaiThich": "S = 1,80655 × 18,5 = 33,4. Tỉ lệ các ion không đổi nên natri = 10,78 × 33,4/35 = 10,3 g."
+    }
+  ]
+}

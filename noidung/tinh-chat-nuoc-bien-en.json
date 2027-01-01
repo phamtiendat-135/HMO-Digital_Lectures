@@ -1,0 +1,174 @@
+{
+  "slug": "tinh-chat-nuoc-bien-en",
+  "ten": "Properties of Seawater and Its Role in Climate",
+  "moTa": "Why ice floats, why the sea warms and cools slowly, and where the salt in seawater comes from.",
+  "loai": "2D",
+  "ngonNgu": "en",
+  "hocPhan": "",
+  "bai": "",
+  "tags": [
+    "properties of seawater",
+    "hydrogen bond",
+    "floating ice",
+    "specific heat",
+    "latent heat",
+    "climate",
+    "salinity",
+    "salt composition",
+    "East Vietnam Sea",
+    "English"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2027-01-01",
+  "canhThumb": 1,
+  "giayThumb": 2,
+  "tomTat": {
+    "kienThuc": [
+      "Hydrogen bonds make water slow to warm and evaporate, and make ice lighter than water.",
+      "Lakes freeze from the top; the sea must cool from top to bottom first.",
+      "The sea keeps coastal climates mild and carries heat toward the poles.",
+      "The proportions of the main ions in seawater are almost constant."
+    ],
+    "kyNang": [
+      "Work out how much a water layer cools from the heat it loses.",
+      "Work out salinity from chlorinity.",
+      "Read maps of annual range and of surface heat flux."
+    ],
+    "ungDung": [
+      "Explain why coasts are cooler in summer and milder in winter than inland areas.",
+      "Explain why the ocean holds most of the excess heat of a warming climate."
+    ]
+  },
+  "nguon": "Sources: General Oceanography lecture 3 by Pham Tien Dat; Segar, Introduction to Ocean Sciences, chapter 5; density, freezing point and heat capacity of water, ice and seawater from TEOS-10 (IOC, SCOR and IAPSO, 2010); specific and latent heats from OpenStax, University Physics Volume 2, tables 1.3 and 1.4; boiling points of H₂S, H₂Se, H₂Te from AUS-e-TUTE; air temperature and surface heat flux from ERA5 (Copernicus, ECMWF), 1991–2020; winters in western Europe: Seager et al. (2002), Q. J. R. Meteorol. Soc. 128, doi:10.1256/qj.01.128; salt composition: Millero et al. (2008), Deep-Sea Res. I 55, doi:10.1016/j.dsr.2007.10.001; salinity of the seas: Argo, doi:10.17882/42182, and the World Ocean Database (NOAA); river water: White, Geochemistry, table 15.1; excess heat of the Earth: IPCC AR6 WG1 (2021); coastlines from Natural Earth. Limits: molecules, currents, winds and shells are illustrative; the water column in scene 3 is a model without wind or currents, so its days are only for comparison; heat transport is derived from ERA5, to within a few tenths of a PW; residence times depend on the river data used.",
+  "canh": [
+    {
+      "id": "phan-tu",
+      "ten": "Water molecules cling together",
+      "giaiThich": "In a water molecule the oxygen side is negative and the hydrogen side positive. The positive end of one molecule attracts the negative end of another: this is a hydrogen bond. Warming or evaporating water takes extra energy to break these bonds. That is why water boils at 100 °C; without hydrogen bonds it would boil near −70 °C.",
+      "bang": {
+        "cot": [
+          "Property",
+          "For water",
+          "What it means for the sea"
+        ],
+        "dong": [
+          [
+            "Specific heat",
+            "4,184 J for 1 kg, 1 °C",
+            "warms and cools slowly"
+          ],
+          [
+            "Latent heat of evaporation",
+            "2,257 J for 1 g",
+            "moves heat from sea to air"
+          ],
+          [
+            "Fresh water heaviest at 4 °C",
+            "999.97 kg/m³",
+            "lakes freeze from the top"
+          ],
+          [
+            "Expands on freezing",
+            "9%",
+            "ice floats"
+          ],
+          [
+            "Dissolving power",
+            "more than any other common liquid",
+            "the sea holds salt and nutrients"
+          ],
+          [
+            "Surface tension",
+            "highest after mercury",
+            "drops and foam"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bang-noi",
+      "ten": "Why does ice float?",
+      "giaiThich": "Fresh water is heaviest at 4 °C. As it gets colder, its molecules begin to form an open framework; once frozen it has expanded by 9%, and each cubic metre is 83 kg lighter than water. So ice floats, with 89% of it below the surface of the sea. Floating ice shields the water below from cold air, so life survives the winter."
+    },
+    {
+      "id": "ho-va-bien",
+      "ten": "Lakes freeze first, the sea later",
+      "giaiThich": "Lake water is heaviest at 4 °C and settles at the bottom; colder surface water is lighter, stays on top and freezes early. Seawater with salinity above 24 keeps getting heavier as it cools, so surface water goes on sinking until the whole column reaches −1.9 °C. In the 50 m model, the lake freezes after 98 days and the sea after 188."
+    },
+    {
+      "id": "nhiet-dung",
+      "ten": "Water warms and cools slowly",
+      "giaiThich": "Given the same heat, 1 kg of granite warms 5 times as much as 1 kg of water. Evaporation takes even more: of the heat needed to turn 1 g of ice into vapour, three quarters goes into evaporation. The top 3.5 m of the sea stores as much heat as all the air. From 1971 to 2018 the ocean took about 91% of Earth’s excess heat."
+    },
+    {
+      "id": "mot-nam",
+      "ten": "The sea changes little, land changes a lot",
+      "giaiThich": "At 50°N, air over the middle of the Atlantic only goes from 8.3 to 14.7 °C in a year; in Kazakhstan it goes from −14.4 to 19.4 °C. Sunlight is the same, but water warms and cools slowly and mixes heat downward, while land warms and cools only in a thin top layer. Winds from the sea keep coasts milder."
+    },
+    {
+      "id": "mang-nhiet",
+      "ten": "The sea carries heat toward the poles",
+      "giaiThich": "At the equator the sea gains more heat than it loses. Currents carry that heat poleward, at most about 1.9 PW at 19°N, and release it to the air, mostly off Japan and North America. Winters in western Europe are mild mainly because of summer heat stored in the sea and winds that bring mild air; currents add about 3 °C."
+    },
+    {
+      "id": "trong-1-kg",
+      "ten": "What is in 1 kg of seawater?",
+      "giaiThich": "One kilogram of seawater holds about 35 g of salt. Chloride and sodium make up 86%; with sulfate, magnesium, calcium and potassium it is over 99%. Salinity is only 7 in the Baltic and nearly 40 in the Red Sea, yet the proportions hardly change, because the sea mixes much faster than new salt arrives. So measuring chlorine gives the salinity."
+    },
+    {
+      "id": "muoi-tu-dau",
+      "ten": "Where does the salt come from, and where does it go?",
+      "giaiThich": "Rivers dissolve minerals from rock and carry them to the sea. River water has nearly 3 times as much calcium as sodium, but living things take calcium for shells and bones that settle on the sea floor; sodium stays about 55 million years and builds up. Salt enters and leaves at nearly equal rates, so ocean salinity hardly rises any more."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "tinh-chat-nuoc-bien-en-q1",
+      "hoi": "Why does ice float on water?",
+      "phuongAn": [
+        "Ice is colder than water, so it is lighter",
+        "Ice contains many air bubbles",
+        "In ice the molecules form an open framework, so 1 m³ of ice is lighter than 1 m³ of water",
+        "Salt is pushed out of the ice"
+      ],
+      "dapAn": 2,
+      "giaiThich": "Ice at 0 °C weighs 917 kg/m³ and water at 0 °C weighs 1,000 kg/m³. Ice without bubbles still floats."
+    },
+    {
+      "id": "tinh-chat-nuoc-bien-en-q2",
+      "hoi": "Why are the proportions of the main ions nearly the same in every ocean?",
+      "phuongAn": [
+        "Because all rivers have the same composition",
+        "Because the ions stay in the sea for millions of years, while seawater mixes in about a thousand years",
+        "Because rain is spread evenly",
+        "Because living things keep the ions equal"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Rain, evaporation and rivers mostly add or remove water, which changes the salinity but hardly the proportions of the ions."
+    },
+    {
+      "id": "tinh-chat-nuoc-bien-en-q3",
+      "hoi": "A 50 m layer of seawater loses 150 W/m² for 30 days. Take ρ = 1,025 kg/m³ and a specific heat of 3,990 J/kg/K. By how much does its temperature fall?",
+      "phuongAn": [
+        "0.08 °C",
+        "1.9 °C",
+        "19 °C",
+        "95 °C"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Heat lost: 150 × 30 × 86,400 = 3.9 × 10⁸ J/m². Divide by 1,025 × 3,990 × 50 = 2.0 × 10⁸ J/m²/K to get 1.9 °C. An answer of 95 °C means the 50 m depth was left out."
+    },
+    {
+      "id": "tinh-chat-nuoc-bien-en-q4",
+      "hoi": "A water sample from the East Vietnam Sea has a chlorinity of 18.5 g/kg. What is its salinity, and about how many grams of sodium are in 1 kg of it?",
+      "phuongAn": [
+        "33.4 and 10.3 g",
+        "33.4 and 18.5 g",
+        "35.0 and 10.8 g",
+        "10.2 and 3.2 g"
+      ],
+      "dapAn": 0,
+      "giaiThich": "S = 1.80655 × 18.5 = 33.4. The proportions of the ions do not change, so sodium = 10.78 × 33.4/35 = 10.3 g."
+    }
+  ]
+}

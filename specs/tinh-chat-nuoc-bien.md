@@ -1,6 +1,6 @@
 # tinh-chat-nuoc-bien — Tính chất của nước biển và vai trò với khí hậu
 
-> **Trạng thái: kịch bản chờ chủ bài duyệt (Duyệt 1).** Chưa dựng gì. Bài chỉ được dựng sau khi chủ bài duyệt kịch bản này.
+> **Trạng thái: đã dựng, chủ bài duyệt gộp (Duyệt 2) ngày 1/1/2027.** Duyệt 1: chủ bài duyệt kịch bản ngày 1/1/2027 ("Duyệt cả hai"). Những chỗ khác kịch bản ghi ở mục 10.
 
 ## 1. Định danh
 
@@ -250,4 +250,30 @@ ERA5, Argo, WOD và Natural Earth cho dùng lại khi ghi nguồn; OpenStax theo
 
 ## Câu hỏi cho chủ bài
 
-1. Duyệt 8 cảnh của bài tính chất nước biển để mình dựng? — *Đề xuất:* duyệt cả 8 cảnh.
+1. Duyệt 8 cảnh của bài tính chất nước biển để mình dựng? — *Đề xuất:* duyệt cả 8 cảnh. **Đã duyệt ngày 1/1/2027.**
+
+## 10. Thay đổi khi dựng (sau Duyệt 1)
+
+1. **Cảnh 1**: cuối cảnh, câu "Không có liên kết hydro, Trái Đất chỉ có hơi nước" có thêm hình các phân tử rời nhau ra. Câu về nhiệt độ sôi ghi "lên thêm 170 °C" (từ −70 tới 100 °C) để không đọc nhầm thành sôi ở 170 °C.
+2. **Cảnh 2**: ô phân tử chia thành hai khung cạnh nhau, nước chen chúc và băng xếp thưa; khung ứng với nhiệt độ đang chọn được tô sáng.
+3. **Cảnh 3**: thêm đồ thị nhiệt độ mặt nước theo ngày. Ngày có băng ghi 98 và 188 như kịch bản. Khi kéo độ muối, câu chính đổi theo, ví dụ độ muối 15: thôi chìm ở 0,7 °C, đóng băng ở −0,8 °C, ngày 149.
+4. **Cảnh 4**: nhiệt dung vẽ bằng năm khối đun trên lửa, mỗi khối có nhiệt kế, thay cho năm thanh. Hình so khí quyển với 3,5 m nước biển dùng các chấm cam chuyển từ bên này sang bên kia.
+5. **Cảnh 5**: thêm số của biển Na Uy ở 62,5°N, 2,5°Đ: 4,9 → 12,9 °C (ERA5, 1991–2020), vì bảng ở mục 3 mới có số của Yakutsk.
+6. **Cảnh 6**: đường nhiệt mang đi ghi cả hai chiều, 1,9 PW về bắc và 1,0 PW về nam.
+7. **Cảnh 7**: cột ion thứ bảy ghi "khác 0,2 g" cho đủ 35 g. Tên sáu nơi viết dọc trong cột.
+8. **Cảnh 8**: khi tắt đường ra, đồng hồ chạy 55 triệu năm trong một vòng; natri tăng gấp đôi, canxi gấp 51 lần. 30 hạt trong bể ứng với 1 g/kg. Phép tính này coi muối chỉ tích lại, bỏ qua việc canxi quá đậm đặc thì tự kết tủa; câu dưới cùng nhắc rằng thực tế muối vẫn rời biển.
+9. **Bản đồ** dùng lưới 1° (kịch bản ghi 2°), vì nén lại nhẹ hơn dự tính: mỗi bản 248 KB.
+10. **Tên bài liên quan trong phần Giải thích là chữ thường**, không bấm được.
+11. **Ảnh bìa tạm** `animations/tinh-chat-nuoc-bien/thumb.webp` vẽ bằng chính hình của cảnh 2.
+
+Đã kiểm: 19 test thuần (`tests/tinh-chat-nuoc-bien-mo-hinh.spec.js`); chụp 8 cảnh ở mức nhãn đầy đủ và tối giản, hai ngôn ngữ; vẽ lại cùng một giây cho hình giống hệt; chạy file đã build trong môi trường trang giả lập ở khổ 1024 và 390, không lỗi. **Chưa kiểm:** trình duyệt thật, điện thoại thật.
+
+### Prompt ảnh bìa đề xuất (ImageGen)
+
+```text
+4:3 landscape, cover keyframe for a university oceanography lesson about the properties of seawater. Realistic split-level photograph look, natural overcast daylight, true colours, no neon, no glow, no glass blocks, no black background.
+The waterline crosses the frame at 30% from the top. One iceberg stands left of centre: a small bright white peak above the water, and a much larger pale blue body below it, about nine tenths of the whole, fading into deep blue.
+On the right, under water, one clean circular inset with a thin white rim shows a few water molecules linked in an open six-sided ring: matte red oxygen spheres, smaller white hydrogen spheres.
+Clear cold water, soft light rays from above, a few small air bubbles. Calm sea and pale sky above.
+No coastlines that can be recognised, no borders, no text, numbers, letters, logos, flags or people. Clear and readable at 400 px wide.
+```
