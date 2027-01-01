@@ -1,0 +1,188 @@
+{
+  "slug": "ban-do-mat-bien-en",
+  "ten": "Maps of Sea Surface Temperature, Salinity and Density",
+  "moTa": "Why the sea surface is warm here and cold there, salty here and fresh there, and where surface water is heaviest.",
+  "loai": "2D",
+  "ngonNgu": "en",
+  "hocPhan": "",
+  "bai": "",
+  "tags": [
+    "sea surface temperature",
+    "salinity",
+    "seawater density",
+    "rain",
+    "evaporation",
+    "upwelling",
+    "ocean currents",
+    "East Vietnam Sea",
+    "Argo",
+    "English"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2027-01-01",
+  "canhThumb": 3,
+  "giayThumb": 14,
+  "tomTat": {
+    "kienThuc": [
+      "The sea surface is warmest near 6°N and gets colder toward both poles.",
+      "The sea surface is saltiest near 25°, where evaporation exceeds rain.",
+      "Currents, upwelling and rivers make two places at the same latitude different.",
+      "Surface water is heaviest at high latitudes because it is cold."
+    ],
+    "kyNang": [
+      "Read maps of sea surface temperature, salinity and density.",
+      "Compare rain with evaporation to tell whether the surface is salty or fresh.",
+      "Separate the parts played by temperature and salinity in density."
+    ],
+    "ungDung": [
+      "Describe how the temperature and salinity of the East Vietnam Sea change with the seasons.",
+      "Explain why water sinks deep in the North Atlantic but not in the North Pacific."
+    ]
+  },
+  "nguon": "Sources: General Oceanography lecture 3 by Pham Tien Dat; Segar, Introduction to Ocean Sciences; sea surface temperature from NOAA OISST v2.1: Huang et al. (2021), J. Climate 34, doi:10.1175/JCLI-D-20-0166.1; salinity from Argo, doi:10.17882/42182, and the World Ocean Database (NOAA); rain, evaporation, radiation and 10 m wind from ERA5 (Copernicus, ECMWF), 1991–2020; density from TEOS-10 (IOC, SCOR and IAPSO, 2010); saltiest water and Ekman transport: Gordon et al. (2015), Oceanography 28, doi:10.5670/oceanog.2015.02; rivers of the Bay of Bengal: Sengupta et al. (2006), Geophys. Res. Lett. 33, doi:10.1029/2006GL027573; rivers of the Black Sea: Ünlüata et al. (1990); saltier Atlantic: Ferreira et al. (2018), Annu. Rev. Earth Planet. Sci. 46, doi:10.1146/annurev-earth-082517-010045; coastlines from Natural Earth. Limits: temperature maps are drawn on a 1° grid from the annual mean and two seasonal harmonics, so they can differ from measurements by a few tenths of a degree; ERA5 rain and evaporation are model values constrained by observations; current arrows, clouds and raindrops are illustrative.",
+  "canh": [
+    {
+      "id": "nhiet-do",
+      "ten": "Where is the sea surface warmest?",
+      "giaiThich": "Near the equator the Sun shines almost straight down, so surface water is warm; toward the poles sunlight arrives at a slant and the water is colder. The warmest latitude is near 6°N, at 28.2 °C, because cold water wells up along the equator. From 5°N to 15°N the water is only 1 °C colder; from 30°N to 45°N it is 11 °C colder."
+    },
+    {
+      "id": "theo-mua",
+      "ten": "Warm months and cold months",
+      "giaiThich": "At the equator sunlight hardly varies, so surface water changes little, in places by only 0.4 °C. At 30–45°N the annual range averages 9.2 °C. It is largest on the western side of the ocean, where winter winds bring cold air off the continent: the Sea of Japan goes from 10.2 to 25.4 °C. The southern hemisphere has more ocean, so its range is smaller."
+    },
+    {
+      "id": "hai-bo",
+      "ten": "Same latitude, two different shores",
+      "giaiThich": "At 20°S the sea east of Australia is 25.7 °C, while water off northern Chile is only 19.8 °C. On the western side of an ocean, currents bring warm water from the equator; on the eastern side, currents bring cold water from high latitudes, and there is upwelling too. Along the equator the trade winds pile warm water up in the west, forming the warm pool."
+    },
+    {
+      "id": "do-muoi",
+      "ten": "Where is the sea surface saltiest?",
+      "giaiThich": "Each dot is a salinity reading by an Argo float as it surfaces. Hundreds of thousands of readings add up to a map. The saltiest water lies in the subtropics, near 25° in both hemispheres; in the middle of the North Atlantic salinity reaches 37.5. Near the equator it is fresher, 34.3 on average. The North Pacific is fresher still, about 32.5."
+    },
+    {
+      "id": "mua-boc-hoi",
+      "ten": "Rain and evaporation set the salinity",
+      "giaiThich": "Rain adds fresh water; evaporation removes water and leaves the salt. At 6.5°N each year brings 2.9 m of rain and 1.6 m of evaporation, so the surface is fresh. At 22.5°N there is only 0.8 m of rain and 1.8 m of evaporation, so the surface is salty. The saltiest water lies a few degrees poleward, because the trade winds push surface water that way."
+    },
+    {
+      "id": "hai-cap-bien",
+      "ten": "Same latitude, different salinity",
+      "giaiThich": "Two seas on either side of India share the same latitude, yet salinity is 36.4 in the Arabian Sea and only 32.0 in the Bay of Bengal. Each year the Arabian Sea gets 0.4 m of rain and loses 1.7 m by evaporation. The Bay of Bengal gets 2.1 m of rain and nearly 3,000 km³ of river water. Rain, evaporation, rivers and currents together decide salinity.",
+      "bang": {
+        "cot": [
+          "Sea",
+          "Salinity",
+          "Rain (m)",
+          "Evaporation (m)",
+          "Why"
+        ],
+        "dong": [
+          [
+            "Arabian Sea",
+            "36.4",
+            "0.4",
+            "1.7",
+            "little rain, few rivers"
+          ],
+          [
+            "Bay of Bengal",
+            "32.0",
+            "2.1",
+            "1.6",
+            "heavy rain, large rivers"
+          ],
+          [
+            "North Atlantic",
+            "35.0",
+            "1.4",
+            "1.0",
+            "currents bring salty water"
+          ],
+          [
+            "North Pacific",
+            "32.3",
+            "1.1",
+            "0.5",
+            "more rain than evaporation"
+          ],
+          [
+            "Eastern Mediterranean",
+            "39.1",
+            "0.3",
+            "1.3",
+            "strong evaporation, nearly enclosed"
+          ],
+          [
+            "Black Sea",
+            "18.2",
+            "0.5",
+            "0.9",
+            "large rivers, nearly enclosed"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bien-dong",
+      "ten": "The East Vietnam Sea on the map",
+      "giaiThich": "In January the northeast monsoon brings cold air: the Gulf of Tonkin drops to 20.8 °C while the sea off Ca Mau stays at 25.7 °C. In August most of the East Vietnam Sea is 28–29 °C; only the coast of south-central Vietnam is about 1 °C cooler, through upwelling. In the rainy season the Mekong lowers salinity off its mouths from 33.5 to 32.1."
+    },
+    {
+      "id": "mat-do",
+      "ten": "Where is surface water heaviest?",
+      "giaiThich": "Water is lightest near 6°N, where it is both warm and fresh. Toward the poles it gets colder and heavier: from 5°N to 60°N density rises by 4.6 kg/m³, even though salinity falls. The saltiest Atlantic water has a σ₀ of 25.3; water south of Greenland is fresher but cold, with a σ₀ of 27.3. In winter, surface water there becomes heavy enough to sink deep."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "ban-do-mat-bien-en-q1",
+      "hoi": "On average by latitude, where is the sea surface warmest, and why?",
+      "phuongAn": [
+        "On the equator, because the Sun is always overhead",
+        "Near 6°N, because cold water wells up along the equator",
+        "At 25°N, because there are fewest clouds",
+        "At 20°S, because the southern hemisphere has more ocean"
+      ],
+      "dapAn": 1,
+      "giaiThich": "It is 28.2 °C near 6°N and 27.5 °C on the equator. The trade winds make cold water well up along the equator, most clearly in the eastern Pacific."
+    },
+    {
+      "id": "ban-do-mat-bien-en-q2",
+      "hoi": "Why is the sea surface near 25°N saltier than at 7°N?",
+      "phuongAn": [
+        "Water at 25°N is warmer",
+        "Many large rivers flow in at 25°N",
+        "At 25°N evaporation exceeds rain; at 7°N rain exceeds evaporation",
+        "Water does not evaporate at 7°N"
+      ],
+      "dapAn": 2,
+      "giaiThich": "At 22.5°N there is 0.8 m of rain and 1.8 m of evaporation a year; at 6.5°N, 2.9 m of rain and 1.6 m of evaporation."
+    },
+    {
+      "id": "ban-do-mat-bien-en-q3",
+      "hoi": "Each year the Arabian Sea gets 0.4 m of rain and loses 1.7 m by evaporation; its salinity is 36.4. The surface layer is 50 m thick. With no water flowing in from elsewhere, by about how much would salinity rise in one year?",
+      "phuongAn": [
+        "0.1",
+        "1.0",
+        "1.3",
+        "2.6"
+      ],
+      "dapAn": 1,
+      "giaiThich": "The sea loses 1.7 − 0.4 = 1.3 m of water and keeps its salt: 36.4 × 50/(50 − 1.3) = 37.4, a rise of 1.0. In reality salinity here hardly changes from year to year, because fresher water flows in from elsewhere."
+    },
+    {
+      "id": "ban-do-mat-bien-en-q4",
+      "hoi": "Surface water A: 25 °C, salinity 37.5. Surface water B: 5 °C, salinity 34.7. Take α = 2.1 × 10⁻⁴ (per °C), β = 7.6 × 10⁻⁴ (per unit of salinity) and ρ₀ = 1,025 kg/m³. Which is heavier, and by how much?",
+      "phuongAn": [
+        "A, by 2.1 kg/m³",
+        "A, by 6.5 kg/m³",
+        "B, by 2.1 kg/m³",
+        "B, by 4.3 kg/m³"
+      ],
+      "dapAn": 2,
+      "giaiThich": "B is 20 °C colder, which adds 1,025 × 2.1 × 10⁻⁴ × 20 = 4.3 kg/m³; it is 2.8 fresher, which removes 1,025 × 7.6 × 10⁻⁴ × 2.8 = 2.2 kg/m³. The difference is 2.1 kg/m³."
+    }
+  ]
+}

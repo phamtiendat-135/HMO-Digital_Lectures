@@ -1,6 +1,6 @@
 # ban-do-mat-bien — Bản đồ nhiệt độ, độ muối, mật độ mặt biển
 
-> **Trạng thái: kịch bản chờ chủ bài duyệt (Duyệt 1).** Chưa dựng gì. Bài chỉ được dựng sau khi chủ bài duyệt kịch bản này.
+> **Trạng thái: đã dựng, chờ chủ bài duyệt gộp (Duyệt 2).** Duyệt 1: chủ bài duyệt kịch bản ngày 1/1/2027 ("Duyệt cả hai"). Những chỗ khác kịch bản ghi ở mục 10.
 
 ## 1. Định danh
 
@@ -243,6 +243,28 @@ OISST, WOD, Argo, ERA5 và Natural Earth cho dùng lại khi ghi nguồn. Không
 - Cảnh 6 thêm cặp Địa Trung Hải và Biển Đen ngoài hai cặp trong slide.
 - Dùng "biển phía đông Úc", "ngoài khơi bắc Chile" thay cho tên hải lưu ở phần chữ trên hình; tên hải lưu có trong bài Hải lưu mặt.
 
-## Câu hỏi cho chủ bài
+## 10. Thay đổi khi dựng (sau Duyệt 1)
 
-1. Duyệt 8 cảnh của bài bản đồ mặt biển để mình dựng? — *Đề xuất:* duyệt cả 8 cảnh.
+1. **Cảnh 4 vẽ 4.496 chấm trong 276.005 lần đo**, mỗi ô khoảng 2,5° lấy một lần đo, để chấm không đè kín nhau. Bản đồ độ muối và mọi con số vẫn tính từ đủ số đo, thêm World Ocean Database ở vùng ít phao. Dòng chú thích trên hình ghi rõ.
+2. **Cảnh 4 có thêm hình phao Argo** lặn xuống 2.000 m rồi nổi lên đo, cùng số năm đang chạy (2005–2022).
+3. **Cảnh 6 đổi bản đồ ngay khi bấm**, không trượt từ vùng này sang vùng kia. Mũi tên mưa, bốc hơi vẽ theo tỉ lệ; mũi tên sông, hải lưu không theo tỉ lệ (ghi trên hình).
+4. **Cảnh 7 đổi tháng bằng thanh trượt**, máy không tự chạy qua 12 tháng; phần tự chạy là mũi tên gió. Thêm hai đồ thị 12 tháng: nhiệt độ vịnh Bắc Bộ, ngoài khơi Cà Mau; độ muối vịnh Bắc Bộ, ngoài cửa Mê Công, giữa Biển Đông.
+5. **Cảnh 2, biểu đồ bên phải** vẽ đường của tháng đang chọn nằm trong dải cả năm, thay cho một đường.
+6. **Lưới và độ mịn.** Bản đồ nhiệt độ toàn cầu 1° dựng lại từ trung bình năm và hai dao động (chu kỳ 12 và 6 tháng) của OISST, sai số quân phương 0,13 °C. Số ghi trên hình tính từ số liệu gốc.
+7. **Mật độ** tính bằng đa thức khớp với TEOS-10 (lệch không quá 0,004 kg/m³) nên bài không phải chứa phương trình trạng thái.
+8. **Tên bài liên quan trong phần Giải thích là chữ thường**, không bấm được.
+9. **Ảnh bìa tạm** `animations/ban-do-mat-bien/thumb.webp` vẽ từ chính số liệu của bài: nửa trái nhiệt độ, nửa phải độ muối.
+
+Đã kiểm: 16 test thuần (`tests/ban-do-mat-bien-mo-hinh.spec.js`); chụp 8 cảnh ở mức nhãn đầy đủ và tối giản, hai ngôn ngữ, mọi lựa chọn; vẽ lại cùng một giây cho hình giống hệt; chạy file đã build trong môi trường trang giả lập ở khổ 1024 và 390, không lỗi. **Chưa kiểm:** trình duyệt thật, điện thoại thật.
+
+Video thực tế đề xuất (chưa gắn, chờ chủ bài xem): "NASA | Aquarius: One Year Observing the Salty Seas" (NASA Goddard, 3:17, https://www.youtube.com/watch?v=5xQP_B18vMw); "A year of ocean temperature - 2024" (EUMETSAT, 5:50, https://www.youtube.com/watch?v=oSN_e7OAJ00).
+
+### Prompt ảnh bìa đề xuất (ImageGen)
+
+```text
+4:3 landscape, cover keyframe for a university oceanography lesson about the sea surface: temperature, salinity and density. Realistic photograph look from low Earth orbit, natural daylight, true colours, no neon, no glow, no glass blocks, no black background.
+The curved Earth fills the lower 80% of the frame, tropical ocean in the centre, thin white clouds, a narrow pale blue sky above the horizon.
+The open ocean is divided by one soft white curved boundary running from the top centre to the bottom centre. Left of it the water surface is tinted from warm orange near the equator to deep blue towards the poles. Right of it the surface is tinted in greens, darkest in two broad subtropical bands and pale near the equator.
+In the right foreground one yellow cylindrical ocean float with a thin black antenna has just broken the surface, with small ripples around it, sharply focused.
+No coastlines or islands that can be recognised, no borders, no text, numbers, letters, logos, flags or people. Clear and readable at 400 px wide.
+```

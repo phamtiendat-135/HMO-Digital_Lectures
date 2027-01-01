@@ -1,6 +1,90 @@
 {
   "animations": [
     {
+      "slug": "ban-do-mat-bien",
+      "ten": "Bản đồ nhiệt độ, độ muối, mật độ mặt biển",
+      "hocPhan": "Hải dương học đại cương",
+      "bai": "Bài 3",
+      "moTa": "Vì sao mặt biển chỗ ấm chỗ lạnh, chỗ mặn chỗ nhạt, và nước mặt nặng nhất nằm ở đâu.",
+      "tags": [
+        "nhiệt độ mặt biển",
+        "độ muối",
+        "mật độ nước biển",
+        "mưa",
+        "bốc hơi",
+        "nước trồi",
+        "hải lưu",
+        "Biển Đông",
+        "Argo"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2027-01-01",
+      "phienBan": "1.0.0",
+      "dungLuong": 362787,
+      "giayThumb": 14,
+      "canhThumb": 3,
+      "tomTat": {
+        "kienThuc": [
+          "Mặt biển ấm nhất ở khoảng 6°N và lạnh dần về hai cực.",
+          "Mặt biển mặn nhất ở khoảng 25°, nơi bốc hơi nhiều hơn mưa.",
+          "Hải lưu, nước trồi và nước sông làm hai nơi cùng vĩ độ khác nhau.",
+          "Nước mặt nặng nhất ở vĩ độ cao vì lạnh."
+        ],
+        "kyNang": [
+          "Đọc bản đồ nhiệt độ, độ muối, mật độ mặt biển.",
+          "So mưa với bốc hơi để đoán mặt biển mặn hay nhạt.",
+          "Tách phần của nhiệt độ và phần của độ muối trong mật độ."
+        ],
+        "ungDung": [
+          "Nhận xét nhiệt độ và độ muối Biển Đông theo mùa.",
+          "Giải thích vì sao nước chìm xuống sâu ở Bắc Đại Tây Dương mà không chìm ở Bắc Thái Bình Dương."
+        ]
+      }
+    },
+    {
+      "slug": "ban-do-mat-bien-en",
+      "ten": "Maps of Sea Surface Temperature, Salinity and Density",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Why the sea surface is warm here and cold there, salty here and fresh there, and where surface water is heaviest.",
+      "tags": [
+        "sea surface temperature",
+        "salinity",
+        "seawater density",
+        "rain",
+        "evaporation",
+        "upwelling",
+        "ocean currents",
+        "East Vietnam Sea",
+        "Argo",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2027-01-01",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 362244,
+      "giayThumb": 14,
+      "canhThumb": 3,
+      "tomTat": {
+        "kienThuc": [
+          "The sea surface is warmest near 6°N and gets colder toward both poles.",
+          "The sea surface is saltiest near 25°, where evaporation exceeds rain.",
+          "Currents, upwelling and rivers make two places at the same latitude different.",
+          "Surface water is heaviest at high latitudes because it is cold."
+        ],
+        "kyNang": [
+          "Read maps of sea surface temperature, salinity and density.",
+          "Compare rain with evaporation to tell whether the surface is salty or fresh.",
+          "Separate the parts played by temperature and salinity in density."
+        ],
+        "ungDung": [
+          "Describe how the temperature and salinity of the East Vietnam Sea change with the seasons.",
+          "Explain why water sinks deep in the North Atlantic but not in the North Pacific."
+        ]
+      }
+    },
+    {
       "slug": "bien-dang-song-vo",
       "ten": "Sóng vào bờ: biến dạng và sóng vỡ",
       "hocPhan": "",
