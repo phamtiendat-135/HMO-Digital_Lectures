@@ -79,7 +79,7 @@ const B6 = {
   kin: { M: (tg) => (tg ? khung(20, 104, 1400, 540, -6, 42, 29.5, 47.8) : khung(40, 168, 1360, 432, -6, 42, 29.5, 47.8)), tm: TM.muoiKin, moc: [18, 24, 30, 36, 39], dong: ng('Hai biển gần như kín: một biển rất mặn, một biển rất nhạt', 'Two nearly enclosed seas: one very salty, one very fresh'),
     hai: [{ ten: ng('Địa Trung Hải phía đông', 'Eastern Mediterranean'), ngan: ng('Địa Trung Hải', 'Mediterranean'), h: [20, 34, 32, 36], s: '39,1', mau: '#fff', p: 0.32, e: 1.32, kl: ng('mỗi năm mất 1,0 m nước', 'loses 1.0 m of water a year'), ba: ng('ít sông lớn', 'few rivers') },
       { ten: ng('Biển Đen', 'Black Sea'), h: [29, 38, 42, 45], s: '18,2', mau: C.ink, p: 0.49, e: 0.90, kl: ng('nhận nhiều nước sông', 'large river input'), song: '~350 km³', duoi: true }],
-    sg: [[[26.4, 44.1], [29.6, 45.1]], [[32.8, 47.7], [31.9, 46.4]]], nhan: [[15, 46.6, ng('châu Âu', 'Europe')], [33.5, 38.7, ng('Thổ Nhĩ Kỳ', 'Türkiye')]], sl: [[26, 43.6, 'Danube', 'right'], [33.5, 47.2, 'Dnieper', 'left']] },
+    sg: [[[26.4, 44.1], [29.6, 45.1]], [[32.8, 47.7], [31.9, 46.4]]], nhan: [[15, 46.6, ng('châu Âu', 'Europe')], [33.5, 38.7, ng('Thổ Nhĩ Kỳ', 'Türkiye')]], sl: [[26, 43.6, 'Danube', 'right'], [33.4, 46.5, 'Dnieper', 'left']] },
 };
 /** Mũi tên khối thẳng đứng dài theo lượng nước, vạch sáng chạy dọc thân. */
 function muiTenNuoc(c, x, y0, y1, w, mau, t) {
@@ -165,13 +165,13 @@ export function canh7(c, t, dk) {
     thanhMau(c, nh ? TM.nhietBD : TM.muoiBD, 330, 838, 620, 20, nh ? [18, 20, 22, 24, 26, 28, 30] : [31.5, 32, 32.5, 33, 33.5, 34], nh ? ng('Nhiệt độ (°C)', 'Temperature (°C)') : ng('Độ muối', 'Salinity'), nh ? {} : { d: 1 });
     dongDuoi(c, nh ? ng('Biên độ năm: vịnh Bắc Bộ 9,2 °C, ngoài khơi Cà Mau 4,3 °C', 'Annual range: Gulf of Tonkin 9.2 °C, off Ca Mau 4.3 °C') : ng('Ngoài cửa Mê Công: 33,5 (tháng 1–3) → 32,1 (tháng 7–9)', 'Off the Mekong: 33.5 (Jan–Mar) → 32.1 (Jul–Sep)'), 1, W / 2, 940);
     // hai đồ thị theo tháng
-    for (const [y0, y1, ten, ds, v0, v1, moc, on] of [[196, 496, ng('Nhiệt độ (°C)', 'Temp. (°C)'), [[HAI_DIEM[1], CAM, ng('Cà Mau', 'Ca Mau'), 1, 30.6], [HAI_DIEM[0], XANH, ng('vịnh Bắc Bộ', 'G. of Tonkin'), 7, 21.2]], 18.5, 31.5, [20, 25, 30], nh], [520, 826, ng('Độ muối', 'Salinity'), [[MUOI_3[2], '#6B3FA0', ng('giữa biển', 'central basin'), 99, 33.95], [MUOI_3[1], XANH, ng('vịnh Bắc Bộ', 'G. of Tonkin'), 0, 0], [MUOI_3[0], LUC, ng('cửa Mê Công', 'off Mekong'), 1, 31.35]], 30.9, 34.3, [31, 32, 33, 34], !nh]]) {
+    for (const [y0, y1, ten, ds, v0, v1, moc, on] of [[196, 496, ng('Nhiệt độ (°C)', 'Temp. (°C)'), [[HAI_DIEM[1], CAM, ng('Cà Mau', 'Ca Mau'), 1, 30.6], [HAI_DIEM[0], XANH, [ng('vịnh', 'Gulf of'), ng('Bắc Bộ', 'Tonkin')], 7.6, 24.2]], 18.5, 31.5, [20, 25, 30], nh], [520, 826, ng('Độ muối', 'Salinity'), [[MUOI_3[2], '#6B3FA0', ng('giữa biển', 'central basin'), 99, 33.95], [MUOI_3[1], XANH, ng('vịnh Bắc Bộ', 'G. of Tonkin'), 0, 0], [MUOI_3[0], LUC, [ng('cửa', 'off'), ng('Mê Công', 'Mekong')], 1, 31.72]], 30.9, 34.3, [31, 32, 33, 34], !nh]]) {
       const x0 = 1204, x1 = 1384, X = (k) => lerp(x0, x1, (k - 1) / 11), Y = (v) => lerp(y1 - 48, y0 + 56, (v - v0) / (v1 - v0)); rrect(c, 1144, y0, 268, y1 - y0, 12); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = on ? C.orange : C.line; c.lineWidth = on ? 3 : 1.5; c.stroke();
       if (dayDu()) chu(c, ten, 1278, y0 + 38, { sz: 30, w: 700, align: 'center', color: C.navy, halo: false });
       c.strokeStyle = '#DDE6F0'; c.lineWidth = 1.5; c.beginPath(); for (const v of moc) { c.moveTo(x0, Y(v)); c.lineTo(x1, Y(v)); } c.stroke(); for (const v of moc) soTruc(c, String(v), x0 - 10, Y(v) + 10, { align: 'right' }); for (const k of [1, 6, 12]) soTruc(c, ng('T' + k, 'JFMAMJJASOND'[k - 1]), X(k), y1 - 14, { align: 'center' });
       doan(c, X(m), y0 + 52, X(m), y1 - 48, 'rgba(214,95,0,.5)', 3);
       for (const [d, mau] of ds) { c.beginPath(); d.forEach((v, k) => c.lineTo(X(k + 1), Y(v))); c.strokeStyle = mau; c.lineWidth = 5; c.lineJoin = 'round'; c.stroke(); cham(c, X(m), Y(d[m - 1]), mau, 7); }
-      if (dayDu()) for (const [, mau, s, k, v] of ds) if (v) chu(c, s, k > 12 ? 1402 : X(k) - (k > 5 ? 0 : 2), Y(v), { sz: 30, w: 600, align: k > 12 ? 'right' : k > 5 ? 'center' : 'left', color: mau });
+      if (dayDu()) for (const [, mau, s, k, v] of ds) if (v) [s].flat().forEach((d, i) => chu(c, d, k > 12 ? 1402 : X(k) - (k > 5 ? 0 : 2), Y(v) + i * 32, { sz: 30, w: 600, maxW: k > 1 ? 200 : 118, align: k > 12 ? 'right' : k > 5 ? 'center' : 'left', color: mau }));
     }
   } else thanhMau(c, nh ? TM.nhietBD : TM.muoiBD, 440, 840, 560, 32, nh ? [18, 24, 30] : [32, 33, 34], null, { giua: nh ? 24 : 33 });
 }
