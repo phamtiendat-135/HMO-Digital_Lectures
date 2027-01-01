@@ -255,7 +255,7 @@ OISST, WOD, Argo, ERA5 và Natural Earth cho dùng lại khi ghi nguồn. Không
 8. **Tên bài liên quan trong phần Giải thích là chữ thường**, không bấm được.
 9. **Ảnh bìa tạm** `animations/ban-do-mat-bien/thumb.webp` vẽ từ chính số liệu của bài: nửa trái nhiệt độ, nửa phải độ muối.
 
-Đã kiểm: 16 test thuần (`tests/ban-do-mat-bien-mo-hinh.spec.js`); chụp 8 cảnh ở mức nhãn đầy đủ và tối giản, hai ngôn ngữ, mọi lựa chọn; vẽ lại cùng một giây cho hình giống hệt; chạy file đã build trong môi trường trang giả lập ở khổ 1024 và 390, không lỗi. **Chưa kiểm:** trình duyệt thật, điện thoại thật.
+Đã kiểm: 16 test thuần (`tests/ban-do-mat-bien-mo-hinh.spec.js`); chụp 8 cảnh ở mức nhãn đầy đủ và tối giản, hai ngôn ngữ, mọi lựa chọn; vẽ lại cùng một giây cho hình giống hệt; chạy file đã build trong môi trường trang giả lập ở khổ 1024 và 390, không lỗi. Sau khi lên trang (1/1/2027) đã mở trang thật trong trình duyệt: đủ 8 cảnh, bản Việt và bản Anh, khổ máy tính và khổ hẹp 500 px. **Chưa kiểm:** điện thoại thật.
 
 Video thực tế (`video-lien-quan.json`, chọn ngày 1/1/2027):
 

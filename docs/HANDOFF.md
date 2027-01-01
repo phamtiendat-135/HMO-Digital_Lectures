@@ -1,189 +1,218 @@
-# HANDOFF: Kho học liệu số HMO (chuyển sang phiên mới)
+# HANDOFF: Kho học liệu số Hải dương học
 
-> Ghi chú 15/12/2026: các bản HTML gốc trong `_nguon/` đã được gỡ khỏi repo để kho gọn trước khi công bố (prompt gốc chuyển sang `docs/prompt-goc/`); ghi chú làm việc trong `docs/superpowers/` và `docs/codex/` cũng đã gỡ. Đường dẫn `_nguon/…` dưới đây là bản lưu trong lịch sử git; lấy lại bằng `git show 54e70d2:"_nguon/<tên file>"`.
+**Bàn giao ngày 1/1/2027**, viết trên nhánh đang chạy trang ở commit `d623d97` (PR #60). Người phụ trách: TS. Phạm Tiến Đạt.
 
+Phiên mới đọc tệp này trước, rồi đọc `docs/STANDARDS.md` khi bắt tay vào dựng. Tệp này thay bản ngày 30/11/2026; cần xem bản cũ thì chạy `git show d623d97:docs/HANDOFF.md`. Các cổng G0–G3 và "chặng" nhắc trong `audit/` thuộc giai đoạn đó; nay chỉ còn hai lần duyệt: kịch bản và bản thử (`docs/QUY_TRINH_TAO_ANIMATION.md`). Codex không làm theo tệp này, Codex theo `AGENTS.md`.
 
-Cập nhật: 30/11/2026. **G2 ĐÃ DUYỆT (19/11). Đang ở chặng 4 (làm lại từ đầu ngày 30/11).** Người phụ trách: TS. Phạm Tiến Đạt (Phó Chủ nhiệm Khoa KTTV&HDH, HUS-VNU).
+Ba điều hay nhầm nhất:
 
-Phiên mới đọc file này trước tiên, rồi làm tiếp từ mục 6. **Không hỏi lại những gì đã chốt ở mục 3.**
+1. Trang web chạy từ nhánh `claude/relaxed-meitner-q01202`, không phải `main`.
+2. Duyệt kịch bản **không** phải duyệt gộp. Mỗi lời duyệt gộp chỉ dùng cho đúng PR thầy nhắc tới.
+3. Không xóa tệp nào, không xóa nhánh nào.
 
 ---
 
-## 1. Bối cảnh
+## 1. Kho này là gì
 
-- Repo `phamtiendat-135/HMO-Digital_Lectures` là repo **public**, xuất bản bằng GitHub Pages tại https://phamtiendat-135.github.io/HMO-Digital_Lectures/
-- Nhánh làm việc là `claude/relaxed-meitner-q01202`, và chỉ được push lên nhánh này. PR nháp: https://github.com/phamtiendat-135/HMO-Digital_Lectures/pull/1
-- Mục tiêu: chuyển 9 file HTML gốc trong `_nguon/` thành các animation học liệu dùng chung một bộ khung. Hai nhóm người dùng:
-  - Sinh viên năm 1–3 tự học trên điện thoại Android tầm trung (màn dọc 360–430 px, mạng 4G).
-  - Giảng viên trình chiếu trên máy chiếu 4:3 (1024×768).
-- Quy trình gồm 4 cổng bắt buộc dừng lại chờ duyệt: G0 (thiết kế) → G1 (spec + phân tầng) → **G2 (3 pilot)** → G3 (trang kho + sổ điểm). Ngoài 4 cổng này thì làm tiếp, không hỏi lặt vặt.
-- **G2 đã duyệt ngày 19/11/2026** (cả 9 điểm theo phương án đang dùng; đã ghi vào spec 3 pilot và TRIAGE mục 7, commit 52e8868…effd378). **Đang ở chặng 4:** 5 animation T2 còn lại. Sau chặng 4 là chặng 5 rồi dừng ở G3.
+- Repo công khai `phamtiendat-135/HMO-Digital_Lectures`, trang web: https://phamtiendat-135.github.io/HMO-Digital_Lectures/
+- Mỗi bài là một tệp HTML tự chứa `animations/<slug>/index.html`, ghép từ `src/<slug>/`, `noidung/<slug>.json` và bộ khung `lib/`.
+- Hai nhóm người dùng: sinh viên tự học trên điện thoại Android tầm trung (màn dọc 360–430 px, mạng 4G); giảng viên trình chiếu trên máy chiếu 4:3 (1024 × 768).
+- Kho là dự án cá nhân của thầy Đạt. Tên kho, người phát triển, chủ bản quyền, tên đơn vị và logo chỉ khai ở `lib/ten-kho.js`; tên đơn vị và logo đang để trống theo yêu cầu của thầy.
 
-## 2. Tài liệu phải đọc trước khi làm
-
-| File | Nội dung |
+| Cần gì | Xem ở đâu |
 |---|---|
-| `docs/DE_BAI_GOC.md` | Nguyên văn đề bài gốc (prompt điều phối), có bảng các điểm đã đổi ở G0/G1 |
-| `docs/superpowers/specs/2026-11-13-kho-hoclieu-so-design.md` | Thiết kế đã duyệt ở G0 (slug, 3 mức dùng, kiến trúc khung, chấm điểm) |
-| `docs/STANDARDS.md` | Chuẩn bắt buộc cho worker: hợp đồng `HMO.dangKy`, noidung, cỡ chữ, ngôn ngữ, test, git, báo cáo |
-| `audit/TRIAGE.md` | Phân tầng T1/T2/T3, quyết định G1 ghi ở đầu file, 21 câu hỏi khoa học ở mục 7 |
-| `audit/STATUS.md`, `audit/REVIEW_LOG.md` | Trạng thái từng slug, nhật ký nghiệm thu (hiện còn trống) |
-| `audit/TECH.md`, `audit/screens/<slug>/` | Kiểm kê kỹ thuật bản gốc, ảnh chụp bằng chứng |
-| `specs/<slug>.md` | Spec 9 mục cho 8 slug |
-| `docs/superpowers/plans/2026-11-15-chang-2-3-khung-va-pilot.md` | Kế hoạch chặng 2–3 |
-| `.claude/agents/anim-{3d,2d,label,reviewer}.md` | Định nghĩa 4 agent, gọi bằng `subagent_type` cùng tên |
+| Chuẩn bắt buộc khi dựng (hợp đồng `HMO.dangKy`, cỡ chữ, nhãn, ngôn ngữ) | `docs/STANDARDS.md` |
+| Quy trình từ phiếu tới lúc lên trang | `docs/QUY_TRINH_TAO_ANIMATION.md`, khung kịch bản `docs/MAU_SPEC_ANIMATION_MOI.md` |
+| Trạng thái từng bài, nhật ký nghiệm thu | `audit/STATUS.md`, `audit/REVIEW_LOG.md` |
+| Kịch bản, nguồn số liệu, thay đổi khi dựng của từng bài | `specs/<slug>.md` |
+| Tọa độ các đảo, đá | `specs/toa-do-dao.md` |
+| Video trong bài; bình luận và trang quản lý | `docs/HUONG_DAN_VIDEO.md`; `docs/HUONG_DAN_BINH_LUAN.md` |
+| Ảnh bìa và prompt ảnh bìa | `assets/thumb-ai/`, `assets/thumb-ai/PROMPTS.md` |
+| Bốn agent dựng và nghiệm thu | `.claude/agents/anim-{2d,3d,label,reviewer}.md` |
 
-## 3. Quyết định đã chốt (không hỏi lại)
+## 2. Tình trạng ngày 1/1/2027
 
-1. **Không phân loại theo học phần.** Slug chỉ đặt theo chủ đề; `hocPhan` và `bai` là trường trong `manifest.json`, để trống cho TS. Đạt điền sau.
-2. **Có 3 mức dùng:** Chỉ xem, Tự luyện (mở sau khi xem tới cảnh cuối), Tính điểm. Mức Tính điểm chỉ bật khi URL có `?lop=<mã lớp>`.
-3. **Cách A:** bộ khung dùng chung (`lib/khung.js`) được ghép vào lúc build, mỗi animation ra một file HTML tự chứa.
-4. `luc-tao-trieu` là **một** animation gồm 7 cảnh tự do (slide 06–12 của bản gốc).
-5. G0 đã duyệt.
-6. G1 đã duyệt, đồng ý cả ba đề xuất:
-   - Pilot là `luc-tao-trieu` (T3), `kenh-sofar` (T2) và `hat-nuoc-quay-vong` (T2, thay cho một pilot T1).
-   - `su-hinh-thanh-bao` được dựng lại và xếp cuối hàng.
-   - `chu-ky-trieu-mat-trang` đổi slug thành `chu-ky-trieu-18-6-nam`, tên hiển thị "Chu kỳ triều 18,6 năm và 4,4 năm", tag "nâng cao".
-7. Không phát hành `_nguon/Chu ky trieu Mat Trang.html`, vì đó là bản cũ đã có bản `-latest`.
+### Đã lên trang: 15 bài, mỗi bài có bản Việt và bản Anh (`<slug>-en`)
 
-## 4. Trạng thái 3 pilot (cập nhật 19/11/2026: cả 3 approved, đã merge)
-
-> Ba nhánh `anim/*` đã push lên origin. Cách tạo lại worktree: xem mục 11. Mọi commit của phiên này đã push.
-
-| Slug | Tầng | Nhánh / commit cuối | Dung lượng | Test | Tình trạng |
-|---|---|---|---|---|---|
-| `kenh-sofar` | T2 | đã merge vào nhánh chính (94484e6) | 137.906 B | 15/15 | **approved**. Lần 1 KHÔNG ĐẠT (4 mục), lần 2 ĐẠT. |
-| `hat-nuoc-quay-vong` | T2 | đã merge vào nhánh chính | 117.506 B | 15/15 | **approved**. Lần 1 và 2 KHÔNG ĐẠT, lần 3 ĐẠT. |
-| `luc-tao-trieu` | T3 | đã merge vào nhánh chính (19/11, từ 0954a70) | 638.724 B | 22 đạt + 2 bỏ qua | **approved**. Lần 1–4 KHÔNG ĐẠT, lần 5 ĐẠT (1.440 trạng thái 3D, 0 vi phạm). Chi tiết 5 vòng: REVIEW_LOG. |
-
-## 5. Bảy điểm (a)–(g) từ báo cáo `kenh-sofar`: ĐÃ XỬ LÝ XONG
-
-| # | Đã làm | Commit |
+| Slug | Tên ngắn | Học phần, bài đã ghi |
 |---|---|---|
-| (a) | Mọi chế độ mở ở trạng thái dừng; test + STANDARDS mục 2 | 4548519 |
-| (b) | Spec S-02: ρ, →, ≈ rơi font hệ thống được chấp nhận ("°", "³" vẫn trong font nhúng) | d984fd9 |
-| (c) | Trường `bang` cho cảnh, dựng `<table>` bằng textContent, build kiểm cấu trúc; kenh-sofar chuyển bảng 13 mức sang `bang` | a88e69c, dc96df9 |
-| (d) | STANDARDS: thuộc tính SVG trong JSX viết kebab-case | 240aab9 |
-| (e) | Test chặn `window.__` (trừ `__THREE__`); xoá `window.__sofar` | e1dbbaf, bc42819 |
-| (f) | Spec: 3,7° ở 1.300 m | 3bf59c1 |
-| (g) | Ghi chú vào REVIEW_LOG | 07e8a36 |
+| `tinh-chat-nuoc-bien` | Tính chất của nước biển và vai trò với khí hậu | HDHDC, Bài 3 |
+| `ban-do-mat-bien` | Bản đồ nhiệt độ, độ muối, mật độ mặt biển | HDHDC, Bài 3 |
+| `phan-tang-nuoc-bien` | Nhiệt độ, độ muối, mật độ theo độ sâu | HDHDC, Bài 3 |
+| `kenh-sofar` | Kênh SOFAR | HDHDC, Bài 4 |
+| `hat-nuoc-quay-vong` | Sóng biển: hạt nước quay vòng | HDHDC, Bài 5 |
+| `song-than-hut-chim` | Sóng thần do động đất tại đới hút chìm | HDHDC, Bài 5 |
+| `luc-tao-trieu` | Lực tạo triều (bài 3D duy nhất, có bản 2D dự phòng) | HDHDC, Bài 6 |
+| `dong-trieu` | Dòng triều | HDHDC, Bài 6 |
+| `hai-luu-mat` | Hải lưu mặt | HDHDC, Bài 7 |
+| `hoan-luu-nhiet-muoi` | Dòng chảy biển sâu | HDHDC, Bài 7 |
+| `hieu-ung-coriolis` | Hiệu ứng Coriolis | HDHDC, chưa có số bài |
+| `van-chuyen-ekman` | Vận chuyển Ekman | HDHDC, chưa có số bài |
+| `bien-dang-song-vo` | Sóng vào bờ: biến dạng và sóng vỡ | để trống |
+| `khuc-xa-song` | Khúc xạ sóng | để trống |
+| `chu-ky-trieu-18-6-nam` | Hai chu kỳ nhiều năm của Mặt Trăng | để trống |
 
-**Thay đổi khung và chuẩn khác trong phiên này:**
-- Thông báo "đang hiển thị bản 2D" tự ẩn sau 6 s; có test tự động chạy bản dự phòng 2D cho mọi animation 3D (5c60c96).
-- STANDARDS mục 3: "40–60 từ" = **tối đa 67 tiếng** theo `split(/\s+/)` (db254d1).
-- STANDARDS mục 4: cảnh có `dieuKhien` thì từ y = 900 trở xuống chỉ đặt nội dung hiện suốt cảnh.
-- STANDARDS mục 4: **quy tắc đặt nhãn trên hình động** (1519f8d): nhãn gắn ổn định theo hình học, không dò chỗ theo khung; cấm chồng chữ và vật chính; được chồng nét phụ nếu có viền sáng ≥ 4 px.
-- Spec kenh-sofar câu 2: 87 bar, không phải 86 (759aa9d).
+HDHDC là Hải dương học đại cương. Cả 15 bài có trạng thái `approved` trong `audit/STATUS.md`; `video-lien-quan.json` có 24 video.
 
-## 6. Việc tiếp theo: chặng 4
+### Chưa lên trang
 
-**Trạng thái các luồng việc (30/11/2026, giao lại từ đầu; 3 nhánh đã push lên origin).** Tối đa 3 agent song song; đang chạy đủ 3 (agent `anim-*` không nạp được nên chạy `general-purpose` kèm thân định nghĩa agent). Mốc test nhánh chính 30/11: 109 đạt, 14 bỏ qua (1,9 phút).
+| Việc | Ở đâu | Đang chờ gì |
+|---|---|---|
+| `su-hinh-thanh-bao` (Sự hình thành bão) | `specs/su-hinh-thanh-bao.md`; trang chủ hiện thẻ "Sắp có" | **Thầy đang tạm dừng. Hỏi thầy trước khi đụng vào.** |
+| Các đới gió | PR nháp #56, nhánh `claude/project-thread-28ms7b`: ba bản xem thử tiếng Việt `_doi-gio-1`, `_doi-gio-2`, `_doi-gio-3`, kịch bản `docs/kich-ban/cac-doi-gio.md` | Chờ người đề xuất chọn hướng. Chọn xong: đặt tên bài chính thức, chuyển kịch bản vào `specs/`, làm bản tiếng Anh và ảnh bìa, rồi xin thầy duyệt gộp |
+| `nuoc-dang-do-bao` (Nước dâng do bão) | Nhánh `anim/nuoc-dang-do-bao` (`b2033e1`), chưa có PR; đã có cả bản Việt và bản Anh | Số liệu cho cảnh 9, xem mục 3 |
 
-| Luồng | Agent | Worktree / nhánh cục bộ | Ghi tiến độ (scratchpad) | Tình trạng |
-|---|---|---|---|---|
-| Bộ quét nhãn chung | general-purpose | `../wt/quet-nhan`, `tools/quet-nhan` | `quet-nhan/ghichu.md` | đang làm |
-| `song-than-hut-chim` (1/5) | anim-2d | `../wt/song-than-hut-chim`, `anim/song-than-hut-chim` | `lam-song-than-hut-chim/ghichu.md` | đang làm |
-| `bien-dang-song-vo` (2/5) | anim-2d | `../wt/bien-dang-song-vo`, `anim/bien-dang-song-vo` | `lam-bien-dang-song-vo/ghichu.md` | đang làm |
+## 3. Việc còn mở
 
-**30/11/2026:** container cũ bị thu hồi, 3 worktree chặng 4 (`tools/quet-nhan`, `anim/song-than-hut-chim`, `anim/bien-dang-song-vo`) chưa push nên **mất hết**; chặng 4 làm lại từ đầu. Cùng ngày TS. Đạt **cho phép push mọi nhánh chặng 4** (`anim/<slug>` của 5 slug T2 và `tools/quet-nhan`). Quy tắc mới: push nhánh ngay khi tạo và sau mỗi commit WIP (sau từng nhóm S-xx).
+**Cần thầy quyết hoặc cho số**
 
-**Giao cho Codex (TS. Đạt chốt 30/11/2026):** `su-hinh-thanh-bao` (task Codex 1) và `khuc-xa-song` (task Codex 2, chạy sau khi task 1 push được). Claude KHÔNG dựng hai slug này; trưởng nhóm nghiệm thu chéo bản Codex bằng reviewer độc lập như mọi slug khác. Codex được tạo ảnh nền trang trí tĩnh (WebP ≤ 60 KB/ảnh, tổng ≤ 150 KB, không chữ/số/bản đồ); hình mang nội dung vẫn vẽ vector theo ve(t). Claude giữ `song-than-hut-chim`, `bien-dang-song-vo`, rồi `chu-ky-trieu-18-6-nam`.
+1. **Tọa độ quần đảo Hoàng Sa, quần đảo Trường Sa.** Bài đang dùng 13 điểm và 20 điểm, đối chiếu hai nguồn mở (`specs/toa-do-dao.md`). Thầy sẽ tự đối chiếu với số liệu chính thức. Có số mới thì sửa bảng này và mọi bài có chấm đảo: tìm bằng `grep -rln "PARACEL\|SPRATLY\|Hoàng Sa" src/`.
+2. **Cảnh 9 của `nuoc-dang-do-bao`.** Cần kết quả của một bài báo dùng mô hình SCHISM hoặc vệ tinh SWOT: tên bão, năm, đường đi, khí áp tâm, gió lúc vào bờ, trạm đo, nước dâng lớn nhất, giờ đỉnh so với giờ triều, DOI. Ngoài ra chưa có nguồn cho khí áp môi trường 1.010 hPa, hệ số cản 2,5 × 10⁻³, biên độ triều minh họa 1,5 m; bài chưa đối chiếu với bài giảng; bản Anh còn `in-review`; một video chưa có tên thật.
+3. **Học phần và số bài còn trống** ở 5 bài (bảng trên). Đề nghị, chờ thầy xác nhận: Coriolis là Bài 2; sóng vào bờ và khúc xạ là Bài 5; chu kỳ triều là Bài 6; Ekman là Bài 7. Sửa trường `hocPhan`, `bai` trong `noidung/<slug>.json` rồi dựng lại bài và trang chủ.
+4. **README và nhánh `main`.** `main` là nhánh mặc định nhưng dừng ở 13/12/2026, chậm hơn 270 commit và chưa có README. PR #1 (đưa nhánh đang chạy vào `main`) đang xung đột. Chưa có quyết định, đừng tự làm.
+5. **Số chưa có nguồn** của các bài cũ: tên giáo trình cho `hat-nuoc-quay-vong`; độ sâu đáy tại 12,0°N, 114,5°E và cột độ muối của phao trong `kenh-sofar`; dung tích hồ Hòa Bình trong `song-than-hut-chim`. Danh sách đầy đủ: mục 7 của `audit/TRIAGE.md` và phần cuối từng spec. Chưa có nguồn thì không hiển thị.
 
-**Thumbnail (TS. Đạt chốt 30/11/2026, thay cách chụp màn hình ghi ở spec G1):** Codex tạo ảnh bìa AI cho cả 8 bài (task Codex 3), nhánh `codex/thumbnails`, file `assets/thumb-ai/<slug>.webp` (800×600, ≤ 40 KB) + `assets/thumb-ai/PROMPTS.md`. Trang kho chặng 5 dùng ảnh này; thiếu ảnh thì dùng ảnh chụp theo `canhThumb`/`giayThumb` như cũ. Duyệt ảnh: TS. Đạt TỰ DUYỆT từng ảnh bằng mắt. Trưởng nhóm chỉ kiểm máy móc (đúng 8 file, 800×600, ≤ 40 KB, chỉ đụng assets/thumb-ai/) rồi gửi Thầy trang xem 8 ảnh kèm dòng mô tả vật lý; chỉ merge các ảnh Thầy duyệt.
+**Cần kiểm tay**
 
-**Nguyên tắc mới (TS. Đạt chốt 30/11/2026): làm TỪNG bài một, xong bài nào chốt (nghiệm thu đạt + merge + STATUS approved) bài đó rồi mới mở bài sau.** Đã tạm dừng `bien-dang-song-vo` (commit cuối c11aa55, đã push) và bộ quét nhãn (WIP đã push trên `tools/quet-nhan`). `song-than-hut-chim` approved 30/11 (nghiệm thu lần 3). Bài đang tập trung: `bien-dang-song-vo` (làm tiếp từ c11aa55). Thứ tự sau đó: `bien-dang-song-vo` → `khuc-xa-song` → `chu-ky-trieu-18-6-nam` → `su-hinh-thanh-bao`. Task Codex dựng bài (1, 2) và thumbnail (3) chờ tới lượt; Codex chỉ chạy task 5 (nguồn hồ Hòa Bình, phục vụ bài đang làm).
+6. **Video trong ba bài Bài 3** (6 video): khối video hiện đúng, cả bốn video thêm ngày 1/1/2027 đều cho phép nhúng, nhưng chưa xác nhận bấm phát là chạy, vì YouTube không phát được trong trình duyệt đám mây. Video nào không chạy thì thay trong `video-lien-quan.json`, không cần dựng lại.
+7. **Chưa có xác nhận bài nào đã được xem trên điện thoại thật.** Ba bài Bài 3 đã xem trang thật đủ các cảnh, bản Việt và bản Anh, ở khổ máy tính và khổ hẹp 500 px; các bài khác mới xem lại một phần ngày 31/12/2026.
 
-**Thứ tự việc:**
-1. Bộ quét xong: trưởng nhóm chạy `npm test` (≤ 4 phút) và `npm run quet-nhan` trên nhánh `tools/quet-nhan`, kiểm 3 trang mẫu lỗi làm test trượt đúng; merge vào nhánh chính, push; báo 2 worker merge nhánh chính vào nhánh của họ và chạy `npm run quet-nhan -- <slug>`.
-2. Mỗi worker xong: nghiệm thu bằng `anim-reviewer` MỚI (prompt theo mẫu các lần nghiệm thu luc-tao-trieu: spec, STANDARDS mục 4 quy tắc 1–6, bộ quét chung, quét chữ đè vật chính bằng tay, tính lại số, ve(t), 3 lệnh). ĐẠT thì merge vào nhánh chính (manifest xung đột: `git checkout --theirs manifest.json && node tools/build.mjs`), STATUS approved, REVIEW_LOG, `npm test`, push.
-3. Khi có chỗ trống: `khuc-xa-song` (3/5), rồi `chu-ky-trieu-18-6-nam` (4/5), cuối cùng `su-hinh-thanh-bao` (5/5, dựng lại). Prompt worker: theo mẫu đã giao cho `song-than-hut-chim` (quy tắc nhãn từ đầu, tự quét, commit WIP, ghichu.md).
-4. Xong 5/5: sang chặng 5 (mục 7), rồi **DỪNG ở G3**.
+**Lỗi nhỏ và việc để sau**
 
-**Bài học từ chặng 3** (đã đưa vào prompt worker):
-- Quy tắc nhãn STANDARDS mục 4 (1–6) áp dụng từ bản đầu; worker nộp kết quả quét nhãn cùng bản đầu tiên.
-- Reviewer phải quét phóng/điều khiển ở **mọi** trạng thái đặt sẵn, không chỉ trạng thái ban đầu.
-- `luc-tao-trieu` mất 5 vòng nghiệm thu: 2 vòng vì quy tắc nhãn chốt muộn, 1 vòng vì nhãn bám vật trong 3D, 1 vòng vì lỗi nhỏ còn sót.
+8. Cửa sổ máy tính hẹp có thanh cuộn dọc thì hình bị che 15 px bên phải, vì `#hmo-app` rộng `100vw` trong `lib/khung.css`. Điện thoại không bị. Sửa ở đây là sửa bộ khung, phải dựng lại cả kho.
+9. Ba bài Bài 3 đang dùng ảnh bìa tạm vẽ từ cảnh của bài. Prompt ảnh bìa nằm ở mục 10 của từng spec; có ảnh thì đặt ở `assets/thumb-ai/<slug>.webp` (800 × 600).
+10. Điểm câu hỏi chưa được lưu: `soDiemUrl` trong `config.js` để trống, `apps-script/` và `docs/HUONG_DAN_SO_DIEM.md` chưa viết.
+11. Tên cũ của kho và tên đơn vị còn trong `docs/`, `skills/` (kèm tệp ZIP), `AGENTS.md`, `.claude/agents/` và mẫu Issue. Chưa được yêu cầu sửa.
 
-## 6b. G2: ĐÃ DUYỆT (19/11/2026)
+## 4. Cách làm với thầy
 
-TS. Đạt duyệt cả 9 điểm theo phương án đang dùng (xem `docs/G2_TOM_TAT.md` mục 5). Đã ghi vào: `specs/luc-tao-trieu.md`, `specs/hat-nuoc-quay-vong.md`, `specs/kenh-sofar.md` (mục "Quyết định ở G2") và `audit/TRIAGE.md` mục 7 (mọi phương án đề xuất được duyệt; số còn chờ "Thầy xác nhận/cho số" vẫn là `[CẦN NGUỒN]`, không hiển thị).
+1. Việc mới bắt đầu bằng **kịch bản** `specs/<slug>.md` trong một PR nháp. Dừng, chờ thầy duyệt kịch bản.
+2. Thầy duyệt kịch bản rồi mới **dựng**, bản Việt trước, bản Anh dùng chung mã.
+3. Chụp ảnh từng cảnh, cả kiểu máy tính và kiểu điện thoại, hai ngôn ngữ; tự soát, rồi **gửi ảnh cho thầy** kèm số PR.
+4. Chờ thầy nói duyệt **đúng PR đó**. Lời duyệt kịch bản, hay lời duyệt PR khác, không tính. Thầy đã duyệt thì gộp luôn, không hỏi lại.
+5. Trước mỗi lần đẩy hoặc gộp: `git fetch origin`, xem nhánh đang chạy có commit mới không và có ai mở PR nào sửa cùng tệp không.
+6. Trước khi gộp: hai dòng của bài trong `audit/STATUS.md` là `approved`, chạy lại `node tools/trang-chu.mjs`, kiểm tra "Quét từ cấm" xanh, chuyển PR khỏi trạng thái nháp, gộp kiểu **squash** vào `claude/relaxed-meitner-q01202`.
+7. Chờ GitHub Pages 1–2 phút rồi **mở trang thật**: trang chủ, bài mới, bản Việt và bản Anh, khổ rộng và khổ hẹp, đi hết các cảnh. Báo thầy những gì đã xem và chưa xem được.
 
-Việc TS. Đạt tự làm: bật GitHub Pages từ nhánh `claude/relaxed-meitner-q01202` (hướng dẫn ở tóm tắt G2 mục 3) để cho sinh viên xem 3 pilot. Từ container không kiểm được Pages (github.io bị chặn).
+Những điều cần nhớ:
 
-Kết hợp Codex/ChatGPT (gói Business), dự kiến sau: Codex review chéo PR hoặc làm một slug riêng, kèm `AGENTS.md` trỏ tới STANDARDS; ChatGPT cho phác cảnh, ảnh truyền thông, không cho số liệu hay bản đồ.
+- Spec nằm trong `specs/` của nhánh đang chạy thì trang chủ **tự hiện thẻ "Sắp có"**. Muốn chưa hiện thì giữ trong PR nháp. Mọi tệp `.md` trong `specs/` đều thành thẻ, trừ `toa-do-dao.md`; ghi chú khác thì đặt ở `docs/`.
+- Thư mục bắt đầu bằng gạch dưới (`src/_…`) không bị dựng khi chạy `node tools/build.mjs` cho cả kho. Dựng riêng, ví dụ `node tools/build.mjs _doi-gio-1`, thì `manifest.json` bị ghi thêm một mục: chạy `git checkout -- manifest.json` sau đó, và không commit `animations/_…`.
+- **Không gộp lại các nhánh cũ.** Kho gộp kiểu squash nên nhánh cũ trông như chưa gộp, dù nội dung đã lên trang. Chỉ ba nhánh có nội dung chưa lên trang: `claude/project-thread-28ms7b` (PR #56), `anim/nuoc-dang-do-bao` (đã gồm `codex/nuoc-dang-do-bao-do-hoa`), `tools/quet-nhan` (bộ quét nhãn làm dở từ 30/11). PR #4 chỉ là tài liệu giao việc cho Codex ngày 12/12, đã cũ.
+- Nhánh `anim/nuoc-dang-do-bao` xung đột với nhánh đang chạy ở 5 tệp: `assets/thumb-ai/PROMPTS.md`, `audit/STATUS.md`, `index.html`, `manifest.json`, `video-lien-quan.json`. Tạo nhánh mới từ nhánh đang chạy rồi đưa nội dung bài sang; `index.html` và `manifest.json` là tệp sinh ra, dựng lại chứ không sửa tay.
+- Người dựng bài không sửa `lib/`, `tools/`, `config.js` hay tệp của bài khác. Việc cần sửa bộ khung thì tách thành PR riêng và nói rõ với thầy.
+- Commit tiếng Việt, mỗi commit một việc. Không ghi tên model AI trong commit, PR hay mã. Không để liên kết phiên làm việc trong commit hay PR.
+- Repo công khai: không đưa danh sách sinh viên, mã số, điểm, email, thông tin của cán bộ khác, liên kết tài liệu riêng hay khóa bí mật vào kho.
 
-**Phân vai (TS. Đạt chốt ngày 18/11/2026):**
-- Phiên chính chạy [mô hình bậc 1] ở mức effort **high**, giữ vai trưởng nhóm: chỉ huy, điều phối, giao việc, đọc báo cáo, merge, push, ghi STATUS/REVIEW_LOG. Việc dựng animation và nghiệm thu giao cho agent.
-- Bốn agent giữ nguyên vai trò. `anim-3d` và `anim-reviewer` đổi sang cùng model với `anim-2d` (alias trong frontmatter), bỏ hẳn model cũ vì model đó đòi usage credits và làm cả 3 agent dừng ngay lúc khởi động. `anim-label` giữ nguyên.
-- Nếu `subagent_type: anim-*` báo không tìm thấy (phiên khởi động trước khi có `.claude/agents/`), dùng `general-purpose`, chép nguyên văn phần thân file định nghĩa agent vào đầu prompt và đặt `model` đúng như frontmatter.
+## 5. Yêu cầu nội dung
 
-**Quy tắc chạy agent:** tối đa 3 agent song song. Phiên 18–19/11 đã chạm hạn mức 5 giờ 7 lần (lần đầu 05:53 UTC); worker bị dừng thì trưởng nhóm lưu phần dở thành commit WIP rồi gửi tiếp bằng SendMessage. Container cũng đã khởi động lại một lần và làm mất 2 reviewer đang chạy: dặn reviewer ghi kết quả dở vào `ghichu.md` trong thư mục scratchpad của nó sau mỗi bước. Worktree `../wt/*` và scratchpad vẫn còn sau khi container khởi động lại. Dặn mỗi agent commit WIP sau từng nhóm S-xx, vì hạn mức 5 giờ và hạn mức tuần đã nhiều lần cắt ngang worker. Nếu một agent bị dừng, gửi tiếp bằng SendMessage sau khi hạn mức hồi lại, không tạo agent mới.
+- Chỉ dùng **"Biển Đông"** trong tiếng Việt và **"East Vietnam Sea"** trong tiếng Anh, kể cả trong tên tệp, chú thích và tên video. Nguồn có tên gọi khác thì chỉ dẫn DOI.
+- Mọi bản đồ có một phần Biển Đông phải có **Quần đảo Hoàng Sa (Việt Nam)** và **Quần đảo Trường Sa (Việt Nam)**, kể cả ở kiểu nhãn điện thoại. Chấm đảo theo `specs/toa-do-dao.md`.
+- Bản đồ dùng **số liệu thật có nguồn**, không vẽ tay: đường bờ Natural Earth 1:10 triệu cho bản đồ khu vực, trường gió, nhiệt độ, độ muối từ số liệu tái phân tích hoặc số đo. Mốc so sánh về chất lượng là bản đồ của bài Sóng thần.
+- Mọi con số có nguồn và được tính lại bằng mã. Chưa có nguồn thì ghi `[CẦN NGUỒN]` trong spec và không hiển thị. Chỗ nào khác với bài giảng của thầy thì nói rõ, không lặng lẽ sửa.
+- Chữ cho sinh viên viết tự nhiên như giáo trình: không khẩu hiệu, không giọng quảng cáo, không mục kiểu "Học được gì". Giải thích mỗi cảnh tối đa 67 tiếng; đúng 4 câu hỏi.
+- Dùng "độ muối". Số viết kiểu Việt Nam: 1.483,5 m/s. Vĩ độ, kinh độ ghi °N, °S, °E, °W.
+- Không ghi tên Khoa, tên Trường, chữ HMO hay logo trong bài. Tên kho chỉ lấy từ `lib/ten-kho.js`.
+- Video: 1–2 video mỗi bài, xem hình trước khi dùng; bản đồ trong video không được có tên gọi khác của Biển Đông hay đường vẽ trên biển.
 
-## 7. Các chặng sau G2
-
-- **Chặng 4:** 5 animation T2 còn lại, theo thứ tự `song-than-hut-chim`, `bien-dang-song-vo`, `khuc-xa-song`, `chu-ky-trieu-18-6-nam`, và `su-hinh-thanh-bao` cuối cùng (dựng lại).
-- **Chặng 5:**
-  - Trang kho `index.html` gồm:
-    - tìm kiếm không phân biệt dấu;
-    - lọc theo tầng và tag;
-    - nhãn dung lượng;
-    - nút sao chép link và mã QR;
-    - bộ tạo link/QR lớp `?lop=`.
-  - Mỗi animation có `thumb.webp` (chụp theo `canhThumb`/`giayThumb`) và `qr.svg`.
-  - Sổ điểm: `apps-script/Code.gs` và `docs/HUONG_DAN_SO_DIEM.md`. Kết quả ghi vào sheet DanhSach / KetQua / TongHop. TongHop chỉ tính lần làm đầu tiên; mã `lop` phải khớp cột "Mã lớp" trong sheet DanhSach.
-  - Hạ tầng: `.github/workflows/pages.yml` (build, test, quét từ cấm trên bản phát hành), `.nojekyll`, README tiếng Việt có ghi giới hạn của sổ điểm.
-  - Sau đó **dừng ở G3**.
-- **Chặng 6:** kiểm cuối. Mọi URL trên Pages trả về 200, có link CI, STATUS cập nhật thành published, kèm bảng tổng kết.
-
-## 8. Cần TS. Đạt cung cấp (`[CẦN NGUỒN]`)
-
-1. Tên giáo trình cho `hat-nuoc-quay-vong`, Bài 5.
-2. Câu trích dẫn Argo và DOI của GDAC cho `kenh-sofar` (C-4).
-3. Độ sâu đáy tại 12,0°N, 114,5°E (C-2).
-4. Cột độ muối S của phao Argo dùng trong `kenh-sofar` (C-3), lấy từ file phao gốc.
-5. 21 câu hỏi khoa học trong `audit/TRIAGE.md` mục 7.
-
-Số nào còn thiếu nguồn thì **không hiển thị** và phải ghi vào báo cáo; không được bịa.
-
-## 9. Ràng buộc bắt buộc
-
-- **Không bao giờ đưa danh sách sinh viên, MSSV hay điểm vào repo** (repo public). URL Web App của Apps Script nằm trong `config.js` (`soDiemUrl`); URL này không phải bí mật, nhưng dữ liệu điểm chỉ nằm trong Google Sheet.
-- **Không xoá và không sửa gì trong `_nguon/`.**
-- Thuật ngữ:
-  - Dùng "**độ muối**", không dùng "độ mặn".
-  - Chỉ dùng "**Biển Đông**" / "**East Vietnam Sea**".
-  - Bản đồ có Biển Đông phải thể hiện **quần đảo Hoàng Sa và quần đảo Trường Sa (Việt Nam)**.
-- Định dạng số: dấu phẩy thập phân, dấu chấm phân nhóm nghìn (1.483,5 m/s). Mọi số liệu phải có dòng nguồn.
-- Git:
-  - Mỗi commit một việc, message tiếng Việt, kết thúc bằng 2 dòng trailer (`Co-Authored-By: …` và `Claude-Session: …`) theo hướng dẫn của phiên.
-  - Không ghi tên model trong commit, PR hay mã.
-  - Không đưa email của TS. Đạt ra dịch vụ ngoài.
-- Được push lên `claude/relaxed-meitner-q01202`, 3 nhánh `anim/*` của pilot, và (từ 30/11/2026) mọi nhánh chặng 4: `anim/<slug>` của 5 slug T2 và `tools/quet-nhan`. Nhánh chặng 4 phải push sau mỗi commit WIP. Push nhánh khác phải được TS. Đạt cho phép rõ ràng.
-
-## 10. Lệnh hay dùng
+## 6. Dựng và kiểm tra
 
 ```bash
-npm install                                  # lần đầu trong container mới
-node tools/build.mjs --test && npx playwright test   # build mẫu + chạy toàn bộ test
-node tools/build.mjs <slug>                  # build 1 animation → animations/<slug>/index.html + manifest.json
-npx playwright test -g "<slug>"              # test 1 animation ở 3 khung (1024×768, 390×844, 844×390)
-node tools/audit/chup.cjs                    # chụp ảnh bằng chứng
-node tools/audit/tach-bundle.cjs <file.html> <thu-muc-ra>   # bung bundle Claude Design
-git worktree add ../wt/<slug> -b anim/<slug> # tạo worktree cho worker (symlink node_modules)
+npm ci
+node tools/build.mjs <slug> <slug>-en      # dựng bài, cập nhật manifest.json, kiểm video-lien-quan.json
+node tools/trang-chu.mjs                   # sinh lại index.html từ manifest.json, specs/ và audit/STATUS.md
+node tools/tu-cam.mjs                      # quét từ cấm trong tệp xuất bản
+node tools/tu-cam.mjs --toan-bo            # quét toàn bộ repo
+npx playwright test -g "<slug>"            # cần trình duyệt
 ```
 
-## 11. Khôi phục nhánh pilot trong container mới
+Sau khi dựng, `git status` chỉ nên có tệp của bài, `manifest.json` và `index.html`.
 
-Ba nhánh `anim/hat-nuoc-quay-vong`, `anim/kenh-sofar` và `anim/luc-tao-trieu` đã được **push lên origin ngày 18/11/2026**, có sự đồng ý của TS. Đạt. Worktree cũ ở `/home/user/wt/` không còn, nên phải tạo lại:
+### Máy không có trình duyệt (thường gặp ở phiên đám mây)
+
+**Test số liệu.** Các tệp `tests/<slug>-mo-hinh.spec.js` chạy thuần trong Node, không mở trang: `npx playwright test tests/<slug>-mo-hinh.spec.js --project=laptop`.
+
+**Ảnh từng cảnh.** `node tools/xem-canh.mjs <slug>` (cần `npm i --no-save @napi-rs/canvas`), thêm `--nhan toi-gian` để xem kiểu điện thoại. Bản `@napi-rs/canvas` 0.1.100 không đọc được phông `.woff2` của kho nên chữ trong ảnh là phông khác, **hẹp hơn thật 4–8%**: nhãn trong ảnh không đè nhau nhưng trên trang vẫn có thể đè. Ghép phông thành `.ttf` rồi cài vào máy thì ảnh ra đúng phông:
+
+```python
+# chạy từ gốc repo, cần: pip install fonttools brotli
+import os
+from fontTools.ttLib import TTFont
+from fontTools.merge import Merger
+ra = '/usr/share/fonts/truetype/bvp'; os.makedirs(ra, exist_ok=True)
+for w in (400, 600, 700):
+    tam = []
+    for k in ('latin', 'vi'):
+        f = TTFont(f'lib/fonts/bvp-{w}-{k}.woff2'); f.flavor = None
+        f.save(f'/tmp/bvp-{w}-{k}.ttf'); tam.append(f'/tmp/bvp-{w}-{k}.ttf')
+    Merger().merge(tam).save(f'{ra}/BeVietnamPro-{w}.ttf')
+```
+
+**Ảnh trang thật, gồm cả khung, nút và lời giải thích.** Dùng WebKitGTK (`apt install gir1.2-webkit2-4.1 python3-gi xvfb`), lưu đoạn dưới thành `chup.py` ở ngoài repo rồi chạy `xvfb-run -a python3 chup.py <địa chỉ hoặc file://…> <ảnh.png> <rộng> <cao>`. Phải dùng bản Python của hệ thống có gói `gi` (trên Ubuntu 24.04 là `/usr/bin/python3.12`):
+
+```python
+import sys, gi
+gi.require_version('Gtk', '3.0'); gi.require_version('WebKit2', '4.1')
+from gi.repository import Gtk, WebKit2, GLib
+url, ra, rong, cao = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+cua, trang = Gtk.OffscreenWindow(), WebKit2.WebView()
+cua.set_default_size(rong, cao); trang.set_size_request(rong, cao); cua.add(trang); cua.show_all()
+def chup(): cua.get_pixbuf().savev(ra, 'png', [], []); Gtk.main_quit()
+trang.connect('load-changed', lambda v, e: e == WebKit2.LoadEvent.FINISHED and GLib.timeout_add(3000, chup))
+GLib.timeout_add(40000, Gtk.main_quit); trang.load_uri(url); Gtk.main()
+```
+
+Ở đây không có WebGL2 nên bài Lực tạo triều hiện bản 2D dự phòng.
+
+**Kiểm `ve(t)`.** Vẽ cùng một giây hai lần, xen giữa là một giây khác: hai hình phải giống hệt.
+
+### Máy không có esbuild
+
+`npm ci` cài esbuild 0.28.2, bản này dựng đúng. Ba bài Bài 3 được dựng trên máy không cài gói, bằng một lớp thay thế gọi bộ đóng gói của Bun. Hai lỗi đã gặp khi làm vậy:
+
+- **Phông không được nhúng vào CSS**, trang rơi về phông hệ thống mà không báo lỗi. Cách xử lý là lấy nguyên văn khối `<style>` của một bài đã dựng bằng esbuild. Cách này chỉ đúng khi `lib/khung.css` và `lib/fonts/` chưa đổi và bài không có `style.css` riêng; `khuc-xa-song` có CSS riêng. Kiểm bằng lệnh sau, kết quả phải là 6:
+
+  ```bash
+  grep -o 'font/woff2;base64' animations/<slug>/index.html | wc -l
+  ```
+
+- `tools/build.mjs` dựng lại cả `assets/phan-hoi.js` và `assets/quan-ly.js`. Khi không sửa phần bình luận thì giữ nguyên hai tệp này: `git checkout -- assets/phan-hoi.js assets/quan-ly.js`.
+
+Dựng lại ba bài này bằng esbuild sẽ ra tệp khác byte so với bản đang chạy; kiểm lại ảnh các cảnh rồi hãy commit.
+
+## 7. Số liệu của ba bài Bài 3
+
+Số liệu đã rút gọn nằm sẵn trong `src/<slug>/du-lieu.js`, nên **sửa mã hay sửa chữ thì không cần tải lại**. Chỉ tải lại khi muốn đổi số liệu. Tệp trung gian (`truong.npz`, `bien-dong.npz`, `oisst/`, `gio/`) không có trong kho.
+
+| Bài | Chạy theo thứ tự | Tải về |
+|---|---|---|
+| `phan-tang-nuoc-bien` | `phan-tang-nuoc-bien-so-lieu.py`, rồi `phan-tang-nuoc-bien-du-lieu.py` | khoảng 330 MB |
+| `ban-do-mat-bien` | `ban-do-mat-bien-du-lieu.py`, `ban-do-mat-bien-so-lieu.py` (in mọi con số trong kịch bản), `ban-do-mat-bien-dong-goi.py` | đọc khoảng 100 GB, giữ lại khoảng 150 MB; chạy lại thì bỏ qua phần đã có |
+| `tinh-chat-nuoc-bien` | `ban-do-mat-bien-du-lieu.py` (chung), `tinh-chat-nuoc-bien-so-lieu.py`, `tinh-chat-nuoc-bien-dong-goi.py` | dùng chung với bài bản đồ |
 
 ```bash
-git fetch origin anim/hat-nuoc-quay-vong anim/kenh-sofar anim/luc-tao-trieu
-mkdir -p ../wt
-for s in hat-nuoc-quay-vong kenh-sofar luc-tao-trieu; do
-  git worktree add ../wt/$s -B anim/$s origin/anim/$s
-  ln -s "$PWD/node_modules" ../wt/$s/node_modules
-done
-echo node_modules >> .git/info/exclude
+pip install numpy scipy pillow gsw netCDF4 numcodecs
+python specs/ban-do-mat-bien-du-lieu.py   /tmp/mat-bien
+python specs/ban-do-mat-bien-so-lieu.py   /tmp/mat-bien
+python specs/ban-do-mat-bien-dong-goi.py  /tmp/mat-bien /tmp/mat-bien/ne    # cần ne_50m_land và ne_10m_land .geojson
 ```
 
-Push các nhánh `anim/*` này khi có commit mới là được phép. Mọi nhánh khác vẫn cần xin phép.
+Tất cả là kho công khai, không cần tài khoản:
+
+- **Độ muối:** phao Argo (doi:10.17882/42182), 2005–2022, cứ 8 ngày lấy một ngày; World Ocean Database của NOAA ở vùng ít phao.
+- **Nhiệt độ mặt biển:** NOAA OISST v2.1, 1991–2020.
+- **Mưa, bốc hơi, nhiệt qua mặt biển, gió, nhiệt độ 2 m:** ERA5 1991–2020, kho ARCO-ERA5.
+- **Mật độ, điểm đóng băng, nhiệt dung:** TEOS-10 (thư viện `gsw`). Thành phần muối: Millero và nnk. (2008), doi:10.1016/j.dsr.2007.10.001.
+- **Đường bờ:** Natural Earth. **Đường đi bão Ketsana 2009:** JMA.
+
+WOA23 không tải được từ máy dựng, nên bản đồ độ muối là tự dựng từ Argo và World Ocean Database rồi đối chiếu với số trung bình WOA23 trong giáo trình (mục 3 của `specs/ban-do-mat-bien.md`). Cách làm bản đồ nói chung: `skills/tao-animation-bai-giang/references/03-du-lieu-that-ban-do.md`.
+
+## 8. Quyết định đã chốt, không hỏi lại
+
+1. Slug đặt theo chủ đề, không theo học phần, và không đổi sau khi phát hành vì nằm trong liên kết và mã QR. Học phần, số bài là trường riêng.
+2. Ba mức dùng: Chỉ xem; Tự luyện (mở sau khi xem tới cảnh cuối); Tính điểm, chỉ bật khi địa chỉ có `?lop=<mã lớp>`.
+3. Bộ khung chung ghép vào lúc dựng; mỗi bài ra một tệp HTML tự chứa. Ngưỡng dung lượng: 2D 500 KB, 3D 1,5 MB.
+4. `luc-tao-trieu` là một bài gồm 7 cảnh. Bản HTML gốc "Chu ky trieu Mat Trang.html" không phát hành.
+5. Các bản HTML gốc trong `_nguon/` đã gỡ khỏi kho ngày 15/12/2026; lấy lại bằng `git show 54e70d2:"_nguon/<tên tệp>"`.
+6. Video nằm trong từng bài, không nằm ở trang chủ.
+7. Giấy phép nội dung CC BY-NC-SA 4.0 (`LICENSE`). Hình trong sách giáo khoa không được đưa vào kho hay vẽ lại khi giấy phép không cho phép.
