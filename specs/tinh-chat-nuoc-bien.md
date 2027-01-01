@@ -266,7 +266,7 @@ ERA5, Argo, WOD và Natural Earth cho dùng lại khi ghi nguồn; OpenStax theo
 10. **Tên bài liên quan trong phần Giải thích là chữ thường**, không bấm được.
 11. **Ảnh bìa tạm** `animations/tinh-chat-nuoc-bien/thumb.webp` vẽ bằng chính hình của cảnh 2.
 
-Đã kiểm: 19 test thuần (`tests/tinh-chat-nuoc-bien-mo-hinh.spec.js`); chụp 8 cảnh ở mức nhãn đầy đủ và tối giản, hai ngôn ngữ; vẽ lại cùng một giây cho hình giống hệt; chạy file đã build trong môi trường trang giả lập ở khổ 1024 và 390, không lỗi. **Chưa kiểm:** trình duyệt thật, điện thoại thật.
+Đã kiểm: 19 test thuần (`tests/tinh-chat-nuoc-bien-mo-hinh.spec.js`); chụp 8 cảnh ở mức nhãn đầy đủ và tối giản, hai ngôn ngữ; vẽ lại cùng một giây cho hình giống hệt; chạy file đã build trong môi trường trang giả lập ở khổ 1024 và 390, không lỗi. Sau khi lên trang (1/1/2027) đã mở trang thật trong trình duyệt: đủ 8 cảnh, bản Việt và bản Anh, khổ máy tính và khổ hẹp 500 px. **Chưa kiểm:** điện thoại thật.
 
 Video thực tế (`video-lien-quan.json`, chọn ngày 1/1/2027):
 
