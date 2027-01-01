@@ -253,7 +253,7 @@ OISST, WOD, Argo, ERA5 và Natural Earth cho dùng lại khi ghi nguồn. Không
 6. **Lưới và độ mịn.** Bản đồ nhiệt độ toàn cầu 1° dựng lại từ trung bình năm và hai dao động (chu kỳ 12 và 6 tháng) của OISST, sai số quân phương 0,13 °C. Số ghi trên hình tính từ số liệu gốc.
 7. **Mật độ** tính bằng đa thức khớp với TEOS-10 (lệch không quá 0,004 kg/m³) nên bài không phải chứa phương trình trạng thái.
 8. **Tên bài liên quan trong phần Giải thích là chữ thường**, không bấm được.
-9. **Ảnh bìa tạm** `animations/ban-do-mat-bien/thumb.webp` vẽ từ chính số liệu của bài: nửa trái nhiệt độ, nửa phải độ muối.
+9. **Ảnh bìa** `assets/thumb-ai/ban-do-mat-bien.webp` (ImageGen, 1/1/2027): từ trái sang phải là nhiệt độ, độ muối, mật độ mặt biển. Prompt đã dùng ở `assets/thumb-ai/PROMPTS.md`. Ảnh vẽ từ số liệu của bài, `animations/ban-do-mat-bien/thumb.webp`, giữ làm dự phòng.
 
 Đã kiểm: 16 test thuần (`tests/ban-do-mat-bien-mo-hinh.spec.js`); chụp 8 cảnh ở mức nhãn đầy đủ và tối giản, hai ngôn ngữ, mọi lựa chọn; vẽ lại cùng một giây cho hình giống hệt; chạy file đã build trong môi trường trang giả lập ở khổ 1024 và 390, không lỗi. **Chưa kiểm:** trình duyệt thật, điện thoại thật.
 

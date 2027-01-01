@@ -264,7 +264,7 @@ ERA5, Argo, WOD và Natural Earth cho dùng lại khi ghi nguồn; OpenStax theo
 8. **Cảnh 8**: khi tắt đường ra, đồng hồ chạy 55 triệu năm trong một vòng; natri tăng gấp đôi, canxi gấp 51 lần. 30 hạt trong bể ứng với 1 g/kg. Phép tính này coi muối chỉ tích lại, bỏ qua việc canxi quá đậm đặc thì tự kết tủa; câu dưới cùng nhắc rằng thực tế muối vẫn rời biển.
 9. **Bản đồ** dùng lưới 1° (kịch bản ghi 2°), vì nén lại nhẹ hơn dự tính: mỗi bản 248 KB.
 10. **Tên bài liên quan trong phần Giải thích là chữ thường**, không bấm được.
-11. **Ảnh bìa tạm** `animations/tinh-chat-nuoc-bien/thumb.webp` vẽ bằng chính hình của cảnh 2.
+11. **Ảnh bìa** `assets/thumb-ai/tinh-chat-nuoc-bien.webp` (ImageGen, 1/1/2027): núi băng phần lớn chìm dưới nước, sáu phân tử nước xếp vòng sáu cạnh. Prompt đã dùng ở `assets/thumb-ai/PROMPTS.md`. Ảnh vẽ bằng hình của cảnh 2, `animations/tinh-chat-nuoc-bien/thumb.webp`, giữ làm dự phòng.
 
 Đã kiểm: 19 test thuần (`tests/tinh-chat-nuoc-bien-mo-hinh.spec.js`); chụp 8 cảnh ở mức nhãn đầy đủ và tối giản, hai ngôn ngữ; vẽ lại cùng một giây cho hình giống hệt; chạy file đã build trong môi trường trang giả lập ở khổ 1024 và 390, không lỗi. **Chưa kiểm:** trình duyệt thật, điện thoại thật.
 
