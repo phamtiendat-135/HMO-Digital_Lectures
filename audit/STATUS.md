@@ -28,8 +28,8 @@ Trạng thái: audited → spec-approved → in-progress → in-review → appro
 | `hoan-luu-nhiet-muoi-en` | T2 | approved | bản tiếng Anh 28/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); thầy Phạm Tiến Đạt duyệt 28/12/2026; chưa xem trên trình duyệt thật; v1.0.1 31/12/2026: chữ σ₀ ở đầu cảnh 4 không đè tên cột; v1.0.2 31/12/2026: nhãn khối nước ở cảnh 5 luôn cách mũi tên |
 | `phan-tang-nuoc-bien` | T2 | approved | dựng 31/12/2026 theo bài giảng HDHDC Bài 3 của thầy Phạm Tiến Đạt, kịch bản duyệt cùng ngày; số đo phao Argo, gió ERA5, đường đi bão JMA; thầy Đạt duyệt (Duyệt 2) 31/12/2026; đã xem trang thật trên trình duyệt 31/12/2026, chưa xem trên điện thoại thật |
 | `phan-tang-nuoc-bien-en` | T2 | approved | bản tiếng Anh 31/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); thầy Phạm Tiến Đạt duyệt 31/12/2026; đã xem trang thật trên trình duyệt 31/12/2026, chưa xem trên điện thoại thật |
-| `ban-do-mat-bien` | T2 | in-review | dựng 1/1/2027 theo bài giảng HDHDC Bài 3 của thầy Phạm Tiến Đạt, kịch bản duyệt cùng ngày; số liệu OISST, phao Argo, World Ocean Database, ERA5; kiểm bằng ảnh chụp từng cảnh và trang giả lập, chưa xem trên trình duyệt thật |
-| `ban-do-mat-bien-en` | T2 | in-review | bản tiếng Anh 1/1/2027, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chưa xem trên trình duyệt thật |
+| `ban-do-mat-bien` | T2 | approved | dựng 1/1/2027 theo bài giảng HDHDC Bài 3 của thầy Phạm Tiến Đạt, kịch bản duyệt cùng ngày; số liệu OISST, phao Argo, World Ocean Database, ERA5; kiểm bằng ảnh chụp từng cảnh và trang giả lập, chưa xem trên trình duyệt thật |
+| `ban-do-mat-bien-en` | T2 | approved | bản tiếng Anh 1/1/2027, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chưa xem trên trình duyệt thật |
 | `su-hinh-thanh-bao` | T2 | spec-approved | dựng lại; giao Codex (task 1) |
 
 Không phát hành: `_nguon/Chu ky trieu Mat Trang.html` (bản cũ, đã có bản `-latest`).

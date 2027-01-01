@@ -1,6 +1,6 @@
 # ban-do-mat-bien — Bản đồ nhiệt độ, độ muối, mật độ mặt biển
 
-> **Trạng thái: đã dựng, chờ chủ bài duyệt gộp (Duyệt 2).** Duyệt 1: chủ bài duyệt kịch bản ngày 1/1/2027 ("Duyệt cả hai"). Những chỗ khác kịch bản ghi ở mục 10.
+> **Trạng thái: đã dựng, chủ bài duyệt gộp (Duyệt 2) ngày 1/1/2027.** Duyệt 1: chủ bài duyệt kịch bản ngày 1/1/2027 ("Duyệt cả hai"). Những chỗ khác kịch bản ghi ở mục 10.
 
 ## 1. Định danh
 
