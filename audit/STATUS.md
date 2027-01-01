@@ -30,6 +30,8 @@ Trạng thái: audited → spec-approved → in-progress → in-review → appro
 | `phan-tang-nuoc-bien-en` | T2 | approved | bản tiếng Anh 31/12/2026, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); thầy Phạm Tiến Đạt duyệt 31/12/2026; đã xem trang thật trên trình duyệt 31/12/2026, chưa xem trên điện thoại thật |
 | `ban-do-mat-bien` | T2 | approved | dựng 1/1/2027 theo bài giảng HDHDC Bài 3 của thầy Phạm Tiến Đạt, kịch bản duyệt cùng ngày; số liệu OISST, phao Argo, World Ocean Database, ERA5; kiểm bằng ảnh chụp từng cảnh và trang giả lập, chưa xem trên trình duyệt thật |
 | `ban-do-mat-bien-en` | T2 | approved | bản tiếng Anh 1/1/2027, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chưa xem trên trình duyệt thật |
+| `tinh-chat-nuoc-bien` | T2 | approved | dựng 1/1/2027 theo bài giảng HDHDC Bài 3 của thầy Phạm Tiến Đạt, kịch bản duyệt cùng ngày; số liệu TEOS-10, ERA5, phao Argo, Millero và nnk. (2008); kiểm bằng ảnh chụp từng cảnh và trang giả lập, chưa xem trên trình duyệt thật |
+| `tinh-chat-nuoc-bien-en` | T2 | approved | bản tiếng Anh 1/1/2027, dùng chung mã sân khấu với bản tiếng Việt (chuỗi chọn bằng ng(vi, en)); chưa xem trên trình duyệt thật |
 | `su-hinh-thanh-bao` | T2 | spec-approved | dựng lại; giao Codex (task 1) |
 
 Không phát hành: `_nguon/Chu ky trieu Mat Trang.html` (bản cũ, đã có bản `-latest`).

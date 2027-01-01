@@ -1017,6 +1017,90 @@
       }
     },
     {
+      "slug": "tinh-chat-nuoc-bien",
+      "ten": "Tính chất của nước biển và vai trò với khí hậu",
+      "hocPhan": "Hải dương học đại cương",
+      "bai": "Bài 3",
+      "moTa": "Vì sao băng nổi, biển nóng chậm và nguội chậm, và muối trong nước biển từ đâu mà có.",
+      "tags": [
+        "tính chất của nước biển",
+        "liên kết hydro",
+        "băng nổi",
+        "nhiệt dung riêng",
+        "ẩn nhiệt",
+        "khí hậu",
+        "độ muối",
+        "thành phần muối",
+        "Biển Đông"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2027-01-01",
+      "phienBan": "1.0.0",
+      "dungLuong": 254459,
+      "giayThumb": 2,
+      "canhThumb": 1,
+      "tomTat": {
+        "kienThuc": [
+          "Liên kết hydro làm nước khó nóng, khó bay hơi và làm băng nhẹ hơn nước.",
+          "Hồ đóng băng từ mặt xuống; biển phải lạnh cả cột nước.",
+          "Biển làm khí hậu ven bờ ôn hòa và mang nhiệt về phía cực.",
+          "Tỉ lệ giữa các ion chính trong nước biển gần như không đổi."
+        ],
+        "kyNang": [
+          "Tính mức lạnh đi của một lớp nước khi biết nhiệt mất.",
+          "Tính độ muối từ nồng độ clo.",
+          "Đọc bản đồ biên độ năm và bản đồ nhiệt qua mặt biển."
+        ],
+        "ungDung": [
+          "Giải thích vì sao ven biển mùa hè mát, mùa đông ấm hơn trong lục địa.",
+          "Giải thích vì sao đại dương giữ phần lớn nhiệt dư khi khí hậu ấm lên."
+        ]
+      }
+    },
+    {
+      "slug": "tinh-chat-nuoc-bien-en",
+      "ten": "Properties of Seawater and Its Role in Climate",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Why ice floats, why the sea warms and cools slowly, and where the salt in seawater comes from.",
+      "tags": [
+        "properties of seawater",
+        "hydrogen bond",
+        "floating ice",
+        "specific heat",
+        "latent heat",
+        "climate",
+        "salinity",
+        "salt composition",
+        "East Vietnam Sea",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2027-01-01",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 253577,
+      "giayThumb": 2,
+      "canhThumb": 1,
+      "tomTat": {
+        "kienThuc": [
+          "Hydrogen bonds make water slow to warm and evaporate, and make ice lighter than water.",
+          "Lakes freeze from the top; the sea must cool from top to bottom first.",
+          "The sea keeps coastal climates mild and carries heat toward the poles.",
+          "The proportions of the main ions in seawater are almost constant."
+        ],
+        "kyNang": [
+          "Work out how much a water layer cools from the heat it loses.",
+          "Work out salinity from chlorinity.",
+          "Read maps of annual range and of surface heat flux."
+        ],
+        "ungDung": [
+          "Explain why coasts are cooler in summer and milder in winter than inland areas.",
+          "Explain why the ocean holds most of the excess heat of a warming climate."
+        ]
+      }
+    },
+    {
       "slug": "van-chuyen-ekman",
       "ten": "Vận chuyển Ekman: gió đẩy nước biển đi về đâu?",
       "hocPhan": "Hải dương học đại cương",
