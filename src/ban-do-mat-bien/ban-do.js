@@ -76,7 +76,7 @@ export const trongKhung = (M, lo) => { while (lo < M.lo0) lo += 360; while (lo >
 export function veAnh(c, M, cv) { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(cv, M.X(M.lo0 - LE), M.Y(LA0 - 0.5 + HG), (360 + 2 * LE) * M.kx, HG * M.ky); }
 let dpr = 1; export const datDpr = (d) => { dpr = d; };
 /** Lớp vẽ sẵn cỡ khung bản đồ (đất liền), tô một lần ở đúng độ phân giải. */
-function lop(khoa, M, ve) {
+export function lop(khoa, M, ve) {
   return nho('l' + khoa + M.khoa, () => { const k = Math.max(1, dpr), cv = document.createElement('canvas'); cv.width = Math.ceil(M.w * k); cv.height = Math.ceil(M.h * k); const g = cv.getContext('2d'); g.scale(k, k); g.translate(-M.x, -M.y); ve(g); return cv; });
 }
 /** Lớp tĩnh đổi được: vẽ lại khi khóa đổi, còn lại chỉ dán ảnh. */

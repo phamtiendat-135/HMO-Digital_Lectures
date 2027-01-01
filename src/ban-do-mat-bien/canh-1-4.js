@@ -36,7 +36,7 @@ export function canh1(c, t) {
     if (la > -60 && la < 66) { const v = theoVi(DUONG.nhiet, la); cham(c, P.X(v), M.Y(la), CAM, 11); if (dayDu()) chu(c, vn(v, 1) + ' °C', P.X(v) + (v > 13 ? -20 : 20), M.Y(la) - 16, { sz: 32, w: 700, align: v > 13 ? 'right' : 'left', color: CAM }); }
     if (xong > 0 && dayDu()) {
       const a2 = ep(t, 17.4, 18.2), tron1 = (y) => cham(c, P.X(theoVi(DUONG.nhiet, y)), M.Y(y), y === 6 ? CAM : C.navy, y === 6 ? 13 : 8);
-      c.save(); c.globalAlpha = xong; c.restore(); chu(c, '28,2 °C'.replace(',', ng(',', '.')), P.X(25.4), M.Y(-3.5), { sz: 34, w: 700, align: 'right', color: CAM, a: xong });
+      c.save(); c.globalAlpha = xong; c.restore(); chu(c, '28,2 °C'.replace(',', ng(',', '.')), P.X(25.4), M.Y(6) + 12, { sz: 34, w: 700, align: 'right', color: CAM, a: xong });
       if (a2 > 0) { c.save(); c.globalAlpha = a2; for (const y of [5, 15, 30, 45]) tron1(y); c.restore(); for (const [y, s] of [[12, '−1 °C'], [37, '−11 °C']]) chu(c, s, P.X(theoVi(DUONG.nhiet, y)) - 26, M.Y(y), { sz: 30, w: 600, align: 'right', color: C.navy, a: a2 }); }
       c.save(); c.globalAlpha = xong; tron1(6); c.restore();
     }
@@ -55,7 +55,8 @@ export function canh1(c, t) {
 
 /* ================= Cảnh 2: theo mùa ================= */
 export const TEN_THANG = (m) => ng(`Tháng ${m}`, ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]);
-const DIEM2 = [[135.1, 38.1], [160.1, 0.1], [220.1, -54.9], [115.1, 18.1]];
+// Điểm 4 nằm sát quần đảo Hoàng Sa: số 4 đặt trên đất liền phía bắc (hai số sau), nối với chấm ở đúng vị trí, để không che đảo.
+const DIEM2 = [[135.1, 38.1], [160.1, 0.1], [220.1, -54.9], [115.1, 18.1, 108, 32]];
 const TEN2 = [ng('1  Biển Nhật Bản', '1  Sea of Japan'), ng('2  Xích đạo, 160°E', '2  Equator, 160°E'), ng('3  Nam đại dương', '3  Southern Ocean'), ng('4  Bắc Biển Đông', '4  N East Vietnam Sea')];
 const MAU2 = ['#8E2A7E', '#C2460A', '#1B4E8F', '#0E7C74'];
 /** Giá trị ở tháng lẻ th (1…13) từ 12 giá trị giữa tháng. */
@@ -68,7 +69,7 @@ export function canh2(c, t, dk) {
       danLop(c, 'b2', 'b', M, (g) => { veAnh(g, M, anh('b2', 'bien', truongBien, HG, 360, TM.bien, 2)); xichDao(g, M); for (const [k, mau, net] of [[2, '#1B4E8F', 9], [8, '#C2260A', 0]]) veDang(g, M, dangTri('28t' + k, k, () => nhietThang(k), HG, 360, LO0, LA0, 1, 28, 4), mau, tg ? 6 : 4, net); });
     } else { veAnh(c, M, anh('t2', kh, tr, HG, 360, TM.nhiet)); xichDao(c, M); veDang(c, M, dangTri('28m', kh, tr, HG, 360, LO0, LA0, 1, 28, 3), '#fff', tg ? 6 : 4); }
     dat(c, M); daoTG(c, M, tg ? { la1: 31, la2: 21, lo: 144 } : { la1: 28, la2: 19, lo: 142 });
-    DIEM2.forEach(([lo, la], i) => { const r = tg ? 30 : 19; oval(c, M.X(lo), M.Y(la), r + 3, r + 3, '#fff'); oval(c, M.X(lo), M.Y(la), r, r, MAU2[i]); if (coChu()) dongChu(c, String(i + 1), M.X(lo), M.Y(la) + r * 0.52, tg ? 44 : 28, { w: 700, align: 'center', color: '#fff' }); });
+    DIEM2.forEach(([lo, la, lo2 = lo, la2 = la], i) => { const r = tg ? 30 : 19, x = M.X(lo2), y = M.Y(la2); if (lo2 !== lo) { doan(c, M.X(lo), M.Y(la), x, y, '#fff', tg ? 9 : 6); doan(c, M.X(lo), M.Y(la), x, y, MAU2[i], tg ? 5 : 3); oval(c, M.X(lo), M.Y(la), tg ? 9 : 6, tg ? 9 : 6, '#fff'); oval(c, M.X(lo), M.Y(la), tg ? 6.5 : 4.2, tg ? 6.5 : 4.2, MAU2[i]); } oval(c, x, y, r + 3, r + 3, '#fff'); oval(c, x, y, r, r, MAU2[i]); if (coChu()) dongChu(c, String(i + 1), x, y + r * 0.52, tg ? 44 : 28, { w: 700, align: 'center', color: '#fff' }); });
   });
   if (!tg) {
     luoiVi(c, M, [60, 30, 0, -30, -60]);
@@ -110,7 +111,7 @@ const BO3 = {
   xd: { la: 0, ten: ng('Xích đạo', 'Equator'), tay: [150, 165, 29.5], dong: [250, 270, 24.2], h: [-3, 3], s: ng('Ở xích đạo, phía đông Thái Bình Dương lạnh hơn phía tây hơn 5 °C', 'On the equator the eastern Pacific is over 5 °C colder than the west'),
     am: [[238, 5], [215, 6], [192, 6], [170, 5]], lanh: [[277, -9], [270, -3.5], [255, -2], [235, -2], [214, -2]] },
   '20S': { la: -20, ten: '20°S', tay: [155, 165, 25.7], dong: [280, 288, 19.8], h: [-24, -16], s: ng('Ở 20°S, bờ tây Nam Mỹ lạnh hơn biển phía đông Úc gần 6 °C', 'At 20°S, water off western South America is nearly 6 °C colder than off eastern Australia'),
-    am: [[160, -8], [154, -16], [154.5, -26], [153, -34], [158, -40]], lanh: [[283, -47], [284.5, -37], [286, -27], [284, -16], [275, -9]] },
+    am: [[160, -8], [154, -16], [154.5, -26], [153, -34], [158, -40]], lanh: [[283, -47], [284.5, -37], [286, -27], [284.5, -17], [278, -10]] },
 };
 /** Đường cong qua các điểm [kinh, vĩ], trả hàm vị trí theo u trong 0…1. */
 function duongCong3(M, p) {
@@ -139,7 +140,7 @@ export function canh3(c, t, dk) {
     luoiVi(c, M);
     dongChinh(c, o.s);
     if (dayDu()) {
-      const nh = { '20S': [[171, -31.5, 'left'], [277, -44, 'right']], '25N': [[152, 36, 'left'], [230, 46, 'right']], xd: [[206, 12, 'center'], [262, -28.5, 'right']] }[dk.bo];
+      const nh = { '20S': [[171, -31.5, 'left'], [277, -44, 'right']], '25N': [[152, 36, 'left'], [227, 46, 'right']], xd: [[206, 12, 'center'], [262, -28.5, 'right']] }[dk.bo];
       chu(c, dk.bo === 'xd' ? ng('gió Tín phong dồn nước ấm về phía tây', 'trade winds push warm water west') : ng('hải lưu ấm', 'warm current'), M.X(nh[0][0]), M.Y(nh[0][1]), { sz: 32, w: 700, align: nh[0][2], color: A }); chu(c, dk.bo === 'xd' ? ng('nước lạnh trồi lên', 'cold water wells up') : ng('hải lưu lạnh, nước trồi', 'cold current, upwelling'), M.X(nh[1][0]), M.Y(nh[1][1]), { sz: 32, w: 700, align: nh[1][2], color: B });
       chu(c, ng('trên 45°N: bờ đông ấm hơn', 'above 45°N: east side warmer'), M.x + M.w - 14, M.Y(69.5), { sz: 30, w: 600, align: 'right', color: '#8A3A00' });
     }
