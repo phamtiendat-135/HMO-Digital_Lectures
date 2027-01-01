@@ -4,7 +4,7 @@ import { cham, doan, soTruc, troiQua } from '../phan-tang-nuoc-bien/ve-rieng.js'
 import { HG, LA0, LO0, MUOI, DUONG, BD_NHIET, BD_MUOI, BD_U, BD_V } from './giai-ma.js';
 import { HAI_DIEM, MUOI_3, LUOI_MUOI, NEN } from './du-lieu.js';
 import { NHIET_TB, truongSigma, theoVi } from './vat-ly.js';
-import { danLop, TM, anh, dangTri, veDang, khung, veAnh, dat, trongVien, daoTG, daoBD, luoiVi, xichDao, thanhMau, khungVi, trucVi, duongVi } from './ban-do.js';
+import { danLop, lop, TM, anh, dangTri, veDang, khung, veAnh, dat, trongVien, daoTG, daoBD, luoiVi, xichDao, thanhMau, khungVi, trucVi, duongVi } from './ban-do.js';
 import { nen, dongChinh, dongDuoi, KTG, KBT, TEN_THANG } from './canh-1-4.js';
 
 const XANH = '#1B4E8F', CAM = '#D65F00', LUC = '#0E6E6E', LA = '#1E8A5A';
@@ -72,14 +72,14 @@ const B6 = {
   ap: { M: (tg) => (tg ? khung(20, 104, 1400, 540, 43, 99, 3, 27) : khung(40, 168, 1360, 432, 43, 99, 3, 27)), tm: TM.muoi6, moc: [31, 33, 35, 37], dong: ng('Biển Ả Rập mất nước ngọt, vịnh Bengal nhận thêm nước ngọt', 'The Arabian Sea loses fresh water; the Bay of Bengal gains it'),
     hai: [{ ten: ng('Biển Ả Rập', 'Arabian Sea'), h: [60, 70, 12, 22], s: '36,4', mau: '#fff', p: 0.38, e: 1.70, kl: ng('mỗi năm mất 1,3 m nước', 'loses 1.3 m of water a year'), ba: ng('ít sông lớn', 'few rivers') },
       { ten: ng('Vịnh Bengal', 'Bay of Bengal'), h: [83, 94, 12, 22], s: '32,0', mau: C.ink, p: 2.08, e: 1.62, kl: ng('mưa và nước sông nhiều hơn bốc hơi', 'rain and rivers exceed evaporation'), song: ng('2.950 km³', '2,950 km³') }],
-    sg: [[[90.2, 25.8], [90.5, 22.2]], [[95, 20], [95.1, 15.9]]], nhan: [[78, 19.5, ng('Ấn Độ', 'India')]], sl: [[88.9, 24.6, 'Ganga, Brahmaputra', 'right'], [95.2, 21.1, 'Irrawaddy', 'center']] },
+    sg: [[[90.2, 25.8], [90.5, 22.2]], [[95.2, 21.6], [95.2, 15.9]]], nhan: [[78, 19.5, ng('Ấn Độ', 'India')]], sl: [[88.9, 24.6, 'Ganga, Brahmaputra', 'right'], [98.7, 22.9, 'Irrawaddy', 'right']] },
   bac: { M: (tg) => (tg ? khung(20, 104, 1400, 540, 150, 368, 22, 68) : khung(40, 168, 1360, 432, 150, 368, 22, 68)), tm: TM.muoi, moc: [32, 33, 34, 35, 36, 37], dong: ng('Cùng ở 50–60°N, Bắc Đại Tây Dương mặn hơn Bắc Thái Bình Dương', 'At 50–60°N, the North Atlantic is saltier than the North Pacific'),
-    hai: [{ ten: ng('Bắc Thái Bình Dương', 'North Pacific'), h: [185, 215, 50, 60], s: '32,3', mau: C.ink, p: 1.13, e: 0.54, kl: ng('mưa gấp đôi bốc hơi', 'twice as much rain'), ba: ng('', '') },
-      { ten: ng('Bắc Đại Tây Dương', 'North Atlantic'), h: [320, 345, 50, 60], s: '35,0', mau: '#fff', p: 1.40, e: 0.96, kl: ng('hải lưu mang nước mặn tới', 'currents bring salty water'), ba: ng('nước mặn từ phía nam', 'salty water from the south'), muoi: true }], sg: [], nhan: [[258, 45, ng('Bắc Mỹ', 'North America')]], hl: [[284, 31], [296, 37.5], [314, 41], [334, 44.5], [350, 53]] },
+    hai: [{ ten: ng('Bắc Thái Bình Dương', 'North Pacific'), h: [185, 215, 50, 60], s: '32,3', mau: C.ink, p: 1.13, e: 0.54, kl: ng('mưa gấp đôi bốc hơi', 'rain is twice evaporation'), ba: ng('', '') },
+      { ten: ng('Bắc Đại Tây Dương', 'North Atlantic'), h: [320, 345, 50, 60], s: '35,0', mau: '#fff', p: 1.40, e: 0.96, kl: ng('hải lưu mang nước mặn tới', 'currents bring salty water'), ba: ng('nước mặn từ phía nam', 'salty water from the south'), muoi: true }], sg: [], nhan: [[258, 45, ng('Bắc Mỹ', 'North America')]], hl: [[284, 31], [296, 36.5], [314, 39.5], [331, 42], [340, 49]] },
   kin: { M: (tg) => (tg ? khung(20, 104, 1400, 540, -6, 42, 29.5, 47.8) : khung(40, 168, 1360, 432, -6, 42, 29.5, 47.8)), tm: TM.muoiKin, moc: [18, 24, 30, 36, 39], dong: ng('Hai biển gần như kín: một biển rất mặn, một biển rất nhạt', 'Two nearly enclosed seas: one very salty, one very fresh'),
     hai: [{ ten: ng('Địa Trung Hải phía đông', 'Eastern Mediterranean'), ngan: ng('Địa Trung Hải', 'Mediterranean'), h: [20, 34, 32, 36], s: '39,1', mau: '#fff', p: 0.32, e: 1.32, kl: ng('mỗi năm mất 1,0 m nước', 'loses 1.0 m of water a year'), ba: ng('ít sông lớn', 'few rivers') },
-      { ten: ng('Biển Đen', 'Black Sea'), h: [29, 38, 42, 45], s: '18,2', mau: C.ink, p: 0.49, e: 0.90, kl: ng('nhận nhiều nước sông', 'large river input'), song: '~350 km³', duoi: true }],
-    sg: [[[26.4, 44.1], [29.6, 45.1]], [[32.8, 47.7], [31.9, 46.4]]], nhan: [[15, 46.6, ng('châu Âu', 'Europe')], [33.5, 38.7, ng('Thổ Nhĩ Kỳ', 'Türkiye')]], sl: [[26, 43.6, 'Danube', 'right'], [33.4, 46.5, 'Dnieper', 'left']] },
+      { ten: ng('Biển Đen', 'Black Sea'), h: [29, 38, 42, 45], s: '18,2', co: 88, mau: C.ink, p: 0.49, e: 0.90, kl: ng('nhận nhiều nước sông', 'large river input'), song: '~350 km³', duoi: true }],
+    sg: [[[25.4, 44.5], [28.8, 45.5]], [[32.8, 47.7], [31.9, 46.4]]], nhan: [[15, 46.6, ng('châu Âu', 'Europe')], [33.5, 38.7, ng('Thổ Nhĩ Kỳ', 'Türkiye')]], sl: [[25, 43.9, 'Danube', 'right'], [33.4, 46.5, 'Dnieper', 'left']] },
 };
 /** Mũi tên khối thẳng đứng dài theo lượng nước, vạch sáng chạy dọc thân. */
 function muiTenNuoc(c, x, y0, y1, w, mau, t) {
@@ -100,7 +100,7 @@ export function canh6(c, t, dk) {
     if (o.hl) dongNuoc(c, o.hl.map(([a, b]) => [M.X(a), M.Y(b)]), t, '#8E2A7E', tg ? 20 : 14); for (const p of o.sg) dongNuoc(c, p.map(([a, b]) => [M.X(a), M.Y(b)]), t, LA, tg ? 17 : 12);
     for (const q of o.hai) { const [a, b, d, e] = q.h; c.save(); c.setLineDash([14, 9]); c.strokeStyle = q.mau; c.lineWidth = tg ? 5 : 3.5; rrect(c, M.X(a), M.Y(e), M.X(b) - M.X(a), M.Y(d) - M.Y(e), 6); c.stroke(); c.restore(); }
   });
-  for (const q of o.hai) { const [a, b, d, e] = q.h, x = (M.X(a) + M.X(b)) / 2, y = (M.Y(d) + M.Y(e)) / 2, hc = q.mau === '#fff' ? '#0A3F55' : '#fff'; chu(c, phay(q.s), x, y + (tg ? 40 : 26), { chinh: true, sz: 64, szTG: 120, w: 700, align: 'center', color: q.mau, haloColor: hc }); if (dayDu()) { const cao = M.Y(d) - M.Y(e); chu(c, q.ten, x, cao > 130 ? M.Y(e) + 42 : q.duoi ? M.Y(d) + 38 : M.Y(e) - 14, { sz: 32, w: 700, align: 'center', color: cao > 130 ? q.mau : C.navy, haloColor: cao > 130 ? hc : '#fff' }); } }
+  for (const q of o.hai) { const [a, b, d, e] = q.h, x = (M.X(a) + M.X(b)) / 2, y = (M.Y(d) + M.Y(e)) / 2, hc = q.mau === '#fff' ? '#0A3F55' : '#fff'; chu(c, phay(q.s), x, y + (tg ? (q.co || 120) / 3 : 26), { chinh: true, sz: 64, szTG: q.co || 120, w: 700, align: 'center', color: q.mau, haloColor: hc }); if (dayDu()) { const cao = M.Y(d) - M.Y(e); chu(c, q.ten, x, cao > 130 ? M.Y(e) + 42 : q.duoi ? M.Y(d) + 38 : M.Y(e) - 14, { sz: 32, w: 700, align: 'center', color: cao > 130 ? q.mau : C.navy, haloColor: cao > 130 ? hc : '#fff' }); } }
   if (!tg) {
     if (dayDu()) { for (const [a, b, s] of o.nhan) chu(c, s, M.X(a), M.Y(b), { sz: 30, align: 'center', color: '#6B5B3A', haloColor: '#EFE5CF' }); for (const [a, b, s, al] of o.sl || []) chu(c, s, M.X(a), M.Y(b), { sz: 30, w: 600, align: al, color: '#146B43' }); }
     dongChinh(c, o.dong); thanhMau(c, o.tm, 900, 618, 480, 20, o.moc, ng('Độ muối', 'Salinity')); if (dayDu()) chu(c, ng('Lượng nước mỗi năm', 'Water gained and lost in a year'), 44, 662, { sz: 34, w: 700, color: C.navy, halo: false });
@@ -163,7 +163,7 @@ export function canh7(c, t, dk) {
   if (!tg) {
     dongChinh(c, nh ? ng('Mùa đông bắc lạnh nam ấm, mùa hè gần như ấm đều', 'Winter: cold north, warm south. Summer: warm almost everywhere') : ng('Mùa mưa, nước sông Mê Công làm mặt biển nhạt đi', 'In the rainy season the Mekong freshens the sea surface'), 1, W / 2, 134);
     thanhMau(c, nh ? TM.nhietBD : TM.muoiBD, 330, 838, 620, 20, nh ? [18, 20, 22, 24, 26, 28, 30] : [31.5, 32, 32.5, 33, 33.5, 34], nh ? ng('Nhiệt độ (°C)', 'Temperature (°C)') : ng('Độ muối', 'Salinity'), nh ? {} : { d: 1 });
-    dongDuoi(c, nh ? ng('Biên độ năm: vịnh Bắc Bộ 9,2 °C, ngoài khơi Cà Mau 4,3 °C', 'Annual range: Gulf of Tonkin 9.2 °C, off Ca Mau 4.3 °C') : ng('Ngoài cửa Mê Công: 33,5 (tháng 1–3) → 32,1 (tháng 7–9)', 'Off the Mekong: 33.5 (Jan–Mar) → 32.1 (Jul–Sep)'), 1, W / 2, 940);
+    dongDuoi(c, nh ? ng('Biên độ năm: vịnh Bắc Bộ 9,2 °C, ngoài khơi Cà Mau 4,3 °C', 'Annual range: Gulf of Tonkin 9.2 °C, off Ca Mau 4.3 °C') : ng('Ngoài cửa Mê Công: 33,5 (tháng 1–3) → 32,4 (tháng 7–9)', 'Off the Mekong: 33.5 (Jan–Mar) → 32.4 (Jul–Sep)'), 1, W / 2, 940);
     // hai đồ thị theo tháng
     for (const [y0, y1, ten, ds, v0, v1, moc, on] of [[196, 496, ng('Nhiệt độ (°C)', 'Temp. (°C)'), [[HAI_DIEM[1], CAM, ng('Cà Mau', 'Ca Mau'), 1, 30.6], [HAI_DIEM[0], XANH, [ng('vịnh', 'Gulf of'), ng('Bắc Bộ', 'Tonkin')], 7.6, 24.2]], 18.5, 31.5, [20, 25, 30], nh], [520, 826, ng('Độ muối', 'Salinity'), [[MUOI_3[2], '#6B3FA0', ng('giữa biển', 'central basin'), 99, 33.95], [MUOI_3[1], XANH, ng('vịnh Bắc Bộ', 'G. of Tonkin'), 0, 0], [MUOI_3[0], LUC, [ng('cửa', 'off'), ng('Mê Công', 'Mekong')], 1, 31.72]], 30.9, 34.3, [31, 32, 33, 34], !nh]]) {
       const x0 = 1204, x1 = 1384, X = (k) => lerp(x0, x1, (k - 1) / 11), Y = (v) => lerp(y1 - 48, y0 + 56, (v - v0) / (v1 - v0)); rrect(c, 1144, y0, 268, y1 - y0, 12); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = on ? C.orange : C.line; c.lineWidth = on ? 3 : 1.5; c.stroke();
@@ -182,7 +182,7 @@ const AN8 = [['ca-hai', 'sigma', C.navy, ng('cả nhiệt độ và độ muối
 export function canh8(c, t, dk) {
   const tg = toiGian(), M = tg ? KTG : KBT, k = dk.doi8, P = trucVi(1136, 1398, 20.5, 28.3); nen(c);
   const gh = k === 'ca-hai' ? Math.min(ep(t, 0.5, 1.2), 1 - ep(t, 5, 5.8)) : 0, u = ep(t, 3.5, 5.2); // ghép hai bản đồ
-  const veMat = (M2, ten, a, tm, al) => { if (al <= 0) return; c.save(); c.globalAlpha *= al; rrect(c, M2.x, M2.y, M2.w, M2.h, 10); c.clip(); veAnh(c, M2, anh(ten, ten, a, HG, 360, tm, 2)); dat(c, M, 'tg', M2); c.restore(); };
+  const veMat = (M2, ten, a, tm, al) => { if (al <= 0) return; c.save(); c.globalAlpha *= al; rrect(c, M2.x, M2.y, M2.w, M2.h, 10); c.clip(); c.drawImage(lop('gh' + ten, M, (g) => { veAnh(g, M, anh(ten, ten, a, HG, 360, tm, 2)); dat(g, M); }), M2.x, M2.y, M2.w, M2.h); c.restore(); }; // đất liền vẽ sẵn trong lớp, để khi lớp mờ dần đất không lộ màu của biển
   trongVien(c, M, () => {
     danLop(c, 'm8', k, M, (g) => { veAnh(g, M, anh('m8', k, SIG[k], HG, 360, TM.sigma, 2)); xichDao(g, M); for (const q of [22, 24, 26, 27]) veDang(g, M, dangTri('8' + q, k, SIG[k], HG, 360, LO0, LA0, 1, q, 4), 'rgba(255,255,255,.85)', tg ? 3.4 : 2.2); dat(g, M); }); daoTG(c, M, tg ? { la1: 31, la2: 20 } : { la1: 25, la2: 16.5 });
     if (gh > 0) {

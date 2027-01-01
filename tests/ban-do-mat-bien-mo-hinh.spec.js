@@ -62,8 +62,8 @@ test.describe('ban-do-mat-bien: Biển Đông và mật độ (cảnh 7, 8)', ()
   test('vịnh Bắc Bộ 20,8 → 29,4 °C, biên độ 9,2 (tính từ số chưa làm tròn); Cà Mau 25,7 → 28,8 °C', () => {
     expect(HAI_DIEM[0][0]).toBe(20.8); expect(HAI_DIEM[0][7]).toBe(29.4); expect(Math.abs(bien(HAI_DIEM[0]) - 9.2)).toBeLessThan(0.11); expect(HAI_DIEM[1][0]).toBe(25.7); expect(HAI_DIEM[1][7]).toBe(28.8); expect(Math.abs(bien(HAI_DIEM[1]) - 4.3)).toBeLessThan(0.11);
   });
-  test('ngoài cửa Mê Công: tháng 1–3 là 33,5; tháng 7–9 là 32,1', () => {
-    const tb = (d, k) => (d[k] + d[k + 1] + d[k + 2]) / 3; expect(tb(MUOI_3[0], 0)).toBeCloseTo(33.5, 1); expect(tb(MUOI_3[0], 6)).toBeCloseTo(32.1, 1);
+  test('ngoài cửa Mê Công: tháng 1–3 là 33,5; tháng 7–9 là 32,4 (số từng tháng đã gộp ba tháng trượt)', () => {
+    expect(MUOI_3[0][1].toFixed(1)).toBe('33.5'); expect(MUOI_3[0][7].toFixed(1)).toBe('32.4');
   });
   test('σ₀: 21,8 ở 6,5°N; nơi mặn nhất Đại Tây Dương 25,3; phía nam Greenland 27,3', () => {
     expect(theoVi(DUONG.sigma, 6.5)).toBeCloseTo(21.8, 1); const s = truongSigma('ca-hai'), tb = (a, b, c, d) => { let t = 0, n = 0; for (let la = c + 0.5; la < d; la++) for (let lo = a + 0.5; lo < b; lo++) { t += tai(s, lo, la); n++; } return t / n; };

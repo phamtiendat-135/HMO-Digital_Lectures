@@ -159,3 +159,71 @@ Make a local photorealistic correction to this 4:3 split-level image. KEEP the e
 
 Fix the transition from the sea into the shore in the upper photograph behind the post. The open sea currently goes abruptly straight into the left edge of the post as though the post divides two different scenes. It needs a CONTINUOUS realistic gently curving sandy BEACH behind the post. Extend the receding sandy beach past and BEHIND the vertical timber post towards the LEFT into the distance. Its distant tip meets the ocean horizon BEHIND the buoy. The natural shoreline must be visible as a gentle sweeping diagonal curve STARTING BETWEEN the buoy and the post in the distance, and continuing down and right, behind the post across the glistening wet brown sand to exit the right edge above the present waterline. Leave the foreground post clearly standing in WATER. Retain the wide stretch of dark damp sand, the clean level water surface, small shell-strewn line of seaweed level with the top of the wet barnacle band, and palms over on the right. The white double-headed arrow and the longer orange double-headed arrow must stay. Single photograph, full bleed, no other graphics or lettering. Do not zoom out.
 ```
+
+## phan-tang-nuoc-bien.webp
+
+**Công cụ tạo** · ImageGen.
+
+**Đối chiếu vật lý** · Đường cam lệch sang trái ở lớp chuyển nhanh từ nước ấm sang nước lạnh, rồi gần như thẳng đứng trong lớp sâu.
+
+**Prompt**
+
+```text
+Realistic 4:3 landscape picture for a university oceanography lesson on temperature, salinity and density with depth. It looks like a photograph taken half above and half below the water line, natural daylight, true colours, no glow, no neon, no glass blocks, no black background.
+Top 28%: calm tropical sea with a small blue and white research ship left of centre. From the A-frame at its stern a thin steel cable goes straight down into the water.
+Below the water line: a deep water column seen from the side. The top band is thin, warm and well lit, gently stirred by small eddies. Directly under it is a narrow zone where the colour changes quickly from warm turquoise to cold blue: this rapid change is the main subject. Below that, uniform deep blue, very still water down to the bottom of the frame.
+On the cable, just below the rapid-change zone, hangs one water sampler: a metal frame with a ring of grey bottles, in sharp focus.
+On the right half, exactly one smooth orange line is drawn over the water: it runs straight down through the thin top band, bends sharply to the left inside the rapid-change zone, then falls almost vertically through the deep water. No other lines, no arrows.
+No text, numbers, letters, logos, flags, people, fish or maps.
+```
+
+## ban-do-mat-bien.webp
+
+**Công cụ tạo** · ImageGen.
+
+**Đối chiếu vật lý** · Từ trái sang phải, ba phần minh họa nhiệt độ, độ muối và mật độ mặt biển. Nhiệt độ cao nhất ở xích đạo và giảm về hai cực. Hai dải độ muối cao nằm hai bên xích đạo. Mật độ thấp nhất ở xích đạo và tăng dần về hai cực, thể hiện bằng màu vàng kem chuyển dần sang tím đậm.
+
+**Prompt gốc**
+
+```text
+Realistic 4:3 landscape picture for a university oceanography lesson on maps of sea surface temperature and salinity. It looks like a photograph of the Earth from high orbit, natural daylight, true textures of water and cloud, no glow, no neon, no glass blocks.
+The curved Earth fills almost the whole frame, with only a thin blue line of atmosphere and a narrow strip of dark sky at the very top. The view is over open ocean, and the equator runs horizontally across the middle. A few thin white clouds.
+One soft white curved boundary runs from top to bottom through the centre and divides the ocean into two halves. Left half, sea surface temperature: warm orange along the equator, changing smoothly through yellow and light blue to deep blue towards the top and the bottom. Right half, sea surface salinity: pale green along the equator, darkest green in two broad bands, one above and one below the equator, then pale again towards the top and the bottom. The colours lie on the water like real satellite measurements and the sea texture stays visible.
+In the upper right corner, one small realistic ocean-observing satellite with a single solar panel, in sharp focus.
+No coastlines or islands, no borders, no grid lines, no text, numbers, letters, logos, flags or people.
+```
+
+**Prompt chỉnh ảnh để bổ sung mật độ**
+
+```text
+Edit this image, same realistic look of the Earth from high orbit, same thin atmosphere line at the top, same clouds and sea texture, same small satellite in the upper right corner. Divide the ocean into THREE vertical parts of equal width with two soft white curved boundaries running from top to bottom. The equator runs horizontally across the middle of all three parts.
+Left part, sea surface temperature, as now: warm orange along the equator, through yellow and light blue, to deep blue towards the top and the bottom.
+Middle part, sea surface salinity, as now: pale green along the equator, darkest green in two broad bands, one above and one below the equator, then pale again towards the top and the bottom.
+Right part, sea surface density: pale cream yellow along the equator, changing smoothly through pink and violet to very dark purple towards the top and the bottom. It only gets darker away from the equator, with no bands.
+No coastlines or islands, no borders, no grid lines, no text, numbers, letters, logos, flags or people.
+```
+
+## tinh-chat-nuoc-bien.webp
+
+**Công cụ tạo** · ImageGen.
+
+**Đối chiếu vật lý** · Phần lớn khối băng nằm dưới nước. Sáu phân tử nước tạo thành vòng lục giác rỗng ở giữa. Mỗi phân tử có một nguyên tử hydro hướng ra ngoài và một nguyên tử hydro nằm trên cạnh vòng. Nét đứt nối nguyên tử hydro trên cạnh với nguyên tử oxy của phân tử kế tiếp theo chiều kim đồng hồ.
+
+**Prompt gốc**
+
+```text
+Realistic 4:3 landscape picture for a university oceanography lesson on the properties of seawater. It looks like a photograph of a polar sea taken half above and half below the water line, natural overcast daylight, true colours, no glow, no neon, no glass blocks, no black background.
+The level water line crosses the frame at 30% from the top. One iceberg stands left of centre: a small white peak above the water and a much larger pale blue body below it, about nine tenths of the whole, fading into deep blue water.
+On the right, under water, one circular close-up with a thin white rim, joined by a thin white line to the submerged ice. Inside it, six water molecules form one open six-sided ring with an empty space in the middle. Each molecule has one matte red oxygen sphere and two smaller white hydrogen spheres.
+Clear cold water, a few small air bubbles. Calm sea and pale grey sky above.
+No coastlines, no text, numbers, letters, logos, flags, people or animals.
+Count carefully: exactly 6 red spheres and exactly 12 distinct visible white spheres. Show six discrete V-shaped H2O triplets at 12, 2, 4, 6, 8, 10 o'clock with two white spheres touching each red. No shared atoms. Only dotted hydrogen bonds between triplets. The white pointer ends well inside the blue iceberg. Keep the visible tip small, just a tenth of the total ice volume.
+```
+
+**Prompt chỉnh hướng hydro và liên kết hydro**
+
+```text
+Edit this image. Keep the sea, the iceberg, the circle, its white pointer line and the six red oxygen spheres exactly as they are. Change only the white hydrogen spheres and the dotted lines. Each oxygen still touches exactly two hydrogen spheres. One of them points ALONG THE RING towards the next oxygen, going clockwise. The other points outwards, away from the centre of the ring. Each of the six dotted lines starts at a hydrogen sphere of one molecule and ends on the red oxygen of the next molecule clockwise. No dotted line starts from an oxygen. The middle of the ring stays empty.
+Precision diagram. Move ONE white ball of each pair directly onto the dashed hexagon edge, touching the preceding red sphere. The white ball on the edge is the start of the dashes. Follow these six positions for the edge hydrogens relative to their own red ball:
+top red: lower right; upper-right red: directly below; lower-right red: lower left; bottom red: upper left; lower-left red: directly above; upper-left red: upper right. The remaining six external white balls point radially away from the hexagon. Exactly 12 whites total. No writing.
+```

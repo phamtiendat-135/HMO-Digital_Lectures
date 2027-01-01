@@ -265,7 +265,7 @@ Argo, ERA5 và Natural Earth cho dùng lại khi ghi nguồn. Không nhúng hìn
 3. **Cảnh 7, điều khiển có hai lựa chọn** thay cho ba: "Số đo thật" và "Ba kiểu xếp lớp". Ở lựa chọn sau, ổn định, phiếm định, bất ổn định đứng cạnh nhau để so sánh ngay; cột phiếm định và bất ổn định là ví dụ giả định, ghi rõ trên hình.
 4. **Mật độ tính sẵn theo TEOS-10** trong `specs/phan-tang-nuoc-bien-du-lieu.py` rồi ghi vào `src/phan-tang-nuoc-bien/du-lieu.js`; bài không chứa phương trình trạng thái. Cảnh 6 dùng bốn đường tính sẵn (cả hai, chỉ nhiệt độ, chỉ độ muối, kể cả áp suất).
 5. **Cảnh 1 có thêm câu hỏi ở 200 m**: "Ở 200 m còn 15,3 °C. Xuống 2.000 m còn bao nhiêu?", hiện trong lúc máy dừng.
-6. **Ảnh bìa tạm** `animations/phan-tang-nuoc-bien/thumb.webp` vẽ bằng mã của cảnh 1 (800 × 600, WebP 86). Khi có ảnh ImageGen thì đặt ở `assets/thumb-ai/phan-tang-nuoc-bien.webp`, trang chủ tự ưu tiên ảnh đó.
+6. **Ảnh bìa** `assets/thumb-ai/phan-tang-nuoc-bien.webp` (ImageGen, 1/1/2027). Prompt đã dùng ở `assets/thumb-ai/PROMPTS.md`. Ảnh vẽ bằng mã của cảnh 1, `animations/phan-tang-nuoc-bien/thumb.webp` (800 × 600, WebP 86), giữ làm dự phòng; trang chủ tự ưu tiên ảnh trong `assets/thumb-ai/`.
 
 Đã kiểm: 14 test thuần (`tests/phan-tang-nuoc-bien-mo-hinh.spec.js`); chụp 8 cảnh ở ba mức nhãn, hai ngôn ngữ, mọi giá trị điều khiển; chạy thử file đã build trong môi trường trang giả lập.
 

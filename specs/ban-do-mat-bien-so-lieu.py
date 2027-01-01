@@ -114,9 +114,9 @@ for t, la, lo in (('vịnh Bắc Bộ 20,4°N 107,6°E', 20.4, 107.6), ('ngoài 
 print('   trung bình vùng: bắc vịnh Bắc Bộ 20–21,7°N T1', v(o(Tm[0], 20, 21.7, 106, 108.5), 1), 'T2', v(o(Tm[1], 20, 21.7, 106, 108.5), 1), '; nam Biển Đông 2–7°N 104–114°E T1', v(o(Tm[0], 2, 7, 104, 114), 1), 'T2', v(o(Tm[1], 2, 7, 104, 114), 1))
 print('   nước trồi 11,4°N tháng 8: sát bờ 109,35°E', v(diem(11.4, 109.35, 0)[7], 1), 'ngoài khơi 112°E', v(diem(11.4, 112)[7], 1))
 bs = np.load(os.path.join(TAM, 'bien-dong.npz'))
-g = lambda mm, la, lo: bs['S'][list(mm)].mean(0)[abs(bs['la'] - la).argmin(), abs(bs['lo'] - lo).argmin()]
+g = lambda m, la, lo: bs['S'][m][abs(bs['la'] - la).argmin(), abs(bs['lo'] - lo).argmin()]  # S[m] đã gộp ba tháng m−1, m, m+1: không lấy trung bình lần nữa
 for t, la, lo in (('ngoài cửa Mê Công', 9.3, 107.2), ('vịnh Bắc Bộ', 20.1, 107.6), ('giữa Biển Đông', 15.1, 115.1)):
-    print('   độ muối', t, 'T1–3', v(g((0, 1, 2), la, lo), 1), 'T7–9', v(g((6, 7, 8), la, lo), 1))
+    print('   độ muối', t, 'T1–3', v(g(1, la, lo), 1), 'T7–9', v(g(7, la, lo), 1))
 
 print('\nCẢNH 8  mật độ')
 RH = np.where(sea, sg(S, T), np.nan)

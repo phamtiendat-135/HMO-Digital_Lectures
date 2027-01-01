@@ -16,7 +16,7 @@
     "Biển Đông",
     "Argo"
   ],
-  "phienBan": "1.0.0",
+  "phienBan": "1.0.1",
   "ngayCapNhat": "2027-01-01",
   "canhThumb": 3,
   "giayThumb": 14,
@@ -125,7 +125,7 @@
     {
       "id": "bien-dong",
       "ten": "Biển Đông trong bản đồ chung",
-      "giaiThich": "Tháng 1, gió mùa Đông Bắc mang khí lạnh xuống, vịnh Bắc Bộ còn 20,8 °C, trong khi ngoài khơi Cà Mau vẫn 25,7 °C. Tháng 8, hầu hết Biển Đông ấm 28–29 °C; riêng sát bờ Nam Trung Bộ mát hơn khoảng 1 °C nhờ nước trồi. Mùa mưa, nước sông Mê Công làm độ muối ngoài cửa sông giảm từ 33,5 xuống 32,1."
+      "giaiThich": "Tháng 1, gió mùa Đông Bắc mang khí lạnh xuống, vịnh Bắc Bộ còn 20,8 °C, trong khi ngoài khơi Cà Mau vẫn 25,7 °C. Tháng 8, hầu hết Biển Đông ấm 28–29 °C; riêng sát bờ Nam Trung Bộ mát hơn khoảng 1 °C nhờ nước trồi. Mùa mưa, nước sông Mê Công làm độ muối ngoài cửa sông giảm từ 33,5 xuống 32,4."
     },
     {
       "id": "mat-do",
