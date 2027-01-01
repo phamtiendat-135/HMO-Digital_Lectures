@@ -273,6 +273,14 @@ Video thực tế (`video-lien-quan.json`, chọn ngày 1/1/2027):
 - "Two months breaking ice (in under five minutes)", Cassandra Brooks, 4:45, https://www.youtube.com/watch?v=BNZu1uxNvlo. Khớp cảnh 2, 3: quay từ mũi tàu phá băng Nathaniel B. Palmer ở biển Ross, Nam Cực; băng biển mỏng, băng thành mảng, lớp băng dày nổi trên mặt nước. Kênh của chính người quay, không phải kênh cơ quan. Mới xem bốn khung hình và lời mô tả.
 - "Oceans of Climate Change", NASA Jet Propulsion Laboratory, 3:49, https://www.youtube.com/watch?v=WNpzc3SLkxs. Khớp cảnh 4: hơ lửa bóng bay chứa không khí và bóng bay chứa nước để thấy nước khó nóng. Đã đọc toàn bộ lời thoại trên trang của JPL: không nhắc tới Biển Đông. Mới xem bốn khung hình.
 
+**Sửa sau khi lên trang (bản 1.0.1, 1/1/2027)**
+
+- Cảnh 5, cặp 20°N: chấm Biển Đông che kín quần đảo Hoàng Sa. Nay hai chấm của cặp này nhỏ lại, thấy rõ quần đảo. Tên biển cạnh nhiệt kế dùng tên ngắn.
+- Cảnh 1: nhãn H₂Te không tràn khung; số −70 ở kiểu nhãn điện thoại không chạm trục.
+- Cảnh 2: ở 10–20 °C, hộp số không che câu "băng nhẹ hơn nước 83 kg" và không tràn khung.
+- Cảnh 6: chữ 1,9 PW không đè lên đường cong.
+- Cảnh 7, kiểu nhãn điện thoại: tên dài hơn cột (Black Sea, Biển Đen) dùng chữ sẫm viền trắng, phần nhô khỏi cột vẫn đọc được.
+
 ### Prompt ảnh bìa đề xuất (ImageGen)
 
 ```text
