@@ -162,7 +162,7 @@ Hiểu sai mà mỗi cảnh sửa:
 | Bắc Đại Tây Dương | 35,0 | 1,4 | 1,0 | hải lưu mang nước mặn tới |
 | Bắc Thái Bình Dương | 32,3 | 1,1 | 0,5 | mưa nhiều hơn bốc hơi |
 | Địa Trung Hải phía đông | 39,1 | 0,3 | 1,3 | bốc hơi mạnh, gần như kín |
-| Biển Đen | 18,3 | 0,5 | 0,9 | sông lớn, gần như kín |
+| Biển Đen | 18,2 | 0,5 | 0,9 | sông lớn, gần như kín |
 
 **Cảnh 7 — Biển Đông trong bản đồ chung.** Tháng 1, gió mùa Đông Bắc mang khí lạnh xuống, vịnh Bắc Bộ còn 20,8 °C, trong khi ngoài khơi Cà Mau vẫn 25,7 °C. Tháng 8, hầu hết Biển Đông ấm 28–29 °C; riêng sát bờ Nam Trung Bộ mát hơn khoảng 1 °C nhờ nước trồi. Mùa mưa, nước sông Mê Công làm độ muối ngoài cửa sông giảm từ 33,5 xuống 32,1.
 
