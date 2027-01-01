@@ -127,6 +127,34 @@
         "ngonNgu": "en",
         "ghiChu": "NOAA, 3:51"
       }
+    ],
+    "ban-do-mat-bien": [
+      {
+        "url": "https://www.youtube.com/watch?v=BaCH2eFf1ls",
+        "tieuDe": "Earth Day 2020: Sea Surface Temperature (SST) from January 2016 through March 2020",
+        "ngonNgu": "en",
+        "ghiChu": "NASA, 1:44"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=-IdDi719TVo",
+        "tieuDe": "Aquarius Sea Surface Salinity Tour 2012",
+        "ngonNgu": "en",
+        "ghiChu": "NASA, 3:17"
+      }
+    ],
+    "tinh-chat-nuoc-bien": [
+      {
+        "url": "https://www.youtube.com/watch?v=BNZu1uxNvlo",
+        "tieuDe": "Two months breaking ice (in under five minutes)",
+        "ngonNgu": "en",
+        "ghiChu": "Cassandra Brooks, 4:45"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=WNpzc3SLkxs",
+        "tieuDe": "Oceans of Climate Change",
+        "ngonNgu": "en",
+        "ghiChu": "NASA JPL, 3:49"
+      }
     ]
   }
 }

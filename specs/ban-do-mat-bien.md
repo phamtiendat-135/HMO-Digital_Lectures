@@ -257,7 +257,11 @@ OISST, WOD, Argo, ERA5 và Natural Earth cho dùng lại khi ghi nguồn. Không
 
 Đã kiểm: 16 test thuần (`tests/ban-do-mat-bien-mo-hinh.spec.js`); chụp 8 cảnh ở mức nhãn đầy đủ và tối giản, hai ngôn ngữ, mọi lựa chọn; vẽ lại cùng một giây cho hình giống hệt; chạy file đã build trong môi trường trang giả lập ở khổ 1024 và 390, không lỗi. **Chưa kiểm:** trình duyệt thật, điện thoại thật.
 
-Video thực tế đề xuất (chưa gắn, chờ chủ bài xem): "NASA | Aquarius: One Year Observing the Salty Seas" (NASA Goddard, 3:17, https://www.youtube.com/watch?v=5xQP_B18vMw); "A year of ocean temperature - 2024" (EUMETSAT, 5:50, https://www.youtube.com/watch?v=oSN_e7OAJ00).
+Video thực tế (`video-lien-quan.json`, chọn ngày 1/1/2027):
+
+- "Earth Day 2020: Sea Surface Temperature (SST) from January 2016 through March 2020", NASA Scientific Visualization Studio, 1:44, https://www.youtube.com/watch?v=BaCH2eFf1ls. Khớp cảnh 1, 2, 3: nhiệt độ mặt biển từng ngày, thang màu 0–32 °C, dải nóng lên xuống theo mùa. Đã xem hình trên trang của NASA, phóng to vùng Biển Đông: không có tên biển, không có đường vẽ trên biển, không có nhãn đảo.
+- "Aquarius Sea Surface Salinity Tour 2012", NASA Scientific Visualization Studio, 3:17, https://www.youtube.com/watch?v=-IdDi719TVo. Khớp cảnh 4, 5, 6: vùng mặn Bắc Đại Tây Dương, nước Amazon, dải nhạt ở phía đông Thái Bình Dương, biển Ả Rập so với vịnh Bengal. Đã xem bản không lời 2:49 trên trang của NASA và đọc lời thuyết minh: không nhắc tới Biển Đông, hình không có tên hay đường vẽ ở Biển Đông. Chưa xem được phần mở đầu và kết thúc của bản có lời.
+- Không dùng "A year of ocean temperature - 2024" (EUMETSAT) vì không xem được hình để kiểm bản đồ.
 
 ### Prompt ảnh bìa đề xuất (ImageGen)
 

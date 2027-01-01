@@ -268,6 +268,11 @@ ERA5, Argo, WOD và Natural Earth cho dùng lại khi ghi nguồn; OpenStax theo
 
 Đã kiểm: 19 test thuần (`tests/tinh-chat-nuoc-bien-mo-hinh.spec.js`); chụp 8 cảnh ở mức nhãn đầy đủ và tối giản, hai ngôn ngữ; vẽ lại cùng một giây cho hình giống hệt; chạy file đã build trong môi trường trang giả lập ở khổ 1024 và 390, không lỗi. **Chưa kiểm:** trình duyệt thật, điện thoại thật.
 
+Video thực tế (`video-lien-quan.json`, chọn ngày 1/1/2027):
+
+- "Two months breaking ice (in under five minutes)", Cassandra Brooks, 4:45, https://www.youtube.com/watch?v=BNZu1uxNvlo. Khớp cảnh 2, 3: quay từ mũi tàu phá băng Nathaniel B. Palmer ở biển Ross, Nam Cực; băng biển mỏng, băng thành mảng, lớp băng dày nổi trên mặt nước. Kênh của chính người quay, không phải kênh cơ quan. Mới xem bốn khung hình và lời mô tả.
+- "Oceans of Climate Change", NASA Jet Propulsion Laboratory, 3:49, https://www.youtube.com/watch?v=WNpzc3SLkxs. Khớp cảnh 4: hơ lửa bóng bay chứa không khí và bóng bay chứa nước để thấy nước khó nóng. Đã đọc toàn bộ lời thoại trên trang của JPL: không nhắc tới Biển Đông. Mới xem bốn khung hình.
+
 ### Prompt ảnh bìa đề xuất (ImageGen)
 
 ```text
