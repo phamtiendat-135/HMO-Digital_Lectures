@@ -1,0 +1,186 @@
+{
+  "slug": "ban-do-mat-bien",
+  "ten": "Bản đồ nhiệt độ, độ muối, mật độ mặt biển",
+  "moTa": "Vì sao mặt biển chỗ ấm chỗ lạnh, chỗ mặn chỗ nhạt, và nước mặt nặng nhất nằm ở đâu.",
+  "loai": "2D",
+  "hocPhan": "Hải dương học đại cương",
+  "bai": "Bài 3",
+  "tags": [
+    "nhiệt độ mặt biển",
+    "độ muối",
+    "mật độ nước biển",
+    "mưa",
+    "bốc hơi",
+    "nước trồi",
+    "hải lưu",
+    "Biển Đông",
+    "Argo"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2027-01-01",
+  "canhThumb": 3,
+  "giayThumb": 14,
+  "tomTat": {
+    "kienThuc": [
+      "Mặt biển ấm nhất ở khoảng 6°N và lạnh dần về hai cực.",
+      "Mặt biển mặn nhất ở khoảng 25°, nơi bốc hơi nhiều hơn mưa.",
+      "Hải lưu, nước trồi và nước sông làm hai nơi cùng vĩ độ khác nhau.",
+      "Nước mặt nặng nhất ở vĩ độ cao vì lạnh."
+    ],
+    "kyNang": [
+      "Đọc bản đồ nhiệt độ, độ muối, mật độ mặt biển.",
+      "So mưa với bốc hơi để đoán mặt biển mặn hay nhạt.",
+      "Tách phần của nhiệt độ và phần của độ muối trong mật độ."
+    ],
+    "ungDung": [
+      "Nhận xét nhiệt độ và độ muối Biển Đông theo mùa.",
+      "Giải thích vì sao nước chìm xuống sâu ở Bắc Đại Tây Dương mà không chìm ở Bắc Thái Bình Dương."
+    ]
+  },
+  "nguon": "Nguồn: bài giảng HDHDC Bài 3 (Phạm Tiến Đạt); Segar, Introduction to Ocean Sciences; nhiệt độ mặt biển NOAA OISST v2.1: Huang và nnk. (2021), J. Climate 34, doi:10.1175/JCLI-D-20-0166.1; độ muối: Argo, doi:10.17882/42182, và World Ocean Database (NOAA); mưa, bốc hơi, bức xạ, gió 10 m: ERA5 (Copernicus, ECMWF), 1991–2020; mật độ theo TEOS-10 (IOC, SCOR và IAPSO, 2010); nơi mặn nhất và vận chuyển Ekman: Gordon và nnk. (2015), Oceanography 28, doi:10.5670/oceanog.2015.02; nước sông vịnh Bengal: Sengupta và nnk. (2006), Geophys. Res. Lett. 33, doi:10.1029/2006GL027573; nước sông Biển Đen: Ünlüata và nnk. (1990); Đại Tây Dương mặn hơn Thái Bình Dương: Ferreira và nnk. (2018), Annu. Rev. Earth Planet. Sci. 46, doi:10.1146/annurev-earth-082517-010045; đường bờ Natural Earth. Giới hạn: bản đồ nhiệt độ vẽ trên lưới 1° từ trung bình năm và hai nhịp theo mùa nên có thể lệch số đo vài phần mười độ; mưa và bốc hơi của ERA5 là số tính từ mô hình có dùng số đo; mũi tên hải lưu, mây, hạt mưa vẽ minh họa.",
+  "canh": [
+    {
+      "id": "nhiet-do",
+      "ten": "Mặt biển ấm nhất ở đâu?",
+      "giaiThich": "Ở gần xích đạo, Mặt Trời chiếu gần như thẳng đứng nên nước mặt ấm; càng về hai cực nắng càng xiên, nước càng lạnh. Nơi ấm nhất là khoảng 6°N, 28,2 °C, vì dọc xích đạo có nước lạnh từ dưới trồi lên. Từ 5°N tới 15°N nước chỉ lạnh đi 1 °C, từ 30°N tới 45°N lạnh đi 11 °C."
+    },
+    {
+      "id": "theo-mua",
+      "ten": "Mùa nào ấm, mùa nào lạnh?",
+      "giaiThich": "Ở xích đạo, nắng quanh năm gần như nhau nên nước mặt ít thay đổi, có nơi chỉ 0,4 °C. Ở 30–45°N, biên độ năm trung bình 9,2 °C, lớn nhất ở phía tây đại dương, nơi mùa đông gió thổi khí lạnh từ lục địa ra: biển Nhật Bản từ 10,2 lên 25,4 °C. Bán cầu Nam nhiều biển hơn nên biên độ nhỏ hơn."
+    },
+    {
+      "id": "hai-bo",
+      "ten": "Cùng vĩ độ, hai bờ khác nhau",
+      "giaiThich": "Ở 20°S, biển phía đông Úc ấm 25,7 °C, còn ngoài khơi bắc Chile chỉ 19,8 °C. Ở phía tây đại dương, hải lưu mang nước ấm từ xích đạo về; ở phía đông, hải lưu mang nước lạnh từ vĩ độ cao tới, lại có nước trồi. Dọc xích đạo, gió Tín phong dồn nước ấm về phía tây, tạo thành bể nước ấm."
+    },
+    {
+      "id": "do-muoi",
+      "ten": "Mặt biển mặn nhất ở đâu?",
+      "giaiThich": "Mỗi chấm là độ muối do một phao Argo đo khi nổi lên mặt biển. Hàng trăm nghìn chấm ghép lại thành bản đồ. Mặn nhất là vùng cận nhiệt đới, khoảng 25° ở cả hai bán cầu; giữa Bắc Đại Tây Dương độ muối lên tới 37,5. Gần xích đạo nhạt hơn, trung bình 34,3. Bắc Thái Bình Dương còn nhạt hơn nữa, khoảng 32,5."
+    },
+    {
+      "id": "mua-boc-hoi",
+      "ten": "Mưa và bốc hơi quyết định độ muối",
+      "giaiThich": "Mưa thêm nước ngọt; bốc hơi lấy nước đi, để muối lại. Ở 6,5°N mỗi năm mưa 2,9 m, bốc hơi 1,6 m nên mặt biển nhạt. Ở 22,5°N mưa chỉ 0,8 m, bốc hơi 1,8 m nên mặt biển mặn. Nơi mặn nhất lệch thêm vài độ về phía cực, vì gió Tín phong đẩy nước mặt theo hướng đó."
+    },
+    {
+      "id": "hai-cap-bien",
+      "ten": "Cùng vĩ độ mà mặn nhạt khác nhau",
+      "giaiThich": "Hai biển nằm hai bên Ấn Độ, cùng vĩ độ, nhưng biển Ả Rập có độ muối 36,4 còn vịnh Bengal chỉ 32,0. Mỗi năm biển Ả Rập mưa 0,4 m mà bốc hơi 1,7 m. Vịnh Bengal mưa 2,1 m, lại nhận gần 3.000 km³ nước sông. Mưa, bốc hơi, nước sông và hải lưu cùng quyết định độ muối.",
+      "bang": {
+        "cot": [
+          "Biển",
+          "Độ muối",
+          "Mưa (m)",
+          "Bốc hơi (m)",
+          "Vì sao mặn, nhạt"
+        ],
+        "dong": [
+          [
+            "Biển Ả Rập",
+            "36,4",
+            "0,4",
+            "1,7",
+            "ít mưa, ít sông"
+          ],
+          [
+            "Vịnh Bengal",
+            "32,0",
+            "2,1",
+            "1,6",
+            "mưa nhiều, sông lớn"
+          ],
+          [
+            "Bắc Đại Tây Dương",
+            "35,0",
+            "1,4",
+            "1,0",
+            "hải lưu mang nước mặn tới"
+          ],
+          [
+            "Bắc Thái Bình Dương",
+            "32,3",
+            "1,1",
+            "0,5",
+            "mưa nhiều hơn bốc hơi"
+          ],
+          [
+            "Địa Trung Hải phía đông",
+            "39,1",
+            "0,3",
+            "1,3",
+            "bốc hơi mạnh, gần như kín"
+          ],
+          [
+            "Biển Đen",
+            "18,2",
+            "0,5",
+            "0,9",
+            "sông lớn, gần như kín"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bien-dong",
+      "ten": "Biển Đông trong bản đồ chung",
+      "giaiThich": "Tháng 1, gió mùa Đông Bắc mang khí lạnh xuống, vịnh Bắc Bộ còn 20,8 °C, trong khi ngoài khơi Cà Mau vẫn 25,7 °C. Tháng 8, hầu hết Biển Đông ấm 28–29 °C; riêng sát bờ Nam Trung Bộ mát hơn khoảng 1 °C nhờ nước trồi. Mùa mưa, nước sông Mê Công làm độ muối ngoài cửa sông giảm từ 33,5 xuống 32,1."
+    },
+    {
+      "id": "mat-do",
+      "ten": "Nước mặt nặng nhất ở đâu?",
+      "giaiThich": "Nước nhẹ nhất ở khoảng 6°N, nơi vừa ấm vừa nhạt. Càng về phía cực nước càng nặng vì lạnh: từ 5°N tới 60°N mật độ tăng 4,6 kg/m³, dù độ muối giảm. Nơi mặn nhất Đại Tây Dương có σ₀ 25,3; phía nam Greenland nhạt hơn nhưng lạnh, σ₀ tới 27,3. Mùa đông, nước mặt ở vùng đó đủ nặng để chìm sâu."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "ban-do-mat-bien-q1",
+      "hoi": "Tính trung bình theo vĩ độ, mặt biển ấm nhất ở đâu, vì sao?",
+      "phuongAn": [
+        "Ở xích đạo, vì Mặt Trời luôn chiếu thẳng đứng",
+        "Ở khoảng 6°N, vì dọc xích đạo có nước lạnh trồi lên",
+        "Ở 25°N, vì ít mây nhất",
+        "Ở 20°S, vì bán cầu Nam nhiều biển hơn"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Ở khoảng 6°N là 28,2 °C, ở xích đạo là 27,5 °C. Gió Tín phong làm nước lạnh trồi lên dọc xích đạo, rõ nhất ở phía đông Thái Bình Dương."
+    },
+    {
+      "id": "ban-do-mat-bien-q2",
+      "hoi": "Vì sao mặt biển ở khoảng 25°N mặn hơn ở 7°N?",
+      "phuongAn": [
+        "Nước ở 25°N ấm hơn",
+        "Ở 25°N có nhiều sông lớn đổ ra",
+        "Ở 25°N bốc hơi nhiều hơn mưa, ở 7°N mưa nhiều hơn bốc hơi",
+        "Ở 7°N nước không bốc hơi"
+      ],
+      "dapAn": 2,
+      "giaiThich": "Ở 22,5°N mưa 0,8 m, bốc hơi 1,8 m mỗi năm; ở 6,5°N mưa 2,9 m, bốc hơi 1,6 m."
+    },
+    {
+      "id": "ban-do-mat-bien-q3",
+      "hoi": "Biển Ả Rập mỗi năm mưa 0,4 m, bốc hơi 1,7 m, độ muối 36,4. Lớp nước mặt dày 50 m. Nếu không có nước nơi khác chảy tới, sau một năm độ muối tăng thêm khoảng bao nhiêu?",
+      "phuongAn": [
+        "0,1",
+        "1,0",
+        "1,3",
+        "2,6"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Biển mất 1,7 − 0,4 = 1,3 m nước, muối còn nguyên: 36,4 × 50/(50 − 1,3) = 37,4, tăng 1,0. Thật ra độ muối ở đây gần như không đổi qua các năm, vì có nước nhạt hơn từ nơi khác chảy tới."
+    },
+    {
+      "id": "ban-do-mat-bien-q4",
+      "hoi": "Nước mặt A: 25 °C, độ muối 37,5. Nước mặt B: 5 °C, độ muối 34,7. Lấy α = 2,1 × 10⁻⁴ (cho 1 °C), β = 7,6 × 10⁻⁴ (cho 1 độ muối), ρ₀ = 1.025 kg/m³. Nước nào nặng hơn, hơn bao nhiêu?",
+      "phuongAn": [
+        "A nặng hơn 2,1 kg/m³",
+        "A nặng hơn 6,5 kg/m³",
+        "B nặng hơn 2,1 kg/m³",
+        "B nặng hơn 4,3 kg/m³"
+      ],
+      "dapAn": 2,
+      "giaiThich": "B lạnh hơn 20 °C nên nặng thêm 1.025 × 2,1 × 10⁻⁴ × 20 = 4,3 kg/m³; B nhạt hơn 2,8 nên nhẹ đi 1.025 × 7,6 × 10⁻⁴ × 2,8 = 2,2 kg/m³. Còn lại 2,1 kg/m³."
+    }
+  ]
+}
