@@ -73,7 +73,7 @@ export function canh6(c, t, dk) {
     lon(c, '0', x - 16, y0 + 40, 60, C.slate, { align: 'right' }); lon(c, '100 m', x - 16, y0 + H, 60, C.slate, { align: 'right' });
     doan(c, 886, 772, 960, 772, C.orange, 12); lon(c, `1%: ${so6(r.ze)} m`, 980, 796, 66, NAU); diaSecchi(c, 923, 872, 40); lon(c, `Secchi: ${vn(r.zs, r.zs < 9.5 ? 1 : 0)} m`, 980, 894, 66, C.ocean, { maxW: 446 }); return;
   }
-  thang6(c, 204, 876, 526, 20); for (const v of [0, 20, 40, 60, 80, 100]) { const X = 204 + 526 * v / 110; doan(c, X, 896, X, 902, C.slate, 2); soTruc(c, String(v), X, 932, { align: 'center' }); } chu(c, ng('Dày (m)', 'Depth (m)'), 40, 898, { sz: 30, w: 600, color: C.navy, halo: false });
+  const x0 = ng(204, 262), rong = 730 - x0; thang6(c, x0, 876, rong, 20); for (const v of [0, 20, 40, 60, 80, 100]) { const X = x0 + rong * v / 110; doan(c, X, 896, X, 902, C.slate, 2); soTruc(c, String(v), X, 932, { align: 'center' }); } chu(c, ng('Dày (m)', 'Thickness (m)'), 40, 898, { sz: 30, w: 600, color: C.navy, halo: false });
   the(c, 752, 166, 648, 670); N6.forEach(([m, ten], i) => {
     const x = 864 + i * 136, y0 = 292, H = 420, ch = m === chon; if (ch) { rrect(c, x - 20, 178, 138, 594, 12); c.fillStyle = '#FFF1E0'; c.fill(); c.strokeStyle = C.orange; c.lineWidth = 2.5; c.stroke(); }
     const r = cotNuoc(c, m, x, y0, 98, H, t, ch, 34); nhieu(c, ten, x + 49, 218, 34, { sz: 30, w: 600, align: 'center', color: ch ? NAU : C.ink, halo: false, maxW: 138 });
