@@ -63,7 +63,7 @@
     {
       "id": "ap-suat",
       "ten": "Áp suất thấp",
-      "giaiThich": "Khí áp giảm 1 hPa thì mặt biển dâng khoảng 1 cm, vì 100 Pa cân bằng với cột nước 0,99 cm. Tâm bão 950 hPa thấp hơn xung quanh 60 hPa nên mặt biển dưới tâm dâng khoảng 0,6 m. Phần này hầu như không phụ thuộc độ sâu nước."
+      "giaiThich": "Khí áp giảm 1 hPa thì mặt biển dâng khoảng 1 cm, vì 100 Pa cân bằng với cột nước 0,99 cm. Đây là hiệu ứng nghịch áp. Tâm bão 950 hPa thấp hơn xung quanh 60 hPa nên mặt biển dưới tâm dâng khoảng 0,6 m. Phần này hầu như không phụ thuộc độ sâu nước."
     },
     {
       "id": "gio-va-ap",

@@ -175,7 +175,7 @@ Tổng thời lượng các cảnh có giờ (`thoiLuong`): 81 s (cảnh 1, 2, 9
 
 **Cảnh 4 — Độ sâu của thềm.** Độ nghiêng mặt biển tỉ lệ nghịch với độ sâu: cùng một lực kéo, cột nước mỏng phải nghiêng nhiều hơn mới cân bằng. Với gió 30 m/s, thềm rộng và nông dâng khoảng 2,2 m, thềm hẹp và dốc chỉ 0,3 m, giữa đại dương sâu gần như không dâng.
 
-**Cảnh 5 — Áp suất thấp.** Khí áp giảm 1 hPa thì mặt biển dâng khoảng 1 cm, vì 100 Pa cân bằng với cột nước 0,99 cm. Tâm bão 950 hPa thấp hơn xung quanh 60 hPa nên mặt biển dưới tâm dâng khoảng 0,6 m. Phần này hầu như không phụ thuộc độ sâu nước.
+**Cảnh 5 — Áp suất thấp.** Khí áp giảm 1 hPa thì mặt biển dâng khoảng 1 cm, vì 100 Pa cân bằng với cột nước 0,99 cm. Đây là hiệu ứng nghịch áp. Tâm bão 950 hPa thấp hơn xung quanh 60 hPa nên mặt biển dưới tâm dâng khoảng 0,6 m. Phần này hầu như không phụ thuộc độ sâu nước.
 
 **Cảnh 6 — Gió hay áp suất quan trọng hơn.** Với bão gió 40 m/s, tâm 950 hPa: trên thềm rộng nông, gió dồn 3,7 m còn áp suất chỉ 0,6 m. Ở biển sâu, gió chỉ dồn khoảng 0,1 m nên áp suất là chính. Vì vậy nước dâng lớn nhất ở vùng bờ có thềm rộng, nông.
 
