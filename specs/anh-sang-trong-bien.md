@@ -1,6 +1,6 @@
 # anh-sang-trong-bien — Ánh sáng trong biển
 
-> **Trạng thái: chủ bài duyệt kịch bản ngày 2/1/2027 (Duyệt 1); đã dựng bản tiếng Việt và bản tiếng Anh, chờ chủ bài xem ảnh từng cảnh (Duyệt 2).** Những chỗ dựng khác kịch bản ghi ở cuối mục 4.
+> **Trạng thái: chủ bài duyệt kịch bản ngày 2/1/2027 (Duyệt 1); đã dựng bản tiếng Việt và bản tiếng Anh; chủ bài xem ảnh từng cảnh và duyệt gộp ngày 2/1/2027 (Duyệt 2).** Những chỗ dựng khác kịch bản ghi ở cuối mục 4.
 
 ## 1. Định danh
 
