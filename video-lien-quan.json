@@ -169,6 +169,26 @@
         "ngonNgu": "en",
         "ghiChu": "Woods Hole Oceanographic Institution, 1:46"
       }
+    ],
+    "nuoc-dang-do-bao": [
+      {
+        "url": "https://www.youtube.com/watch?v=WEbbD81OpNY",
+        "tieuDe": "Timelapse shows hurricane storm surge flood streets in Fort Myers",
+        "ngonNgu": "en",
+        "ghiChu": "CNN, 8:39"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=2xqylBYwfX8",
+        "tieuDe": "Typhoon Haiyan (Yolanda) Had a Twin in 1897: The Storm Surge That Hit Tacloban",
+        "ngonNgu": "en",
+        "ghiChu": "Hazards On Record, 6:11"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=JMmQZZw-O0I",
+        "tieuDe": "What Made the 5 Deadliest Cyclones on Record So Deadly?",
+        "ngonNgu": "en",
+        "ghiChu": "Hazards On Record, 11:19"
+      }
     ]
   }
 }
