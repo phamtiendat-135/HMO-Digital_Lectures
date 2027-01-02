@@ -230,16 +230,21 @@ top red: lower right; upper-right red: directly below; lower-right red: lower le
 
 ## anh-sang-trong-bien.webp
 
-**Công cụ tạo** · ImageGen. Chưa có ảnh; tới khi có, trang chủ dùng `animations/anh-sang-trong-bien/thumb.webp`.
+**Công cụ tạo** · ImageGen.
 
-**Đối chiếu vật lý** · Nắng rọi chéo từ mặt biển xuống, nước chuyển từ lam lục sang lam thẫm rồi gần đen. Cùng một loài cá đỏ: gần mặt nước thấy đúng màu đỏ, xuống sâu trông tối gần như đen vì không còn ánh sáng đỏ. Đĩa Secchi trắng mờ dần theo độ sâu.
+**Đối chiếu vật lý** · Nước biển hấp thụ ánh sáng đỏ nhanh hơn ánh sáng lam. Cùng một loài cá có màu đỏ tươi gần mặt nước nhưng trông gần như đen ở sâu, nơi còn rất ít ánh sáng đỏ để vảy cá phản xạ.
 
 **Prompt tạo ảnh**
 
 ```text
-4:3 landscape, cover keyframe for a university oceanography lesson about light in the sea. Realistic split-level underwater photograph look, true colours, no neon, no glow.
-The waterline crosses the frame at 15% from the top, calm sea and bright midday sky above. Below it, clear tropical offshore water: soft sun rays slant down, bright blue-green near the surface, deepening smoothly to dark blue and nearly black at the bottom of the frame.
-On the left near the surface, one small red reef fish with its true red colour. Lower down on the right, the same kind of fish looks dull and almost black because no red light reaches it.
-A white Secchi disk hangs on a thin line in the middle of the frame, clearly visible but slightly faded by the water.
-No coastlines, no borders, no text, numbers, letters, logos, flags or people. Clear and readable at 400 px wide.
+Realistic 4:3 landscape picture for the cover of a university oceanography lesson about light in the sea. It looks like an underwater photograph taken with natural daylight only: true colours, no neon, no glow, no glass blocks, no camera flash, no torch.
+The camera is fully under water. There is no sky and no horizon. The top 12% of the frame is the bright rippled underside of the sea surface. Soft sun rays slant down from it and fade out before the middle of the frame.
+The water is very clear and empty. Its colour changes smoothly from pale turquoise at the top, through strong blue in the middle, to dark navy blue along the bottom edge. No visible bands, no seabed.
+Exactly two fish, both the same species of red soldierfish, the same size, seen from the side and facing right. Each fish is about one third of the frame width and in sharp focus.
+Fish 1, upper left, just below the surface: vivid natural red, clearly lit by the sun.
+Fish 2, lower right, much deeper: the same fish, but it looks almost black with a slight blue-grey tint, and no red is visible on it. The water around it is still medium blue, so its dark outline stands out clearly.
+The contrast between the red fish and the nearly black fish is the main subject. Keep the rest of the water calm and uncluttered.
+No other animals, no divers, no boats, no coral, no coastlines, no arrows, no text, numbers, letters, logos or flags. It must be easy to read at 400 px wide.
 ```
+
+**Hiệu chỉnh bố cục** · Thu nhỏ hai con cá và làm sáng nền nước phía sau con cá ở sâu. Sau đó tăng nhẹ kích thước cả hai để mỗi con chiếm khoảng một phần ba chiều rộng ảnh.
