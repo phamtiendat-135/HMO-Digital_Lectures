@@ -227,3 +227,19 @@ Edit this image. Keep the sea, the iceberg, the circle, its white pointer line a
 Precision diagram. Move ONE white ball of each pair directly onto the dashed hexagon edge, touching the preceding red sphere. The white ball on the edge is the start of the dashes. Follow these six positions for the edge hydrogens relative to their own red ball:
 top red: lower right; upper-right red: directly below; lower-right red: lower left; bottom red: upper left; lower-left red: directly above; upper-left red: upper right. The remaining six external white balls point radially away from the hexagon. Exactly 12 whites total. No writing.
 ```
+
+## anh-sang-trong-bien.webp
+
+**Công cụ tạo** · ImageGen. Chưa có ảnh; tới khi có, trang chủ dùng `animations/anh-sang-trong-bien/thumb.webp`.
+
+**Đối chiếu vật lý** · Nắng rọi chéo từ mặt biển xuống, nước chuyển từ lam lục sang lam thẫm rồi gần đen. Cùng một loài cá đỏ: gần mặt nước thấy đúng màu đỏ, xuống sâu trông tối gần như đen vì không còn ánh sáng đỏ. Đĩa Secchi trắng mờ dần theo độ sâu.
+
+**Prompt tạo ảnh**
+
+```text
+4:3 landscape, cover keyframe for a university oceanography lesson about light in the sea. Realistic split-level underwater photograph look, true colours, no neon, no glow.
+The waterline crosses the frame at 15% from the top, calm sea and bright midday sky above. Below it, clear tropical offshore water: soft sun rays slant down, bright blue-green near the surface, deepening smoothly to dark blue and nearly black at the bottom of the frame.
+On the left near the surface, one small red reef fish with its true red colour. Lower down on the right, the same kind of fish looks dull and almost black because no red light reaches it.
+A white Secchi disk hangs on a thin line in the middle of the frame, clearly visible but slightly faded by the water.
+No coastlines, no borders, no text, numbers, letters, logos, flags or people. Clear and readable at 400 px wide.
+```

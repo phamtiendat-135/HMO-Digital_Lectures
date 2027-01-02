@@ -1,0 +1,237 @@
+{
+  "slug": "anh-sang-trong-bien-en",
+  "ten": "Light in the Sea",
+  "moTa": "How light fades with depth, why the sea is blue, and why river-mouth water turns yellow-brown.",
+  "loai": "2D",
+  "ngonNgu": "en",
+  "hocPhan": "",
+  "bai": "",
+  "tags": [
+    "light in the sea",
+    "ocean colour",
+    "sunlit zone",
+    "Secchi disk",
+    "chlorophyll",
+    "attenuation coefficient",
+    "scattering",
+    "absorption",
+    "East Vietnam Sea",
+    "English"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2027-01-02",
+  "canhThumb": 4,
+  "giayThumb": 3,
+  "tomTat": {
+    "kienThuc": [
+      "Water takes infrared and red light first; blue light goes deepest.",
+      "For each colour, light falls exponentially with depth.",
+      "The ocean has a sunlight zone, a twilight zone and a midnight zone.",
+      "The colour of seawater is set by the water, plankton and silt together."
+    ],
+    "kyNang": [
+      "Work out the share of light left at a depth, and the depth where 1% is left.",
+      "Estimate the thickness of the sunlit layer from a Secchi disk.",
+      "Read a logarithmic graph and a map of water colour."
+    ],
+    "ungDung": [
+      "Explain why the open East Vietnam Sea is dark blue but river mouths are yellow-brown.",
+      "Explain why underwater filming needs lamps."
+    ]
+  },
+  "nguon": "Sources: lecture Sound and light in the ocean by Pham Tien Dat; Smith and Baker (1981), doi:10.1364/AO.20.000177; Pope and Fry (1997), doi:10.1364/AO.36.008710; Argo, doi:10.17882/42182; modified Copernicus Sentinel-2 and Sentinel-3 data (2023–2024); Lee et al. (2007, 2016); NOAA Ocean Service; Natural Earth. Limits: the sea surface in scene 1 is flat and calm; scenes 2 and 4 are for the clearest sea water; fish, jellyfish and the colours of the fish are illustrations, not to scale; the 300 m mark in scene 5 assumes the whole column is as clear as its surface; close to shore and in river mouths satellite values are less accurate than offshore; colours on the map and photos are brightened.",
+  "canh": [
+    {
+      "id": "qua-mat-bien",
+      "ten": "Light Passes Through the Sea Surface",
+      "giaiThich": "Light travels 1.34 times slower in water than in air, so it bends as it crosses the surface. The lower the Sun, the larger the share reflected: 6% when it is 30° high, 35% at 10°. Seen from under water, the whole sky is squeezed into a cone 97° wide. Seen from above, the bottom looks shallower than it is."
+    },
+    {
+      "id": "met-dau-tien",
+      "ten": "Over Half the Energy Stops in the First Metre",
+      "giaiThich": "About half of the Sun’s energy is infrared, which our eyes cannot see. Water absorbs it very strongly: only 44% of the energy is left after 1 m, and 23% after 10 m. So sunlight mainly warms the top layer. Deeper down only visible light is left, and only very clear water lets it reach a hundred metres."
+    },
+    {
+      "id": "ham-mu",
+      "ten": "Every Metre Takes the Same Share of the Light",
+      "giaiThich": "For each colour, every metre of water takes the same share: I = I₀·e^(−Kz). With K = 0.2, 14% is left after 10 m and 1% after 23 m. Argo floats measure exactly this: on a logarithmic scale the points fall on a straight line. The cloudier the water, the larger K is and the faster light fades.",
+      "bang": {
+        "cot": [
+          "Depth",
+          "K = 0.02",
+          "K = 0.2",
+          "K = 2"
+        ],
+        "dong": [
+          [
+            "1 m",
+            "98%",
+            "82%",
+            "14%"
+          ],
+          [
+            "10 m",
+            "82%",
+            "14%",
+            "near 0"
+          ],
+          [
+            "50 m",
+            "37%",
+            "0.005%",
+            "near 0"
+          ],
+          [
+            "100 m",
+            "14%",
+            "near 0",
+            "near 0"
+          ],
+          [
+            "1% left at",
+            "230 m",
+            "23 m",
+            "2.3 m"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mau-tat-dan",
+      "ten": "Red Fades First, Blue Goes Deepest",
+      "giaiThich": "Water does not take all colours equally. In the clearest sea, red light is down to 1% at about 10 m, green at 71 m and blue at 274 m. At 20 m a red fish looks almost black because there is no red light for it to reflect. Bring a lamp close and the red returns, so underwater filmmakers must carry lights."
+    },
+    {
+      "id": "ba-vung",
+      "ten": "The Three Light Zones of the Ocean",
+      "giaiThich": "In the sunlight zone, algae feed almost the whole food web; in the mid East Vietnam Sea the 1% light level is at about 90 m. From 200 to 1,000 m lies the twilight zone: many animals hide there by day and swim up to feed at night. Below 1,000 m is the midnight zone, three quarters of the ocean, lit only by living things.",
+      "bang": {
+        "cot": [
+          "Zone",
+          "Depth",
+          "Light",
+          "Life"
+        ],
+        "dong": [
+          [
+            "Sunlight zone",
+            "0–200 m",
+            "enough for photosynthesis in its upper part",
+            "algae, zooplankton, many fish"
+          ],
+          [
+            "Twilight zone",
+            "200–1,000 m",
+            "very weak, only blue",
+            "large eyes, silver or red bodies; down by day, up at night"
+          ],
+          [
+            "Midnight zone",
+            "below 1,000 m",
+            "no sunlight",
+            "eat sinking organic matter; many make their own light"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "trong-duc",
+      "ten": "The Cloudier the Water, the Thinner the Sunlit Layer",
+      "giaiThich": "The layer with enough light for photosynthesis is about 90 m thick in the mid East Vietnam Sea, 70 m in the mid Gulf of Tonkin, 15 m off Ba Lat mouth and 7 m off Dinh An mouth. To measure it quickly, lower a Secchi disk until it vanishes: the sunlit layer is about 3 times that depth. Silt and plankton dim light fast.",
+      "bang": {
+        "cot": [
+          "Place",
+          "Whole year",
+          "Winter",
+          "Summer"
+        ],
+        "dong": [
+          [
+            "Mid East Vietnam Sea",
+            "89 m",
+            "84 m",
+            "101 m"
+          ],
+          [
+            "Mid Gulf of Tonkin",
+            "70 m",
+            "39 m",
+            "72 m"
+          ],
+          [
+            "Off Ba Lat mouth",
+            "15 m",
+            "13 m",
+            "16 m"
+          ],
+          [
+            "Off Dinh An mouth",
+            "7 m",
+            "6 m",
+            "8 m"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vi-sao-xanh",
+      "ten": "Why Is the Sea Blue?",
+      "giaiThich": "Water absorbs red light 50 times more strongly than blue, and water molecules scatter blue 6 times more than red. So the light that comes back up to our eyes is mostly blue. A glass of water is too thin to show any colour. Looking at a slant from the shore we also see reflected sky; looking straight down, that share is only about 2%."
+    },
+    {
+      "id": "mau-nuoc",
+      "ten": "Plankton and Silt Change the Colour of the Sea",
+      "giaiThich": "Offshore water is clear, so it is dark blue. Near the coast there is phytoplankton: its chlorophyll absorbs blue and red light and leaves green. River mouths carry much silt, whose grains also scatter yellow and red light, so the water is yellow-brown. Satellites compare blue with green light to estimate chlorophyll, and so show where plankton is plentiful."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "anh-sang-trong-bien-en-q1",
+      "hoi": "Why is offshore seawater blue?",
+      "phuongAn": [
+        "Because the sea reflects the colour of the sky",
+        "Because water strongly absorbs red light and scatters blue light back",
+        "Because dissolved salt is blue",
+        "Because the sea floor is blue"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Absorption at 680 nm is 50 times that at 450 nm. Looking straight down, reflected skylight is only about 2%."
+    },
+    {
+      "id": "anh-sang-trong-bien-en-q2",
+      "hoi": "Many animals living at 200–1,000 m have red bodies. How does this help them?",
+      "phuongAn": [
+        "It absorbs light to keep them warm",
+        "It attracts their own kind from far away",
+        "It makes them hard to see, because red light does not reach that depth",
+        "It helps them photosynthesise"
+      ],
+      "dapAn": 2,
+      "giaiThich": "Red light is down to 1% at about 10 m. Deeper than that, a red body has no red light to reflect, so it looks black."
+    },
+    {
+      "id": "anh-sang-trong-bien-en-q3",
+      "hoi": "Seawater has K = 0.1 m⁻¹. What share of the light is left at 30 m, and at what depth is 1% left?",
+      "phuongAn": [
+        "5% and 46 m",
+        "30% and 46 m",
+        "5% and 10 m",
+        "74% and 460 m"
+      ],
+      "dapAn": 0,
+      "giaiThich": "e^(−0.1 × 30) = e^(−3) = 0.05. 1% is left when Kz = 4.6, so z = 4.6/0.1 = 46 m."
+    },
+    {
+      "id": "anh-sang-trong-bien-en-q4",
+      "hoi": "A Secchi disk vanishes at 2 m off a river mouth and at 25 m offshore. About how thick is the layer with enough light for photosynthesis at each place?",
+      "phuongAn": [
+        "2 m and 25 m",
+        "6 m and 75 m",
+        "20 m and 250 m",
+        "the same, about 100 m"
+      ],
+      "dapAn": 1,
+      "giaiThich": "The sunlit layer is about 3 times the depth where the disk vanishes: 3 × 2 = 6 m and 3 × 25 = 75 m."
+    }
+  ]
+}

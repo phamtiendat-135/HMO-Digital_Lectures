@@ -1,0 +1,235 @@
+{
+  "slug": "anh-sang-trong-bien",
+  "ten": "Ánh sáng trong biển",
+  "moTa": "Ánh sáng tắt dần ra sao khi xuống sâu, vì sao biển xanh, và vì sao nước cửa sông lại vàng nâu.",
+  "loai": "2D",
+  "hocPhan": "Hải dương học đại cương",
+  "bai": "",
+  "tags": [
+    "ánh sáng trong biển",
+    "màu nước biển",
+    "vùng sáng",
+    "đĩa Secchi",
+    "diệp lục",
+    "hệ số suy giảm",
+    "tán xạ",
+    "hấp thụ",
+    "Biển Đông"
+  ],
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2027-01-02",
+  "canhThumb": 4,
+  "giayThumb": 3,
+  "tomTat": {
+    "kienThuc": [
+      "Nước giữ tia hồng ngoại và ánh sáng đỏ trước, ánh sáng lam đi sâu nhất.",
+      "Với mỗi màu, ánh sáng giảm theo hàm mũ với độ sâu.",
+      "Đại dương chia thành vùng sáng, vùng chạng vạng và vùng tối.",
+      "Màu nước biển do nước, phù du và phù sa cùng quyết định."
+    ],
+    "kyNang": [
+      "Tính phần ánh sáng còn lại theo độ sâu và độ sâu còn 1%.",
+      "Ước lượng độ dày vùng sáng từ đĩa Secchi.",
+      "Đọc đồ thị thang lôgarit và bản đồ màu nước."
+    ],
+    "ungDung": [
+      "Giải thích vì sao ngoài khơi Biển Đông lam thẫm còn cửa sông vàng nâu.",
+      "Giải thích vì sao quay phim dưới nước phải có đèn."
+    ]
+  },
+  "nguon": "Nguồn: bài giảng Âm thanh và ánh sáng trong đại dương (Phạm Tiến Đạt); Smith và Baker (1981), doi:10.1364/AO.20.000177; Pope và Fry (1997), doi:10.1364/AO.36.008710; Argo, doi:10.17882/42182; dữ liệu Copernicus Sentinel-2 và Sentinel-3 đã chỉnh sửa (2023–2024); Lee và nnk. (2007, 2016); NOAA Ocean Service; Natural Earth. Giới hạn: mặt biển ở cảnh 1 phẳng lặng; cảnh 2 và 4 tính cho nước biển trong nhất; cá, sứa và phổ màu của cá là hình minh họa, kích thước không theo tỉ lệ; mốc 300 m ở cảnh 5 coi cả cột nước trong như lớp mặt; ngay sát bờ và trong cửa sông, số từ vệ tinh kém chính xác hơn ngoài khơi; màu trên bản đồ và ảnh đã tăng sáng.",
+  "canh": [
+    {
+      "id": "qua-mat-bien",
+      "ten": "Ánh sáng đi qua mặt biển",
+      "giaiThich": "Ánh sáng đi trong nước chậm hơn trong không khí 1,34 lần nên bị bẻ cong khi qua mặt biển. Mặt Trời càng thấp thì phần phản xạ càng lớn: ở độ cao 30° là 6%, ở 10° đã là 35%. Từ dưới nước nhìn lên, cả bầu trời thu vào một hình nón rộng 97°. Từ trên nhìn xuống, đáy trông nông hơn thật."
+    },
+    {
+      "id": "met-dau-tien",
+      "ten": "Hơn nửa năng lượng dừng lại ở mét nước đầu tiên",
+      "giaiThich": "Khoảng một nửa năng lượng Mặt Trời là tia hồng ngoại, mắt không thấy. Nước hấp thụ tia này rất mạnh: qua 1 m chỉ còn 44% năng lượng, qua 10 m còn 23%. Vì vậy nắng chủ yếu làm ấm lớp nước trên cùng. Xuống sâu hơn chỉ còn ánh sáng nhìn thấy, và chỉ nước rất trong mới để ánh sáng xuống tới trăm mét."
+    },
+    {
+      "id": "ham-mu",
+      "ten": "Mỗi mét nước giữ lại một tỉ lệ như nhau",
+      "giaiThich": "Với mỗi màu, mét nước nào cũng giữ lại cùng một tỉ lệ: I = I₀·e^(−Kz). Nước có K = 0,2 thì sau 10 m còn 14%, sau 23 m còn 1%. Số đo của phao Argo cho thấy đúng như vậy: trên thang lôgarit, các điểm nằm trên đường thẳng. Nước càng đục thì K càng lớn, ánh sáng tắt càng nhanh.",
+      "bang": {
+        "cot": [
+          "Độ sâu",
+          "K = 0,02",
+          "K = 0,2",
+          "K = 2"
+        ],
+        "dong": [
+          [
+            "1 m",
+            "98%",
+            "82%",
+            "14%"
+          ],
+          [
+            "10 m",
+            "82%",
+            "14%",
+            "gần 0"
+          ],
+          [
+            "50 m",
+            "37%",
+            "0,005%",
+            "gần 0"
+          ],
+          [
+            "100 m",
+            "14%",
+            "gần 0",
+            "gần 0"
+          ],
+          [
+            "Còn 1% ở",
+            "230 m",
+            "23 m",
+            "2,3 m"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mau-tat-dan",
+      "ten": "Màu đỏ tắt trước, màu lam xuống sâu nhất",
+      "giaiThich": "Nước không giữ mọi màu như nhau. Ở biển trong nhất, ánh sáng đỏ chỉ còn 1% ở khoảng 10 m, lục ở 71 m, lam ở 274 m. Ở 20 m, con cá đỏ trông gần như đen vì không còn ánh sáng đỏ để nó phản xạ. Đưa đèn lại gần thì màu đỏ hiện ra, nên người quay phim dưới nước phải mang đèn."
+    },
+    {
+      "id": "ba-vung",
+      "ten": "Ba vùng sáng của đại dương",
+      "giaiThich": "Ở vùng sáng, tảo quang hợp và nuôi gần như cả chuỗi thức ăn; giữa Biển Đông, mức 1% ánh sáng nằm ở khoảng 90 m. Từ 200 tới 1.000 m là vùng chạng vạng: nhiều con vật ngày lặn xuống trốn, đêm bơi lên kiếm ăn. Dưới 1.000 m là vùng tối, chiếm ba phần tư đại dương; chỉ còn ánh sáng sinh vật phát ra.",
+      "bang": {
+        "cot": [
+          "Vùng",
+          "Độ sâu",
+          "Ánh sáng",
+          "Sinh vật"
+        ],
+        "dong": [
+          [
+            "Vùng sáng",
+            "0–200 m",
+            "đủ cho quang hợp ở phần trên",
+            "tảo, động vật phù du, nhiều loài cá"
+          ],
+          [
+            "Vùng chạng vạng",
+            "200–1.000 m",
+            "rất yếu, chỉ còn màu lam",
+            "mắt to, thân bạc hoặc đỏ; ngày lặn, đêm lên"
+          ],
+          [
+            "Vùng tối",
+            "dưới 1.000 m",
+            "không còn ánh sáng Mặt Trời",
+            "ăn vụn hữu cơ rơi xuống; nhiều loài tự phát sáng"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "trong-duc",
+      "ten": "Nước càng đục, vùng sáng càng mỏng",
+      "giaiThich": "Vùng đủ sáng cho quang hợp dày khoảng 90 m ở giữa Biển Đông, 70 m ở giữa vịnh Bắc Bộ, 15 m ngoài cửa Ba Lạt và 7 m ngoài cửa Định An. Để đo nhanh, người ta thả đĩa Secchi tới khi vừa khuất; vùng sáng dày khoảng 3 lần độ sâu đó. Nhiều phù sa, phù du thì ánh sáng tắt nhanh.",
+      "bang": {
+        "cot": [
+          "Nơi",
+          "Cả năm",
+          "Mùa đông",
+          "Mùa hè"
+        ],
+        "dong": [
+          [
+            "Giữa Biển Đông",
+            "89 m",
+            "84 m",
+            "101 m"
+          ],
+          [
+            "Giữa vịnh Bắc Bộ",
+            "70 m",
+            "39 m",
+            "72 m"
+          ],
+          [
+            "Ngoài cửa Ba Lạt",
+            "15 m",
+            "13 m",
+            "16 m"
+          ],
+          [
+            "Ngoài cửa Định An",
+            "7 m",
+            "6 m",
+            "8 m"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vi-sao-xanh",
+      "ten": "Vì sao biển xanh?",
+      "giaiThich": "Nước hấp thụ ánh sáng đỏ mạnh gấp 50 lần ánh sáng lam, còn phân tử nước tán xạ lam nhiều gấp 6 lần đỏ. Vì thế ánh sáng quay lên tới mắt chủ yếu là lam. Cốc nước quá mỏng nên trông không màu. Nhìn chếch từ bờ, ta thấy thêm màu trời phản chiếu; nhìn thẳng xuống, phần này chỉ khoảng 2%."
+    },
+    {
+      "id": "mau-nuoc",
+      "ten": "Phù du và phù sa đổi màu nước biển",
+      "giaiThich": "Ngoài khơi nước trong nên lam thẫm. Gần bờ có thực vật phù du: diệp lục hấp thụ ánh sáng lam và đỏ, để lại màu lục. Cửa sông nhiều phù sa; hạt phù sa tán xạ cả ánh sáng vàng và đỏ nên nước vàng nâu. Vệ tinh so ánh sáng lam với lục để tính lượng diệp lục, nhờ đó biết nơi nhiều phù du."
+    }
+  ],
+  "cauHoi": [
+    {
+      "id": "anh-sang-trong-bien-q1",
+      "hoi": "Vì sao nước biển ngoài khơi có màu xanh lam?",
+      "phuongAn": [
+        "Vì biển phản chiếu màu trời",
+        "Vì nước hấp thụ mạnh ánh sáng đỏ và tán xạ ngược ánh sáng lam",
+        "Vì muối hòa tan có màu xanh",
+        "Vì đáy biển màu xanh"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Hấp thụ ở 680 nm gấp 50 lần ở 450 nm. Nhìn thẳng xuống, ánh trời phản chiếu chỉ khoảng 2%."
+    },
+    {
+      "id": "anh-sang-trong-bien-q2",
+      "hoi": "Nhiều loài sống ở 200–1.000 m có thân màu đỏ. Màu này giúp gì cho chúng?",
+      "phuongAn": [
+        "Hút ánh sáng để sưởi ấm",
+        "Gọi bạn cùng loài từ xa",
+        "Khó bị nhìn thấy, vì ánh sáng đỏ không xuống tới đó",
+        "Quang hợp tốt hơn"
+      ],
+      "dapAn": 2,
+      "giaiThich": "Ánh sáng đỏ còn 1% ở khoảng 10 m. Ở sâu hơn, vật màu đỏ không có ánh sáng đỏ để phản xạ nên trông như đen."
+    },
+    {
+      "id": "anh-sang-trong-bien-q3",
+      "hoi": "Nước biển có K = 0,1 m⁻¹. Ở độ sâu 30 m còn bao nhiêu phần trăm ánh sáng, và ánh sáng còn 1% ở độ sâu nào?",
+      "phuongAn": [
+        "5% và 46 m",
+        "30% và 46 m",
+        "5% và 10 m",
+        "74% và 460 m"
+      ],
+      "dapAn": 0,
+      "giaiThich": "e^(−0,1 × 30) = e^(−3) = 0,05. Còn 1% khi Kz = 4,6, tức z = 4,6/0,1 = 46 m."
+    },
+    {
+      "id": "anh-sang-trong-bien-q4",
+      "hoi": "Đĩa Secchi khuất ở 2 m ngoài cửa sông và ở 25 m ngoài khơi. Vùng đủ sáng cho quang hợp ở hai nơi dày khoảng bao nhiêu?",
+      "phuongAn": [
+        "2 m và 25 m",
+        "6 m và 75 m",
+        "20 m và 250 m",
+        "bằng nhau, khoảng 100 m"
+      ],
+      "dapAn": 1,
+      "giaiThich": "Vùng sáng dày khoảng 3 lần độ sâu đĩa Secchi vừa khuất: 3 × 2 = 6 m và 3 × 25 = 75 m."
+    }
+  ]
+}
