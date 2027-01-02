@@ -47,11 +47,11 @@ const CANH = [
   { id: 'do-sau-them', lap: 12, ten: ng('Thềm càng nông, nước dâng càng cao', 'The shallower the shelf, the higher the surge'),
     dieuKhien: [{ id: 'gio-4', loai: 'truot', nhan: ng('Tốc độ gió', 'Wind speed'), min: 0, max: 50, buoc: 5, giaTri: 30, donVi: 'm/s' }] },
   { id: 'ap-suat', lap: 10, ten: ng('② Áp suất thấp hút mặt biển lên', '② Low pressure lifts the sea surface'),
-    dieuKhien: [{ id: 'ap-5', loai: 'truot', nhan: ng('Khí áp tâm bão', 'Central pressure'), min: 900, max: 1010, buoc: 5, giaTri: 950, donVi: 'hPa' }] },
+    dieuKhien: [{ id: 'ap-5', loai: 'truot', nhan: ng('Khí áp tâm bão', 'Central pressure'), min: 900, max: P_INF, buoc: 1, giaTri: 950, donVi: 'hPa' }] },
   { id: 'gio-va-ap', lap: 8, ten: ng('Gió hay áp suất quan trọng hơn?', 'Which matters more: wind or pressure?'),
     dieuKhien: [
       { id: 'gio-6', loai: 'truot', nhan: ng('Tốc độ gió', 'Wind speed'), min: 0, max: 50, buoc: 5, giaTri: 40, donVi: 'm/s' },
-      { id: 'ap-6', loai: 'truot', nhan: ng('Khí áp tâm bão', 'Central pressure'), min: 900, max: 1010, buoc: 5, giaTri: 950, donVi: 'hPa' }] },
+      { id: 'ap-6', loai: 'truot', nhan: ng('Khí áp tâm bão', 'Central pressure'), min: 900, max: P_INF, buoc: 1, giaTri: 950, donVi: 'hPa' }] },
   { id: 'ben-phai-bao', lap: 20, ten: ng('Nước dâng cao nhất bên phải đường đi bão', 'The surge peaks to the right of the track'),
     dieuKhien: [{ id: 'ban-cau', loai: 'chon', nhan: ng('Bán cầu', 'Hemisphere'), giaTri: 'bac', luaChon: [{ giaTri: 'bac', nhan: ng('Bắc', 'Northern') }, { giaTri: 'nam', nhan: ng('Nam', 'Southern') }] }] },
   { id: 'thoi-diem-trieu', lap: 12, ten: ng('Bão vào lúc nước lớn hay nước ròng?', 'Landfall at high water or low water?'),
@@ -73,7 +73,7 @@ const GHI_CHU = {
   'hai-khai-niem': ng('Đường cong minh họa: nhật triều biên độ 1,5 m, nước dâng đỉnh 2 m, không phải trạm thật', 'Illustrative curves: diurnal tide of 1.5 m amplitude, surge peaking at 2 m, not a real station'),
   'gio-don-nuoc': ng('Mô hình một chiều, trạng thái dừng, gió đều 200 km thổi thẳng vào bờ; C_D = 2,5 × 10⁻³ (giả định); không theo tỉ lệ', 'One-dimensional steady model, uniform onshore wind over 200 km; C_D = 2.5 × 10⁻³ (assumed); not to scale'),
   'do-sau-them': ng('Ba địa hình minh họa, không phải địa hình thật; độ sâu vẽ co lại, không theo tỉ lệ', 'Three illustrative profiles, not real bathymetry; depths compressed, not to scale'),
-  'ap-suat': ng('Cân bằng tĩnh: 1 hPa ↔ 0,99 cm; khí áp môi trường 1.010 hPa (giả định); phân bố khí áp Holland (1980), Rmax = 40 km', 'Hydrostatic balance: 1 hPa ↔ 0.99 cm; ambient pressure 1,010 hPa (assumed); Holland (1980) pressure profile, Rmax = 40 km'),
+  'ap-suat': ng('Cân bằng tĩnh: 1 hPa ↔ 0,99 cm; khí áp môi trường 1.013 hPa (giả định); phân bố khí áp Holland (1980), Rmax = 40 km', 'Hydrostatic balance: 1 hPa ↔ 0.99 cm; ambient pressure 1,013 hPa (assumed); Holland (1980) pressure profile, Rmax = 40 km'),
   'gio-va-ap': ng('Cùng mô hình một chiều của cảnh 3–5; số dùng để so sánh, không dùng để dự báo', 'Same one-dimensional model as scenes 3–5; numbers for comparison, not for forecasting'),
   'ben-phai-bao': ng('Mô hình nước nông tuyến tính hai chiều (minh họa): bờ thẳng, bão 950 hPa đi về phía tây 5 m/s, Coriolis ở 18°', 'Linear two-dimensional shallow-water model (illustration): straight coast, 950 hPa storm moving west at 5 m/s, Coriolis at 18°'),
   'thoi-diem-trieu': ng('Đường cong minh họa: nhật triều biên độ 1,5 m, nước dâng đỉnh 2 m, đỉnh đê 3 m', 'Illustrative curves: diurnal tide of 1.5 m amplitude, surge peaking at 2 m, dike crest 3 m'),
@@ -609,7 +609,7 @@ function canh5(c, t) {
 
   // đường khí áp
   const yP = (p) => 250 + ((P_INF - p) / 110) * 180;
-  c.strokeStyle = '#E3EAF2'; c.lineWidth = 1; c.beginPath(); for (const p of [900, 950, 1010]) { c.moveTo(x0, yP(p)); c.lineTo(x1, yP(p)); } c.stroke();
+  c.strokeStyle = '#E3EAF2'; c.lineWidth = 1; c.beginPath(); for (const p of [900, 950, P_INF]) { c.moveTo(x0, yP(p)); c.lineTo(x1, yP(p)); } c.stroke();
   mayNgang(c, xm, 205, 475, 64, ST.giam ? 0 : t * TAU / 10);
   c.strokeStyle = C.navy; c.lineWidth = 5; c.beginPath();
   cong(c, x0, x1 - x0, 150, u => yP(khiAp(600 * u - 300, lerp(P_INF, pc, ramp))));
@@ -623,11 +623,11 @@ function canh5(c, t) {
   const eta = (r) => ib(P_INF - khiAp(r, lerp(P_INF, pc, ramp)));
   bien(c, x0, x1 - x0, u => yN - eta(600 * u - 300) * kEta, SRC_Y, t, 1.3);
   c.setLineDash([10, 8]); c.strokeStyle = 'rgba(15,30,58,.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x0, yN); c.lineTo(x1, yN); c.stroke(); c.setLineDash([]);
-  if (dayDu()) chu(c, ng('mực nước khi khí áp 1.010 hPa', 'level at 1,010 hPa'), x0 + 8, yN + 35, { sz: 30, color: '#fff', haloColor: 'rgba(15,40,80,.6)' });
+  if (dayDu()) chu(c, ng('mực nước khi khí áp ', 'level at ') + vn(P_INF) + ' hPa', x0 + 8, yN + 35, { sz: 30, color: '#fff', haloColor: 'rgba(15,40,80,.6)' });
   thuocBo(c, xm, yN, eta(0), kEta);
   chuLon(c, (toiGian() ? '' : ng('Thấp hơn ', 'Lower by ')) + vn(P_INF - pc) + ' hPa → +' + vn(ib(P_INF - pc), 2) + ' m', 70, toiGian() ? 160 : 145, { sz: 40 });
   haiChuThich(c, t, 10, ng('Áp suất giảm 1 hPa, mặt biển dâng khoảng 1 cm.', 'A 1 hPa drop raises the sea surface by about 1 cm.'),
-    ng('Tâm bão 950 hPa: mặt biển dưới tâm dâng khoảng 0,6 m.', 'A 950 hPa centre: the sea under it rises by about 0.6 m.'), 60, 707, 1310, { vien: C.blue });
+    ng('Tâm bão 950 hPa: mặt biển dưới tâm dâng khoảng 0,63 m.', 'A 950 hPa centre: the sea under it rises by about 0.63 m.'), 60, 707, 1310, { vien: C.blue });
 }
 
 /* ---------- Cảnh 6: gió hay áp suất ---------- */
@@ -831,9 +831,9 @@ function canh7(c, t) {
     chu(c, ng('mực nước (m)', 'water level (m)'), x, y - 10, { sz: 30, color: C.slate });
   }
   chuThich(c, nam ? ng('Nam bán cầu: gió quay thuận chiều kim đồng hồ, nước dâng cao nhất bên trái.', 'Southern Hemisphere: winds turn clockwise, the surge peaks to the left.')
-    : ng('Bên phải đường đi: gió thổi vào bờ, nước dâng cao nhất.', 'Right of the track: onshore wind, the highest surge.'), 40, 710, 1360, fade(t, 0.3, 10, 0.4), { vien: C.red });
+    : ng('Bên phải: gió xoáy cộng thêm tốc độ di chuyển của bão, thổi vào bờ, nước dâng cao nhất.', 'Right of the track: the rotating wind adds to the storm’s forward speed and blows onshore, so the surge peaks.'), 40, 710, 1360, fade(t, 0.3, 10, 0.4), { vien: C.red });
   chuThich(c, nam ? ng('Bên phải: gió thổi ra khơi, nước rút.', 'Right side: offshore wind, the water drops.')
-    : ng('Bên trái: gió thổi từ bờ ra khơi, nước rút.', 'Left of the track: offshore wind, the water drops.'), 40, 710, 1360, fade(t, 10.1, 19.9, 0.4), { vien: C.blue });
+    : ng('Bên trái: gió xoáy ngược hướng bão đi nên yếu hơn, lại thổi ra khơi, nước rút.', 'Left of the track: the wind runs against the storm’s motion, so it is weaker; it blows offshore and the water drops.'), 40, 710, 1360, fade(t, 10.1, 19.9, 0.4), { vien: C.blue });
 }
 
 /* ---------- Cảnh 8: thời điểm triều ---------- */

@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { GOC } from './chung.js';
-import { tau, ib, matBien, trieu, nuocDang, DINH_DE } from '../src/nuoc-dang-do-bao/vat-ly.js';
+import { P_INF, tau, ib, matBien, khiAp, trieu, nuocDang, DINH_DE } from '../src/nuoc-dang-do-bao/vat-ly.js';
 import { MH } from '../src/nuoc-dang-do-bao/mo-hinh-2d.js';
 import { TANG, SAU50, DOAN } from '../src/nuoc-dang-do-bao/bien-viet-nam.js';
 
@@ -17,13 +17,21 @@ test.describe('nuoc-dang-do-bao: gió và áp suất (cảnh 3–6)', () => {
     expect(tau(30)).toBeCloseTo(2.7, 2); [['rong', 2.2], ['hep', .3], ['sau', .05]].forEach(([k, v]) => expect(matBien(30, k).bo).toBeCloseTo(v, 2));
   });
   test('gió 20 → 40 m/s: ứng suất gấp 4, nước dâng 1,0 → 3,7 m', () => { expect(tau(40) / tau(20)).toBeCloseTo(4, 6); expect(matBien(20, 'rong').bo).toBeCloseTo(1, 1); expect(matBien(40, 'rong').bo).toBeCloseTo(3.7, 1); });
-  test('áp suất: 1 hPa → 0,99 cm; thấp hơn 60 hPa → 0,60 m; 50 hPa → 0,5 m', () => { expect(100 * ib(1)).toBeCloseTo(.99, 2); expect(ib(60)).toBeCloseTo(.6, 2); expect(ib(50)).toBeCloseTo(.5, 2); });
+  test('áp suất: 1 hPa → 0,99 cm; khí áp quanh bão 1.013 hPa: tâm 950 → 0,63 m, 920 → 0,92 m, 960 → 0,5 m, 1.013 → 0', () => {
+    expect(P_INF).toBe(1013); expect(100 * ib(1)).toBeCloseTo(.99, 2); expect(ib(P_INF - 950)).toBeCloseTo(.63, 2); expect(ib(P_INF - 920)).toBeCloseTo(.92, 2); expect(ib(P_INF - 960)).toBeCloseTo(.5, 1);
+    expect(khiAp(0, 950)).toBeCloseTo(950, 3); expect(khiAp(0, P_INF)).toBe(P_INF); expect(ib(0)).toBe(0);
+  });
+  test('gió 40 m/s, tâm 950 hPa: áp suất chiếm 15% trên thềm rộng, hơn một nửa trên thềm hẹp, 87% ở biển sâu', () => { const a = ib(P_INF - 950); [['rong', 15], ['hep', 54], ['sau', 87]].forEach(([k, v]) => expect(Math.round((100 * a) / (a + matBien(40, k).bo))).toBe(v)); });
+  test('một giá trị khí áp quanh bão trong mô hình hai chiều, lời giải thích, câu hỏi và dòng nguồn', () => {
+    expect(MH.pInf).toBe(P_INF); for (const [d, so] of [[nd, '1.013'], [en, '1,013']]) { const s = JSON.stringify(d); expect(s).toContain(so + ' hPa'); expect(s).not.toMatch(/1[.,]?010 hPa/); expect(d.canh[4].giaiThich).toContain(P_INF - 950 + ' hPa'); }
+  });
 });
 
 test.describe('nuoc-dang-do-bao: bên phải đường đi bão và giờ triều (cảnh 7, 8)', () => {
-  test('lúc bão vào bờ: cao nhất 3,6 m cách 35 km về bên phải, bên trái hạ khoảng 1,5 m', () => {
+  test('lúc bão vào bờ: cao nhất 3,8 m cách 35 km về bên phải, bên trái hạ khoảng 1,5 m', () => {
     const b = Buffer.from(MH.bo, 'base64'), h = MH.x0Km / MH.vKmH, k = Math.floor(h), u = h - k, v = Array.from({ length: 60 }, (_, j) => ((1 - u) * b.readInt8(k * 60 + j) + u * b.readInt8((k + 1) * 60 + j)) * MH.buocM), M = Math.max(...v), m = Math.min(...v), cach = (x) => v.indexOf(x) * 10 + 5 - 300;
-    expect(M).toBeCloseTo(3.6, 1); expect(cach(M)).toBe(35); expect(Math.abs(m + 1.5)).toBeLessThan(.1); expect(cach(m)).toBeLessThan(0);
+    expect(M).toBeCloseTo(3.8, 1); expect(cach(M)).toBe(35); expect(Math.abs(m + 1.5)).toBeLessThan(.1); expect(cach(m)).toBeLessThan(0);
+    expect(nd.canh[6].giaiThich).toContain('3,8 m'); expect(en.canh[6].giaiThich).toContain('3.8 m');
   });
   test('vào lúc nước lớn 3,5 m, tràn đê 3 m; vào lúc nước ròng 0,5 m', () => { expect(trieu(12) + nuocDang(12, 12)).toBeCloseTo(3.5, 2); expect(trieu(12) + nuocDang(12, 12)).toBeGreaterThan(DINH_DE); expect(trieu(24) + nuocDang(24, 24)).toBeCloseTo(.5, 2); });
 });

@@ -6,7 +6,7 @@ x=(np.arange(nx)+0.5)*dx; y=(np.arange(ny)+0.5)*dx
 X,Y=np.meshgrid(x,y)   # [ny,nx]
 xkm=X/1e3
 H=np.where(xkm<=200, 5+55*xkm/200, np.minimum(60+(xkm-200)*20,1000.0))
-pinf=1010e2; pc=950e2; dp=pinf-pc; Rm=40e3; B=1.5
+pinf=1013e2; pc=950e2; dp=pinf-pc; Rm=40e3; B=1.5
 vs=5.0  # tốc độ bão m/s, đi về phía tây
 x0=550e3; y0=ny*dx/2; T=2*86400
 def storm(t):
@@ -90,6 +90,6 @@ def chay_luu():
         fh.write('// Mô hình nước nông tuyến tính hai chiều (minh họa): bờ thẳng ở x = 0, bão 950 hPa đi về phía tây 5 m/s, f ở 18°B.\n')
         fh.write('// KHUNG: %d khung mỗi 2 giờ (0–48 h), mỗi khung 30 × 30 ô 20 km (hàng = dọc bờ từ nam lên bắc, cột = từ bờ ra khơi), int8 × 0,05 m.\n' % len(K))
         fh.write('// BO: %d giờ (0–48 h), 60 điểm sát bờ cách 10 km (nam → bắc), int8 × 0,05 m. Đường đi bão: y = 0 ở giữa.\n' % len(B))
-        fh.write("export const MH = { buocM: 0.05, oKm: 20, nKhung: %d, gioKhung: 2, khung: '%s', nBo: %d, bo: '%s', x0Km: 550, vKmH: 18, rMaxKm: 40, pc: 950, pInf: 1010 };\n" % (len(K), base64.b64encode(K.tobytes()).decode(), len(B), base64.b64encode(B.tobytes()).decode()))
+        fh.write("export const MH = { buocM: 0.05, oKm: 20, nKhung: %d, gioKhung: 2, khung: '%s', nBo: %d, bo: '%s', x0Km: 550, vKmH: 18, rMaxKm: 40, pc: 950, pInf: 1013 };\n" % (len(K), base64.b64encode(K.tobytes()).decode(), len(B), base64.b64encode(B.tobytes()).decode()))
     print('đã ghi', ra, os.path.getsize(ra), 'byte; đỉnh sát bờ', float(np.max(bo)), 'đáy', float(np.min(bo)))
 if '--ghi' in sys.argv: chay_luu()
