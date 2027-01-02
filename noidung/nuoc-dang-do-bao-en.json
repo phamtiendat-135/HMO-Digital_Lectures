@@ -64,7 +64,7 @@
     {
       "id": "ap-suat",
       "ten": "Low pressure",
-      "giaiThich": "For every 1 hPa drop in air pressure the sea surface rises about 1 cm, because 100 Pa balances a 0.99 cm column of water. A storm centre at 950 hPa is 60 hPa lower than its surroundings, so the sea under the centre rises about 0.6 m. This part hardly depends on water depth."
+      "giaiThich": "For every 1 hPa drop in air pressure the sea surface rises about 1 cm, because 100 Pa balances a 0.99 cm column of water. This is the inverse barometer effect. A storm centre at 950 hPa is 60 hPa lower than its surroundings, so the sea under the centre rises about 0.6 m. This part hardly depends on water depth."
     },
     {
       "id": "gio-va-ap",

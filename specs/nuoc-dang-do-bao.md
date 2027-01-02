@@ -36,7 +36,7 @@ Mục tiêu học tập:
 
 Tính lại bằng Python (`specs/nuoc-dang-do-bao-so-lieu.py`). Hằng số: ρ nước = 1.025 kg/m³, ρ không khí = 1,2 kg/m³, g = 9,81 m/s², khí áp môi trường p∞ = 1.010 hPa (giả định; bài giảng dùng 1.013 hPa, xem mục 3b), hệ số cản C_D = 2,5 × 10⁻³ (giữ không đổi để thấy rõ quan hệ U²; bằng giá trị giả thiết ở slide 18 và 20 của bài giảng).
 
-### Áp suất (hiệu ứng khí áp nghịch)
+### Áp suất (hiệu ứng nghịch áp)
 
 Δη = Δp / (ρ g). Mặt biển ở trạng thái cân bằng tĩnh.
 
@@ -108,7 +108,7 @@ Chủ bài chọn (2/1/2027): dựng theo slide 25 của bài giảng. Dữ li�
 | Phần của áp suất trong nước dâng | khoảng 5% | 14% trên thềm rộng nông với gió 40 m/s, 950 hPa | giữ nguyên, báo chủ bài |
 | Gió gấp đôi | nước dâng gấp 4 (độ sâu không đổi) | gấp 3,6, ghi "gần gấp 4" (cột nước sâu thêm khi nước dâng) | không mâu thuẫn |
 | Bên phải đường đi bão | gió quay cộng tốc độ di chuyển của bão | chỉ nói gió thổi vào bờ và ra khơi; tốc độ di chuyển có trong mô hình | báo chủ bài |
-| Tên gọi | hiệu ứng phong vũ biểu ngược, khí áp thấp | hiệu ứng khí áp nghịch, áp suất thấp | báo chủ bài |
+| Tên gọi | hiệu ứng phong vũ biểu ngược, khí áp thấp | hiệu ứng nghịch áp, áp suất thấp | chủ bài chọn "hiệu ứng nghịch áp" ngày 2/1/2027 |
 | Storm tide | không dùng từ này | cảnh 2, 8, câu hỏi 1 | báo chủ bài |
 | Ba câu ôn thi về nước dâng do bão | khái niệm và cơ chế; các yếu tố; so với sóng thần, triều cường, ven biển Việt Nam | còn thiếu so sánh với sóng thần | đề xuất, chờ chủ bài |
 
@@ -175,7 +175,7 @@ Tổng thời lượng các cảnh có giờ (`thoiLuong`): 81 s (cảnh 1, 2, 9
 
 **Cảnh 4 — Độ sâu của thềm.** Độ nghiêng mặt biển tỉ lệ nghịch với độ sâu: cùng một lực kéo, cột nước mỏng phải nghiêng nhiều hơn mới cân bằng. Với gió 30 m/s, thềm rộng và nông dâng khoảng 2,2 m, thềm hẹp và dốc chỉ 0,3 m, giữa đại dương sâu gần như không dâng.
 
-**Cảnh 5 — Áp suất thấp.** Khí áp giảm 1 hPa thì mặt biển dâng khoảng 1 cm, vì 100 Pa cân bằng với cột nước 0,99 cm. Tâm bão 950 hPa thấp hơn xung quanh 60 hPa nên mặt biển dưới tâm dâng khoảng 0,6 m. Phần này hầu như không phụ thuộc độ sâu nước.
+**Cảnh 5 — Áp suất thấp.** Khí áp giảm 1 hPa thì mặt biển dâng khoảng 1 cm, vì 100 Pa cân bằng với cột nước 0,99 cm. Đây là hiệu ứng nghịch áp. Tâm bão 950 hPa thấp hơn xung quanh 60 hPa nên mặt biển dưới tâm dâng khoảng 0,6 m. Phần này hầu như không phụ thuộc độ sâu nước.
 
 **Cảnh 6 — Gió hay áp suất quan trọng hơn.** Với bão gió 40 m/s, tâm 950 hPa: trên thềm rộng nông, gió dồn 3,7 m còn áp suất chỉ 0,6 m. Ở biển sâu, gió chỉ dồn khoảng 0,1 m nên áp suất là chính. Vì vậy nước dâng lớn nhất ở vùng bờ có thềm rộng, nông.
 
@@ -212,7 +212,7 @@ A. 2 lần. B. 4 lần. C. 8 lần. D. 16 lần.
 | triều thiên văn | astronomical tide |
 | ứng suất gió | wind stress |
 | gió dồn nước | wind setup |
-| hiệu ứng khí áp nghịch (bài giảng: hiệu ứng phong vũ biểu ngược) | inverse barometer effect |
+| hiệu ứng nghịch áp (chủ bài chọn 2/1/2027; bài giảng: hiệu ứng phong vũ biểu ngược) | inverse barometer effect |
 | thềm lục địa | continental shelf |
 | nước rút (nước dâng âm) | negative surge, set-down |
 | nước dâng do sóng (ngoài phạm vi) | wave setup |
