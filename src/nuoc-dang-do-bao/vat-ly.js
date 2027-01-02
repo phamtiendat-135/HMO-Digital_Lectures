@@ -2,7 +2,7 @@
 // Mọi hàm đều thuần; kết quả tích phân được nhớ theo (U, thềm) để ve(t) không phải tính lại.
 
 export const RHO = 1025, G = 9.81, RHOA = 1.2, CD = 2.5e-3;
-export const P_INF = 1010; // hPa, khí áp môi trường (giả định; slide 11 và 27 của bài giảng dùng 1.013 hPa)
+export const P_INF = 1013; // hPa, khí áp môi trường (giả định, theo slide 11, 12 và 27 của bài giảng)
 
 /** Ứng suất gió (N/m²) */
 export const tau = (U) => RHOA * CD * U * U;

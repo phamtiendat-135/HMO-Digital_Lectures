@@ -19,6 +19,6 @@ def setup(U, kind, Lkm=200, n=20000):
     return eta
 print(f"IB: {ib(1)*100:.2f} cm/hPa")
 for pc in (1000,980,960,950,940,920,900):
-    print(f"pc={pc}: dp={1010-pc} hPa -> {ib(1010-pc):.2f} m")
+    print(f"pc={pc}: dp={1013-pc} hPa -> {ib(1013-pc):.2f} m")
 for U in (10,20,25,30,40,50):
     print(f"U={U}: tau={tau(U):.2f} N/m2  rong={setup(U,'rong'):.2f} m  hep={setup(U,'hep'):.2f} m  sau1000m(200km)={tau(U)*200e3/(RHO*G*1000):.3f} m")

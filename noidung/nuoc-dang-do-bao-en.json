@@ -39,7 +39,7 @@
       "Follow the landfall time together with the tide table to warn of dike overtopping."
     ]
   },
-  "nguon": "Sources: lecture Storm surge by Pham Tien Dat; Ministry of Natural Resources and Environment, Climate change and sea level rise scenarios for Viet Nam, 2016 edition (Table 6.8) and 2020 edition (Table 5.7, sections 5.2.2–5.2.3); Pugh and Woodworth (2014), Sea-Level Science, Cambridge University Press; Holland (1980), Mon. Wea. Rev. 108; Wood et al. (2023), doi:10.5194/nhess-23-2475-2023; Trinh et al. (2020), doi:10.3390/jmse8070508; ETOPO1 (NOAA); Natural Earth. Limits: scenes 3–6 use a one-dimensional, steady-state model with uniform wind over 200 km and illustrative bathymetry; C_D = 2.5 × 10⁻³ and an ambient pressure of 1,010 hPa are assumed; scene 7 is an illustrative two-dimensional linear shallow-water model; the numbers in scenes 3–8 are for comparison, not for forecasting. Scene 9 uses province names from the 2016 table; the distance to the 50 m contour is the median for each stretch of coast; storms in 1961–2014 are counted by storm-impact zones, which are wider than the stretches of coast.",
+  "nguon": "Sources: lecture Storm surge by Pham Tien Dat; Ministry of Natural Resources and Environment, Climate change and sea level rise scenarios for Viet Nam, 2016 edition (Table 6.8) and 2020 edition (Table 5.7, sections 5.2.2–5.2.3); Pugh and Woodworth (2014), Sea-Level Science, Cambridge University Press; Holland (1980), Mon. Wea. Rev. 108; Wood et al. (2023), doi:10.5194/nhess-23-2475-2023; Trinh et al. (2020), doi:10.3390/jmse8070508; ETOPO1 (NOAA); Natural Earth. Limits: scenes 3–6 use a one-dimensional, steady-state model with uniform wind over 200 km and illustrative bathymetry; C_D = 2.5 × 10⁻³ and an ambient pressure of 1,013 hPa are assumed; scene 7 is an illustrative two-dimensional linear shallow-water model; the numbers in scenes 3–8 are for comparison, not for forecasting. Scene 9 uses province names from the 2016 table; the distance to the 50 m contour is the median for each stretch of coast; storms in 1961–2014 are counted by storm-impact zones, which are wider than the stretches of coast.",
   "canh": [
     {
       "id": "mo-dau",
@@ -64,7 +64,7 @@
     {
       "id": "ap-suat",
       "ten": "Low pressure",
-      "giaiThich": "For every 1 hPa drop in air pressure the sea surface rises about 1 cm, because 100 Pa balances a 0.99 cm column of water. This is the inverse barometer effect. A storm centre at 950 hPa is 60 hPa lower than its surroundings, so the sea under the centre rises about 0.6 m. This part hardly depends on water depth."
+      "giaiThich": "For every 1 hPa drop in air pressure the sea surface rises about 1 cm, because 100 Pa balances a 0.99 cm column of water. This is the inverse barometer effect. A storm centre at 950 hPa is 63 hPa lower than its surroundings, so the sea under the centre rises about 0.63 m. This part hardly depends on water depth."
     },
     {
       "id": "gio-va-ap",
@@ -74,7 +74,7 @@
     {
       "id": "ben-phai-bao",
       "ten": "The right side of the storm track",
-      "giaiThich": "In the Northern Hemisphere storm winds turn counterclockwise. On the right of the track the wind blows onshore, so the surge is highest: 3.6 m in the model, 35 km from the landfall point. On the left the wind blows offshore and the sea level drops by about 1.5 m. In the Southern Hemisphere it is the other way round."
+      "giaiThich": "In the Northern Hemisphere storm winds turn counterclockwise. On the right of the track the rotating wind adds to the storm's forward speed and blows onshore, so the surge is highest: 3.8 m in the model, 35 km from landfall. On the left the wind is weaker and blows offshore, lowering the sea by about 1.5 m. In the Southern Hemisphere it is the other way round."
     },
     {
       "id": "thoi-diem-trieu",
@@ -172,7 +172,7 @@
     },
     {
       "id": "nuoc-dang-do-bao-q3",
-      "hoi": "The ambient pressure is 1,010 hPa and the storm centre is 960 hPa. About how large is the pressure-driven part of the surge?",
+      "hoi": "The ambient pressure is 1,013 hPa and the storm centre is 960 hPa. About how large is the pressure-driven part of the surge?",
       "phuongAn": [
         "0.5 m",
         "0.05 m",
@@ -180,7 +180,7 @@
         "5.0 m"
       ],
       "dapAn": 0,
-      "giaiThich": "Δp = 50 hPa and each hPa gives about 1 cm, so about 0.5 m."
+      "giaiThich": "Δp = 53 hPa and each hPa gives about 1 cm, so about 0.5 m."
     },
     {
       "id": "nuoc-dang-do-bao-q4",

@@ -38,7 +38,7 @@
       "Theo dõi giờ bão vào bờ cùng với lịch thủy triều để cảnh báo tràn đê."
     ]
   },
-  "nguon": "Nguồn: bài giảng Nước dâng do bão (Phạm Tiến Đạt); Bộ Tài nguyên và Môi trường, Kịch bản biến đổi khí hậu và nước biển dâng cho Việt Nam, bản 2016 (Bảng 6.8) và bản 2020 (Bảng 5.7, mục 5.2.2–5.2.3); Pugh và Woodworth (2014), Sea-Level Science, Cambridge University Press; Holland (1980), Mon. Wea. Rev. 108; Wood và nnk. (2023), doi:10.5194/nhess-23-2475-2023; Trinh và nnk. (2020), doi:10.3390/jmse8070508; ETOPO1 (NOAA); Natural Earth. Giới hạn: cảnh 3–6 là mô hình một chiều, trạng thái dừng, gió đều trên 200 km, địa hình minh họa, C_D = 2,5 × 10⁻³ và khí áp môi trường 1.010 hPa là giả định; cảnh 7 là mô hình nước nông tuyến tính hai chiều minh họa; số ở cảnh 3–8 dùng để so sánh, không dùng để dự báo. Cảnh 9 ghi tên tỉnh theo bảng năm 2016; khoảng cách tới đường sâu 50 m là trung vị của mỗi đoạn bờ; số bão 1961–2014 đếm theo vùng ảnh hưởng của bão, rộng hơn đoạn bờ.",
+  "nguon": "Nguồn: bài giảng Nước dâng do bão (Phạm Tiến Đạt); Bộ Tài nguyên và Môi trường, Kịch bản biến đổi khí hậu và nước biển dâng cho Việt Nam, bản 2016 (Bảng 6.8) và bản 2020 (Bảng 5.7, mục 5.2.2–5.2.3); Pugh và Woodworth (2014), Sea-Level Science, Cambridge University Press; Holland (1980), Mon. Wea. Rev. 108; Wood và nnk. (2023), doi:10.5194/nhess-23-2475-2023; Trinh và nnk. (2020), doi:10.3390/jmse8070508; ETOPO1 (NOAA); Natural Earth. Giới hạn: cảnh 3–6 là mô hình một chiều, trạng thái dừng, gió đều trên 200 km, địa hình minh họa, C_D = 2,5 × 10⁻³ và khí áp môi trường 1.013 hPa là giả định; cảnh 7 là mô hình nước nông tuyến tính hai chiều minh họa; số ở cảnh 3–8 dùng để so sánh, không dùng để dự báo. Cảnh 9 ghi tên tỉnh theo bảng năm 2016; khoảng cách tới đường sâu 50 m là trung vị của mỗi đoạn bờ; số bão 1961–2014 đếm theo vùng ảnh hưởng của bão, rộng hơn đoạn bờ.",
   "canh": [
     {
       "id": "mo-dau",
@@ -63,7 +63,7 @@
     {
       "id": "ap-suat",
       "ten": "Áp suất thấp",
-      "giaiThich": "Khí áp giảm 1 hPa thì mặt biển dâng khoảng 1 cm, vì 100 Pa cân bằng với cột nước 0,99 cm. Đây là hiệu ứng nghịch áp. Tâm bão 950 hPa thấp hơn xung quanh 60 hPa nên mặt biển dưới tâm dâng khoảng 0,6 m. Phần này hầu như không phụ thuộc độ sâu nước."
+      "giaiThich": "Khí áp giảm 1 hPa thì mặt biển dâng khoảng 1 cm, vì 100 Pa cân bằng với cột nước 0,99 cm. Đây là hiệu ứng nghịch áp. Tâm bão 950 hPa thấp hơn xung quanh 63 hPa nên mặt biển dưới tâm dâng khoảng 0,63 m. Phần này hầu như không phụ thuộc độ sâu nước."
     },
     {
       "id": "gio-va-ap",
@@ -73,7 +73,7 @@
     {
       "id": "ben-phai-bao",
       "ten": "Bên phải đường đi bão",
-      "giaiThich": "Ở Bắc bán cầu gió bão xoáy ngược chiều kim đồng hồ. Bên phải đường đi, gió thổi vào bờ nên nước dâng cao nhất: trong mô hình là 3,6 m, cách điểm đổ bộ 35 km. Bên trái, gió thổi từ bờ ra khơi nên mực nước hạ khoảng 1,5 m. Ở Nam bán cầu thì ngược lại."
+      "giaiThich": "Ở Bắc bán cầu gió bão xoáy ngược chiều kim đồng hồ. Bên phải đường đi, gió xoáy cộng thêm tốc độ di chuyển của bão, thổi vào bờ nên nước dâng cao nhất: trong mô hình là 3,8 m, cách điểm đổ bộ 35 km. Bên trái, gió yếu hơn, thổi ra khơi nên nước hạ khoảng 1,5 m. Ở Nam bán cầu thì ngược lại."
     },
     {
       "id": "thoi-diem-trieu",
@@ -171,7 +171,7 @@
     },
     {
       "id": "nuoc-dang-do-bao-q3",
-      "hoi": "Khí áp môi trường 1.010 hPa, tâm bão 960 hPa. Phần nước dâng do áp suất khoảng bao nhiêu?",
+      "hoi": "Khí áp môi trường 1.013 hPa, tâm bão 960 hPa. Phần nước dâng do áp suất khoảng bao nhiêu?",
       "phuongAn": [
         "0,5 m",
         "0,05 m",
@@ -179,7 +179,7 @@
         "5,0 m"
       ],
       "dapAn": 0,
-      "giaiThich": "Δp = 50 hPa, mỗi hPa khoảng 1 cm, nên khoảng 0,5 m."
+      "giaiThich": "Δp = 53 hPa, mỗi hPa khoảng 1 cm, nên khoảng 0,5 m."
     },
     {
       "id": "nuoc-dang-do-bao-q4",
