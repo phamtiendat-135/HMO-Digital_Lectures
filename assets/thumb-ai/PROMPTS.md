@@ -248,3 +248,19 @@ No other animals, no divers, no boats, no coral, no coastlines, no arrows, no te
 ```
 
 **Hiệu chỉnh bố cục** · Thu nhỏ hai con cá và làm sáng nền nước phía sau con cá ở sâu. Sau đó tăng nhẹ kích thước cả hai để mỗi con chiếm khoảng một phần ba chiều rộng ảnh.
+
+## nuoc-dang-do-bao.webp
+
+**Công cụ tạo** · ImageGen, theo yêu cầu và góp ý của chủ bài ngày 24/12/2026. Ảnh gốc 1448 × 1086 px, thu về 800 × 600 px. Bản tiếng Anh dùng chung ảnh.
+
+**Đối chiếu vật lý** · Mặt cắt từ biển bên trái vào bờ bên phải. Gió thổi về bờ, mặt nước cao dần về phía đê và nước tràn qua đê thấp. Đường ngang mờ đánh dấu mực nước tham chiếu. Độ dốc phóng đại để dễ thấy. Mặt cắt không thể hiện chiều xoáy của bão.
+
+**Prompt chỉnh ảnh cuối** · Dùng trên bản mặt cắt có biển bên trái, đê và nhà bên phải.
+
+```text
+Edit the previous 4:3 side-section storm-surge cover illustration. Keep the clear scientific side elevation composition with open sea on the left, the gently sloping seafloor, the low stone dike at right, a few small white coastal houses and windswept trees, dark storm clouds and rain offshore. The user's main feedback is that the water looks like a tsunami. Make it read as a SUSTAINED WIND-DRIVEN RISE IN SEA LEVEL instead.
+
+1. REMOVE ALL the wavy bands/layers/stripes and all decorative curves INSIDE the tan soil, both under the seabed and under the village. Make that entire cutaway one continuous plain matte sandy tan mass with very subtle shading only. No internal contours, absolutely no geological strata or wavy lines in the land. Keep the natural gently sloping upper boundary of the seabed. The ground landward of the dike should be flat, still, smooth and simple, no streaks or ripples.
+2. Make the raised sea a broad shallow setup across almost the entire width of the ocean. The sea is nearly flat at the left, with the same faint horizontal still-water reference line under the lifted water. The waterline inclines gently for a long distance to a WIDE, LOW, almost flat elevated water surface at the dike. A small soft rounded wavelet on the very top is fine. Do not show a single traveling wave, tall peak, curling lip, steep face, breaking wave or bore. Reduce the height of the stone embankment to suit this profile. Most important: RAISE THE LEVEL OF THE STILL FLOODWATER BEHIND THE DIKE so the water over the dike connects almost horizontally to the shallow flooded area by the houses. The level on the landward side must be only a tiny bit lower than the raised sea level. Eliminate the dramatic curved waterfall descending from the dike in the original. Make a barely perceptible shallow sheet of water passing across its top, ending in a quiet smooth shallow pool near the trees. Keep the raised sea clearly higher than the offshore reference. No wave lines on the inland side.
+3. Remove the sweeping luminous diagonal light beams above the water. The air between clouds and water should be a soft, quiet, muted storm-blue gradient with gentle rain at left. Substantially reduce all bright streaks and light rays in the ocean too. Smooth deep blue water body. Replace neon white glow with a thin delicate pale blue edge on the water and only the faintest short warm amber accent on the high water against the dike. No sunburst, no god rays, no lens flares. Show wind by the wind-bent trees and clouds. Keep the low-key navy HMO palette, sculpted forms, clean educational illustration and uncluttered crisp shapes. All houses entirely inside frame. Full bleed landscape 4:3. No text, labels, symbols, arrows, people, boats or logos.
+```
