@@ -937,6 +937,91 @@
       }
     },
     {
+      "slug": "nuoc-dang-do-bao",
+      "ten": "Nước dâng do bão: vì sao bão làm nước biển dâng?",
+      "hocPhan": "Hải dương học đại cương",
+      "bai": "",
+      "moTa": "Gió dồn nước vào bờ và áp suất thấp ở tâm bão làm mực nước dâng cao; thềm nông và triều cường làm nước dâng nguy hiểm hơn.",
+      "tags": [
+        "nước dâng do bão",
+        "storm surge",
+        "storm tide",
+        "bão",
+        "mực nước",
+        "ứng suất gió",
+        "hiệu ứng khí áp nghịch",
+        "thủy triều",
+        "ven biển Việt Nam"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2027-01-02",
+      "phienBan": "1.0.0",
+      "dungLuong": 299490,
+      "giayThumb": 8,
+      "canhThumb": 2,
+      "tomTat": {
+        "kienThuc": [
+          "Nước dâng do bão là phần mực nước cao hơn triều dự báo khi có bão.",
+          "Mực nước tổng cộng khi bão (storm tide) bằng triều thiên văn cộng nước dâng.",
+          "Gió dồn nước vào bờ và áp suất thấp ở tâm bão là hai nguyên nhân chính.",
+          "Ở Việt Nam, nước dâng do bão lớn nhất từ Quảng Ninh đến Huế, nơi biển nông và nhiều bão."
+        ],
+        "kyNang": [
+          "Tính phần nước dâng do áp suất từ khí áp tâm bão.",
+          "Tính ứng suất gió và so sánh phần do gió với phần do áp suất.",
+          "Xác định đoạn bờ có nước dâng lớn nhất từ đường đi của bão.",
+          "Giải thích vì sao nước dâng khác nhau giữa các đoạn bờ biển Việt Nam."
+        ],
+        "ungDung": [
+          "Đánh giá nguy cơ ngập khi bão đổ bộ vào vùng bờ có thềm nông.",
+          "Theo dõi giờ bão vào bờ cùng với lịch thủy triều để cảnh báo tràn đê."
+        ]
+      }
+    },
+    {
+      "slug": "nuoc-dang-do-bao-en",
+      "ten": "Storm surge: why do storms raise the sea?",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "Wind piling water against the coast and low pressure at the storm centre raise the sea level; a wide, shallow shelf and a high tide make the surge more dangerous. English version.",
+      "tags": [
+        "storm surge",
+        "storm tide",
+        "tropical cyclone",
+        "sea level",
+        "wind stress",
+        "inverse barometer effect",
+        "tides",
+        "coast of Vietnam",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2027-01-02",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 299005,
+      "giayThumb": 8,
+      "canhThumb": 2,
+      "tomTat": {
+        "kienThuc": [
+          "Storm surge is the part of the sea level that rises above the predicted tide during a storm.",
+          "The total water level during a storm (storm tide) is the astronomical tide plus the storm surge.",
+          "Wind piling water against the coast and low pressure at the storm centre are the two main causes.",
+          "In Vietnam the highest surges occur from Quang Ninh to Hue, where the sea is shallow and storms are frequent."
+        ],
+        "kyNang": [
+          "Calculate the pressure-driven part of the surge from the central pressure of a storm.",
+          "Calculate the wind stress and compare the wind-driven part with the pressure-driven part.",
+          "Find the stretch of coast with the highest surge from the storm's track.",
+          "Explain why surge heights differ along the coast of Vietnam."
+        ],
+        "ungDung": [
+          "Assess flood risk when a storm makes landfall on a coast with a shallow shelf.",
+          "Follow the landfall time together with the tide table to warn of dike overtopping."
+        ]
+      }
+    },
+    {
       "slug": "phan-tang-nuoc-bien",
       "ten": "Nhiệt độ, độ muối, mật độ theo độ sâu",
       "hocPhan": "Hải dương học đại cương",
