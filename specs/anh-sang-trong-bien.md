@@ -1,6 +1,6 @@
 # anh-sang-trong-bien — Ánh sáng trong biển
 
-> **Trạng thái: kịch bản chờ chủ bài duyệt (Duyệt 1).** Chưa dựng gì. Bài chỉ được dựng sau khi chủ bài duyệt kịch bản này.
+> **Trạng thái: chủ bài duyệt kịch bản ngày 2/1/2027 (Duyệt 1); đã dựng bản tiếng Việt và bản tiếng Anh, chờ chủ bài xem ảnh từng cảnh (Duyệt 2).** Những chỗ dựng khác kịch bản ghi ở cuối mục 4.
 
 ## 1. Định danh
 
@@ -115,6 +115,14 @@ Giới hạn cần ghi trên hình hoặc ở dòng ghi chú:
 | `cdMoTa` tiếng Anh | "How light fades with depth, the light zones and the colour of the sea." |
 | `cd` tiếng Anh | `'Ánh sáng trong biển':'Light in the sea'` |
 | `VE` (hình giữ chỗ) | tia nắng đi xuống nước, nhạt dần |
+
+**Chỗ dựng khác kịch bản**
+
+- S-01: cảnh 6 chỉ có bản đồ độ dày vùng sáng cho cả năm; số theo mùa của bốn nơi nằm trong bảng ở trang Tự học. Cảnh 8 vẫn đủ ba bản đồ: cả năm, mùa đông, mùa hè.
+- S-10: thêm ảnh Sentinel-2 thứ ba cho nơi A (cụm Song Tử, quần đảo Trường Sa, 22/4/2024), vì kịch bản ghi chọn A, B hay C thì ảnh vệ tinh tương ứng hiện ra mà mới có ảnh cho B và C.
+- Dòng nguồn và chú thích dưới sân khấu rút gọn cho vừa khung; nguồn đầy đủ ở mục 7b và ở cuối trang.
+- Dữ liệu và ảnh 214 KB, trang 399 KB; không phải bỏ ảnh cửa Định An. Số liệu đóng gói bằng `specs/anh-sang-trong-bien-dong-goi.py`.
+- `animations/anh-sang-trong-bien/thumb.webp` là ảnh bìa tạm, vẽ từ hình của bài, dùng tới khi có ảnh bìa theo prompt ở mục 10.
 
 ## 5. Phân tầng: **T2** · khối lượng **L**
 
@@ -261,10 +269,12 @@ A. 2 m và 25 m. B. 6 m và 75 m. C. 20 m và 250 m. D. bằng nhau, khoảng 10
 
 Dữ liệu Copernicus, Argo và Natural Earth cho dùng lại khi ghi nguồn. Không nhúng và không vẽ lại hình của Segar hay sách khác; chỉ dùng kiến thức và ghi nguồn.
 
-### Video đề xuất (chưa phát thử được, chưa gắn)
+### Video hiện tượng thực tế (trong `video-lien-quan.json`)
 
-- "What is the Ocean Twilight Zone?", Viện Hải dương học Woods Hole, https://www.youtube.com/watch?v=KGF4ajM0I1k. Hợp cảnh 5.
-- Video của thợ lặn Kendall Roberg quay bảng màu từ mặt nước xuống 155 feet (47 m), tạp chí Scuba Diving giới thiệu. Hợp cảnh 4. Còn phải tìm bản YouTube chính chủ.
+Đã mở trang YouTube của cả hai video ngày 2/1/2027: đúng tên, đúng kênh, đang công khai. Chưa phát thử được và chưa biết chủ kênh có cho nhúng hay không; nếu không, sinh viên dùng link "Mở trên YouTube".
+
+- "Underwater Color Loss With GoPro 0 to 155 Feet Depth - Fishing Lure Deep Test", kênh Kendall Roberg, 1:46, https://www.youtube.com/watch?v=AAJjdA6b4Ts. Bảng màu thật quay từ mặt nước xuống 155 feet (47 m). Hợp cảnh 4.
+- "What is the Ocean Twilight Zone?", Woods Hole Oceanographic Institution, 1:46, https://www.youtube.com/watch?v=KGF4ajM0I1k. Hợp cảnh 5.
 
 ## 8. Checklist nghiệm thu
 
@@ -294,7 +304,7 @@ Dữ liệu Copernicus, Argo và Natural Earth cho dùng lại khi ghi nguồn. 
 
 ## Câu hỏi cho chủ bài
 
-1. Duyệt 8 cảnh của bài Ánh sáng trong biển để mình dựng? — *Đề xuất:* duyệt cả 8 cảnh.
+1. Duyệt 8 cảnh của bài Ánh sáng trong biển để dựng? Chủ bài trả lời ngày 2/1/2027: dựng theo kịch bản này.
 
 ## 10. Prompt ảnh bìa đề xuất (ImageGen)
 

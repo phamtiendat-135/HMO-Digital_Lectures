@@ -1,6 +1,90 @@
 {
   "animations": [
     {
+      "slug": "anh-sang-trong-bien",
+      "ten": "Ánh sáng trong biển",
+      "hocPhan": "Hải dương học đại cương",
+      "bai": "",
+      "moTa": "Ánh sáng tắt dần ra sao khi xuống sâu, vì sao biển xanh, và vì sao nước cửa sông lại vàng nâu.",
+      "tags": [
+        "ánh sáng trong biển",
+        "màu nước biển",
+        "vùng sáng",
+        "đĩa Secchi",
+        "diệp lục",
+        "hệ số suy giảm",
+        "tán xạ",
+        "hấp thụ",
+        "Biển Đông"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2027-01-02",
+      "phienBan": "1.0.0",
+      "dungLuong": 408940,
+      "giayThumb": 3,
+      "canhThumb": 4,
+      "tomTat": {
+        "kienThuc": [
+          "Nước giữ tia hồng ngoại và ánh sáng đỏ trước, ánh sáng lam đi sâu nhất.",
+          "Với mỗi màu, ánh sáng giảm theo hàm mũ với độ sâu.",
+          "Đại dương chia thành vùng sáng, vùng chạng vạng và vùng tối.",
+          "Màu nước biển do nước, phù du và phù sa cùng quyết định."
+        ],
+        "kyNang": [
+          "Tính phần ánh sáng còn lại theo độ sâu và độ sâu còn 1%.",
+          "Ước lượng độ dày vùng sáng từ đĩa Secchi.",
+          "Đọc đồ thị thang lôgarit và bản đồ màu nước."
+        ],
+        "ungDung": [
+          "Giải thích vì sao ngoài khơi Biển Đông lam thẫm còn cửa sông vàng nâu.",
+          "Giải thích vì sao quay phim dưới nước phải có đèn."
+        ]
+      }
+    },
+    {
+      "slug": "anh-sang-trong-bien-en",
+      "ten": "Light in the Sea",
+      "hocPhan": "",
+      "bai": "",
+      "moTa": "How light fades with depth, why the sea is blue, and why river-mouth water turns yellow-brown.",
+      "tags": [
+        "light in the sea",
+        "ocean colour",
+        "sunlit zone",
+        "Secchi disk",
+        "chlorophyll",
+        "attenuation coefficient",
+        "scattering",
+        "absorption",
+        "East Vietnam Sea",
+        "English"
+      ],
+      "loai": "2D",
+      "ngayCapNhat": "2027-01-02",
+      "ngonNgu": "en",
+      "phienBan": "1.0.0",
+      "dungLuong": 408062,
+      "giayThumb": 3,
+      "canhThumb": 4,
+      "tomTat": {
+        "kienThuc": [
+          "Water takes infrared and red light first; blue light goes deepest.",
+          "For each colour, light falls exponentially with depth.",
+          "The ocean has a sunlight zone, a twilight zone and a midnight zone.",
+          "The colour of seawater is set by the water, plankton and silt together."
+        ],
+        "kyNang": [
+          "Work out the share of light left at a depth, and the depth where 1% is left.",
+          "Estimate the thickness of the sunlit layer from a Secchi disk.",
+          "Read a logarithmic graph and a map of water colour."
+        ],
+        "ungDung": [
+          "Explain why the open East Vietnam Sea is dark blue but river mouths are yellow-brown.",
+          "Explain why underwater filming needs lamps."
+        ]
+      }
+    },
+    {
       "slug": "ban-do-mat-bien",
       "ten": "Bản đồ nhiệt độ, độ muối, mật độ mặt biển",
       "hocPhan": "Hải dương học đại cương",
