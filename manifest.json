@@ -4,7 +4,7 @@
       "slug": "ban-do-mat-bien",
       "ten": "Bản đồ nhiệt độ, độ muối, mật độ mặt biển",
       "hocPhan": "Hải dương học đại cương",
-      "bai": "Bài 3",
+      "bai": "",
       "moTa": "Vì sao mặt biển chỗ ấm chỗ lạnh, chỗ mặn chỗ nhạt, và nước mặt nặng nhất nằm ở đâu.",
       "tags": [
         "nhiệt độ mặt biển",
@@ -238,7 +238,7 @@
       "slug": "dong-trieu",
       "ten": "Dòng triều: sóng tiến, sóng đứng và elip vận tốc",
       "hocPhan": "Hải dương học đại cương",
-      "bai": "Bài 6",
+      "bai": "",
       "moTa": "Dòng triều đổi chiều theo nhịp triều; nước đứng đến trùng nước lớn hay chậm một phần tư chu kỳ tùy sóng tiến hay sóng đứng, còn ngoài khơi dòng triều xoay và vẽ thành elip.",
       "tags": [
         "thủy triều",
@@ -314,7 +314,7 @@
       "slug": "hai-luu-mat",
       "ten": "Hải lưu mặt",
       "hocPhan": "Hải dương học đại cương",
-      "bai": "Bài 7",
+      "bai": "",
       "moTa": "Gió đẩy lớp nước mặt thành các vòng hoàn lưu, dồn về bờ tây, và ở Biển Đông đổi chiều theo gió mùa.",
       "tags": [
         "hải lưu mặt",
@@ -397,7 +397,7 @@
       "slug": "hat-nuoc-quay-vong",
       "ten": "Sóng biển: hạt nước quay vòng, năng lượng truyền đi",
       "hocPhan": "Hải dương học đại cương",
-      "bai": "Bài 5",
+      "bai": "",
       "moTa": "Vì sao sóng truyền năng lượng đi xa trong khi hạt nước và cái phao chỉ quay vòng gần như tại chỗ.",
       "tags": [
         "sóng",
@@ -551,7 +551,7 @@
       "slug": "hoan-luu-nhiet-muoi",
       "ten": "Dòng chảy biển sâu (Hoàn lưu nhiệt – muối)",
       "hocPhan": "Hải dương học đại cương",
-      "bai": "Bài 7",
+      "bai": "",
       "moTa": "Nước mặt lạnh đi và mặn lên thì nặng, chìm gần hai cực, rồi lan rất chậm khắp đáy đại dương tới tận Biển Đông.",
       "tags": [
         "dòng chảy biển sâu",
@@ -634,7 +634,7 @@
       "slug": "kenh-sofar",
       "ten": "Kênh SOFAR hình thành như thế nào?",
       "hocPhan": "Hải dương học đại cương",
-      "bai": "Bài 4",
+      "bai": "",
       "moTa": "Profile tốc độ âm ở Biển Đông và cách tia âm bị giữ quanh trục SOFAR theo định luật Snell.",
       "tags": [
         "âm học biển",
@@ -780,7 +780,7 @@
       "slug": "luc-tao-trieu",
       "ten": "Lực tạo triều: vì sao có hai múi triều",
       "hocPhan": "Hải dương học đại cương",
-      "bai": "Bài 6",
+      "bai": "",
       "moTa": "Bảy cảnh tương tác, trong đó có một mô hình 3D, giải thích lực ly tâm, lực hấp dẫn của Mặt Trăng và lực tạo triều sinh ra hai múi triều.",
       "tags": [
         "thủy triều",
@@ -856,7 +856,7 @@
       "slug": "phan-tang-nuoc-bien",
       "ten": "Nhiệt độ, độ muối, mật độ theo độ sâu",
       "hocPhan": "Hải dương học đại cương",
-      "bai": "Bài 3",
+      "bai": "",
       "moTa": "Thả máy đo xuống Biển Đông: ba lớp nước, lớp trộn theo mùa, nhảy mật độ và cơn bão Ketsana khuấy qua nó, vẽ từ số đo thật.",
       "tags": [
         "nhiệt độ nước biển",
@@ -942,7 +942,7 @@
       "slug": "song-than-hut-chim",
       "ten": "Sóng thần do động đất tại đới hút chìm",
       "hocPhan": "Hải dương học đại cương",
-      "bai": "Bài 5",
+      "bai": "",
       "moTa": "Vì sao động đất ở đới hút chìm sinh ra sóng thần, sóng chạy nhanh chậm và cao lên thế nào khi vào bờ, và nguy cơ từ rãnh Manila với bờ biển Việt Nam.",
       "tags": [
         "sóng thần",
@@ -1020,7 +1020,7 @@
       "slug": "tinh-chat-nuoc-bien",
       "ten": "Tính chất của nước biển và vai trò với khí hậu",
       "hocPhan": "Hải dương học đại cương",
-      "bai": "Bài 3",
+      "bai": "",
       "moTa": "Vì sao băng nổi, biển nóng chậm và nguội chậm, và muối trong nước biển từ đâu mà có.",
       "tags": [
         "tính chất của nước biển",
