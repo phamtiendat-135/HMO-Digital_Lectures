@@ -155,6 +155,20 @@
         "ngonNgu": "en",
         "ghiChu": "NASA JPL, 3:49"
       }
+    ],
+    "anh-sang-trong-bien": [
+      {
+        "url": "https://www.youtube.com/watch?v=AAJjdA6b4Ts",
+        "tieuDe": "Underwater Color Loss With GoPro 0 to 155 Feet Depth - Fishing Lure Deep Test",
+        "ngonNgu": "en",
+        "ghiChu": "Kendall Roberg, 1:46"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KGF4ajM0I1k",
+        "tieuDe": "What is the Ocean Twilight Zone?",
+        "ngonNgu": "en",
+        "ghiChu": "Woods Hole Oceanographic Institution, 1:46"
+      }
     ]
   }
 }
