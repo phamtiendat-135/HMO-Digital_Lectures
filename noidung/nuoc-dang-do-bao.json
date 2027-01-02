@@ -13,29 +13,32 @@
     "mực nước",
     "ứng suất gió",
     "hiệu ứng khí áp nghịch",
-    "thủy triều"
+    "thủy triều",
+    "ven biển Việt Nam"
   ],
-  "phienBan": "0.1.0",
-  "ngayCapNhat": "2026-12-20",
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2027-01-02",
   "canhThumb": 2,
   "giayThumb": 8,
   "tomTat": {
     "kienThuc": [
       "Nước dâng do bão là phần mực nước cao hơn triều dự báo khi có bão.",
       "Mực nước tổng cộng khi bão (storm tide) bằng triều thiên văn cộng nước dâng.",
-      "Gió dồn nước vào bờ và áp suất thấp ở tâm bão là hai nguyên nhân chính."
+      "Gió dồn nước vào bờ và áp suất thấp ở tâm bão là hai nguyên nhân chính.",
+      "Ở Việt Nam, nước dâng do bão lớn nhất từ Quảng Ninh đến Huế, nơi biển nông và nhiều bão."
     ],
     "kyNang": [
       "Tính phần nước dâng do áp suất từ khí áp tâm bão.",
       "Tính ứng suất gió và so sánh phần do gió với phần do áp suất.",
-      "Xác định đoạn bờ có nước dâng lớn nhất từ đường đi của bão."
+      "Xác định đoạn bờ có nước dâng lớn nhất từ đường đi của bão.",
+      "Giải thích vì sao nước dâng khác nhau giữa các đoạn bờ biển Việt Nam."
     ],
     "ungDung": [
       "Đánh giá nguy cơ ngập khi bão đổ bộ vào vùng bờ có thềm nông.",
       "Theo dõi giờ bão vào bờ cùng với lịch thủy triều để cảnh báo tràn đê."
     ]
   },
-  "nguon": "Nguồn: bài giảng Hải dương học đại cương (Phạm Tiến Đạt, Khoa KTTV&HDH); Pugh & Woodworth (2014), Sea-Level Science, Cambridge University Press; Holland (1980), Mon. Wea. Rev. 108. Giới hạn: cảnh 3–6 là mô hình một chiều, trạng thái dừng, gió đều trên 200 km, địa hình minh họa, C_D = 2,5 × 10⁻³ và khí áp môi trường 1.010 hPa là giả định; cảnh 7 là mô hình nước nông tuyến tính hai chiều minh họa; số dùng để so sánh, không dùng để dự báo.",
+  "nguon": "Nguồn: bài giảng Nước dâng do bão (Phạm Tiến Đạt); Bộ Tài nguyên và Môi trường, Kịch bản biến đổi khí hậu và nước biển dâng cho Việt Nam, bản 2016 (Bảng 6.8) và bản 2020 (Bảng 5.7, mục 5.2.2–5.2.3); Pugh và Woodworth (2014), Sea-Level Science, Cambridge University Press; Holland (1980), Mon. Wea. Rev. 108; Wood và nnk. (2023), doi:10.5194/nhess-23-2475-2023; Trinh và nnk. (2020), doi:10.3390/jmse8070508; ETOPO1 (NOAA); Natural Earth. Giới hạn: cảnh 3–6 là mô hình một chiều, trạng thái dừng, gió đều trên 200 km, địa hình minh họa, C_D = 2,5 × 10⁻³ và khí áp môi trường 1.010 hPa là giả định; cảnh 7 là mô hình nước nông tuyến tính hai chiều minh họa; số ở cảnh 3–8 dùng để so sánh, không dùng để dự báo. Cảnh 9 ghi tên tỉnh theo bảng năm 2016; khoảng cách tới đường sâu 50 m là trung vị của mỗi đoạn bờ; số bão 1961–2014 đếm theo vùng ảnh hưởng của bão, rộng hơn đoạn bờ.",
   "canh": [
     {
       "id": "mo-dau",
@@ -78,9 +81,67 @@
       "giaiThich": "Cùng một đợt nước dâng 2 m, nếu bão vào bờ đúng lúc nước lớn thì mực nước tổng cộng lên 3,5 m và tràn qua đê cao 3 m. Nếu bão vào lúc nước ròng thì mực nước chỉ khoảng 0,5 m. Vì vậy cảnh báo nước dâng luôn đi kèm lịch thủy triều, nhất là những ngày triều cường."
     },
     {
-      "id": "bao-that",
-      "ten": "Một cơn bão thật ở Biển Đông",
-      "giaiThich": "Cảnh này sẽ dựng từ kết quả một bài báo dùng mô hình SCHISM hoặc vệ tinh SWOT cho một cơn bão thật ở Biển Đông: đường đi bão, nơi nước dâng cao nhất, và so sánh với bên phải đường đi, độ sâu thềm và giờ triều đã học ở các cảnh trước."
+      "id": "ven-bien-viet-nam",
+      "ten": "Nước dâng do bão dọc bờ biển Việt Nam",
+      "giaiThich": "Nước dâng ghi nhận cao nhất là 4,4 m, ở Nghệ An – Hà Tĩnh. Phía bắc biển nông, nhiều bão. Từ Đà Nẵng đến Ninh Thuận thềm hẹp nên nước dâng thấp; Nam Bộ biển nông nhưng ít bão. Bão đi về phía tây, bờ phía bắc nơi đổ bộ nguy hiểm hơn. Năm 2013, nước dâng 0,7 m gặp triều cường gây ngập Đồ Sơn.",
+      "bang": {
+        "cot": [
+          "Khu vực ven biển",
+          "Đã ghi nhận (m)",
+          "Có thể xảy ra (m)",
+          "Từ bờ tới sâu 50 m (km)"
+        ],
+        "dong": [
+          [
+            "1. Quảng Ninh – Thanh Hóa",
+            "3,5",
+            "4,9",
+            "130"
+          ],
+          [
+            "2. Nghệ An – Hà Tĩnh",
+            "4,4",
+            "5,0",
+            "110"
+          ],
+          [
+            "3. Quảng Bình – Thừa Thiên Huế",
+            "3,9",
+            "4,2",
+            "40"
+          ],
+          [
+            "4. Đà Nẵng – Bình Định",
+            "1,8",
+            "2,3",
+            "13"
+          ],
+          [
+            "5. Phú Yên – Ninh Thuận",
+            "1,7",
+            "2,2",
+            "12"
+          ],
+          [
+            "6. Bình Thuận – Bà Rịa-Vũng Tàu",
+            "1,2",
+            "2,0",
+            "90"
+          ],
+          [
+            "7. TP. Hồ Chí Minh – Cà Mau",
+            "2,0",
+            "2,7",
+            "180"
+          ],
+          [
+            "8. Cà Mau – Kiên Giang",
+            "1,2",
+            "2,1",
+            "200"
+          ]
+        ]
+      }
     }
   ],
   "cauHoi": [
@@ -98,15 +159,15 @@
     },
     {
       "id": "nuoc-dang-do-bao-q2",
-      "hoi": "Cùng một cơn bão, vì sao vùng bờ có thềm rộng và nông bị nước dâng cao hơn vùng thềm hẹp và dốc?",
+      "hoi": "Nước dâng lớn nhất đã ghi nhận ở Nghệ An – Hà Tĩnh là 4,4 m, ở Phú Yên – Ninh Thuận chỉ 1,7 m. Độ sâu biển ven bờ góp phần vào khác biệt này như thế nào?",
       "phuongAn": [
-        "Vì áp suất ở vùng nước nông thấp hơn.",
-        "Vì nước nông ấm hơn nên nở ra.",
-        "Vì cột nước mỏng phải nghiêng nhiều hơn mới cân bằng được lực kéo của gió.",
-        "Vì sóng ở vùng nước nông cao hơn."
+        "Biển nông thì áp suất không khí thấp hơn.",
+        "Biển nông ấm hơn nên nước nở ra.",
+        "Biển nông thì cột nước mỏng phải nghiêng nhiều hơn mới cân bằng được lực kéo của gió.",
+        "Biển nông thì sóng cao hơn."
       ],
       "dapAn": 2,
-      "giaiThich": "Độ nghiêng mặt biển do gió tỉ lệ nghịch với độ sâu."
+      "giaiThich": "Độ nghiêng mặt biển do gió tỉ lệ nghịch với độ sâu. Ngoài ra, phía bắc còn có nhiều bão hơn."
     },
     {
       "id": "nuoc-dang-do-bao-q3",

@@ -14,29 +14,32 @@
     "wind stress",
     "inverse barometer effect",
     "tides",
+    "coast of Vietnam",
     "English"
   ],
-  "phienBan": "0.1.0",
-  "ngayCapNhat": "2026-12-20",
+  "phienBan": "1.0.0",
+  "ngayCapNhat": "2027-01-02",
   "canhThumb": 2,
   "giayThumb": 8,
   "tomTat": {
     "kienThuc": [
       "Storm surge is the part of the sea level that rises above the predicted tide during a storm.",
       "The total water level during a storm (storm tide) is the astronomical tide plus the storm surge.",
-      "Wind piling water against the coast and low pressure at the storm centre are the two main causes."
+      "Wind piling water against the coast and low pressure at the storm centre are the two main causes.",
+      "In Vietnam the highest surges occur from Quang Ninh to Hue, where the sea is shallow and storms are frequent."
     ],
     "kyNang": [
       "Calculate the pressure-driven part of the surge from the central pressure of a storm.",
       "Calculate the wind stress and compare the wind-driven part with the pressure-driven part.",
-      "Find the stretch of coast with the highest surge from the storm's track."
+      "Find the stretch of coast with the highest surge from the storm's track.",
+      "Explain why surge heights differ along the coast of Vietnam."
     ],
     "ungDung": [
       "Assess flood risk when a storm makes landfall on a coast with a shallow shelf.",
       "Follow the landfall time together with the tide table to warn of dike overtopping."
     ]
   },
-  "nguon": "Source: General Oceanography lecture (Pham Tien Dat, Faculty of Meteorology, Hydrology and Oceanography); Pugh & Woodworth (2014), Sea-Level Science, Cambridge University Press; Holland (1980), Mon. Wea. Rev. 108. Limitations: scenes 3–6 use a one-dimensional, steady-state model with uniform wind over 200 km and illustrative bathymetry; C_D = 2.5 × 10⁻³ and an ambient pressure of 1,010 hPa are assumed; scene 7 is an illustrative two-dimensional linear shallow-water model; the numbers are for comparison, not for forecasting.",
+  "nguon": "Sources: lecture Storm surge by Pham Tien Dat; Ministry of Natural Resources and Environment, Climate change and sea level rise scenarios for Viet Nam, 2016 edition (Table 6.8) and 2020 edition (Table 5.7, sections 5.2.2–5.2.3); Pugh and Woodworth (2014), Sea-Level Science, Cambridge University Press; Holland (1980), Mon. Wea. Rev. 108; Wood et al. (2023), doi:10.5194/nhess-23-2475-2023; Trinh et al. (2020), doi:10.3390/jmse8070508; ETOPO1 (NOAA); Natural Earth. Limits: scenes 3–6 use a one-dimensional, steady-state model with uniform wind over 200 km and illustrative bathymetry; C_D = 2.5 × 10⁻³ and an ambient pressure of 1,010 hPa are assumed; scene 7 is an illustrative two-dimensional linear shallow-water model; the numbers in scenes 3–8 are for comparison, not for forecasting. Scene 9 uses province names from the 2016 table; the distance to the 50 m contour is the median for each stretch of coast; storms in 1961–2014 are counted by storm-impact zones, which are wider than the stretches of coast.",
   "canh": [
     {
       "id": "mo-dau",
@@ -79,9 +82,67 @@
       "giaiThich": "With the same 2 m surge, a storm that makes landfall at high water lifts the total water level to 3.5 m and overtops a 3 m dike. If it arrives at low water, the level reaches only about 0.5 m. That is why storm surge warnings always come with the tide table, especially on spring tide days."
     },
     {
-      "id": "bao-that",
-      "ten": "A real storm in the East Vietnam Sea",
-      "giaiThich": "This scene will be built from the results of a paper that uses the SCHISM model or the SWOT satellite for a real storm in the East Vietnam Sea: the storm track, where the surge was highest, and a comparison with the right side of the track, shelf depth and tide timing from the earlier scenes."
+      "id": "ven-bien-viet-nam",
+      "ten": "Storm surge along the coast of Vietnam",
+      "giaiThich": "The highest recorded surge is 4.4 m, in Nghe An – Ha Tinh. The north is shallow and stormy. From Da Nang to Ninh Thuan the shelf is narrow, so surges are lower; the south is shallow but sees few storms. For a westward storm, the coast north of landfall is at greater risk. In 2013 a 0.7 m surge at spring high tide flooded Do Son.",
+      "bang": {
+        "cot": [
+          "Stretch of coast",
+          "Recorded (m)",
+          "Possible (m)",
+          "Coast to 50 m depth (km)"
+        ],
+        "dong": [
+          [
+            "1. Quang Ninh – Thanh Hoa",
+            "3.5",
+            "4.9",
+            "130"
+          ],
+          [
+            "2. Nghe An – Ha Tinh",
+            "4.4",
+            "5.0",
+            "110"
+          ],
+          [
+            "3. Quang Binh – Thua Thien Hue",
+            "3.9",
+            "4.2",
+            "40"
+          ],
+          [
+            "4. Da Nang – Binh Dinh",
+            "1.8",
+            "2.3",
+            "13"
+          ],
+          [
+            "5. Phu Yen – Ninh Thuan",
+            "1.7",
+            "2.2",
+            "12"
+          ],
+          [
+            "6. Binh Thuan – Ba Ria-Vung Tau",
+            "1.2",
+            "2.0",
+            "90"
+          ],
+          [
+            "7. Ho Chi Minh City – Ca Mau",
+            "2.0",
+            "2.7",
+            "180"
+          ],
+          [
+            "8. Ca Mau – Kien Giang",
+            "1.2",
+            "2.1",
+            "200"
+          ]
+        ]
+      }
     }
   ],
   "cauHoi": [
@@ -99,15 +160,15 @@
     },
     {
       "id": "nuoc-dang-do-bao-q2",
-      "hoi": "For the same storm, why does a coast with a wide, shallow shelf get a higher surge than a coast with a narrow, steep shelf?",
+      "hoi": "The highest recorded surge is 4.4 m in Nghe An – Ha Tinh but only 1.7 m in Phu Yen – Ninh Thuan. How does the depth of the coastal sea contribute to this difference?",
       "phuongAn": [
-        "Because the pressure over shallow water is lower.",
-        "Because shallow water is warmer and expands.",
-        "Because a thin water column must tilt more to balance the drag of the wind.",
-        "Because waves are higher in shallow water."
+        "Over shallow water the air pressure is lower.",
+        "Shallow water is warmer, so it expands.",
+        "In shallow water the thin water column must tilt more to balance the drag of the wind.",
+        "Waves are higher in shallow water."
       ],
       "dapAn": 2,
-      "giaiThich": "The wind-driven tilt of the sea surface is inversely proportional to depth."
+      "giaiThich": "The wind-driven tilt of the sea surface is inversely proportional to depth. The north also sees more storms."
     },
     {
       "id": "nuoc-dang-do-bao-q3",
